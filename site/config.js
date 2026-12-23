@@ -1,6 +1,7 @@
 // What is special about this course. Everything in kit/ is shared and copied from ../learn-kit: never edit it here.
-export const APP_VERSION = "0.3";
+export const APP_VERSION = "0.4";
 export const RELEASES = [
+  { version: "0.4", date: "2026-12-23", notes: ["Sepia, a warm theme for long reading", "Settings has new sections: Accessibility, Features and App", "Choose the column width, straight edges, and the voice and speed of Listen", "Reset my settings, in Storage, with Undo"], open: ["appearance", "Choose your theme"] },
   { version: "0.3", date: "2026-12-23", notes: ["A calmer look that is easier on the eyes when you read for long", "The look you know is still there: choose Bold in Settings, Appearance", "The course and its logo are now amber, like the other courses"], open: ["appearance", "Choose your look"] },
   { version: "0.2", date: "2026-12-23", notes: ["Progress that can’t be read is kept aside, and you can download it in Settings", "You are told when your browser can’t save your progress", "Charts also work without a connection"] },
   { version: "0.1.1", date: "2026-12-23", notes: ["A link to the course now shows a picture when you share it"] },
@@ -8,7 +9,7 @@ export const RELEASES = [
 ];
 
 // Names are permanent: they hold people's progress.
-export const KEYS = { look: "ai-look", seen: "ai-seen-version", read: "ai-read", theme: "ai-theme", contrast: "ai-contrast", backup: "ai-last-backup", reading: "ai-reading" };
+export const KEYS = { look: "ai-look", seen: "ai-seen-version", read: "ai-read", theme: "ai-theme", contrast: "ai-contrast", motion: "ai-motion", speech: "ai-speech", backup: "ai-last-backup", reading: "ai-reading" };
 
 export const COURSE = {
   app: "promptuary-ai", // in the names of backups, and the repo on GitHub: never change it

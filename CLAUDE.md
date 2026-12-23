@@ -1,6 +1,6 @@
 # Promptuary AI
 
-The course on AI and data science at `ai.promptuary.in`. Kind `course`, amber, logo from `../brand/logos/ai.svg`. Every push to `main` checks and deploys `site/`, and only that, to GitHub Pages. Two looks, for every theme: **Calm** (the default, `kit/calm.css`: thin lines, no shadows, made for long reading) and **Bold** (`kit/kit.css`: ink lines, flat fills, hard shadows), chosen in Settings, Appearance. Check both after a change. The rules in `../CLAUDE.md` and `../brand/BRAND.md` apply. This file adds what is special here.
+The course on AI and data science at `ai.promptuary.in`. Kind `course`, amber, logo from `../brand/logos/ai.svg`. Every push to `main` checks and deploys `site/`, and only that, to GitHub Pages. Two looks, for every theme: **Calm** (the default, `kit/calm.css`: thin lines, no shadows, made for long reading) and **Bold** (`kit/kit.css`: ink lines, flat fills, hard shadows), chosen in Settings, Appearance. Check both after a change. Sepia works with both. The rules in `../CLAUDE.md` and `../brand/BRAND.md` apply. This file adds what is special here.
 
 ## Commands
 
