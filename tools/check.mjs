@@ -158,7 +158,8 @@ const behaviour = !on('use') ? [] : [job(async () => {
   await fresh.setInputFiles('#settings-dialog input[type=file]', await file.path())
   await fresh.getByText('3 lessons added').waitFor(); want((await fresh.locator('#menu a .done').count()) === 3, 'restore')
   await fresh.click('[data-section=reading]'); await fresh.check('input[value=lora]', { force: true }); await fresh.check('input[value=large]', { force: true })
-  want((await fresh.evaluate(() => { const s = getComputedStyle(document.querySelector('main .lead')); return s.fontFamily + parseFloat(s.fontSize) })) === `Lora, serif${20 * 1.15}`, `Reading settings: ${await fresh.evaluate(() => { const s = getComputedStyle(document.querySelector('main .lead')); return s.fontFamily + parseFloat(s.fontSize) })}`)
+  // Reduced motion leaves a 0.01 ms transition on the size, so wait for the value
+  await fresh.waitForFunction(() => { const s = getComputedStyle(document.querySelector('main .lead')); return s.fontFamily.startsWith('Lora') && parseFloat(s.fontSize) === 23 }).catch(() => problems.add('Reading settings are not used'))
   await fresh.click('[data-section=appearance]'); await fresh.check('input[value=dark]', { force: true }); await fresh.keyboard.press('Escape'); await fresh.reload()
   want(await fresh.evaluate(() => document.documentElement.classList.contains('dark')), 'theme is not remembered')
   want(await fresh.evaluate(() => document.documentElement.dataset.text === 'lora'), 'font is not remembered'); await fresh.locator('#continue', { hasText: 'Continue' }).waitFor().catch(() => problems.add('continue button'))
