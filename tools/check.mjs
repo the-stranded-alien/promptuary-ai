@@ -78,7 +78,8 @@ const play = (page) => page.evaluate(async () => {
       seen.add(d.querySelector('[role=status]').textContent)
       if (!d.querySelector('.box.on')) found.push(`${name} ${i + 1}: no box is lit`)
       if (step.go && !d.querySelector('path.line.on')) found.push(`${name} ${i + 1}: no line for ${step.go}`)
-      if (!packet.hidden) { const p = packet.getBoundingClientRect(), s = d.querySelector('.stage').getBoundingClientRect(); if (p.left < s.left - 1 || p.right > s.right + 1) found.push(`${name} ${i + 1}: the label leaves the drawing`) }
+      const outside = () => { const p = packet.getBoundingClientRect(), s = d.querySelector('.stage').getBoundingClientRect(); return !packet.hidden && (p.left < s.left - 1 || p.right > s.right + 1) }
+      if (outside()) { await new Promise((r) => setTimeout(r, 100)); if (outside()) found.push(`${name} ${i + 1}: the label leaves the drawing`) } // the first look can still show the place before
       next.click(); await pause()
     }
     if (seen.size !== steps) found.push(`${name}: ${seen.size} texts for ${steps} steps`)
