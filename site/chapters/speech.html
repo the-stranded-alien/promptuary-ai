@@ -1,0 +1,32 @@
+<h1>Speech and sound</h1>
+<p class="lead">Sound is air pressure, measured 16,000 times a second or more. For a computer, that is a very long row of numbers. The trick is to turn it into a picture.</p>
+<h2>The spectrogram</h2>
+<p>Cut the sound into windows of about 25 milliseconds. In each, measure how strong every frequency is (<strong>Fourier transform</strong>). Put the columns next to each other: time runs to the right, pitch goes up, and brightness shows strength.</p>
+<p>The <strong>mel scale</strong> arranges the pitches as our ears hear them: fine steps low down, coarse ones high up. A mel spectrogram is an image, so <a href="#convolution">vision networks</a> and transformers can read it.</p>
+<figure class="example"><figcaption><b>Find the note</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: Find the note"><span class="k">import</span> numpy <span class="k">as</span> np
+rate = 16_000
+t = np.arange(rate) / rate
+sound = np.sin(<span class="n">2</span> * np.pi * <span class="n">440</span> * t) + <span class="n">0.5</span> * np.sin(<span class="n">2</span> * np.pi * <span class="n">880</span> * t) + np.random.default_rng(<span class="n">0</span>).normal(<span class="n">0</span>, <span class="n">0.5</span>, rate)
+strength = np.abs(np.fft.rfft(sound)); pitch = np.fft.rfftfreq(rate, <span class="n">1</span> / rate)
+print(<span class="s">&#34;strongest frequencies:&#34;</span>, sorted(pitch[np.argsort(strength)[-<span class="n">2</span>:]].tolist()), <span class="s">&#34;Hz&#34;</span>)</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: Find the note">strongest frequencies: [440.0, 880.0] Hz</pre></figure>
+<p>440 Hz is the note A, found even under strong noise.</p>
+<h2>Speech to text</h2>
+<ul>
+<li><strong>CTC:</strong> the network says a letter, or “nothing”, for each short window. Then repeated letters and blanks are removed: <code>hh-e-ll-lo</code> → <code>hello</code>.</li>
+<li><strong>Encoder–decoder:</strong> one part listens, the other writes. <strong>Whisper</strong> works like this. It was trained on 680,000 hours of sound from the web, in many languages.</li>
+<li><strong>Self-supervised:</strong> <strong>wav2vec 2.0</strong> learns from sound without text, by filling in hidden parts, and then needs only minutes of labelled speech.</li>
+</ul>
+<p>The measure is the <strong>word error rate</strong>: (wrong + missing + extra words) / words spoken. It can be over 100%.</p>
+<figure class="example"><figcaption><b>Text from a recording</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: Text from a recording"><span class="k">from</span> transformers <span class="k">import</span> pipeline
+listen = pipeline(<span class="s">&#34;automatic-speech-recognition&#34;</span>, model=<span class="s">&#34;openai/whisper-small&#34;</span>)
+print(listen(<span class="s">&#34;meeting.mp3&#34;</span>, return_timestamps=<span class="k">True</span>)[<span class="s">&#34;text&#34;</span>])</pre></figure>
+<p><strong>Careful:</strong> in silence or music, such models sometimes invent whole sentences. Cut out silence first, with voice activity detection.</p>
+<h2>Text to speech</h2>
+<p>Text → spectrogram or sound tokens → sound. The last step is done by a <strong>vocoder</strong>. Newer systems treat sound as tokens, like words, and write them with a language model. A few seconds of a voice are enough to copy it. That is helpful for people who lose their voice, and dangerous in the hands of fraudsters. Copy a voice only with the person’s consent.</p>
+<h2>Talking in real time</h2>
+<p>People expect an answer within about half a second. A chain of <em>speech to text → language model → text to speech</em> adds up delays, so one streams all parts at once. <strong>Speech-to-speech</strong> models skip the text, and also hear tone and hesitation. The hardest part is often: has the person finished, or are they just thinking?</p>
+<h2>Other sounds</h2>
+<p>Machines that are about to fail, birds, coughs, glass breaking. The recipe stays the same: spectrogram, pretrained network, a few hundred examples.</p>
+<quick-check><p>Someone says “the cat sat”. The system writes “a cat sat down”. What is the word error rate?</p><ul><li>33%</li><li right>67%</li><li>50%</li></ul><div>One wrong word (a) and one extra word (down), for three words spoken: 2 / 3.</div></quick-check>
+<h2>Sources and further reading</h2>
+<ul class="links"><li><a href="https://arxiv.org/abs/2212.04356">Radford and others: Whisper</a></li><li><a href="https://huggingface.co/learn/audio-course/chapter0/introduction">Hugging Face: Audio course</a></li><li><a href="https://arxiv.org/abs/2006.11477">Baevski and others: wav2vec 2.0</a></li><li><a href="https://distill.pub/2017/ctc/">Sequence modeling with CTC</a></li></ul>

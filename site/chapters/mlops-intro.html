@@ -1,0 +1,49 @@
+<h1>From notebook to product</h1>
+<p class="lead">A model in a notebook helps nobody. Only when it answers on time every day, and someone notices when it goes wrong, is it worth anything. That is the subject of MLOps.</p>
+<h2>The model is the small part</h2>
+<p>Around a model stand data pipelines, checks, storage, a service, monitoring and people. In a well-known drawing by Google engineers, the actual model code is a tiny box in the middle.</p>
+<step-diagram name="mlops-loop" heading="The loop never ends"></step-diagram>
+<h2>What’s different from ordinary software?</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Ordinary software</th>
+<th>Machine learning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Behaviour comes from code</td>
+<td>from code <strong>+ data + weights</strong></td>
+</tr>
+<tr>
+<td>Fails loudly, with an error</td>
+<td>fails <strong>silently</strong>, with poor answers</td>
+</tr>
+<tr>
+<td>Stays right until someone changes it</td>
+<td>gets worse by itself, because the world changes</td>
+</tr>
+<tr>
+<td>Tests: right or wrong</td>
+<td>tests: good enough?</td>
+</tr>
+</tbody>
+</table></div>
+<p>So three things need versions: code, data and model.</p>
+<h2>Three stages of maturity</h2>
+<ol>
+<li><strong>By hand:</strong> train in a notebook, copy the file over. Fine for the first try.</li>
+<li><strong>Automatic training:</strong> a pipeline that trains, tests and stores when it’s told to.</li>
+<li><strong>Automatic delivery:</strong> changes are tested, released gradually, and withdrawn if necessary.</li>
+</ol>
+<p>You don’t need stage 3 for a model that is renewed once a year.</p>
+<h2>Start with the simplest</h2>
+<p>Often a <strong>nightly job</strong> is enough: compute predictions for all customers, and store them in a table. No service, no waiting time, no alarm at night. Build a live service only if the answer depends on something that has only just happened.</p>
+<figure class="example"><figcaption><b>Before you begin: the sums</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: Before you begin: the sums"><span class="k">def</span> yearly(cases, gain_each, better_by, build, run_monthly): <span class="k">return</span> cases * better_by * gain_each - build - <span class="n">12</span> * run_monthly
+print(<span class="s">f&#34;fraud check:  {yearly(200_000, 80, 0.004, 30_000, 1_500):&#62;9,.0f} a year&#34;</span>)
+print(<span class="s">f&#34;nicer colour: {yearly(200_000, 80, 0.0004, 30_000, 1_500):&#62;9,.0f} a year&#34;</span>)</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: Before you begin: the sums">fraud check:     16,000 a year
+nicer colour:   -41,600 a year</pre></figure>
+<quick-check><p>A model decides once a month which customers get a letter. How do you run it?</p><ul><li>As a live service with several servers</li><li right>As a monthly job that writes a table</li><li>In the browser of the customer</li></ul><div>Nobody is waiting for an answer. The simplest form is the most reliable.</div></quick-check>
+<h2>Sources and further reading</h2>
+<ul class="links"><li><a href="https://papers.nips.cc/paper/5656-hidden-technical-debt-in-machine-learning-systems">Sculley and others: Hidden technical debt in machine learning systems</a></li><li><a href="https://developers.google.com/machine-learning/guides/rules-of-ml">Google: Rules of machine learning</a></li><li><a href="https://github.com/DataTalksClub/mlops-zoomcamp">DataTalks.Club: MLOps Zoomcamp</a></li><li><a href="https://madewithml.com/">Made With ML</a></li></ul>

@@ -1,0 +1,57 @@
+<h1>Random forests</h1>
+<p class="lead">Ask one friend for the weight of an ox and you get a poor guess. Ask 500 people and take the average, and you get remarkably close. A random forest does this with trees.</p>
+<h2>Why averaging helps</h2>
+<p>One deep tree has little bias and a lot of variance: it changes wildly with the data. Average many of them and the variance falls, <strong>if they make different mistakes</strong>. With a correlation <span class="m"><math><mi>ρ</mi></math></span> between trees, the variance of the average is</p>
+<div class="maths" tabindex="0" role="region" aria-label="Formula 1"><math display="block" class="tml-display" style="display:block math;"><mrow><mi>ρ</mi><msup><mi>σ</mi><mn>2</mn></msup><mo>+</mo><mfrac><mrow><mn>1</mn><mo>−</mo><mi>ρ</mi></mrow><mi>B</mi></mfrac><msup><mi>σ</mi><mn>2</mn></msup></mrow></math></div>
+<p>More trees (<span class="m"><math><mi>B</mi></math></span>) shrink only the second part. So the trick is to make the trees <strong>different</strong> from each other.</p>
+<h2>Two sources of difference</h2>
+<ol>
+<li><strong>Bagging:</strong> each tree gets its own sample, drawn with replacement. About 37% of the examples are left out each time.</li>
+<li><strong>Random features:</strong> at each split, a tree may choose only from a few random features. Otherwise all trees would begin with the same strong question.</li>
+</ol>
+<step-diagram name="forest-vote" heading="Many trees, one vote"></step-diagram>
+<figure class="example"><figcaption><b>One tree, and 300</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: One tree, and 300"><span class="k">from</span> sklearn.datasets <span class="k">import</span> load_breast_cancer
+<span class="k">from</span> sklearn.ensemble <span class="k">import</span> RandomForestClassifier
+<span class="k">from</span> sklearn.model_selection <span class="k">import</span> cross_val_score
+<span class="k">from</span> sklearn.tree <span class="k">import</span> DecisionTreeClassifier
+X, y = load_breast_cancer(return_X_y=<span class="k">True</span>)
+print(<span class="s">&#34;one tree:&#34;</span>, cross_val_score(DecisionTreeClassifier(random_state=<span class="n">0</span>), X, y, cv=<span class="n">5</span>).mean().round(<span class="n">3</span>))
+forest = RandomForestClassifier(<span class="n">300</span>, oob_score=<span class="k">True</span>, random_state=<span class="n">0</span>)
+print(<span class="s">&#34;forest:  &#34;</span>, cross_val_score(forest, X, y, cv=<span class="n">5</span>).mean().round(<span class="n">3</span>))
+print(<span class="s">&#34;free estimate from left-out examples:&#34;</span>, round(forest.fit(X, y).oob_score_, <span class="n">3</span>))</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: One tree, and 300">one tree: 0.917
+forest:   0.963
+free estimate from left-out examples: 0.965</pre></figure>
+<p>The examples a tree didn’t see test it for free. This is the <strong>out-of-bag</strong> score.</p>
+<h2>Settings</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Meaning</th>
+<th>Hint</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>n_estimators</code></td>
+<td>number of trees</td>
+<td>More never hurts the quality, only the time. 300 is a good start</td>
+</tr>
+<tr>
+<td><code>max_features</code></td>
+<td>features per split</td>
+<td><code>&quot;sqrt&quot;</code> for classes; try a third for numbers</td>
+</tr>
+<tr>
+<td><code>min_samples_leaf</code></td>
+<td>smallest leaf</td>
+<td>1 to 10. Larger is smoother</td>
+</tr>
+</tbody>
+</table></div>
+<p>A forest is hard to break: the defaults are nearly always decent. That makes it a very good second model, right after a linear one.</p>
+<h2>Which features matter?</h2>
+<p><code>feature_importances_</code> is quick, but it prefers features with many different values. <strong>Permutation importance</strong> on new data is more honest: shuffle one column and see how much worse the model gets. See <a href="#explain-models">explaining models</a>.</p>
+<quick-check><p>You go from 300 to 3,000 trees. What happens?</p><ul><li>The forest overfits</li><li right>The result hardly changes, and it takes ten times as long</li><li>The bias falls</li></ul><div>The average has already settled. More trees reduce only the part of the variance that comes from chance.</div></quick-check>
+<h2>Sources and further reading</h2>
+<ul class="links"><li><a href="https://doi.org/10.1023/A:1010933404324">Breiman (2001): Random Forests</a></li><li><a href="https://mlu-explain.github.io/random-forest/">MLU-Explain: Random forest</a></li><li><a href="https://scikit-learn.org/stable/modules/ensemble.html">scikit-learn: Ensembles</a></li></ul>

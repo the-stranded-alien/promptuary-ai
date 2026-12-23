@@ -1,0 +1,77 @@
+<h1>Charts with Python</h1>
+<p class="lead">A chart shows in a second what a table hides. This lesson is about making them. <a href="#storytelling">Telling a story with them</a> comes later.</p>
+<h2>The same numbers, four pictures</h2>
+<p>In 1973, Francis Anscombe made four small data sets with almost the same average, spread and correlation. Drawn, they look completely different.</p>
+<figure class="example"><figcaption><b>Four data sets that look the same in numbers</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: Four data sets that look the same in numbers"><span class="k">import</span> numpy <span class="k">as</span> np
+
+x = np.array([<span class="n">10</span>, <span class="n">8</span>, <span class="n">13</span>, <span class="n">9</span>, <span class="n">11</span>, <span class="n">14</span>, <span class="n">6</span>, <span class="n">4</span>, <span class="n">12</span>, <span class="n">7</span>, <span class="n">5</span>])
+x4 = np.array([<span class="n">8</span>, <span class="n">8</span>, <span class="n">8</span>, <span class="n">8</span>, <span class="n">8</span>, <span class="n">8</span>, <span class="n">8</span>, <span class="n">19</span>, <span class="n">8</span>, <span class="n">8</span>, <span class="n">8</span>])
+y = {
+    <span class="s">&#34;I&#34;</span>: (x, [<span class="n">8.04</span>, <span class="n">6.95</span>, <span class="n">7.58</span>, <span class="n">8.81</span>, <span class="n">8.33</span>, <span class="n">9.96</span>, <span class="n">7.24</span>, <span class="n">4.26</span>, <span class="n">10.84</span>, <span class="n">4.82</span>, <span class="n">5.68</span>]),
+    <span class="s">&#34;II&#34;</span>: (x, [<span class="n">9.14</span>, <span class="n">8.14</span>, <span class="n">8.74</span>, <span class="n">8.77</span>, <span class="n">9.26</span>, <span class="n">8.10</span>, <span class="n">6.13</span>, <span class="n">3.10</span>, <span class="n">9.13</span>, <span class="n">7.26</span>, <span class="n">4.74</span>]),
+    <span class="s">&#34;III&#34;</span>: (x, [<span class="n">7.46</span>, <span class="n">6.77</span>, <span class="n">12.74</span>, <span class="n">7.11</span>, <span class="n">7.81</span>, <span class="n">8.84</span>, <span class="n">6.08</span>, <span class="n">5.39</span>, <span class="n">8.15</span>, <span class="n">6.42</span>, <span class="n">5.73</span>]),
+    <span class="s">&#34;IV&#34;</span>: (x4, [<span class="n">6.58</span>, <span class="n">5.76</span>, <span class="n">7.71</span>, <span class="n">8.84</span>, <span class="n">8.47</span>, <span class="n">7.04</span>, <span class="n">5.25</span>, <span class="n">12.50</span>, <span class="n">5.56</span>, <span class="n">7.91</span>, <span class="n">6.89</span>]),
+}
+<span class="k">for</span> name, (a, b) <span class="k">in</span> y.items():
+    print(<span class="s">f&#34;{name:&#62;3}  mean {np.mean(b):.2f}  spread {np.std(b, ddof=1):.2f}  correlation {np.corrcoef(a, b)[0, 1]:.2f}&#34;</span>)</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: Four data sets that look the same in numbers">  I  mean 7.50  spread 2.03  correlation 0.82
+ II  mean 7.50  spread 2.03  correlation 0.82
+III  mean 7.50  spread 2.03  correlation 0.82
+ IV  mean 7.50  spread 2.03  correlation 0.82</pre></figure>
+<live-chart name="anscombe" heading="Anscombe’s four data sets"></live-chart>
+<h2>Which chart?</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Chart</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>How are values spread out?</td>
+<td>Histogram, or box plot to compare groups</td>
+</tr>
+<tr>
+<td>How do two numbers relate?</td>
+<td>Scatter plot</td>
+</tr>
+<tr>
+<td>How does it change over time?</td>
+<td>Line</td>
+</tr>
+<tr>
+<td>Which category is largest?</td>
+<td>Bars, sorted</td>
+</tr>
+<tr>
+<td>How do many pairs of columns relate?</td>
+<td>Heatmap of correlations</td>
+</tr>
+<tr>
+<td>What share of the whole?</td>
+<td>Bars again. Pie charts are hard to compare</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Matplotlib in ten lines</h2>
+<figure class="example"><figcaption><b>A chart ready for a report</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: A chart ready for a report"><span class="k">import</span> matplotlib.pyplot <span class="k">as</span> plt
+
+days, sales = [<span class="n">1</span>, <span class="n">2</span>, <span class="n">3</span>, <span class="n">4</span>, <span class="n">5</span>], [<span class="n">12</span>, <span class="n">15</span>, <span class="n">11</span>, <span class="n">18</span>, <span class="n">21</span>]
+
+fig, ax = plt.subplots(figsize=(<span class="n">6</span>, <span class="n">3.5</span>))
+ax.plot(days, sales, marker=<span class="s">&#34;o&#34;</span>)
+ax.set(title=<span class="s">&#34;Sales rose after the new price&#34;</span>, xlabel=<span class="s">&#34;Day&#34;</span>, ylabel=<span class="s">&#34;Books sold&#34;</span>, ylim=(<span class="n">0</span>, <span class="k">None</span>))
+ax.spines[[<span class="s">&#34;top&#34;</span>, <span class="s">&#34;right&#34;</span>]].set_visible(<span class="k">False</span>)
+fig.savefig(<span class="s">&#34;sales.png&#34;</span>, dpi=<span class="n">200</span>, bbox_inches=<span class="s">&#34;tight&#34;</span>)</pre></figure>
+<p>A <code>fig</code> is the page, an <code>ax</code> is one chart on it. Use this form rather than the shorter <code>plt.plot(...)</code>: it keeps working when you add a second chart.</p>
+<p><strong>Seaborn</strong> sits on top of Matplotlib and draws statistical charts straight from a DataFrame: <code>sns.scatterplot(data=df, x=&quot;age&quot;, y=&quot;price&quot;, hue=&quot;city&quot;)</code>. <strong>Plotly</strong> and <strong>Altair</strong> make charts you can hover over.</p>
+<h2>Rules that always help</h2>
+<ul>
+<li>Give every axis a name and a unit.</li>
+<li>Start <strong>bars</strong> at zero. The length is the message. Lines may start elsewhere, if you say so.</li>
+<li>Use colour for one thing only, and don’t rely on red against green. About one man in twelve has trouble telling them apart.</li>
+<li>With many points, make them see-through (<code>alpha=0.2</code>) or use a two-dimensional histogram.</li>
+</ul>
+<quick-check><p>You want to compare the sales of eight shops. Which chart?</p><ul><li>A pie chart</li><li right>Sorted bars, starting at zero</li><li>A line</li></ul><div>People compare lengths well and angles badly. A line would suggest an order between shops that doesn’t exist.</div></quick-check>
+<h2>Sources and further reading</h2>
+<ul class="links"><li><a href="https://matplotlib.org/stable/users/explain/quick_start.html">Matplotlib: Quick start guide</a></li><li><a href="https://seaborn.pydata.org/tutorial/introduction.html">Seaborn: An introduction</a></li><li><a href="https://clauswilke.com/dataviz/">Claus Wilke: Fundamentals of Data Visualization</a></li></ul>

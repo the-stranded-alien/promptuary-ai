@@ -1,0 +1,53 @@
+<h1>Search and ranking</h1>
+<p class="lead">In a list of results, the first place counts most. Hardly anyone reaches the second page. Ranking is about the order, not about the exact scores.</p>
+<h2>Measure an order</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Measure</th>
+<th>Asks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Precision@k</strong></td>
+<td>How many of the first <span class="m"><math><mi>k</mi></math></span> are relevant?</td>
+</tr>
+<tr>
+<td><strong>Recall@k</strong></td>
+<td>How many of all relevant ones are in the first <span class="m"><math><mi>k</mi></math></span>?</td>
+</tr>
+<tr>
+<td><strong>MRR</strong></td>
+<td>How far down is the first good one? The average of <span class="m"><math><mrow><mn>1</mn><mi>/</mi><mtext>position</mtext></mrow></math></span></td>
+</tr>
+<tr>
+<td><strong>NDCG@k</strong></td>
+<td>Are the best at the top? Handles grades from “perfect” to “useless”</td>
+</tr>
+</tbody>
+</table></div>
+<div class="maths" tabindex="0" role="region" aria-label="Formula 1"><math display="block" class="tml-display" style="display:block math;"><mrow><mtext>DCG@</mtext><mi>k</mi><mo>=</mo><mrow><munderover><mo movablelimits="false">∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>k</mi></munderover></mrow><mfrac><mrow><msup><mn>2</mn><msub><mtext>grade</mtext><mi>i</mi></msub></msup><mo>−</mo><mn>1</mn></mrow><mrow><msub><mi>log</mi><mn>2</mn></msub><mo>⁡</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>i</mi><mo>+</mo><mn>1</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></mfrac></mrow></math></div>
+<p>Divide by the DCG of the perfect order, and you get <strong>NDCG</strong>, between 0 and 1.</p>
+<figure class="example"><figcaption><b>Three orders of the same results</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: Three orders of the same results"><span class="k">import</span> numpy <span class="k">as</span> np
+<span class="k">def</span> dcg(grades): <span class="k">return</span> sum((<span class="n">2</span> ** g - <span class="n">1</span>) / np.log2(i + <span class="n">2</span>) <span class="k">for</span> i, g <span class="k">in</span> enumerate(grades))
+<span class="k">for</span> name, order <span class="k">in</span> {<span class="s">&#34;perfect&#34;</span>: [<span class="n">3</span>, <span class="n">2</span>, <span class="n">1</span>, <span class="n">0</span>, <span class="n">0</span>], <span class="s">&#34;best one second&#34;</span>: [<span class="n">2</span>, <span class="n">3</span>, <span class="n">1</span>, <span class="n">0</span>, <span class="n">0</span>], <span class="s">&#34;best one last&#34;</span>: [<span class="n">0</span>, <span class="n">0</span>, <span class="n">1</span>, <span class="n">2</span>, <span class="n">3</span>]}.items():
+    first = next(i <span class="k">for</span> i, g <span class="k">in</span> enumerate(order) <span class="k">if</span> g &#62; <span class="n">0</span>) + <span class="n">1</span>
+    print(<span class="s">f&#34;{name:&#60;16} NDCG {dcg(order) / dcg(sorted(order, reverse=True)):.2f}   1/position of the first good one {1 / first:.2f}&#34;</span>)</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: Three orders of the same results">perfect          NDCG 1.00   1/position of the first good one 1.00
+best one second  NDCG 0.84   1/position of the first good one 1.00
+best one last    NDCG 0.48   1/position of the first good one 0.33</pre></figure>
+<h2>Match words: BM25</h2>
+<p>The classical score for text search counts how often the search words appear in a document. Rare words count more, repeated words count less and less, and long documents get no advantage. Its age doesn’t show: <strong>BM25</strong> is still a strong baseline, and part of nearly every modern <a href="#rag-retrieval">search for language models</a>.</p>
+<h2>Learning to rank</h2>
+<p>Collect features for each pair of query and document (BM25, freshness, clicks), and learn the order:</p>
+<ul>
+<li><strong>Pointwise:</strong> predict a grade for each result alone.</li>
+<li><strong>Pairwise:</strong> which of two should be higher?</li>
+<li><strong>Listwise:</strong> optimise the whole list. <strong>LambdaMART</strong>, boosted trees with this goal, has been a favourite for years.</li>
+</ul>
+<p>For text, a <strong>cross-encoder</strong> reads query and document together and gives a very exact score. It is too slow for millions, so it sorts only the best hundred.</p>
+<h2>Clicks lie</h2>
+<p>People click the first result because it is first. If you learn from clicks, you learn your own old order. Correct for the position, or mix the results of two rankings and see which gets more clicks (<strong>interleaving</strong>).</p>
+<quick-check><p>Your search finds the right page in most cases, but often in place 8. Which measure shows the problem?</p><ul><li>Recall@10</li><li right>MRR or NDCG</li><li>Accuracy</li></ul><div>Recall@10 is satisfied as long as it’s somewhere in the first ten. MRR and NDCG look at the position.</div></quick-check>
+<h2>Sources and further reading</h2>
+<ul class="links"><li><a href="https://www.cambridge.org/highereducation/books/introduction-to-information-retrieval/669D108D20F556C5C30957D63B5AB65C">Manning and others: Introduction to Information Retrieval, free online</a></li><li><a href="https://www.microsoft.com/en-us/research/publication/from-ranknet-to-lambdarank-to-lambdamart-an-overview/">Burges: From RankNet to LambdaRank to LambdaMART</a></li></ul>

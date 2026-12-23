@@ -1,0 +1,42 @@
+<h1>LoRA: fine-tune on one graphics card</h1>
+<p class="lead">Training all weights of a 7-billion model needs over 100 GB. LoRA changes less than 1% of the numbers, fits on a home computer, and is nearly as good.</p>
+<h2>The idea</h2>
+<p>Leave the large matrix <span class="m"><math><mi>W</mi></math></span> frozen. Learn only a small <strong>change</strong>, and force it to have a low <a href="#eigen-svd">rank</a>:</p>
+<div class="maths" tabindex="0" role="region" aria-label="Formula 1"><math display="block" class="tml-display" style="display:block math;"><mrow><msup><mi>W</mi><mo lspace="0em" rspace="0em" class="tml-prime">′</mo></msup><mo>=</mo><mi>W</mi><mo>+</mo><mfrac><mi>α</mi><mi>r</mi></mfrac><mi>B</mi><mi>A</mi><mspace width="2em"></mspace><mi>A</mi><mo lspace="0.2222em" rspace="0.2222em">:</mo><mi>r</mi><mo>×</mo><mi>n</mi><mo separator="true">,</mo><mspace width="1em"></mspace><mi>B</mi><mo lspace="0.2222em" rspace="0.2222em">:</mo><mi>m</mi><mo>×</mo><mi>r</mi></mrow></math></div>
+<p>With <span class="m"><math><mrow><mi>m</mi><mo>=</mo><mi>n</mi><mo>=</mo><mn>4,096</mn></mrow></math></span> and <span class="m"><math><mrow><mi>r</mi><mo>=</mo><mn>16</mn></mrow></math></span>, that is 131,072 numbers instead of 16.8 million.</p>
+<step-diagram name="lora" heading="A narrow detour beside the frozen matrix"></step-diagram>
+<p><span class="m"><math><mi>B</mi></math></span> starts at zero, so at first nothing changes.</p>
+<figure class="example"><figcaption><b>LoRA in ten lines</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: LoRA in ten lines"><span class="k">import</span> torch
+<span class="k">from</span> torch <span class="k">import</span> nn
+<span class="k">class</span> LoRA(nn.Module):
+    <span class="k">def</span> __init__(self, layer, r=<span class="n">16</span>, alpha=<span class="n">32</span>):
+        super().__init__()
+        self.layer, self.scale = layer.requires_grad_(<span class="k">False</span>), alpha / r
+        self.A = nn.Parameter(torch.randn(r, layer.in_features) / r)
+        self.B = nn.Parameter(torch.zeros(layer.out_features, r))
+    <span class="k">def</span> forward(self, x): <span class="k">return</span> self.layer(x) + (x @ self.A.T @ self.B.T) * self.scale
+    <span class="k">def</span> merge(self): self.layer.weight.data += self.B @ self.A * self.scale; <span class="k">return</span> self.layer
+torch.manual_seed(<span class="n">0</span>)
+layer = LoRA(nn.Linear(<span class="n">4096</span>, <span class="n">4096</span>, bias=<span class="k">False</span>)); x = torch.randn(<span class="n">2</span>, <span class="n">4096</span>)
+print(<span class="s">&#34;unchanged at the start:&#34;</span>, torch.equal(layer(x), layer.layer(x)))
+trained = sum(p.numel() <span class="k">for</span> p <span class="k">in</span> layer.parameters() <span class="k">if</span> p.requires_grad)
+print(<span class="s">f&#34;trainable: {trained:,} of {4096 ** 2 + trained:,} = {trained / (4096 ** 2 + trained):.2%}&#34;</span>)
+layer.B.data.normal_(<span class="n">0</span>, .<span class="n">01</span>); before = layer(x); print(<span class="s">&#34;merged gives the same:&#34;</span>, torch.allclose(before, layer.merge()(x), atol=1e-<span class="n">3</span>))</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: LoRA in ten lines">unchanged at the start: True
+trainable: 131,072 of 16,908,288 = 0.78%
+merged gives the same: True</pre></figure>
+<h2>Why is that enough?</h2>
+<p>The changes that a model needs for a new task lie in few directions. It already has the abilities, and you’re turning a few knobs.</p>
+<h2>Practical</h2>
+<ul>
+<li><strong>Rank:</strong> 8 to 32 for style and format, 64 and more for larger tasks.</li>
+<li><strong>Where:</strong> all linear layers, including the feed-forward ones. That is better than attention alone.</li>
+<li><strong>Learning rate:</strong> higher than for full training, about 1e-4 to 2e-4.</li>
+<li><strong>Use:</strong> merge it into the weights for full speed, or keep it apart. One base model can then serve hundreds of adapters, one for each customer.</li>
+</ul>
+<h2>QLoRA</h2>
+<p>Store the frozen part in <a href="#quantisation">4 bits</a> and train the adapters in 16. Then a 7-billion model needs less than 10 GB, and even 70 billion fit on one large card.</p>
+<h2>Limits</h2>
+<p>LoRA changes habits well. For very much new knowledge or a new language, full training is better. And note: even harmless fine-tuning can weaken the model’s trained caution. Test safety afterwards.</p>
+<quick-check><p>Why does B start with zeros?</p><ul><li>To save memory</li><li right>So that the model behaves exactly as before at the start of training</li><li>Because A is random</li></ul><div>B · A = 0, so the change is zero. Training starts from the good model, not from a disturbed one.</div></quick-check>
+<h2>Sources and further reading</h2>
+<ul class="links"><li><a href="https://arxiv.org/abs/2106.09685">Hu and others: LoRA</a></li><li><a href="https://arxiv.org/abs/2305.14314">Dettmers and others: QLoRA</a></li><li><a href="https://huggingface.co/docs/peft/index">Hugging Face: PEFT documentation</a></li><li><a href="https://thinkingmachines.ai/blog/lora/">Thinking Machines: LoRA without regret</a></li></ul>

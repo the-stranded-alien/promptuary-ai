@@ -1,0 +1,44 @@
+<h1>RAG: answer from your own documents</h1>
+<p class="lead">An exam with open books is easier than one from memory. RAG lets the model look things up before it answers.</p>
+<h2>The idea</h2>
+<p><strong>Retrieval-augmented generation:</strong> first search, then write.</p>
+<step-diagram name="rag" heading="From the question to a sourced answer"></step-diagram>
+<p><strong>Prepare:</strong> collect documents → cut into passages → vectors → store.</p>
+<p><strong>Answer:</strong> question → search → put the best passages into the prompt → answer with sources.</p>
+<p>Its advantages over <a href="#sft">fine-tuning</a>: current at once, sources can be shown, permissions can be enforced, and one deleted document is really gone.</p>
+<figure class="example"><figcaption><b>RAG without any library</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: RAG without any library"><span class="k">from</span> sklearn.feature_extraction.text <span class="k">import</span> TfidfVectorizer
+passages = {<span class="s">&#34;returns.md&#34;</span>: <span class="s">&#34;You can return goods within 30 days. Worn helmets are excluded for safety reasons.&#34;</span>,
+            <span class="s">&#34;delivery.md&#34;</span>: <span class="s">&#34;Delivery takes 2 to 4 working days. Bicycles come by freight and take 5 to 8 working days.&#34;</span>,
+            <span class="s">&#34;repair.md&#34;</span>: <span class="s">&#34;We repair all brands. An inspection costs 69 euros without parts.&#34;</span>,
+            <span class="s">&#34;hours.md&#34;</span>: <span class="s">&#34;The workshop is open from Monday to Friday, 9 am to 6 pm.&#34;</span>}
+search = TfidfVectorizer(stop_words=<span class="s">&#34;english&#34;</span>); M = search.fit_transform(passages.values())
+<span class="k">def</span> prompt_for(question, k=<span class="n">2</span>):
+    score = (M @ search.transform([question]).T).toarray()[:, <span class="n">0</span>]
+    best = [list(passages)[i] <span class="k">for</span> i <span class="k">in</span> score.argsort()[::-<span class="n">1</span>][:k] <span class="k">if</span> score[i] &#62; <span class="n">0</span>]
+    sources = <span class="s">&#34;\n&#34;</span>.join(<span class="s">f&#39;&#60;source name=&#34;{n}&#34;&#62;{passages[n]}&#60;/source&#62;&#39;</span> <span class="k">for</span> n <span class="k">in</span> best)
+    <span class="k">return</span> <span class="s">f&#34;{sources}\n\nAnswer only from the sources, and name the source after each statement.\nIf they don’t contain the answer, say so.\n\nQuestion: {question}&#34;</span>
+print(prompt_for(<span class="s">&#34;How long does delivery of bicycles take?&#34;</span>))</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: RAG without any library">&lt;source name=&quot;delivery.md&quot;&gt;Delivery takes 2 to 4 working days. Bicycles come by freight and take 5 to 8 working days.&lt;/source&gt;
+
+Answer only from the sources, and name the source after each statement.
+If they don’t contain the answer, say so.
+
+Question: How long does delivery of bicycles take?</pre></figure>
+<h2>Cutting into passages</h2>
+<ul>
+<li><strong>Too small:</strong> the context is missing. “It costs 69 euros.” What does?</li>
+<li><strong>Too large:</strong> the vector becomes a mush of many topics.</li>
+</ul>
+<p>A good start: 200 to 500 tokens, cut at <strong>headings and paragraphs</strong>, with the title of the document and the chapter in front of each passage. Keep tables in one piece.</p>
+<h2>The three sentences in the prompt</h2>
+<ol>
+<li>Answer <strong>only from the sources</strong>.</li>
+<li>Name the source for <strong>each</strong> statement.</li>
+<li>If it isn’t there, <strong>say so</strong>.</li>
+</ol>
+<h2>Where RAG fails</h2>
+<p>Nearly always in <strong>finding</strong>, not in writing. If the right passage isn’t among the results, the best model can’t help. So look at the found passages first whenever an answer is wrong. How to find better: <a href="#rag-retrieval">the next lesson</a>.</p>
+<h2>Do you need it?</h2>
+<p>If everything fits into the context (say, under 100,000 tokens), just put it in, with <a href="#inference">caching</a>. It’s simpler, and nothing gets lost in the search.</p>
+<quick-check><p>The assistant gives a wrong answer about delivery. What do you check first?</p><ul><li>The temperature</li><li right>Whether the right passage was among those found</li><li>Whether a larger model would help</li></ul><div>Separate the two parts: did it find the right thing? Only then: did it write the right thing?</div></quick-check>
+<h2>Sources and further reading</h2>
+<ul class="links"><li><a href="https://arxiv.org/abs/2005.11401">Lewis and others: Retrieval-augmented generation</a></li><li><a href="https://arxiv.org/abs/2312.10997">Gao and others: RAG for large language models, a survey</a></li><li><a href="https://github.com/DataTalksClub/llm-zoomcamp">DataTalks.Club: LLM Zoomcamp</a></li></ul>

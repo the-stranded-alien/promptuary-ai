@@ -1,0 +1,39 @@
+<h1>Linear regression</h1>
+<p class="lead">Draw a straight line through a cloud of points and use it to predict. It is the oldest model in this course, still one of the most used, and the best place to understand all the others.</p>
+<h2>The model</h2>
+<div class="maths" tabindex="0" role="region" aria-label="Formula 1"><math display="block" class="tml-display" style="display:block math;"><mrow><mover><mi>y</mi><mo stretchy="false" class="chr-sml wbk-sml-acc" style="math-depth:0;">ˆ</mo></mover><mo>=</mo><msub><mi>w</mi><mn>0</mn></msub><mo>+</mo><msub><mi>w</mi><mn>1</mn></msub><msub><mi>x</mi><mn>1</mn></msub><mo>+</mo><msub><mi>w</mi><mn>2</mn></msub><msub><mi>x</mi><mn>2</mn></msub><mo>+</mo><mi>⋯</mi><mo>=</mo><msup><mi>𝐰</mi><mi>⊤</mi></msup><mi>𝐱</mi></mrow></math></div>
+<p>Each feature gets a <strong>weight</strong>. <span class="m"><math><msub><mi>w</mi><mn>0</mn></msub></math></span> is the starting value, called the <strong>intercept</strong> or bias.</p>
+<p>The weights are easy to read: <em>with everything else the same, one more square metre adds <span class="m"><math><msub><mi>w</mi><mn>1</mn></msub></math></span> euros.</em> The words “with everything else the same” matter. If size and number of rooms rise together, the model has to share the effect between them, and single weights can look strange.</p>
+<h2>Which line is best?</h2>
+<p>For each point, the <strong>residual</strong> is the distance between the real and the predicted value. Least squares picks the line with the smallest sum of squared residuals:</p>
+<div class="maths" tabindex="0" role="region" aria-label="Formula 2"><math display="block" class="tml-display" style="display:block math;"><mrow><mi>L</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>𝐰</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><mfrac><mn>1</mn><mi>n</mi></mfrac><mrow><munderover><mo movablelimits="false">∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover></mrow><msup><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msub><mi>y</mi><mi>i</mi></msub><mo>−</mo><msup><mi>𝐰</mi><mi>⊤</mi></msup><msub><mi>𝐱</mi><mi>i</mi></msub><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mn>2</mn></msup></mrow></math></div>
+<live-chart name="fit-line" heading="Find the best line by hand"></live-chart>
+<p>Why squares? They treat errors in both directions alike, they have a neat formula, and they are the <a href="#estimation">right choice</a> if the noise is normal. The price: a point twice as far away counts four times. A single extreme value can turn the line.</p>
+<figure class="example"><figcaption><b>Fit, read, predict</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: Fit, read, predict"><span class="k">import</span> numpy <span class="k">as</span> np
+<span class="k">from</span> sklearn.linear_model <span class="k">import</span> LinearRegression
+rng = np.random.default_rng(<span class="n">0</span>)
+size, age = rng.uniform(<span class="n">30</span>, <span class="n">130</span>, <span class="n">200</span>), rng.uniform(<span class="n">0</span>, <span class="n">60</span>, <span class="n">200</span>)
+price = <span class="n">40</span> + <span class="n">3.2</span> * size - <span class="n">0.8</span> * age + rng.normal(<span class="n">0</span>, <span class="n">25</span>, <span class="n">200</span>)     <span class="m"># thousand euros</span>
+
+X = np.c_[size, age]
+model = LinearRegression().fit(X, price)
+print(<span class="s">&#34;base&#34;</span>, model.intercept_.round(<span class="n">1</span>), <span class="s">&#34;| per square metre, per year:&#34;</span>, model.coef_.round(<span class="n">2</span>))
+print(<span class="s">&#34;80 m², 10 years old:&#34;</span>, model.predict([[<span class="n">80</span>, <span class="n">10</span>]]).round(<span class="n">0</span>))
+print(<span class="s">&#34;R²:&#34;</span>, round(model.score(X, price), <span class="n">3</span>))</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: Fit, read, predict">base 38.8 | per square metre, per year: [ 3.19 -0.71]
+80 m², 10 years old: [287.]
+R²: 0.94</pre></figure>
+<p><span class="m"><math><msup><mi>R</mi><mn class="tml-med-pad">2</mn></msup></math></span> is the share of the ups and downs that the model explains: 1 is perfect, 0 is no better than always guessing the mean.</p>
+<h2>Curves with a straight-line model</h2>
+<p>“Linear” means linear in the <strong>weights</strong>. You may add <span class="m"><math><msup><mi>x</mi><mn class="tml-sml-pad">2</mn></msup></math></span>, <span class="m"><math><mrow><mrow><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mi>x</mi></mrow></math></span> or <span class="m"><math><mrow><msub><mi>x</mi><mn>1</mn></msub><msub><mi>x</mi><mn>2</mn></msub></mrow></math></span> as new columns and get curves.</p>
+<live-chart name="polynomial" heading="Add powers of x, and watch what happens"></live-chart>
+<p>With many powers the curve touches every point and is useless in between. That is <strong>overfitting</strong>, the topic of <a href="#bias-variance">bias and variance</a>.</p>
+<h2>Look at the residuals</h2>
+<p>Draw residuals against predictions. You want a shapeless cloud.</p>
+<ul>
+<li><strong>A curve:</strong> something is missing, perhaps <span class="m"><math><msup><mi>x</mi><mn class="tml-sml-pad">2</mn></msup></math></span>.</li>
+<li><strong>A funnel:</strong> the errors grow with the value. Try predicting <span class="m"><math><mrow><mrow><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mi>y</mi></mrow></math></span>.</li>
+<li><strong>Groups:</strong> a category is missing.</li>
+</ul>
+<quick-check><p>A model says: price = 50 + 3 × size. What does the 3 mean?</p><ul><li>A flat costs 3</li><li right>Each extra unit of size adds 3 to the predicted price</li><li>The model is right in 3 of 10 cases</li></ul><div>A weight is the change in the prediction for one more unit of that feature.</div></quick-check>
+<h2>Sources and further reading</h2>
+<ul class="links"><li><a href="https://www.statlearning.com/">An Introduction to Statistical Learning, chapter 3</a></li><li><a href="https://scikit-learn.org/stable/modules/linear_model.html">scikit-learn: Linear models</a></li><li><a href="https://developers.google.com/machine-learning/crash-course/linear-regression">Google ML Crash Course: Linear regression</a></li><li><a href="https://mlu-explain.github.io/linear-regression/">MLU-Explain: Linear regression</a></li></ul>

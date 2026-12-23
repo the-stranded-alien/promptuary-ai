@@ -1,0 +1,50 @@
+<h1>Read a research paper</h1>
+<p class="lead">A paper looks like a wall. But nobody reads it from the first line to the last. With a method, you’ll know after ten minutes whether it’s worth your time.</p>
+<h2>Three passes</h2>
+<step-diagram name="three-passes" heading="From ten minutes to a day"></step-diagram>
+<p><strong>First pass, 10 minutes.</strong> Title, abstract, figures, conclusion. Then answer:</p>
+<ul>
+<li>What problem?</li>
+<li>What’s the main idea, in one sentence?</li>
+<li>How much better, compared with <em>what</em>?</li>
+</ul>
+<p>Most papers end here. That’s fine.</p>
+<p><strong>Second pass, 1 hour.</strong> Read everything except the proofs. Look at the tables closely. Mark what you don’t understand.</p>
+<p><strong>Third pass, several hours.</strong> Rebuild it: derive the formulas, write the core in code. Only for the few that matter to you.</p>
+<h2>Read critically</h2>
+<ul>
+<li><strong>Compared with what?</strong> Was the old method tuned with the same care?</li>
+<li><strong>How many seeds?</strong> Is there a margin, or only one number in bold?</li>
+<li><strong>Ablation:</strong> what happens if you remove the new part? Maybe the gain came from something else.</li>
+<li><strong>Cost:</strong> 1% better for ten times the computing?</li>
+<li><strong>Data:</strong> could the test have been in the training?</li>
+<li>What do the authors say about the <strong>limits</strong>?</li>
+</ul>
+<figure class="example"><figcaption><b>Is 0.4% better?</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: Is 0.4% better?"><span class="k">import</span> numpy <span class="k">as</span> np
+<span class="k">from</span> scipy <span class="k">import</span> stats
+old, new = np.array([<span class="n">84.1</span>, <span class="n">84.9</span>, <span class="n">83.8</span>, <span class="n">84.6</span>, <span class="n">84.4</span>]), np.array([<span class="n">84.9</span>, <span class="n">84.3</span>, <span class="n">85.2</span>, <span class="n">84.5</span>, <span class="n">84.9</span>])
+gap = new.mean() - old.mean(); low, high = stats.ttest_ind(new, old, equal_var=<span class="k">False</span>).confidence_interval()
+print(<span class="s">f&#34;difference {gap:+.2f} points, 95% interval {low:+.2f} to {high:+.2f}&#34;</span>)</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: Is 0.4% better?">difference +0.40 points, 95% interval -0.18 to +0.98</pre></figure>
+<p>Five seeds each, and the interval contains zero. That bold number may be chance.</p>
+<h2>Formulas</h2>
+<p>Read each symbol aloud: what is it, and what shape does it have? Put in tiny numbers. Often you understand it better from the authors’ code.</p>
+<h2>Your notes</h2>
+<p>Five lines per paper: problem, idea, evidence, doubt, <em>what would I do with it?</em> After fifty papers, that’s a treasure.</p>
+<h2>Twelve to start with</h2>
+<ol>
+<li><a href="https://arxiv.org/abs/1706.03762">Attention is all you need</a> (2017)</li>
+<li><a href="https://arxiv.org/abs/1512.03385">Deep residual learning</a> (2015)</li>
+<li><a href="https://arxiv.org/abs/1412.6980">Adam</a> (2014)</li>
+<li><a href="https://arxiv.org/abs/1810.04805">BERT</a> (2018)</li>
+<li><a href="https://arxiv.org/abs/2005.14165">GPT-3</a> (2020)</li>
+<li><a href="https://arxiv.org/abs/2006.11239">Diffusion (DDPM)</a> (2020)</li>
+<li><a href="https://arxiv.org/abs/2103.00020">CLIP</a> (2021)</li>
+<li><a href="https://arxiv.org/abs/2106.09685">LoRA</a> (2021)</li>
+<li><a href="https://arxiv.org/abs/2203.15556">Chinchilla</a> (2022)</li>
+<li><a href="https://arxiv.org/abs/2203.02155">InstructGPT</a> (2022)</li>
+<li><a href="https://arxiv.org/abs/2210.03629">ReAct</a> (2022)</li>
+<li><a href="https://arxiv.org/abs/2501.12948">DeepSeek-R1</a> (2025)</li>
+</ol>
+<quick-check><p>A paper reports 0.4% improvement with a single run. What do you think?</p><ul><li>It’s proven</li><li right>It could be chance: several seeds and a margin are missing</li><li>It’s wrong</li></ul><div>Different random starts alone often change results by more than that.</div></quick-check>
+<h2>Sources and further reading</h2>
+<ul class="links"><li><a href="https://web.stanford.edu/class/ee384m/Handouts/HowtoReadPaper.pdf">Keshav: How to read a paper</a></li><li><a href="https://arxiv.org/abs/1807.03341">Lipton and Steinhardt: Troubling trends in machine learning scholarship</a></li><li><a href="https://arxiv.org/list/cs.LG/recent">arXiv: Machine learning</a></li></ul>

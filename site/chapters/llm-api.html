@@ -1,0 +1,69 @@
+<h1>Talk to a model from code</h1>
+<p class="lead">You don’t need to train anything to build something useful. You send text, you get text back. The rest is careful engineering.</p>
+<h2>A request</h2>
+<p>Nearly all providers use the same pattern: a list of messages with roles.</p>
+<figure class="example"><figcaption><b>What you send</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: What you send">{
+  &quot;model&quot;: &quot;name-of-the-model&quot;,
+  &quot;max_tokens&quot;: 500,
+  &quot;system&quot;: &quot;You help customers of a bicycle shop. Answer in at most three sentences.&quot;,
+  &quot;messages&quot;: [
+    {&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;My brakes squeak. What can I do?&quot;},
+    {&quot;role&quot;: &quot;assistant&quot;, &quot;content&quot;: &quot;Is it a rim brake or a disc brake?&quot;},
+    {&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;Disc.&quot;}
+  ]
+}</pre></figure>
+<ul>
+<li><strong>system:</strong> the standing instructions.</li>
+<li><strong>user / assistant:</strong> the conversation so far.</li>
+<li><strong>max_tokens:</strong> the limit for the answer.</li>
+</ul>
+<p>The model has <strong>no memory</strong> between requests. You send the whole conversation each time. So long chats get slower and more expensive with every turn.</p>
+<step-diagram name="chat-memory" heading="The whole conversation travels every time"></step-diagram>
+<h2>What it costs</h2>
+<p>You pay for input tokens and output tokens, and output costs several times as much.</p>
+<figure class="example"><figcaption><b>Work it out before you build</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: Work it out before you build"><span class="k">def</span> monthly(requests_a_day, tokens_in, tokens_out, price_in, price_out, cached=<span class="n">0.0</span>, cached_price=<span class="n">0.1</span>):
+    fresh, reused = tokens_in * (<span class="n">1</span> - cached), tokens_in * cached
+    one = (fresh * price_in + reused * price_in * cached_price + tokens_out * price_out) / 1e6
+    <span class="k">return</span> <span class="n">30</span> * requests_a_day * one
+print(<span class="s">f&#34;large model:              ${monthly(5000, 6000, 400, 3, 15):8,.0f} a month&#34;</span>)
+print(<span class="s">f&#34;with 80% cached input:    ${monthly(5000, 6000, 400, 3, 15, cached=.8):8,.0f}&#34;</span>)
+print(<span class="s">f&#34;small model for the same: ${monthly(5000, 6000, 400, 0.3, 1.5):8,.0f}&#34;</span>)</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: Work it out before you build">large model:              $   3,600 a month
+with 80% cached input:    $   1,656
+small model for the same: $     360</pre></figure>
+<p>The prices are examples. Look up the current ones.</p>
+<h2>Stream</h2>
+<p>Show the answer while it’s being written. It isn’t faster, but it feels that way: the time to the first word matters more to people than the total time.</p>
+<h2>Expect failures</h2>
+<ul>
+<li><strong>Too many requests (429), overloaded, broken connection:</strong> try again, with growing pauses and a little randomness.</li>
+<li><strong>Cut off:</strong> always check <em>why</em> the answer ended. “Limit reached” isn’t the same as “finished”.</li>
+<li><strong>Refused:</strong> plan what your program does then.</li>
+</ul>
+<figure class="example"><figcaption><b>Try again, politely</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: Try again, politely"><span class="k">import</span> random
+random.seed(<span class="n">0</span>)
+<span class="k">def</span> with_retries(call, tries=<span class="n">5</span>, base=<span class="n">1.0</span>):
+    <span class="k">for</span> n <span class="k">in</span> range(tries):
+        <span class="k">try</span>: <span class="k">return</span> call()
+        <span class="k">except</span> ConnectionError <span class="k">as</span> error:
+            <span class="k">if</span> n == tries - <span class="n">1</span>: <span class="k">raise</span>
+            wait = base * <span class="n">2</span> ** n * random.uniform(<span class="n">0.5</span>, <span class="n">1.5</span>)          <span class="m"># so that not everyone returns at the same moment</span>
+            print(<span class="s">f&#34;  {error}: again in {wait:.1f} s&#34;</span>)                <span class="m"># here: time.sleep(wait)</span>
+answers = iter([ConnectionError(<span class="s">&#34;429&#34;</span>), ConnectionError(<span class="s">&#34;503&#34;</span>), <span class="s">&#34;Squeaking is often dirt on the disc.&#34;</span>])
+<span class="k">def</span> fake_model():
+    a = next(answers)
+    <span class="k">if</span> isinstance(a, Exception): <span class="k">raise</span> a
+    <span class="k">return</span> a
+print(with_retries(fake_model))</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: Try again, politely">  429: again in 1.3 s
+  503: again in 2.5 s
+Squeaking is often dirt on the disc.</pre></figure>
+<h2>Which model?</h2>
+<ol>
+<li>Begin with a strong one, to see whether it works at all.</li>
+<li>Build a <a href="#llm-evaluation">test</a>.</li>
+<li>Then try smaller and cheaper ones until quality drops.</li>
+</ol>
+<p>Keep the name of the model in the settings, not all over the code. Fix the version in production, since a new one can behave differently.</p>
+<p><strong>Keys</strong> belong in environment variables, never in code, and never in a web page or app that others can open.</p>
+<quick-check><p>Your chat gets more expensive with each turn, though the questions stay short. Why?</p><ul><li>The model charges for memory</li><li right>The entire conversation is sent again with each request</li><li>Output tokens get more expensive</li></ul><div>Shorten or summarise old turns, and use prompt caching.</div></quick-check>
+<h2>Sources and further reading</h2>
+<ul class="links"><li><a href="https://huggingface.co/docs/transformers/conversations">Hugging Face: Inference with chat models</a></li><li><a href="https://docs.cloud.google.com/iam/docs/retry-strategy">Google: Exponential backoff</a></li><li><a href="https://github.com/DataTalksClub/llm-zoomcamp">DataTalks.Club: LLM Zoomcamp</a></li></ul>

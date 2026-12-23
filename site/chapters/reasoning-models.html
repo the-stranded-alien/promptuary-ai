@@ -1,0 +1,63 @@
+<h1>Reasoning models</h1>
+<p class="lead">Ask someone for 17 × 24. Shouting a number at once goes wrong. Thinking for a moment works. Models have learned the same: write down the thoughts first, then answer.</p>
+<h2>Thinking out loud</h2>
+<p>A model has a fixed amount of computing for each token. Hard tasks need more. If it writes intermediate steps, it gets more computing time, and can build on what is written. This is a <strong>chain of thought</strong>.</p>
+<p>At first, one simply asked for it: “think step by step”. <strong>Reasoning models</strong> are <em>trained</em> for it. They try, notice mistakes, go back and check, sometimes over many thousands of tokens.</p>
+<h2>How they learn it</h2>
+<p>By <a href="#policy-gradients">reinforcement</a> on tasks whose result can be <strong>checked automatically</strong>: mathematics with a known answer, code with tests.</p>
+<step-diagram name="grpo" heading="Many attempts, one check"></step-diagram>
+<ol>
+<li>Give a task and let the model make, say, 16 attempts.</li>
+<li>Check: right or wrong?</li>
+<li>Make the right attempts more likely and the wrong ones less.</li>
+</ol>
+<p>Nobody shows it <em>how</em> to think. DeepSeek-R1-Zero developed rechecking and new attempts by itself, from the result alone.</p>
+<p><strong>GRPO</strong> is the usual method. As a baseline, it takes the <strong>average of the group</strong>, so it needs no value network:</p>
+<div class="maths" tabindex="0" role="region" aria-label="Formula 1"><math display="block" class="tml-display" style="display:block math;"><mrow><msub><mi>A</mi><mi>i</mi></msub><mo>=</mo><mfrac><mrow><msub><mi>r</mi><mi>i</mi></msub><mo>−</mo><mtext>mean</mtext><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>r</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow><mrow><mtext>std</mtext><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>r</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></mfrac></mrow></math></div>
+<figure class="example"><figcaption><b>GRPO in miniature</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: GRPO in miniature"><span class="k">import</span> torch
+torch.manual_seed(<span class="n">0</span>)
+ways = [<span class="s">&#34;guess at once&#34;</span>, <span class="s">&#34;work it out&#34;</span>, <span class="s">&#34;work it out and check&#34;</span>]
+succeeds = torch.tensor([<span class="n">0.20</span>, <span class="n">0.60</span>, <span class="n">0.85</span>])                       <span class="m"># the model doesn’t know these numbers</span>
+score = torch.tensor([<span class="n">2.0</span>, <span class="n">0.0</span>, -<span class="n">1.0</span>], requires_grad=<span class="k">True</span>)        <span class="m"># at first, it mostly guesses</span>
+opt = torch.optim.Adam([score], <span class="n">0.05</span>)
+<span class="k">for</span> step <span class="k">in</span> range(<span class="n">301</span>):
+    p = torch.distributions.Categorical(logits=score)
+    <span class="k">if</span> step % <span class="n">100</span> == <span class="n">0</span>: print(<span class="s">f&#34;step {step:&#62;3}:&#34;</span>, {w: round(q, <span class="n">2</span>) <span class="k">for</span> w, q <span class="k">in</span> zip(ways, p.probs.tolist())})
+    a = p.sample((<span class="n">16</span>,)); r = (torch.rand(<span class="n">16</span>) &#60; succeeds[a]).float()
+    advantage = (r - r.mean()) / (r.std() + 1e-<span class="n">6</span>)
+    loss = -(p.log_prob(a) * advantage).mean(); opt.zero_grad(); loss.backward(); opt.step()</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: GRPO in miniature">step   0: {'guess at once': 0.84, 'work it out': 0.11, 'work it out and check': 0.04}
+step 100: {'guess at once': 0.01, 'work it out': 0.07, 'work it out and check': 0.92}
+step 200: {'guess at once': 0.0, 'work it out': 0.01, 'work it out and check': 0.99}
+step 300: {'guess at once': 0.0, 'work it out': 0.01, 'work it out and check': 0.99}</pre></figure>
+<h2>More time, better answers</h2>
+<p>Ability can now be bought at answering time: longer thinking, or several attempts with a vote (<strong>self-consistency</strong>), or a checker that picks the best. Many models let you set the effort.</p>
+<live-chart name="majority" heading="A vote over several attempts"></live-chart>
+<h2>When does it help?</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Helps</th>
+<th>Hardly helps, or hurts</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mathematics, code, logic, planning</td>
+<td>Simple facts</td>
+</tr>
+<tr>
+<td>Several conditions at once</td>
+<td>Short, clear tasks</td>
+</tr>
+<tr>
+<td>Checking one’s own work</td>
+<td>When answers must come instantly</td>
+</tr>
+</tbody>
+</table></div>
+<p>Thinking costs money and time. Don’t use the highest level for everything.</p>
+<h2>Can you trust the written thoughts?</h2>
+<p>Not entirely. Studies show that the visible reasoning doesn’t always contain what really decided the answer. It’s a useful clue, not proof. And if you <em>punish</em> certain thoughts in training, the model may learn to hide them instead of leaving them. That is why many researchers advise against it.</p>
+<quick-check><p>Why are mathematics and code so popular for training reasoning?</p><ul><li>Because they are short</li><li right>Because a result can be checked automatically, so millions of attempts can be graded</li><li>Because there’s no other data</li></ul><div>A clear, cheap, hard-to-fool check is what reinforcement needs. For essays, that is much harder.</div></quick-check>
+<h2>Sources and further reading</h2>
+<ul class="links"><li><a href="https://arxiv.org/abs/2501.12948">DeepSeek-R1</a></li><li><a href="https://arxiv.org/abs/2402.03300">Shao and others: DeepSeekMath (GRPO)</a></li><li><a href="https://arxiv.org/abs/2201.11903">Wei and others: Chain-of-thought prompting</a></li><li><a href="https://arxiv.org/abs/2505.05410">Chen and others: Reasoning models don’t always say what they think</a></li><li><a href="https://github.com/rasbt/reasoning-from-scratch">Raschka: Reasoning from scratch</a></li></ul>

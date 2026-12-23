@@ -1,0 +1,39 @@
+<h1>Find objects in images</h1>
+<p class="lead">“There’s a dog in this photo” is classification. “There are two dogs, here and here” is detection: a box and a name for each object.</p>
+<h2>Measure a box: IoU</h2>
+<p><strong>Intersection over union:</strong> the shared area divided by the total area. 1 is a perfect match, and 0 means they don’t touch. Often 0.5 counts as found.</p>
+<live-chart name="iou" heading="Move the box"></live-chart>
+<h2>Two families</h2>
+<p><strong>Two stages (Faster R-CNN):</strong> first propose places where something might be, then look at each closely. Exact, slower.</p>
+<p><strong>One stage (YOLO, SSD, RetinaNet):</strong> put a grid over the image. Every cell says at once: is there something, what is it, and what’s the exact box? Fast enough for live video.</p>
+<p><strong>DETR</strong> and its successors use a transformer: 100 or more “questions” look at the image, and each returns one object or nothing. Fewer hand-made parts.</p>
+<h2>Many boxes for one object</h2>
+<p>One dog triggers several cells. <strong>Non-maximum suppression</strong> cleans up: keep the box with the highest score, delete all that overlap it strongly, and repeat.</p>
+<figure class="example"><figcaption><b>Non-maximum suppression</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: Non-maximum suppression"><span class="k">import</span> numpy <span class="k">as</span> np
+<span class="k">def</span> iou(a, b):
+    w = min(a[<span class="n">2</span>], b[<span class="n">2</span>]) - max(a[<span class="n">0</span>], b[<span class="n">0</span>]); h = min(a[<span class="n">3</span>], b[<span class="n">3</span>]) - max(a[<span class="n">1</span>], b[<span class="n">1</span>])
+    both = max(w, <span class="n">0</span>) * max(h, <span class="n">0</span>)
+    area = <span class="k">lambda</span> r: (r[<span class="n">2</span>] - r[<span class="n">0</span>]) * (r[<span class="n">3</span>] - r[<span class="n">1</span>])
+    <span class="k">return</span> both / (area(a) + area(b) - both)
+
+boxes = [(<span class="n">10</span>, <span class="n">10</span>, <span class="n">60</span>, <span class="n">60</span>, .<span class="n">9</span>), (<span class="n">12</span>, <span class="n">8</span>, <span class="n">62</span>, <span class="n">58</span>, .<span class="n">8</span>), (<span class="n">100</span>, <span class="n">20</span>, <span class="n">150</span>, <span class="n">70</span>, .<span class="n">75</span>), (<span class="n">11</span>, <span class="n">14</span>, <span class="n">58</span>, <span class="n">63</span>, .<span class="n">6</span>)]  <span class="m"># corners, score</span>
+left, kept = sorted(boxes, key=<span class="k">lambda</span> b: -b[<span class="n">4</span>]), []
+<span class="k">while</span> left:
+    best = left.pop(<span class="n">0</span>); kept.append(best)
+    left = [b <span class="k">for</span> b <span class="k">in</span> left <span class="k">if</span> iou(best, b) &#60; <span class="n">0.5</span>]
+print(<span class="s">&#34;overlap of the first two:&#34;</span>, round(iou(boxes[<span class="n">0</span>], boxes[<span class="n">1</span>]), <span class="n">2</span>)); print(<span class="s">&#34;kept:&#34;</span>, kept)</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: Non-maximum suppression">overlap of the first two: 0.85
+kept: [(10, 10, 60, 60, 0.9), (100, 20, 150, 70, 0.75)]</pre></figure>
+<p>It fails in crowds: two people close together look like one box too many. DETR and newer YOLO versions get along without it.</p>
+<h2>The measure: mAP</h2>
+<p>For each class, sort the found boxes by score, draw precision against recall, and take the area: the <strong>average precision</strong>. The mean over all classes is <strong>mAP</strong>. COCO also averages over IoU limits from 0.5 to 0.95, so exact boxes count.</p>
+<h2>In practice</h2>
+<ol>
+<li>Start with a pretrained model and 100 to 500 labelled images for each class.</li>
+<li>Look at the mistakes: small objects? Wrong names? Missing labels in the training data?</li>
+<li>For small objects, use larger images or cut them into tiles.</li>
+<li>Check the <strong>licence</strong>. Some popular YOLO versions demand that you publish your own code (AGPL), unless you pay.</li>
+</ol>
+<p><strong>Open-vocabulary</strong> detectors such as Grounding DINO and OWL-ViT find things you describe in words, with no training. They are great for getting first labels.</p>
+<quick-check><p>Two boxes have an IoU of 0.8 and the same class. What does non-maximum suppression do?</p><ul><li>Keeps both</li><li right>Keeps the one with the higher score</li><li>Takes their average</li></ul><div>So much overlap most likely means one object found twice.</div></quick-check>
+<h2>Sources and further reading</h2>
+<ul class="links"><li><a href="https://arxiv.org/abs/1506.02640">Redmon and others: You only look once</a></li><li><a href="https://arxiv.org/abs/1506.01497">Ren and others: Faster R-CNN</a></li><li><a href="https://arxiv.org/abs/2005.12872">Carion and others: DETR</a></li><li><a href="https://huggingface.co/docs/transformers/tasks/object_detection">Hugging Face: Object detection</a></li></ul>

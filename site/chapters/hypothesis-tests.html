@@ -1,0 +1,89 @@
+<h1>Hypothesis tests</h1>
+<p class="lead">You see a difference. Is it real, or luck? A test asks how surprising your data would be if there were no difference at all.</p>
+<h2>The logic</h2>
+<ol>
+<li>Assume that nothing is going on. This is the <strong>null hypothesis</strong>.</li>
+<li>Work out how likely a result at least this extreme would be. This is the <strong>p-value</strong>.</li>
+<li>If it is very unlikely (often: below 0.05), you reject the null hypothesis.</li>
+</ol>
+<p>It works like a court: innocent until the evidence is too strong. And “not guilty” is not “proven innocent”. A large p-value means <em>not enough evidence</em>, not <em>no effect</em>.</p>
+<h2>The easiest test to understand</h2>
+<p>Shuffle the labels. If the groups don’t matter, shuffling changes nothing.</p>
+<figure class="example"><figcaption><b>A permutation test</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: A permutation test"><span class="k">import</span> numpy <span class="k">as</span> np
+rng = np.random.default_rng(<span class="n">0</span>)
+old = np.array([<span class="n">12.1</span>, <span class="n">14.3</span>, <span class="n">11.8</span>, <span class="n">13.0</span>, <span class="n">12.5</span>, <span class="n">13.9</span>, <span class="n">12.8</span>, <span class="n">13.3</span>])   <span class="m"># minutes on the site</span>
+new = np.array([<span class="n">14.0</span>, <span class="n">15.1</span>, <span class="n">13.2</span>, <span class="n">14.8</span>, <span class="n">13.7</span>, <span class="n">15.5</span>, <span class="n">13.1</span>, <span class="n">14.4</span>])
+seen = new.mean() - old.mean()
+
+everyone, larger = np.concatenate([old, new]), <span class="n">0</span>
+<span class="k">for</span> _ <span class="k">in</span> range(20_000):
+    rng.shuffle(everyone)
+    larger += abs(everyone[:<span class="n">8</span>].mean() - everyone[<span class="n">8</span>:].mean()) &#62;= abs(seen)
+print(<span class="s">f&#34;difference {seen:.2f} minutes, p = {larger / 20_000:.4f}&#34;</span>)</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: A permutation test">difference 1.26 minutes, p = 0.0135</pre></figure>
+<p>Only few shuffles gave a difference this large. Luck alone is a poor explanation.</p>
+<h2>Which classical test?</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>You compare</th>
+<th>Test</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Two averages</td>
+<td>Welch’s t-test</td>
+</tr>
+<tr>
+<td>The same people before and after</td>
+<td>Paired t-test</td>
+</tr>
+<tr>
+<td>Three or more averages</td>
+<td>ANOVA, then pairs</td>
+</tr>
+<tr>
+<td>Counts in categories</td>
+<td>Chi-squared</td>
+</tr>
+<tr>
+<td>Two groups, strange distribution</td>
+<td>Mann–Whitney, or a permutation test</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Two ways to be wrong</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<td></td>
+<th>No real effect</th>
+<th>Real effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>You say “effect”</strong></td>
+<td>False alarm (type I), rate <span class="m"><math><mi>α</mi></math></span></td>
+<td>Right. The chance of this is the <strong>power</strong></td>
+</tr>
+<tr>
+<td><strong>You say “nothing found”</strong></td>
+<td>Right</td>
+<td>Missed (type II), rate <span class="m"><math><mi>β</mi></math></span></td>
+</tr>
+</tbody>
+</table></div>
+<h2>What a p-value is not</h2>
+<ul>
+<li><strong>Not</strong> the probability that the null hypothesis is true.</li>
+<li><strong>Not</strong> the size of the effect. With a million users, a useless difference of 0.01% is “significant”. Always report the effect and its interval.</li>
+<li><strong>Not</strong> a magic border. 0.049 and 0.051 say nearly the same.</li>
+</ul>
+<h2>Testing many things</h2>
+<p>Test 20 things that do nothing, and on average one looks “significant” at 0.05. Trying things until one works is called <strong>p-hacking</strong>.</p>
+<live-chart name="many-tests" heading="The chance of at least one false alarm"></live-chart>
+<p>Say in advance what you will test. If you must test many things, correct for it: divide <span class="m"><math><mi>α</mi></math></span> by the number of tests (<strong>Bonferroni</strong>, strict), or limit the share of false discoveries (<strong>Benjamini–Hochberg</strong>, milder).</p>
+<quick-check><p>A test gives p = 0.30. What do you conclude?</p><ul><li>There is no effect</li><li right>The data doesn’t show an effect. There may still be one</li><li>There is a 30% chance of an effect</li></ul><div>Absence of evidence is not evidence of absence. Perhaps the sample was too small.</div></quick-check>
+<h2>Sources and further reading</h2>
+<ul class="links"><li><a href="https://doi.org/10.1080/00031305.2016.1154108">The ASA Statement on p-Values</a></li><li><a href="https://www.statisticsdonewrong.com/">Statistics Done Wrong, free online</a></li><li><a href="https://docs.scipy.org/doc/scipy/tutorial/stats.html">SciPy: Statistical tests</a></li></ul>

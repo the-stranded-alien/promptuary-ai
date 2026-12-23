@@ -1,0 +1,61 @@
+<h1>pandas: tables</h1>
+<p class="lead">pandas gives you a table with named columns, called a DataFrame. It is where most data work begins.</p>
+<h2>Make one, look at it</h2>
+<figure class="example"><figcaption><b>First look at a table</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: First look at a table"><span class="k">import</span> pandas <span class="k">as</span> pd
+
+orders = pd.DataFrame({
+    <span class="s">&#34;customer&#34;</span>: [<span class="s">&#34;Ana&#34;</span>, <span class="s">&#34;Ben&#34;</span>, <span class="s">&#34;Ana&#34;</span>, <span class="s">&#34;Cleo&#34;</span>, <span class="s">&#34;Ben&#34;</span>],
+    <span class="s">&#34;book&#34;</span>: [<span class="s">&#34;Dune&#34;</span>, <span class="s">&#34;Emma&#34;</span>, <span class="s">&#34;Ulysses&#34;</span>, <span class="s">&#34;Dune&#34;</span>, <span class="s">&#34;Dune&#34;</span>],
+    <span class="s">&#34;price&#34;</span>: [<span class="n">12.5</span>, <span class="n">8.0</span>, <span class="n">15.0</span>, <span class="n">12.5</span>, <span class="k">None</span>],
+    <span class="s">&#34;day&#34;</span>: pd.to_datetime([<span class="s">&#34;2026-03-02&#34;</span>, <span class="s">&#34;2026-03-02&#34;</span>, <span class="s">&#34;2026-03-05&#34;</span>, <span class="s">&#34;2026-03-09&#34;</span>, <span class="s">&#34;2026-03-10&#34;</span>]),
+})
+print(orders.head(<span class="n">3</span>))
+print(orders.dtypes)
+print(<span class="s">&#34;missing prices:&#34;</span>, orders[<span class="s">&#34;price&#34;</span>].isna().sum())</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: First look at a table">  customer     book  price        day
+0      Ana     Dune   12.5 2026-03-02
+1      Ben     Emma    8.0 2026-03-02
+2      Ana  Ulysses   15.0 2026-03-05
+customer               str
+book                   str
+price              float64
+day         datetime64[us]
+dtype: object
+missing prices: 1</pre></figure>
+<p>Real data comes from files: <code>pd.read_csv(&quot;orders.csv&quot;)</code>, <code>pd.read_excel(...)</code>, <code>pd.read_parquet(...)</code>. Then always look at <code>head()</code>, <code>info()</code> and <code>describe()</code> before anything else.</p>
+<h2>Choose rows and columns</h2>
+<figure class="example"><figcaption><b>loc, iloc and conditions</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: loc, iloc and conditions"><span class="k">import</span> pandas <span class="k">as</span> pd
+
+books = pd.DataFrame({<span class="s">&#34;title&#34;</span>: [<span class="s">&#34;Dune&#34;</span>, <span class="s">&#34;Emma&#34;</span>, <span class="s">&#34;Ulysses&#34;</span>], <span class="s">&#34;pages&#34;</span>: [<span class="n">612</span>, <span class="n">474</span>, <span class="n">730</span>], <span class="s">&#34;price&#34;</span>: [<span class="n">12.5</span>, <span class="n">8.0</span>, <span class="n">15.0</span>]})
+print(books[<span class="s">&#34;pages&#34;</span>].tolist())                               <span class="m"># one column</span>
+print(books.loc[books[<span class="s">&#34;pages&#34;</span>] &#62; <span class="n">500</span>, [<span class="s">&#34;title&#34;</span>, <span class="s">&#34;price&#34;</span>]])   <span class="m"># rows by a condition, columns by name</span>
+print(books.iloc[<span class="n">0</span>, <span class="n">1</span>])                                      <span class="m"># by position</span>
+print(books.query(<span class="s">&#34;price &#60; 13 and pages &#62; 500&#34;</span>)[<span class="s">&#34;title&#34;</span>].tolist())</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: loc, iloc and conditions">[612, 474, 730]
+     title  price
+0     Dune   12.5
+2  Ulysses   15.0
+612
+['Dune']</pre></figure>
+<p>Join conditions with <code>&amp;</code> and <code>|</code>, and put each in brackets: <code>(a &gt; 1) &amp; (b &lt; 5)</code>.</p>
+<h2>New columns</h2>
+<figure class="example"><figcaption><b>Add columns without a loop</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: Add columns without a loop"><span class="k">import</span> pandas <span class="k">as</span> pd
+
+books = pd.DataFrame({<span class="s">&#34;title&#34;</span>: [<span class="s">&#34;Dune&#34;</span>, <span class="s">&#34;Emma&#34;</span>, <span class="s">&#34;Ulysses&#34;</span>], <span class="s">&#34;pages&#34;</span>: [<span class="n">612</span>, <span class="n">474</span>, <span class="n">730</span>], <span class="s">&#34;price&#34;</span>: [<span class="n">12.5</span>, <span class="n">8.0</span>, <span class="n">15.0</span>]})
+books = books.assign(
+    cents_per_page=<span class="k">lambda</span> t: (t[<span class="s">&#34;price&#34;</span>] / t[<span class="s">&#34;pages&#34;</span>] * <span class="n">100</span>).round(<span class="n">2</span>),
+    size=<span class="k">lambda</span> t: pd.cut(t[<span class="s">&#34;pages&#34;</span>], [<span class="n">0</span>, <span class="n">500</span>, <span class="n">700</span>, <span class="n">9999</span>], labels=[<span class="s">&#34;short&#34;</span>, <span class="s">&#34;medium&#34;</span>, <span class="s">&#34;long&#34;</span>]),
+)
+print(books.sort_values(<span class="s">&#34;cents_per_page&#34;</span>))</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: Add columns without a loop">     title  pages  price  cents_per_page    size
+1     Emma    474    8.0            1.69   short
+0     Dune    612   12.5            2.04  medium
+2  Ulysses    730   15.0            2.05    long</pre></figure>
+<h2>Missing values</h2>
+<p><code>NaN</code> means “no value here”. Most calculations skip it silently, which may or may not be what you want.</p>
+<ul>
+<li><code>df.dropna(subset=[&quot;price&quot;])</code> removes the rows without a price.</li>
+<li><code>df[&quot;price&quot;].fillna(df[&quot;price&quot;].median())</code> fills the gaps.</li>
+</ul>
+<p>Which one is right depends on <em>why</em> the value is missing. The lesson on <a href="#cleaning">cleaning data</a> goes into that.</p>
+<div class="remember"><p>Look before you compute. <code>head()</code>, <code>info()</code>, <code>describe()</code>, and the number of missing values take one minute and save hours.</p></div>
+<quick-check><p>Why does <code>df[df.price &gt; 5 &amp; df.pages &lt; 300]</code> go wrong?</p><ul><li><code>&amp;</code> doesn’t exist in Python</li><li right><code>&amp;</code> is worked out before <code>&gt;</code>, so each condition needs brackets</li><li>You have to write <code>and</code></li></ul><div>Write <code>df[(df.price &gt; 5) &amp; (df.pages &lt; 300)]</code>. The word <code>and</code> works on single values, not on columns.</div></quick-check>
+<h2>Sources and further reading</h2>
+<ul class="links"><li><a href="https://pandas.pydata.org/docs/getting_started/index.html">pandas: Getting started</a></li><li><a href="https://wesmckinney.com/book/">Python for Data Analysis, free online edition</a></li><li><a href="https://www.kaggle.com/learn/pandas">Kaggle Learn: Pandas</a></li></ul>

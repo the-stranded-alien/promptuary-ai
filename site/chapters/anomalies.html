@@ -1,0 +1,68 @@
+<h1>Find what doesn’t fit</h1>
+<p class="lead">A payment at 3 in the morning from a new country. A machine that hums a little differently. You can’t collect examples of every possible problem, but you can learn what normal looks like.</p>
+<h2>Three situations</h2>
+<ul>
+<li><strong>Outlier detection:</strong> the strangers are somewhere in the data you have.</li>
+<li><strong>Novelty detection:</strong> you have clean, normal data, and check new things against it.</li>
+<li><strong>With labels:</strong> you know enough past cases. Then use a <a href="#imbalance">classifier for rare classes</a>. It’s nearly always better.</li>
+</ul>
+<h2>Methods</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Idea</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Z-score, IQR</strong></td>
+<td>Far from the middle of one column. Simple, and a good start</td>
+</tr>
+<tr>
+<td><strong>Isolation forest</strong></td>
+<td>Cut the data at random. Strangers are cut off after a few cuts</td>
+</tr>
+<tr>
+<td><strong>Local outlier factor</strong></td>
+<td>Is it lonelier than its neighbours are?</td>
+</tr>
+<tr>
+<td><strong>Gaussian or mixture</strong></td>
+<td>How likely is this point under the model?</td>
+</tr>
+<tr>
+<td><strong>Autoencoder</strong></td>
+<td>Learn to copy normal data. What is copied badly is strange</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="example"><figcaption><b>Two columns that look normal one by one</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: Two columns that look normal one by one"><span class="k">import</span> numpy <span class="k">as</span> np
+<span class="k">from</span> sklearn.ensemble <span class="k">import</span> IsolationForest
+<span class="k">from</span> sklearn.neighbors <span class="k">import</span> LocalOutlierFactor
+rng = np.random.default_rng(<span class="n">0</span>)
+height = rng.normal(<span class="n">170</span>, <span class="n">10</span>, <span class="n">1000</span>)
+weight = <span class="n">0.9</span> * height - <span class="n">88</span> + rng.normal(<span class="n">0</span>, <span class="n">5</span>, <span class="n">1000</span>)
+X = np.r_[np.c_[height, weight], [[<span class="n">155</span>, <span class="n">85</span>]]]                     <span class="m"># short and heavy: each alone is fine</span>
+print(<span class="s">&#34;z-scores of the stranger:&#34;</span>, ((X[-<span class="n">1</span>] - X.mean(<span class="n">0</span>)) / X.std(<span class="n">0</span>)).round(<span class="n">1</span>))
+centre, inverse = X.mean(<span class="n">0</span>), np.linalg.inv(np.cov(X.T))
+distance = np.einsum(<span class="s">&#34;ij,jk,ik-&#62;i&#34;</span>, X - centre, inverse, X - centre)   <span class="m"># Mahalanobis: distance that knows the correlation</span>
+print(<span class="s">&#34;its rank by Mahalanobis distance:&#34;</span>, (distance &#62; distance[-<span class="n">1</span>]).sum() + <span class="n">1</span>)
+print(<span class="s">&#34;its rank by isolation forest:    &#34;</span>, (IsolationForest(random_state=<span class="n">0</span>).fit(X).score_samples(X) &#60; IsolationForest(random_state=<span class="n">0</span>).fit(X).score_samples(X)[-<span class="n">1</span>]).sum() + <span class="n">1</span>)
+print(<span class="s">&#34;its rank by local outlier factor:&#34;</span>, (<span class="k">lambda</span> s: (s &#60; s[-<span class="n">1</span>]).sum() + <span class="n">1</span>)(LocalOutlierFactor(<span class="n">20</span>).fit(X).negative_outlier_factor_))</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: Two columns that look normal one by one">z-scores of the stranger: [-1.5  2. ]
+its rank by Mahalanobis distance: 1
+its rank by isolation forest:     16
+its rank by local outlier factor: 1</pre></figure>
+<p>Neither column alone is extreme. The <em>combination</em> is.</p>
+<h2>In practice</h2>
+<ul>
+<li>You must choose how many alarms people can check a day. That sets the threshold.</li>
+<li><strong>Strange isn’t bad.</strong> The best customer is an outlier too. Someone has to look.</li>
+<li>Collect the results of those checks. After some months you have labels, and can train a real classifier.</li>
+<li>Normal changes. December isn’t like March.</li>
+</ul>
+<h2>In time series</h2>
+<p>Predict the next value, and raise an alarm when reality is far outside the expected range. That handles weekdays and seasons, which a fixed limit can’t.</p>
+<quick-check><p>You have 5,000 labelled frauds. What do you use?</p><ul><li right>A classifier that handles rare classes</li><li>An isolation forest</li><li>k-means</li></ul><div>When you have labels, use them. Methods without labels find what is unusual, which isn’t the same as fraud.</div></quick-check>
+<h2>Sources and further reading</h2>
+<ul class="links"><li><a href="https://scikit-learn.org/stable/modules/outlier_detection.html">scikit-learn: Novelty and outlier detection</a></li><li><a href="https://pyod.readthedocs.io/">PyOD: a library for anomaly detection</a></li></ul>

@@ -1,0 +1,52 @@
+<h1>Six patterns that are often enough</h1>
+<p class="lead">Most successful systems aren’t free agents, but a handful of simple patterns. Know them, and you’ll build smaller and steadier things.</p>
+<step-diagram name="patterns" heading="Six patterns to combine"></step-diagram>
+<h2>1. Chain</h2>
+<p>One step after another, with a <strong>check</strong> in between. Outline → is it complete? → text → translation.</p>
+<h2>2. Router</h2>
+<p>Recognise what kind of request it is, and choose the path. Easy questions go to a small model, difficult ones to a large one, complaints to a person.</p>
+<h2>3. Parallel</h2>
+<p>Split it up: check security, style and speed at the same time. Or vote: ask five times and take the majority.</p>
+<h2>4. Orchestrator and workers</h2>
+<p>A model breaks the task down, <em>depending on the task</em>, gives out the pieces, and joins the results. Research, or changes in many files.</p>
+<h2>5. Writer and critic</h2>
+<p>One writes, one judges by fixed criteria, until it’s good or the limit is reached.</p>
+<h2>6. Agent</h2>
+<p>The free loop. Only here does the model decide the whole way.</p>
+<figure class="example"><figcaption><b>Router, parallel and critic with stand-ins</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: Router, parallel and critic with stand-ins"><span class="k">import</span> asyncio
+<span class="k">async</span> <span class="k">def</span> model(role, text):                                 <span class="m"># each “call” takes a moment</span>
+    <span class="k">await</span> asyncio.sleep(<span class="n">0.05</span>)
+    <span class="k">if</span> role == <span class="s">&#34;router&#34;</span>: <span class="k">return</span> <span class="s">&#34;bug&#34;</span> <span class="k">if</span> <span class="s">&#34;crash&#34;</span> <span class="k">in</span> text <span class="k">else</span> <span class="s">&#34;question&#34;</span>
+    <span class="k">if</span> role == <span class="s">&#34;critic&#34;</span>: <span class="k">return</span> <span class="s">&#34;ok&#34;</span> <span class="k">if</span> <span class="s">&#34;thank you&#34;</span> <span class="k">in</span> text <span class="k">else</span> <span class="s">&#34;too cold: thank them first&#34;</span>
+    <span class="k">if</span> role == <span class="s">&#34;writer&#34;</span>: <span class="k">return</span> (<span class="s">&#34;Hello and thank you! &#34;</span> <span class="k">if</span> <span class="s">&#34;thank&#34;</span> <span class="k">in</span> text <span class="k">else</span> <span class="s">&#34;&#34;</span>) + <span class="s">&#34;We are looking into the crash.&#34;</span>
+    <span class="k">return</span> <span class="s">f&#34;{role}: nothing found&#34;</span>
+<span class="k">async</span> <span class="k">def</span> handle(request):
+    kind = <span class="k">await</span> model(<span class="s">&#34;router&#34;</span>, request)
+    print(<span class="s">&#34;router →&#34;</span>, kind)
+    <span class="k">if</span> kind != <span class="s">&#34;bug&#34;</span>: <span class="k">return</span> <span class="s">&#34;→ knowledge base&#34;</span>
+    print(<span class="s">&#34;in parallel →&#34;</span>, <span class="k">await</span> asyncio.gather(*(model(r, request) <span class="k">for</span> r <span class="k">in</span> (<span class="s">&#34;security&#34;</span>, <span class="s">&#34;data loss&#34;</span>, <span class="s">&#34;known bugs&#34;</span>))))
+    hint = <span class="s">&#34;&#34;</span>
+    <span class="k">for</span> round_ <span class="k">in</span> range(<span class="n">1</span>, <span class="n">4</span>):
+        draft = <span class="k">await</span> model(<span class="s">&#34;writer&#34;</span>, request + hint); verdict = <span class="k">await</span> model(<span class="s">&#34;critic&#34;</span>, draft)
+        print(<span class="s">f&#34;round {round_}: {draft!r} → {verdict}&#34;</span>)
+        <span class="k">if</span> verdict == <span class="s">&#34;ok&#34;</span>: <span class="k">return</span> draft
+        hint = verdict
+    <span class="k">return</span> draft
+print(asyncio.run(handle(<span class="s">&#34;The app has a crash when I save.&#34;</span>)))</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: Router, parallel and critic with stand-ins">router → bug
+in parallel → ['security: nothing found', 'data loss: nothing found', 'known bugs: nothing found']
+round 1: 'We are looking into the crash.' → too cold: thank them first
+round 2: 'Hello and thank you! We are looking into the crash.' → ok
+Hello and thank you! We are looking into the crash.</pre></figure>
+<h2>Choose</h2>
+<ol>
+<li>Does one good request with good context do it? Then stop here.</li>
+<li>Are the steps fixed? Chain.</li>
+<li>Different kinds? Router in front.</li>
+<li>Independent parts? Parallel.</li>
+<li>Can quality be judged clearly? Writer and critic.</li>
+<li>Only then: an agent.</li>
+</ol>
+<div class="remember"><p>Add complexity only if a measurement shows that it helps.</p></div>
+<quick-check><p>You want to check a contract against 12 rules that have nothing to do with one another. Which pattern?</p><ul><li>An agent</li><li right>Parallel: one request for each rule</li><li>A chain of 12 steps</li></ul><div>Each check gets full attention, and it takes only as long as the slowest one.</div></quick-check>
+<h2>Sources and further reading</h2>
+<ul class="links"><li><a href="https://www.anthropic.com/engineering/building-effective-agents">Anthropic: Building effective agents</a></li><li><a href="https://docs.langchain.com/oss/python/langgraph/workflows-agents">LangGraph: Workflows and agents</a></li><li><a href="https://ai-frameworks.promptuary.in">AI Frameworks: our course</a></li></ul>

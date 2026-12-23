@@ -1,0 +1,39 @@
+<h1>Samples and the central limit theorem</h1>
+<p class="lead">You want to know something about all customers, but can only ask 500. Statistics exists because of this gap.</p>
+<h2>Population and sample</h2>
+<p>The <strong>population</strong> is everything you care about. The <strong>sample</strong> is what you have. A number from the sample (a <strong>statistic</strong>) is a guess for the number in the population (a <strong>parameter</strong>).</p>
+<p>A good sample is <strong>random</strong>: everyone has the same chance to be in it. A large sample can’t repair a bad way of choosing. In 1936, a magazine asked over two million people about the US election and got it wrong, because its lists came from phone books and car owners, and because mostly angry people replied.</p>
+<p>Common traps:</p>
+<ul>
+<li><strong>Selection bias:</strong> those you can reach differ from the others.</li>
+<li><strong>Survivorship bias:</strong> you only see the ones that made it. Advice from successful founders ignores those who did the same and failed.</li>
+<li><strong>Non-response:</strong> those who answer differ from those who don’t.</li>
+</ul>
+<h2>The average of a sample also varies</h2>
+<p>Take another sample and you get another average. How much do these averages differ from each other? That spread is the <strong>standard error</strong>:</p>
+<div class="maths" tabindex="0" role="region" aria-label="Formula 1"><math display="block" class="tml-display" style="display:block math;"><mrow><mi>S</mi><mi>E</mi><mo>=</mo><mfrac><mi>s</mi><msqrt><mrow><mi>n</mi><mspace width="0pt" height="0.5em"></mspace></mrow></msqrt></mfrac></mrow></math></div>
+<p>The square root is bad news: to halve the uncertainty, you need <strong>four times</strong> as much data.</p>
+<h2>The central limit theorem</h2>
+<p>Take many samples and draw all their averages. The picture is a bell, even if the data itself looks nothing like one.</p>
+<live-chart name="clt" heading="Averages turn into a bell"></live-chart>
+<figure class="example"><figcaption><b>Very skewed data, well-behaved averages</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: Very skewed data, well-behaved averages"><span class="k">import</span> numpy <span class="k">as</span> np
+<span class="k">from</span> scipy.stats <span class="k">import</span> skew
+rng = np.random.default_rng(<span class="n">0</span>)
+<span class="k">for</span> n <span class="k">in</span> (<span class="n">1</span>, <span class="n">5</span>, <span class="n">30</span>, <span class="n">200</span>):
+    means = rng.exponential(<span class="n">10</span>, size=(50_000, n)).mean(axis=<span class="n">1</span>)
+    print(<span class="s">f&#34;n={n:&#62;3}  spread of the averages {means.std():5.2f}  expected {10 / np.sqrt(n):5.2f}  skew {skew(means):.2f}&#34;</span>)</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: Very skewed data, well-behaved averages">n=  1  spread of the averages 10.05  expected 10.00  skew 2.02
+n=  5  spread of the averages  4.49  expected  4.47  skew 0.89
+n= 30  spread of the averages  1.81  expected  1.83  skew 0.37
+n=200  spread of the averages  0.71  expected  0.71  skew 0.14</pre></figure>
+<p>This is why so many formulas use the normal distribution. It needs a finite variance, though. With very heavy tails, it takes far longer or doesn’t work at all.</p>
+<h2>The bootstrap</h2>
+<p>No formula for your statistic? Pretend that your sample is the population. Draw from it again and again, <strong>with replacement</strong>, and see how much the result varies.</p>
+<figure class="example"><figcaption><b>How sure are we about a median?</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: How sure are we about a median?"><span class="k">import</span> numpy <span class="k">as</span> np
+rng = np.random.default_rng(<span class="n">1</span>)
+prices = rng.lognormal(<span class="n">3</span>, <span class="n">0.6</span>, <span class="n">80</span>)
+medians = [np.median(rng.choice(prices, len(prices))) <span class="k">for</span> _ <span class="k">in</span> range(<span class="n">5000</span>)]
+print(<span class="s">f&#34;median {np.median(prices):.1f}, 95% interval {np.percentile(medians, 2.5):.1f} to {np.percentile(medians, 97.5):.1f}&#34;</span>)</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: How sure are we about a median?">median 20.3, 95% interval 17.0 to 22.8</pre></figure>
+<p>It works for almost anything: a median, a ratio, the accuracy of a model.</p>
+<quick-check><p>A survey of 400 people has a margin of error of 5 points. How many people do you need for 2.5 points?</p><ul><li>800</li><li right>1,600</li><li>160,000</li></ul><div>The error shrinks with the square root of the number. Half the error needs four times the people.</div></quick-check>
+<h2>Sources and further reading</h2>
+<ul class="links"><li><a href="https://seeing-theory.brown.edu/probability-distributions/index.html">Seeing Theory: Central limit theorem</a></li><li><a href="https://www.openintro.org/book/os/">OpenIntro Statistics, chapter 5</a></li><li><a href="https://hastie.su.domains/CASI/">Efron and Hastie: Computer Age Statistical Inference, free online</a></li></ul>

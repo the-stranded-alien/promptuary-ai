@@ -1,0 +1,61 @@
+<h1>Models that see and hear</h1>
+<p class="lead">A photo of the fridge, and the question “What can I cook?”. Multimodal models read text, images, sound and video together. The recipe is surprisingly simple.</p>
+<h2>Images become tokens</h2>
+<step-diagram name="multimodal" heading="A photo joins the sentence"></step-diagram>
+<ol>
+<li>A <a href="#vit">vision transformer</a> turns the photo into vectors, one for each patch.</li>
+<li>A small network, the <strong>projector</strong>, translates them into the language model’s space.</li>
+<li>The vectors take their place between the words. For the language model, they are just more tokens.</li>
+</ol>
+<p>Training often takes two steps: first only the projector on images with captions, then everything together on questions about images. <strong>LLaVA</strong> showed that this can be done with modest means.</p>
+<h2>Two styles</h2>
+<ul>
+<li><strong>Joined later:</strong> a finished vision part and a finished language model are connected. Cheap and modular.</li>
+<li><strong>From the start:</strong> one model trained on everything. More expensive, more tightly woven, and some of these can also <em>create</em> pictures and speech.</li>
+</ul>
+<h2>What it costs</h2>
+<p>A picture isn’t “one token” but several hundred to several thousand, depending on its size.</p>
+<figure class="example"><figcaption><b>How many tokens is a picture?</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: How many tokens is a picture?"><span class="k">def</span> tokens(width, height, patch=<span class="n">14</span>, merge=<span class="n">2</span>):                 <span class="m"># an example: 14-pixel patches, 2 × 2 are merged</span>
+    cell = patch * merge
+    <span class="k">return</span> -(-width // cell) * -(-height // cell)
+<span class="k">for</span> name, size <span class="k">in</span> ((<span class="s">&#34;icon&#34;</span>, (<span class="n">224</span>, <span class="n">224</span>)), (<span class="s">&#34;photo&#34;</span>, (<span class="n">1024</span>, <span class="n">768</span>)), (<span class="s">&#34;scanned page&#34;</span>, (<span class="n">1654</span>, <span class="n">2339</span>)), (<span class="s">&#34;10 s of video, 1 frame per s&#34;</span>, (<span class="n">448</span>, <span class="n">448</span>))):
+    n = tokens(*size) * (<span class="n">10</span> <span class="k">if</span> <span class="s">&#34;video&#34;</span> <span class="k">in</span> name <span class="k">else</span> <span class="n">1</span>); print(<span class="s">f&#34;{name:&#60;29} {n:&#62;6,} tokens&#34;</span>)</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: How many tokens is a picture?">icon                              64 tokens
+photo                          1,036 tokens
+scanned page                   5,040 tokens
+10 s of video, 1 frame per s   2,560 tokens</pre></figure>
+<p>The exact formula differs between models. Reduce pictures as far as the task allows, but if the text gets too small to read, the model guesses.</p>
+<h2>Strong and weak</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Good at</th>
+<th>Careful with</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Describing, reading text and tables</td>
+<td>Exact counting</td>
+</tr>
+<tr>
+<td>Explaining diagrams and screenshots</td>
+<td>Precise positions, left and right</td>
+</tr>
+<tr>
+<td>Comparing pictures</td>
+<td>Tiny details in large pictures</td>
+</tr>
+<tr>
+<td>Documents with a mixed layout</td>
+<td>Medical images without a specialist</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Documents</h2>
+<p>For PDFs with tables, columns and stamps, giving the model the <strong>page as a picture</strong> often works better than extracting the text. With clean text, the text is cheaper and more exact. For important numbers, use both and compare.</p>
+<h2>Sound and video</h2>
+<p>Sound goes in as a <a href="#speech">spectrogram</a> or as sound tokens. Video is mostly a few frames per second with time stamps, so very quick events get lost.</p>
+<p><strong>Careful:</strong> text inside a picture can contain instructions to the model. This is a way in for <a href="#prompt-injection">prompt injection</a>.</p>
+<quick-check><p>What does the projector do in a multimodal model?</p><ul><li>It makes the picture smaller</li><li right>It translates the vision vectors into the space of the language model</li><li>It recognises text</li></ul><div>Both parts have their own “language” of vectors. The projector is the interpreter between them.</div></quick-check>
+<h2>Sources and further reading</h2>
+<ul class="links"><li><a href="https://arxiv.org/abs/2304.08485">Liu and others: Visual instruction tuning (LLaVA)</a></li><li><a href="https://huggingface.co/blog/vlms">Hugging Face: Vision language models explained</a></li><li><a href="https://arxiv.org/abs/2204.14198">Alayrac and others: Flamingo</a></li></ul>

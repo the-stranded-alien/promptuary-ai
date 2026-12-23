@@ -1,0 +1,80 @@
+<h1>When training doesn’t work</h1>
+<p class="lead">Neural networks fail silently. The code runs, the loss falls a little, and the result is poor. You need a method, not luck.</p>
+<h2>Start small, and grow</h2>
+<ol>
+<li><strong>Look at the data.</strong> Exactly what enters the network, after all preparation. Print the shapes, draw the images, read the text, check that the labels match.</li>
+<li><strong>Check the first loss.</strong> With 10 classes and random weights, it should be near <span class="m"><math><mrow><mrow><mi>ln</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mn>10</mn><mo>=</mo><mn>2.30</mn></mrow></math></span>. If not, something’s wrong already.</li>
+<li><strong>Learn one batch by heart.</strong> Take 10 examples, switch off dropout, and train. The loss <strong>must</strong> go to almost zero. If it doesn’t, you have a bug. Don’t go on.</li>
+<li><strong>Then the full data,</strong> with a simple, well-known network and Adam at 3e-4.</li>
+<li><strong>Change one thing at a time.</strong></li>
+</ol>
+<figure class="example"><figcaption><b>Two checks that find most bugs</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: Two checks that find most bugs"><span class="k">import</span> math, torch
+<span class="k">from</span> torch <span class="k">import</span> nn
+torch.manual_seed(<span class="n">0</span>)
+x, y = torch.randn(<span class="n">10</span>, <span class="n">20</span>), torch.randint(<span class="n">0</span>, <span class="n">5</span>, (<span class="n">10</span>,))
+net = nn.Sequential(nn.Linear(<span class="n">20</span>, <span class="n">64</span>), nn.ReLU(), nn.Linear(<span class="n">64</span>, <span class="n">5</span>))
+loss = <span class="k">lambda</span>: nn.functional.cross_entropy(net(x), y)
+print(<span class="s">f&#34;first loss {loss().item():.2f}, expected about {math.log(5):.2f}&#34;</span>)
+opt = torch.optim.Adam(net.parameters(), 1e-<span class="n">2</span>)
+<span class="k">for</span> _ <span class="k">in</span> range(<span class="n">200</span>):
+    opt.zero_grad(); l = loss(); l.backward(); opt.step()
+print(<span class="s">f&#34;after 200 steps on one batch: {l.item():.4f}&#34;</span>)</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: Two checks that find most bugs">first loss 1.67, expected about 1.61
+after 200 steps on one batch: 0.0001</pre></figure>
+<h2>Read the curves</h2>
+<live-chart name="loss-curves" heading="What is this curve telling you?"></live-chart>
+<div class="table"><table>
+<thead>
+<tr>
+<th>You see</th>
+<th>Probably</th>
+<th>Try</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Loss is <code>nan</code></td>
+<td>rate too high, log of zero, bad data</td>
+<td>lower rate, clipping, search the data</td>
+</tr>
+<tr>
+<td>Doesn’t move at all</td>
+<td>weights not in the optimiser, gradients cut off, rate far too low</td>
+<td>print the gradient of each layer</td>
+</tr>
+<tr>
+<td>Training falls, validation rises</td>
+<td>overfitting</td>
+<td><a href="#dl-regularisation">regularise</a></td>
+</tr>
+<tr>
+<td>Both flat and high</td>
+<td>too small a model, a bug, or wrong features</td>
+<td>the one-batch test</td>
+</tr>
+<tr>
+<td>Validation better than training</td>
+<td>dropout, or a leak</td>
+<td>check the split</td>
+</tr>
+<tr>
+<td>Jumps now and then</td>
+<td>odd batches</td>
+<td>clipping, a larger batch</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Silent bugs, a collection</h2>
+<ul>
+<li>Shapes <code>(n,)</code> and <code>(n, 1)</code> <a href="#numpy">broadcast</a> to <code>(n, n)</code>.</li>
+<li>Softmax twice.</li>
+<li><code>zero_grad</code>, <code>train()</code> or <code>eval()</code> forgotten.</li>
+<li>Images prepared differently in training and testing. Red and blue swapped.</li>
+<li>Shuffled inputs, but not the labels.</li>
+<li><code>view</code> where you needed <code>permute</code>: right shape, wrong content.</li>
+</ul>
+<h2>Tools</h2>
+<p><code>torch.autograd.set_detect_anomaly(True)</code> finds the operation that made the first <code>nan</code>. A profiler shows where the time goes. Very often the graphics card is waiting for the data loader.</p>
+<div class="remember"><p>If the network can’t learn ten examples by heart, don’t give it ten million.</p></div>
+<quick-check><p>A new classifier with 100 classes starts with a loss of 12. What do you expect instead, and what does it suggest?</p><ul><li>1.0. The learning rate is wrong</li><li right>About 4.6, which is ln 100. The starting weights or the inputs are too large</li><li>100. All is fine</li></ul><div>At the start, every class should get about 1%. A higher loss means the network begins confident and wrong.</div></quick-check>
+<h2>Sources and further reading</h2>
+<ul class="links"><li><a href="https://karpathy.github.io/2019/04/25/recipe/">Karpathy: A recipe for training neural networks</a></li><li><a href="https://fullstackdeeplearning.com/course/2022/lecture-3-troubleshooting-and-testing/">Full Stack Deep Learning: Troubleshooting and testing</a></li><li><a href="https://github.com/google-research/tuning_playbook">Google: Deep Learning Tuning Playbook</a></li></ul>

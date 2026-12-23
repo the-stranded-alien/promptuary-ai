@@ -1,0 +1,36 @@
+<h1>Gaussian mixtures and EM</h1>
+<p class="lead">k-means says: this point belongs to group 2. A Gaussian mixture says: 80% group 2, 20% group 3. It also teaches an idea you’ll meet again and again: how to learn when a part of the data is hidden.</p>
+<h2>The model</h2>
+<p>Suppose the data was made like this: first pick a group <span class="m"><math><mi>k</mi></math></span> with probability <span class="m"><math><msub><mi>π</mi><mi>k</mi></msub></math></span>, then draw a point from that group’s normal distribution.</p>
+<div class="maths" tabindex="0" role="region" aria-label="Formula 1"><math display="block" class="tml-display" style="display:block math;"><mrow><mi>p</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>𝐱</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><mrow><munderover><mo movablelimits="false">∑</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mi>K</mi></munderover></mrow><msub><mi>π</mi><mi>k</mi></msub><mspace width="0.1667em"></mspace><mi class="mathcal">𝒩</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>𝐱</mi><mo lspace="0.22em" rspace="0.22em" stretchy="false">|</mo><msub><mi>𝝁</mi><mi>k</mi></msub><mo separator="true">,</mo><msub><mrow><mi mathvariant="normal">Σ</mi><mspace></mspace></mrow><mi>k</mi></msub><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math></div>
+<p>The group is hidden: we only see the points. <span class="m"><math><msub><mrow><mi mathvariant="normal">Σ</mi><mspace></mspace></mrow><mi>k</mi></msub></math></span> lets each group be long, thin or tilted.</p>
+<h2>The hen and the egg</h2>
+<p>If we knew the groups, the means and shapes would be easy. If we knew the means and shapes, the groups would be easy. <strong>Expectation–maximisation (EM)</strong> starts with a guess and alternates:</p>
+<ul>
+<li><strong>E step:</strong> given the current shapes, how likely does each point belong to each group? These are its <em>responsibilities</em>.</li>
+<li><strong>M step:</strong> given these shares, compute new means, shapes and sizes, as weighted averages.</li>
+</ul>
+<figure class="example"><figcaption><b>EM in one dimension, from scratch</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: EM in one dimension, from scratch"><span class="k">import</span> numpy <span class="k">as</span> np
+rng = np.random.default_rng(<span class="n">0</span>)
+x = np.r_[rng.normal(<span class="n">160</span>, <span class="n">6</span>, <span class="n">300</span>), rng.normal(<span class="n">176</span>, <span class="n">7</span>, <span class="n">700</span>)]       <span class="m"># two hidden groups</span>
+mean, sd, share = np.array([<span class="n">150.0</span>, <span class="n">190.0</span>]), np.array([<span class="n">10.0</span>, <span class="n">10.0</span>]), np.array([<span class="n">0.5</span>, <span class="n">0.5</span>])
+<span class="k">for</span> step <span class="k">in</span> range(<span class="n">200</span>):
+    density = share * np.exp(-((x[:, <span class="k">None</span>] - mean) / sd) ** <span class="n">2</span> / <span class="n">2</span>) / sd
+    r = density / density.sum(<span class="n">1</span>, keepdims=<span class="k">True</span>)                   <span class="m"># E: whose point is it?</span>
+    n = r.sum(<span class="n">0</span>)                                                  <span class="m"># M: weighted averages</span>
+    mean = (r * x[:, <span class="k">None</span>]).sum(<span class="n">0</span>) / n
+    sd = np.sqrt((r * (x[:, <span class="k">None</span>] - mean) ** <span class="n">2</span>).sum(<span class="n">0</span>) / n)
+    share = n / len(x)
+print(<span class="s">&#34;means&#34;</span>, mean.round(<span class="n">1</span>), <span class="s">&#34;sd&#34;</span>, sd.round(<span class="n">1</span>), <span class="s">&#34;shares&#34;</span>, share.round(<span class="n">2</span>))</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: EM in one dimension, from scratch">means [158.4 175.1] sd [5.5 6.9] shares [0.25 0.75]</pre></figure>
+<p>Every round makes the data more likely, or leaves it the same. Like k-means, it can stop at a poor solution, so start several times. In fact, k-means is a special case: round groups of equal size and hard decisions.</p>
+<h2>How many groups?</h2>
+<p>More groups always fit better, so add a price for each parameter. The <strong>BIC</strong> does that: <span class="m"><math><mrow><mtext>BIC</mtext><mo>=</mo><mi>p</mi><mrow><mspace width="0.1667em"></mspace><mi>ln</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mi>n</mi><mo>−</mo><mn>2</mn><mrow><mspace width="0.1667em"></mspace><mi>ln</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mover><mi>L</mi><mo stretchy="false" class="chr-sml wbk-sml-acc" style="math-depth:0;">ˆ</mo></mover></mrow></math></span>. Take the lowest.</p>
+<h2>Beyond clusters</h2>
+<ul>
+<li><strong>Density estimation:</strong> the model tells how likely any point is, so rare points are <a href="#anomalies">anomalies</a>.</li>
+<li><strong>New examples:</strong> draw from it.</li>
+<li><strong>EM everywhere:</strong> missing values, hidden Markov models, topic models. The <a href="#vae">variational autoencoder</a> uses the same idea with neural networks.</li>
+</ul>
+<quick-check><p>What does the E step compute?</p><ul><li>New means for all groups</li><li right>How strongly each point belongs to each group</li><li>The number of groups</li></ul><div>E: shares for the points, with the shapes fixed. M: new shapes, with the shares fixed.</div></quick-check>
+<h2>Sources and further reading</h2>
+<ul class="links"><li><a href="https://cs229.stanford.edu/main_notes.pdf">Stanford CS229: main notes, EM algorithms</a></li><li><a href="https://scikit-learn.org/stable/modules/mixture.html">scikit-learn: Gaussian mixture models</a></li></ul>

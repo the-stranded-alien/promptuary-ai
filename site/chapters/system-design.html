@@ -1,0 +1,67 @@
+<h1>Design a machine learning system</h1>
+<p class="lead">“Build a system that recommends videos.” This question comes up in interviews, and in real life too. There isn’t one right answer, but there is a good way to get there.</p>
+<h2>Seven steps</h2>
+<step-diagram name="design-steps" heading="From the wish to the system"></step-diagram>
+<ol>
+<li><strong>Clarify.</strong> Who uses it? How many? What does success mean? How fast? What must not happen?</li>
+<li><strong>Translate it into a learning task.</strong> Input, output, label. <em>“Will this person watch more than half?”</em></li>
+<li><strong>Measures.</strong> Offline (NDCG), online (minutes watched), and <strong>guard rails</strong> (complaints, variety).</li>
+<li><strong>Data.</strong> Where do labels come from? What’s biased? People only click on what was shown.</li>
+<li><strong>Model.</strong> Baseline first, then more.</li>
+<li><strong>Operation.</strong> In advance or live? Time budget? What if it fails?</li>
+<li><strong>After the start.</strong> Monitoring, experiments, retraining.</li>
+</ol>
+<h2>Example: video recommendations</h2>
+<p>100 million videos and 200 milliseconds. Not every video can be judged by a large model. So a funnel:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>Videos</th>
+<th>Method</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Find candidates</td>
+<td>100,000,000 → 1,000</td>
+<td><a href="#vector-search">vector search</a>, several sources</td>
+</tr>
+<tr>
+<td>Rank</td>
+<td>1,000 → 100</td>
+<td>boosting or a network with many features</td>
+</tr>
+<tr>
+<td>Final touch</td>
+<td>100 → 10</td>
+<td>variety, rules, freshness</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="example"><figcaption><b>Estimate before you draw</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: Estimate before you draw">users, requests = 50e6, <span class="n">8</span>
+per_second = users * requests / 86_400
+print(<span class="s">f&#34;mean {per_second:,.0f} requests a second, at peak about {3 * per_second:,.0f}&#34;</span>)
+print(<span class="s">f&#34;vectors for 100 million videos (256 numbers, 1 byte): {100e6 * 256 / 1e9:.0f} GB&#34;</span>)
+print(<span class="s">f&#34;ranking: {3 * per_second * 1000 / 1e6:.0f} million videos scored a second at peak&#34;</span>)</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: Estimate before you draw">mean 4,630 requests a second, at peak about 13,889
+vectors for 100 million videos (256 numbers, 1 byte): 26 GB
+ranking: 14 million videos scored a second at peak</pre></figure>
+<p>Such rough numbers decide a lot. Everything fits into the memory of one machine: good. The scoring needs many: so keep the ranking model small.</p>
+<h2>Example: assistant for customer support</h2>
+<ol>
+<li><strong>Goal:</strong> solve 40% of requests without a person, with no more complaints than now.</li>
+<li><strong>Path:</strong> <a href="#workflow-patterns">router</a> → <a href="#rag">RAG</a> for knowledge, <a href="#tool-calling">tools</a> for orders, person for the rest.</li>
+<li><strong>Risks:</strong> wrong promises, foreign data, <a href="#prompt-injection">injection</a>.</li>
+<li><strong>Test:</strong> 200 real requests, a check on sources, and a weekly sample.</li>
+<li><strong>Start:</strong> first as a <strong>suggestion for employees</strong>. Later directly, beginning with one topic.</li>
+</ol>
+<h2>What distinguishes good answers</h2>
+<ul>
+<li>Ask before drawing.</li>
+<li>Start simple, and say <em>when</em> you’d make it more complex.</li>
+<li>Name trade-offs: “This is faster, but …”</li>
+<li>Think about mistakes, abuse and people.</li>
+</ul>
+<quick-check><p>You are to recommend 10 out of 100 million videos in 200 ms. What’s the basic structure?</p><ul><li>One large network that judges all of them</li><li right>A funnel: quickly to a few hundred candidates, then rank exactly</li><li>Choose at random</li></ul><div>Cheap methods for many, expensive ones for few. This principle appears everywhere.</div></quick-check>
+<h2>Sources and further reading</h2>
+<ul class="links"><li><a href="https://github.com/chiphuyen/dmls-book">Chip Huyen: Designing Machine Learning Systems, summary</a></li><li><a href="https://research.google/pubs/deep-neural-networks-for-youtube-recommendations/">Covington and others: Deep neural networks for YouTube recommendations</a></li><li><a href="https://www.evidentlyai.com/ml-system-design">Evidently AI: 800 case studies of ML systems</a></li><li><a href="https://stanford-cs329s.github.io/">Stanford CS329S: Machine learning systems design</a></li></ul>

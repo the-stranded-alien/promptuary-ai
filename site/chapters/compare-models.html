@@ -1,0 +1,36 @@
+<h1>Compare models fairly</h1>
+<p class="lead">Model B scores 84.1 and model A 83.6. Is B better, or lucky? This lesson is about not fooling yourself with small differences.</p>
+<h2>Use the pairing</h2>
+<p>Both models answered the <strong>same</strong> questions, so look at the cases where they disagree. If B fixes 60 of A’s mistakes and adds 30 new ones, that is strong evidence. If it fixes 60 and adds 55, it isn’t. This is <strong>McNemar’s test</strong>.</p>
+<figure class="example"><figcaption><b>The same difference, two different stories</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: The same difference, two different stories"><span class="k">from</span> scipy.stats <span class="k">import</span> binomtest
+<span class="k">for</span> only_a_right, only_b_right <span class="k">in</span> ((<span class="n">55</span>, <span class="n">60</span>), (<span class="n">5</span>, <span class="n">10</span>), (<span class="n">30</span>, <span class="n">60</span>)):
+    p = binomtest(only_b_right, only_a_right + only_b_right).pvalue
+    print(<span class="s">f&#34;only A right: {only_a_right}, only B right: {only_b_right} → p = {p:.3f}&#34;</span>)</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: The same difference, two different stories">only A right: 55, only B right: 60 → p = 0.709
+only A right: 5, only B right: 10 → p = 0.302
+only A right: 30, only B right: 60 → p = 0.002</pre></figure>
+<h2>Bootstrap the difference</h2>
+<p>For any measure (F1, AUC, a rating), draw test cases with replacement, and compute the <strong>difference</strong> on the same draw for both.</p>
+<figure class="example"><figcaption><b>An interval for the difference</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: An interval for the difference"><span class="k">import</span> numpy <span class="k">as</span> np
+rng = np.random.default_rng(<span class="n">0</span>)
+hard = rng.random(<span class="n">1000</span>)                                    <span class="m"># some questions are hard for both</span>
+a, b = hard + rng.normal(<span class="n">0</span>, .<span class="n">2</span>, <span class="n">1000</span>) &#60; .<span class="n">82</span>, hard + rng.normal(<span class="n">0</span>, .<span class="n">2</span>, <span class="n">1000</span>) &#60; .<span class="n">85</span>
+pick = rng.integers(<span class="n">0</span>, <span class="n">1000</span>, size=(10_000, <span class="n">1000</span>))
+paired = b[pick].mean(<span class="n">1</span>) - a[pick].mean(<span class="n">1</span>)
+alone = b[pick].mean(<span class="n">1</span>) - a[rng.permuted(pick, axis=<span class="n">0</span>)].mean(<span class="n">1</span>)
+print(<span class="s">f&#34;A {a.mean():.3f}  B {b.mean():.3f}&#34;</span>)
+print(<span class="s">&#34;paired interval:  &#34;</span>, np.percentile(paired, [<span class="n">2.5</span>, <span class="n">97.5</span>]).round(<span class="n">3</span>))
+print(<span class="s">&#34;ignoring the pairs:&#34;</span>, np.percentile(alone, [<span class="n">2.5</span>, <span class="n">97.5</span>]).round(<span class="n">3</span>))</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: An interval for the difference">A 0.780  B 0.838
+paired interval:   [0.031 0.086]
+ignoring the pairs: [0.024 0.092]</pre></figure>
+<p>Using the pairs makes the interval narrower with the same data.</p>
+<h2>Beware of the folds</h2>
+<p>Scores from 10-fold cross-validation aren’t independent: the training sets overlap. An ordinary t-test on them is far too optimistic. Use the corrected version by Nadeau and Bengio, or a paired test on one large test set.</p>
+<h2>Seeds are not data</h2>
+<p>Neural networks give a different result with each starting seed. Compare several seeds for <strong>both</strong> models, and report the mean and spread. A paper that compares its best run with someone else’s average proves nothing. And give the old model the same amount of tuning as your own.</p>
+<h2>The benchmark wears out</h2>
+<p>When thousands of people work on the same test set for years, they fit their ideas to it. New models look better than they are. Refresh test sets, and keep a private one.</p>
+<h2>Statistically better is not enough</h2>
+<p>Is the difference worth it? Ask what half a point means in euros, time or patients. Then add what the new model costs to run and to maintain.</p>
+<quick-check><p>On 1,000 questions, A and B disagree on 20. B is right on 12 of these. Is B better?</p><ul><li>Yes, clearly</li><li right>You can’t tell. 12 of 20 is easily luck</li><li>No, A is better</li></ul><div>A fair coin gives 12 or more heads in 20 tosses about a quarter of the time.</div></quick-check>
+<h2>Sources and further reading</h2>
+<ul class="links"><li><a href="https://doi.org/10.1162/089976698300017197">Dietterich (1998): Approximate statistical tests for comparing classifiers</a></li><li><a href="https://arxiv.org/abs/1811.12808">Raschka: Model evaluation, model selection, and algorithm selection</a></li><li><a href="https://arxiv.org/abs/2411.00640">Miller: Adding error bars to evals</a></li></ul>

@@ -1,0 +1,34 @@
+<h1>From words to pictures</h1>
+<p class="lead">“A fox in a raincoat, watercolour.” How does a sentence steer a machine that removes noise? With three additions to diffusion.</p>
+<h2>1. Listen to the text</h2>
+<p>A text encoder turns the sentence into vectors. In each step, the network looks at them through <a href="#multi-head">cross-attention</a>: each patch of the picture asks which words concern it. Newer models put text and picture tokens into one common transformer.</p>
+<h2>2. Follow it more strongly: guidance</h2>
+<p>Left alone, the model follows the text only loosely. <strong>Classifier-free guidance</strong> computes each step twice, with and without text, and exaggerates the difference:</p>
+<div class="maths" tabindex="0" role="region" aria-label="Formula 1"><math display="block" class="tml-display" style="display:block math;"><mrow><mover><mi>𝝐</mi><mo stretchy="false" class="wbk-acc" style="math-depth:0;">ˆ</mo></mover><mo>=</mo><msub><mi>𝝐</mi><mtext>without</mtext></msub><mo>+</mo><mi>w</mi><mspace width="0.1667em"></mspace><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msub><mi>𝝐</mi><mtext>with</mtext></msub><mo>−</mo><msub><mi>𝝐</mi><mtext>without</mtext></msub><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math></div>
+<live-chart name="guidance" heading="How much to exaggerate"></live-chart>
+<p>Small <span class="m"><math><mi>w</mi></math></span>: varied, vague. Large <span class="m"><math><mi>w</mi></math></span>: obedient, garish, all alike. During training, the text is left out in about 10% of cases so that the model learns both.</p>
+<h2>3. Work small: latent diffusion</h2>
+<p>A picture of 1024 × 1024 has 3 million numbers. An <a href="#vae">autoencoder</a> shrinks it to, say, 128 × 128 with a few channels. All the diffusion happens there. In the end, the decoder makes it large. That’s the idea behind <strong>Stable Diffusion</strong>, and it made image generation affordable.</p>
+<step-diagram name="text-to-image" heading="The three parts work together"></step-diagram>
+<h2>More control</h2>
+<ul>
+<li><strong>Image to image:</strong> don’t start with pure noise, but with a half-noisy version of your picture.</li>
+<li><strong>Inpainting:</strong> renew only a marked area.</li>
+<li><strong>ControlNet:</strong> prescribe a pose, edges or depth.</li>
+<li><strong><a href="#lora">LoRA</a>:</strong> teach a style or an object with 10 to 30 pictures.</li>
+<li><strong>Edit with words:</strong> newer models take a picture and a sentence, and change only what you say.</li>
+</ul>
+<figure class="example"><figcaption><b>A picture with the diffusers library</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: A picture with the diffusers library"><span class="k">import</span> torch
+<span class="k">from</span> diffusers <span class="k">import</span> AutoPipelineForText2Image
+
+pipe = AutoPipelineForText2Image.from_pretrained(<span class="s">&#34;stabilityai/sdxl-turbo&#34;</span>, torch_dtype=torch.float16).to(<span class="s">&#34;cuda&#34;</span>)
+image = pipe(<span class="s">&#34;a fox in a raincoat, watercolour&#34;</span>, num_inference_steps=<span class="n">2</span>, guidance_scale=<span class="n">0.0</span>,
+             generator=torch.Generator().manual_seed(<span class="n">7</span>)).images[<span class="n">0</span>]      <span class="m"># the seed makes it repeatable</span>
+image.save(<span class="s">&#34;fox.png&#34;</span>)</pre></figure>
+<h2>What is still hard</h2>
+<p>Exact numbers of things, who does what to whom, long text in the picture, the same person in many pictures. All of this has improved greatly.</p>
+<h2>With care</h2>
+<p>Such models can copy training pictures, imitate living artists, and fake photos of real people. Label what is made by AI. <strong>C2PA</strong> stores the origin in the file, and invisible <strong>watermarks</strong> can mark it. Neither is safe from someone who wants to remove it. More in <a href="#copyright">copyright and content</a>.</p>
+<quick-check><p>You turn guidance up to 20. What do you expect?</p><ul><li>More variety</li><li right>Pictures that follow the text strictly but look overdone and alike</li><li>Faster results</li></ul><div>Exaggerating the difference pushes the picture out of the region of natural images.</div></quick-check>
+<h2>Sources and further reading</h2>
+<ul class="links"><li><a href="https://arxiv.org/abs/2112.10752">Rombach and others: Latent diffusion</a></li><li><a href="https://arxiv.org/abs/2207.12598">Ho and Salimans: Classifier-free diffusion guidance</a></li><li><a href="https://huggingface.co/docs/diffusers/index">Hugging Face: Diffusers documentation</a></li><li><a href="https://arxiv.org/abs/2302.05543">Zhang and others: ControlNet</a></li></ul>

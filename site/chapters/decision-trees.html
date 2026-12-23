@@ -1,0 +1,48 @@
+<h1>Decision trees</h1>
+<p class="lead">Is it raining? No. Is it warmer than 20 degrees? Yes. Then go to the park. A decision tree asks simple questions, one after the other, and learns from data which questions to ask.</p>
+<h2>Growing a tree</h2>
+<p>At each step, try every feature and every possible limit. Take the question that separates the classes best. Repeat in both halves.</p>
+<step-diagram name="tree-growing" heading="Who will cancel?"></step-diagram>
+<p>“Best” means that the groups become as pure as possible. Two common measures:</p>
+<ul>
+<li><strong>Gini:</strong> <span class="m"><math><mrow><mn>1</mn><mo>−</mo><msub><mo movablelimits="false">∑</mo><mi>k</mi></msub><msubsup><mi>p</mi><mi>k</mi><mn class="tml-med-pad">2</mn></msubsup></mrow></math></span>. The chance of a mistake if you label at random. 0 is pure.</li>
+<li><strong>Entropy:</strong> <span class="m"><math><mrow><mo form="prefix" stretchy="false">−</mo><msub><mo movablelimits="false">∑</mo><mi>k</mi></msub><msub><mi>p</mi><mi>k</mi></msub><mspace width="0.1667em"></mspace><msub><mi>log</mi><mn>2</mn></msub><mo>⁡</mo><mspace width="0.1667em"></mspace><msub><mi>p</mi><mi>k</mi></msub></mrow></math></span>. The <a href="#information">information</a> still missing.</li>
+</ul>
+<p>They nearly always choose the same splits. For regression, the tree lowers the squared error, and each leaf predicts its average.</p>
+<figure class="example"><figcaption><b>A tree you can read</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: A tree you can read"><span class="k">from</span> sklearn.datasets <span class="k">import</span> load_iris
+<span class="k">from</span> sklearn.tree <span class="k">import</span> DecisionTreeClassifier, export_text
+iris = load_iris()
+tree = DecisionTreeClassifier(max_depth=<span class="n">2</span>, random_state=<span class="n">0</span>).fit(iris.data, iris.target)
+print(export_text(tree, feature_names=iris.feature_names, class_names=list(iris.target_names)))
+print(<span class="s">&#34;right:&#34;</span>, round(tree.score(iris.data, iris.target), <span class="n">2</span>))</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: A tree you can read">|--- petal width (cm) &lt;= 0.80
+|   |--- class: setosa
+|--- petal width (cm) &gt;  0.80
+|   |--- petal width (cm) &lt;= 1.75
+|   |   |--- class: versicolor
+|   |--- petal width (cm) &gt;  1.75
+|   |   |--- class: virginica
+
+right: 0.96</pre></figure>
+<h2>Strong and weak points</h2>
+<p><strong>Good:</strong> easy to explain, no scaling, handles numbers and categories, finds interactions by itself.</p>
+<p><strong>Bad:</strong> it learns by heart if you let it. A tree without limits makes a leaf for every example. And it is <strong>unstable</strong>: change a few examples and a very different tree grows.</p>
+<figure class="example"><figcaption><b>Without a limit, it learns by heart</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: Without a limit, it learns by heart"><span class="k">from</span> sklearn.datasets <span class="k">import</span> load_breast_cancer
+<span class="k">from</span> sklearn.model_selection <span class="k">import</span> train_test_split
+<span class="k">from</span> sklearn.tree <span class="k">import</span> DecisionTreeClassifier
+X, y = load_breast_cancer(return_X_y=<span class="k">True</span>)
+a, b, c, d = train_test_split(X, y, random_state=<span class="n">1</span>, stratify=y)
+<span class="k">for</span> depth <span class="k">in</span> (<span class="n">1</span>, <span class="n">3</span>, <span class="k">None</span>):
+    t = DecisionTreeClassifier(max_depth=depth, random_state=<span class="n">0</span>).fit(a, c)
+    print(<span class="s">f&#34;max_depth={depth}: {t.get_n_leaves():&#62;2} leaves, training {t.score(a, c):.2f}, test {t.score(b, d):.2f}&#34;</span>)</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: Without a limit, it learns by heart">max_depth=1:  2 leaves, training 0.92, test 0.90
+max_depth=3:  7 leaves, training 0.97, test 0.94
+max_depth=None: 16 leaves, training 1.00, test 0.94</pre></figure>
+<h2>Keep it small</h2>
+<ul>
+<li><code>max_depth</code>, <code>min_samples_leaf</code>: stop early.</li>
+<li><strong>Pruning</strong> (<code>ccp_alpha</code>): grow it fully, then cut branches that don’t pay for themselves.</li>
+</ul>
+<p>A tree predicts steps, not smooth curves, and it can’t go beyond what it has seen: a tree trained on flats up to 200 square metres gives a 500 square metre villa the price of the largest flat.</p>
+<p>Single trees are rarely the best model. Hundreds of them together often are: see <a href="#random-forests">random forests</a> and <a href="#boosting">boosting</a>.</p>
+<quick-check><p>A node holds 50 yes and 50 no. Another holds 90 yes and 10 no. Which has the higher Gini?</p><ul><li right>The first: it is the most mixed</li><li>The second</li><li>Both the same</li></ul><div><span class="m"><math><mrow><mn>1</mn><mo>−</mo><msup><mn>0.5</mn><mn>2</mn></msup><mo>−</mo><msup><mn>0.5</mn><mn>2</mn></msup><mo>=</mo><mn>0.5</mn></mrow></math></span> against <span class="m"><math><mrow><mn>1</mn><mo>−</mo><msup><mn>0.9</mn><mn>2</mn></msup><mo>−</mo><msup><mn>0.1</mn><mn>2</mn></msup><mo>=</mo><mn>0.18</mn></mrow></math></span>.</div></quick-check>
+<h2>Sources and further reading</h2>
+<ul class="links"><li><a href="https://r2d3.us/visual-intro-to-machine-learning-part-1/">R2D3: A visual introduction to machine learning</a></li><li><a href="https://mlu-explain.github.io/decision-tree/">MLU-Explain: Decision trees</a></li><li><a href="https://scikit-learn.org/stable/modules/tree.html">scikit-learn: Decision trees</a></li></ul>

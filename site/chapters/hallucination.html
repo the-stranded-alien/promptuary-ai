@@ -1,0 +1,68 @@
+<h1>Why models make things up</h1>
+<p class="lead">A lawyer handed in court papers with six rulings that a chatbot had invented, names and file numbers included. This wasn’t a rare fault. It follows from the way these models work.</p>
+<h2>Where it comes from</h2>
+<ol>
+<li><strong>The goal is “likely”, not “true”.</strong> A plausible file number is a good continuation.</li>
+<li><strong>Rare facts are hard.</strong> What stands on a thousand pages is firm. What stands on one isn’t.</li>
+<li><strong>Guessing pays.</strong> In most tests, “I don’t know” gets zero points, like a wrong answer. So models learn to guess, like pupils in an exam.</li>
+<li><strong>No way back.</strong> After one wrong word, the rest is written to fit it.</li>
+</ol>
+<live-chart name="guess-or-abstain" heading="When is guessing worthwhile?"></live-chart>
+<figure class="example"><figcaption><b>What a test teaches</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: What a test teaches"><span class="k">for</span> wrong <span class="k">in</span> (<span class="n">0</span>, -<span class="n">1</span>, -<span class="n">3</span>):
+    limit = -wrong / (<span class="n">1</span> - wrong)
+    print(<span class="s">f&#34;points: right 1, wrong {wrong:&#62;2}, don’t know 0 → answer only if you are more than {limit:.0%} sure&#34;</span>)</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: What a test teaches">points: right 1, wrong  0, don’t know 0 → answer only if you are more than 0% sure
+points: right 1, wrong -1, don’t know 0 → answer only if you are more than 50% sure
+points: right 1, wrong -3, don’t know 0 → answer only if you are more than 75% sure</pre></figure>
+<p>If wrong answers cost nothing, guessing always pays. With a penalty, it’s worth being honest.</p>
+<h2>Two kinds</h2>
+<ul>
+<li><strong>Against the world:</strong> the claim is false.</li>
+<li><strong>Against the source:</strong> the document says something else. This one is easier to check, since you have the document.</li>
+</ul>
+<h2>What helps</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Measure</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Give it documents and ask for quotes</td>
+<td>large</td>
+</tr>
+<tr>
+<td>Search and tools instead of memory</td>
+<td>large</td>
+</tr>
+<tr>
+<td>Allow “I don’t know” explicitly</td>
+<td>medium</td>
+</tr>
+<tr>
+<td>Have claims checked in a second step</td>
+<td>medium</td>
+</tr>
+<tr>
+<td>Ask several times: do the answers agree?</td>
+<td>shows doubt</td>
+</tr>
+<tr>
+<td>Lower the temperature</td>
+<td>small: the likeliest answer can be wrong too</td>
+</tr>
+<tr>
+<td>“Please don’t hallucinate”</td>
+<td>next to nothing</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Quotes that you can check</h2>
+<p>Ask for the exact passage for each claim, and let <strong>code</strong> test whether it’s really in the document. That finds invented quotes for free. Whether the passage <em>supports</em> the claim must be judged separately.</p>
+<h2>For you as a user</h2>
+<p>Be careful with numbers, names, dates, quotes, links, laws and medical doses. A confident tone says nothing. Click on the source.</p>
+<div class="remember"><p>It never lies and never tells the truth. It writes what fits. Truth has to come from sources and checks.</p></div>
+<quick-check><p>What works best against invented facts about your products?</p><ul><li>A temperature of 0</li><li>“Don’t make anything up” in the prompt</li><li right>Give it the product data and demand evidence for each claim</li></ul><div>The other two change nothing about where the facts come from.</div></quick-check>
+<h2>Sources and further reading</h2>
+<ul class="links"><li><a href="https://arxiv.org/abs/2509.04664">Kalai and others: Why language models hallucinate</a></li><li><a href="https://www.nature.com/articles/s41586-024-07421-0">Farquhar and others: Detecting hallucinations using semantic entropy</a></li><li><a href="https://en.wikipedia.org/wiki/Mata_v._Avianca,_Inc.">Mata v. Avianca, the case with the invented rulings</a></li></ul>

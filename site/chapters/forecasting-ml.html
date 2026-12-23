@@ -1,0 +1,41 @@
+<h1>Forecasts with machine learning</h1>
+<p class="lead">One shop with ten products: classical models are fine. A thousand shops with ten thousand products each: you want one model that learns from all of them.</p>
+<h2>Turn time into a table</h2>
+<p>Make one row for each moment, with everything you know <strong>at that moment</strong>, and the future value as the answer.</p>
+<figure class="example"><figcaption><b>Features from the past</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: Features from the past"><span class="k">import</span> numpy <span class="k">as</span> np, pandas <span class="k">as</span> pd
+<span class="k">from</span> sklearn.ensemble <span class="k">import</span> HistGradientBoostingRegressor
+rng = np.random.default_rng(<span class="n">0</span>)
+day = pd.date_range(<span class="s">&#34;2024-01-01&#34;</span>, periods=<span class="n">900</span>)
+promo = rng.random(<span class="n">900</span>) &#60; <span class="n">0.1</span>
+level = <span class="n">100</span> + <span class="n">25</span> * np.isin(day.dayofweek, [<span class="n">5</span>, <span class="n">6</span>]) + <span class="n">15</span> * np.sin(<span class="n">2</span> * np.pi * day.dayofyear / <span class="n">365</span>) + <span class="n">40</span> * promo
+t = pd.DataFrame({<span class="s">&#34;sold&#34;</span>: rng.poisson(level), <span class="s">&#34;promo&#34;</span>: promo}, index=day)
+
+H = <span class="n">7</span>                                                       <span class="m"># we predict 7 days ahead</span>
+t[<span class="s">&#34;week_ago&#34;</span>] = t.sold.shift(H)
+t[<span class="s">&#34;average&#34;</span>] = t.sold.shift(H).rolling(<span class="n">28</span>).mean()           <span class="m"># only values known 7 days before</span>
+t[<span class="s">&#34;weekday&#34;</span>], t[<span class="s">&#34;yearday&#34;</span>] = t.index.dayofweek, t.index.dayofyear
+t = t.dropna()
+train, test = t[:<span class="s">&#34;2026-02-28&#34;</span>], t[<span class="s">&#34;2026-03-01&#34;</span>:]
+X = [<span class="s">&#34;promo&#34;</span>, <span class="s">&#34;week_ago&#34;</span>, <span class="s">&#34;average&#34;</span>, <span class="s">&#34;weekday&#34;</span>, <span class="s">&#34;yearday&#34;</span>]
+model = HistGradientBoostingRegressor(random_state=<span class="n">0</span>, max_iter=<span class="n">150</span>, learning_rate=<span class="n">0.05</span>).fit(train[X], train.sold)
+print(<span class="s">&#34;same day last week:&#34;</span>, (test.week_ago - test.sold).abs().mean().round(<span class="n">1</span>))
+print(<span class="s">&#34;boosted trees:     &#34;</span>, (model.predict(test[X]) - test.sold).abs().mean().round(<span class="n">1</span>))</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: Features from the past">same day last week: 16.1
+boosted trees:      9.7</pre></figure>
+<p>The <code>shift(H)</code> is essential. Without it, the model uses values you won’t have when you need the forecast.</p>
+<h2>Several steps ahead</h2>
+<ul>
+<li><strong>Recursive:</strong> predict tomorrow, use it as input for the day after. Errors pile up.</li>
+<li><strong>Direct:</strong> one model for each distance.</li>
+<li><strong>All at once:</strong> one model with several outputs, common with neural networks.</li>
+</ul>
+<p>Trees can’t follow a trend beyond what they have seen. Predict the <strong>change</strong> instead of the level, or remove the trend first.</p>
+<h2>Neural networks and foundation models</h2>
+<p>Networks such as <strong>N-BEATS</strong>, <strong>TFT</strong> and <strong>PatchTST</strong> learn across many series. Newer <strong>foundation models</strong> (Chronos, TimesFM, Moirai) are trained on huge collections of series, and forecast a new one without any training. They are worth a try as a strong baseline.</p>
+<h2>Forecasts are ranges</h2>
+<p>“We’ll sell 120” is nearly always wrong. “Between 100 and 145, nine times out of ten” is useful: it tells you how much to keep in stock. Use <a href="#regression-metrics">quantile loss</a> or conformal intervals.</p>
+<p>Measure with <strong>MASE</strong>: your error divided by the error of the naive forecast. Below 1 means you beat it.</p>
+<h2>Totals should add up</h2>
+<p>The forecasts of all shops should sum to the forecast for the country. Making them agree is called <strong>reconciliation</strong>, and it often improves all of them.</p>
+<quick-check><p>You predict 7 days ahead and use “sales of yesterday” as a feature. What’s wrong?</p><ul><li>Nothing, it’s the best feature</li><li right>When you make the forecast, yesterday (seen from the target day) hasn’t happened yet</li><li>Trees can’t use it</li></ul><div>On the day of the forecast, the latest known value lies at least 7 days before the target. This leak makes tests look wonderful.</div></quick-check>
+<h2>Sources and further reading</h2>
+<ul class="links"><li><a href="https://nixtlaverse.nixtla.io/">Nixtla: open source forecasting libraries</a></li><li><a href="https://otexts.com/fpp3/">Forecasting: Principles and Practice, free online</a></li><li><a href="https://arxiv.org/abs/2403.07815">Ansari and others: Chronos</a></li></ul>

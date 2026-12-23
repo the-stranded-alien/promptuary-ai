@@ -1,0 +1,34 @@
+<h1>Outline objects</h1>
+<p class="lead">A box around a tumour is not enough for a surgeon. Segmentation gives every single pixel a label.</p>
+<h2>Three kinds</h2>
+<ul>
+<li><strong>Semantic:</strong> every pixel gets a class. All sheep are “sheep”.</li>
+<li><strong>Instance:</strong> each sheep has its own outline.</li>
+<li><strong>Panoptic:</strong> both. Countable things get instances, and sky and grass get a class.</li>
+</ul>
+<h2>U-Net: down, up, and across</h2>
+<p>A classifier shrinks the image to see the whole. But for exact borders you need the details. <strong>U-Net</strong> shrinks, then grows again, with bridges that bring the details from the way down to the way up.</p>
+<step-diagram name="unet" heading="The U with its bridges"></step-diagram>
+<p>It was made for microscope images with few examples and is still the standard in medicine. You will meet it again in <a href="#diffusion">image generators</a>.</p>
+<p><strong>Mask R-CNN</strong> is the classic for instances: a detector that also draws a mask inside each box.</p>
+<h2>The loss</h2>
+<p>If a tumour covers 1% of the pixels, a network that says “nothing” is 99% right. So combine cross-entropy with the <strong>Dice</strong> loss, which measures overlap:</p>
+<div class="maths" tabindex="0" role="region" aria-label="Formula 1"><math display="block" class="tml-display" style="display:block math;"><mrow><mtext>Dice</mtext><mo>=</mo><mfrac><mrow><mn>2</mn><mspace width="0.1667em"></mspace><mi>|</mi><mi>A</mi><mo>∩</mo><mi>B</mi><mi>|</mi></mrow><mrow><mi>|</mi><mi>A</mi><mi>|</mi><mo>+</mo><mi>|</mi><mi>B</mi><mi>|</mi></mrow></mfrac></mrow></math></div>
+<figure class="example"><figcaption><b>Why accuracy misleads here</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: Why accuracy misleads here"><span class="k">import</span> numpy <span class="k">as</span> np
+real = np.zeros((<span class="n">100</span>, <span class="n">100</span>), bool); real[<span class="n">40</span>:<span class="n">50</span>, <span class="n">40</span>:<span class="n">50</span>] = <span class="k">True</span>
+lazy, shifted = np.zeros_like(real), np.roll(real, <span class="n">3</span>, axis=<span class="n">1</span>)
+dice = <span class="k">lambda</span> a, b: <span class="n">2</span> * (a &#38; b).sum() / (a.sum() + b.sum())
+<span class="k">for</span> name, guess <span class="k">in</span> ((<span class="s">&#34;finds nothing&#34;</span>, lazy), (<span class="s">&#34;3 pixels off&#34;</span>, shifted)):
+    print(<span class="s">f&#34;{name:&#60;14} accuracy {(guess == real).mean():.1%}   Dice {dice(guess, real):.2f}&#34;</span>)</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: Why accuracy misleads here">finds nothing  accuracy 99.0%   Dice 0.00
+3 pixels off   accuracy 99.4%   Dice 0.70</pre></figure>
+<h2>Segment anything</h2>
+<p><strong>SAM</strong> (Meta, 2023) was trained on over a billion masks. Click on something, and it returns the outline, for objects it was never taught. SAM 2 follows them through a video, and SAM 3 finds everything that matches a short description. The masks have no names at first, so it’s often used to label data quickly, or combined with a detector.</p>
+<h2>In practice</h2>
+<ul>
+<li>Labelling pixels is slow and expensive. Let a model propose and people correct.</li>
+<li>Do people agree on the border? Measure it. That is the best your model can reach.</li>
+<li>Split by <strong>patient</strong>, not by image.</li>
+</ul>
+<quick-check><p>What do the bridges in a U-Net do?</p><ul><li>They make training parallel</li><li right>They bring exact positions from the early layers to the output</li><li>They reduce the number of classes</li></ul><div>Shrinking loses the details. The bridges carry them around the narrow middle.</div></quick-check>
+<h2>Sources and further reading</h2>
+<ul class="links"><li><a href="https://arxiv.org/abs/1505.04597">Ronneberger and others: U-Net</a></li><li><a href="https://arxiv.org/abs/2304.02643">Kirillov and others: Segment Anything</a></li><li><a href="https://arxiv.org/abs/1703.06870">He and others: Mask R-CNN</a></li></ul>

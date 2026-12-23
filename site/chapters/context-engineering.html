@@ -1,0 +1,37 @@
+<h1>What belongs in the context</h1>
+<p class="lead">The context is all that the model knows at this moment. Filling it well matters more than any clever wording. Too little, and it guesses. Too much, and it loses the thread.</p>
+<h2>Everything competes for room</h2>
+<step-diagram name="context" heading="What fills the window"></step-diagram>
+<p>Instructions, tools, examples, documents, the conversation, results of tools. All of it costs money and attention.</p>
+<h2>More isn’t better</h2>
+<p>A window of a million tokens doesn’t mean that a million tokens are used well. Studies show that quality falls long before the limit (<strong>context rot</strong>). What stands in the middle is found less often than what stands at the beginning or end (<strong>lost in the middle</strong>). Similar but wrong passages do the most harm.</p>
+<live-chart name="lost-middle" heading="The middle is easily overlooked"></live-chart>
+<div class="remember"><p>The goal: the smallest amount of text that contains everything needed for the next step.</p></div>
+<h2>Four moves</h2>
+<ol>
+<li><strong>Write outside.</strong> Notes and intermediate results into a file, instead of keeping them in the context. Read them when needed.</li>
+<li><strong>Select.</strong> Fetch only what this step needs. Give the <em>name</em> of a file first, and the content on request.</li>
+<li><strong>Compress.</strong> Replace old turns with a summary. Keep decisions, open points and exact values. Shorten long tool results.</li>
+<li><strong>Separate.</strong> Give a side task to a <a href="#multi-agent-systems">helper</a> with its own empty context. Only the result comes back.</li>
+</ol>
+<figure class="example"><figcaption><b>Keep the conversation within budget</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: Keep the conversation within budget"><span class="k">def</span> tokens(m): <span class="k">return</span> len(m[<span class="s">&#34;text&#34;</span>]) // <span class="n">4</span> + <span class="n">4</span>                         <span class="m"># a rough guide</span>
+<span class="k">def</span> fit(messages, budget, keep_last=<span class="n">4</span>):
+    total = sum(map(tokens, messages))
+    <span class="k">if</span> total &#60;= budget: <span class="k">return</span> messages, total
+    system, old, recent = messages[<span class="n">0</span>], messages[<span class="n">1</span>:-keep_last], messages[-keep_last:]
+    facts = [m[<span class="s">&#34;text&#34;</span>] <span class="k">for</span> m <span class="k">in</span> old <span class="k">if</span> m.get(<span class="s">&#34;pin&#34;</span>)]                   <span class="m"># decisions stay word for word</span>
+    summary = {<span class="s">&#34;role&#34;</span>: <span class="s">&#34;user&#34;</span>, <span class="s">&#34;text&#34;</span>: <span class="s">f&#34;[Summary of {len(old)} earlier messages. Decided: {&#39; &#39;.join(facts)}]&#34;</span>}
+    out = [system, summary, *recent]; <span class="k">return</span> out, sum(map(tokens, out))
+chat = [dict(role=<span class="s">&#34;system&#34;</span>, text=<span class="s">&#34;You plan trips.&#34;</span>)] + [dict(role=<span class="s">&#34;user&#34;</span>, text=<span class="s">&#34;Talk about hotels, beaches and trains. &#34;</span> * <span class="n">8</span>, pin=<span class="k">False</span>) <span class="k">for</span> _ <span class="k">in</span> range(<span class="n">20</span>)]
+chat[<span class="n">5</span>] = dict(role=<span class="s">&#34;user&#34;</span>, text=<span class="s">&#34;Budget is 900 euros.&#34;</span>, pin=<span class="k">True</span>)
+print(<span class="s">&#34;before:&#34;</span>, sum(map(tokens, chat)), <span class="s">&#34;tokens&#34;</span>); new, n = fit(chat, <span class="n">1000</span>)
+print(<span class="s">&#34;after: &#34;</span>, n, <span class="s">&#34;tokens |&#34;</span>, new[<span class="n">1</span>][<span class="s">&#34;text&#34;</span>])</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: Keep the conversation within budget">before: 1574 tokens
+after:  354 tokens | [Summary of 16 earlier messages. Decided: Budget is 900 euros.]</pre></figure>
+<h2>The order</h2>
+<p>Fixed things first (instructions, tools, documents), changing things last (the current question). There are two reasons: <a href="#inference">prompt caching</a> only works from the beginning up to the first difference, and the end gets the most attention.</p>
+<p>A clock in the first line of the instructions makes every request new, and the cache useless.</p>
+<h2>Find the culprit</h2>
+<p>If the result is bad, <strong>read the entire context</strong> as the model received it. Contradictory instructions, a cut-off table, 40 tools, an outdated document: usually you see it at once.</p>
+<quick-check><p>Your assistant gets worse in long conversations. What do you try first?</p><ul><li>A model with a larger window</li><li right>Summarise old turns, and keep decisions word for word</li><li>A higher temperature</li></ul><div>It’s rarely a lack of room. It’s usually too much ballast.</div></quick-check>
+<h2>Sources and further reading</h2>
+<ul class="links"><li><a href="https://arxiv.org/abs/2307.03172">Liu and others: Lost in the middle</a></li><li><a href="https://www.trychroma.com/research/context-rot">Chroma: Context rot</a></li><li><a href="https://www.langchain.com/blog/context-engineering-for-agents">LangChain: Context engineering for agents</a></li></ul>

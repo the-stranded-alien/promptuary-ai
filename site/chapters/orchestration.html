@@ -1,0 +1,50 @@
+<h1>Pipelines that run by themselves</h1>
+<p class="lead">Fetch at 2 am, clean, compute features, train on Sundays, check, publish. What if step 3 fails? Whoever does that by hand will soon do nothing else.</p>
+<h2>A graph of tasks</h2>
+<step-diagram name="pipeline" heading="What waits for what?"></step-diagram>
+<p>An <strong>orchestrator</strong> knows the tasks and what depends on what (a <strong>DAG</strong>: a graph without circles). It starts them on time, repeats failures, runs independent parts at the same time, and tells you when something is stuck.</p>
+<h2>Four habits</h2>
+<ol>
+<li><strong>Can be repeated safely:</strong> running it twice gives the same as once. Write “replace the partition of 3 March”, not “append”.</li>
+<li><strong>The date is a parameter.</strong> Then you can catch up on last month (<strong>backfill</strong>).</li>
+<li><strong>Small steps</strong> with stored results in between. Carry on from step 4, not from the start.</li>
+<li><strong>Check at the entrance</strong>, before computing for three hours.</li>
+</ol>
+<figure class="example"><figcaption><b>A mini orchestrator</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: A mini orchestrator"><span class="k">from</span> concurrent.futures <span class="k">import</span> ThreadPoolExecutor
+store, tries = {}, {}
+<span class="k">def</span> load(day): <span class="k">return</span> [<span class="n">3</span>, <span class="n">1</span>, <span class="k">None</span>, <span class="n">4</span>]
+<span class="k">def</span> clean(day): <span class="k">return</span> [x <span class="k">for</span> x <span class="k">in</span> store[<span class="s">&#34;load&#34;</span>, day] <span class="k">if</span> x <span class="k">is</span> <span class="k">not</span> <span class="k">None</span>]
+<span class="k">def</span> rates(day):
+    tries[day] = tries.get(day, <span class="n">0</span>) + <span class="n">1</span>
+    <span class="k">if</span> tries[day] == <span class="n">1</span>: <span class="k">raise</span> ConnectionError(<span class="s">&#34;exchange rate service is down&#34;</span>)
+    <span class="k">return</span> <span class="n">1.1</span>
+<span class="k">def</span> report(day): <span class="k">return</span> round(sum(store[<span class="s">&#34;clean&#34;</span>, day]) * store[<span class="s">&#34;rates&#34;</span>, day], <span class="n">2</span>)
+DAG = {load: [], rates: [], clean: [load], report: [clean, rates]}
+<span class="k">def</span> run(day, retries=<span class="n">2</span>):
+    todo = {t <span class="k">for</span> t <span class="k">in</span> DAG <span class="k">if</span> (t.__name__, day) <span class="k">not</span> <span class="k">in</span> store}                 <span class="m"># what is done stays done</span>
+    <span class="k">while</span> todo:
+        ready = [t <span class="k">for</span> t <span class="k">in</span> DAG <span class="k">if</span> t <span class="k">in</span> todo <span class="k">and</span> <span class="k">not</span> any(d <span class="k">in</span> todo <span class="k">for</span> d <span class="k">in</span> DAG[t])]
+        <span class="k">def</span> attempt(t):
+            <span class="k">for</span> n <span class="k">in</span> range(retries + <span class="n">1</span>):
+                <span class="k">try</span>: store[t.__name__, day] = t(day); <span class="k">return</span> <span class="s">f&#34;{t.__name__} ✔&#34;</span> + (<span class="s">f&#34; (attempt {n + 1})&#34;</span> <span class="k">if</span> n <span class="k">else</span> <span class="s">&#34;&#34;</span>)
+                <span class="k">except</span> ConnectionError <span class="k">as</span> e: last = e
+            <span class="k">raise</span> last
+        <span class="k">with</span> ThreadPoolExecutor() <span class="k">as</span> pool: print(<span class="s">&#34;  &#34;</span>.join(pool.map(attempt, ready)))
+        todo -= set(ready)
+run(<span class="s">&#34;2026-03-03&#34;</span>); print(<span class="s">&#34;report:&#34;</span>, store[<span class="s">&#34;report&#34;</span>, <span class="s">&#34;2026-03-03&#34;</span>]); run(<span class="s">&#34;2026-03-03&#34;</span>); print(<span class="s">&#34;second run: nothing left to do&#34;</span>)</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: A mini orchestrator">load ✔  rates ✔ (attempt 2)
+clean ✔
+report ✔
+report: 8.8
+second run: nothing left to do</pre></figure>
+<h2>Tools</h2>
+<ul>
+<li><strong>cron, GitHub Actions:</strong> for one or two jobs.</li>
+<li><strong>Airflow:</strong> the widespread classic.</li>
+<li><strong>Dagster, Prefect:</strong> newer, and pleasant to test on your own computer.</li>
+<li><strong>dbt:</strong> for transformations in SQL.</li>
+<li><strong>Kubeflow, Metaflow, cloud services:</strong> when training needs many machines.</li>
+</ul>
+<p>Don’t begin with the largest. Move when the simple one hurts.</p>
+<quick-check><p>Your nightly job appends rows and is started twice by mistake. What was missing?</p><ul><li>An alarm</li><li right>Repeatability: replace the day’s partition instead of appending</li><li>A faster database</li></ul><div>Every job will run twice some day. Then it must do no harm.</div></quick-check>
+<h2>Sources and further reading</h2>
+<ul class="links"><li><a href="https://airflow.apache.org/docs/apache-airflow/stable/best-practices.html">Airflow: Best practices</a></li><li><a href="https://docs.dagster.io/">Dagster documentation</a></li><li><a href="https://github.com/DataTalksClub/data-engineering-zoomcamp">DataTalks.Club: Data Engineering Zoomcamp</a></li></ul>

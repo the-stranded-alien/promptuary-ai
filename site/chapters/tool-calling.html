@@ -1,0 +1,55 @@
+<h1>Let the model use tools</h1>
+<p class="lead">A language model doesn’t know the weather, can’t calculate reliably, and has no access to your calendar. But it can say: “Someone should call <code>weather(&quot;Pune&quot;)</code> now.” That is enough.</p>
+<h2>Who does what?</h2>
+<p>The model <strong>asks</strong> for a call. <strong>Your program</strong> makes it and sends back the result. The model itself runs nothing.</p>
+<step-diagram name="tool-call" heading="Ask, run, report back"></step-diagram>
+<ol>
+<li>You send the question and a list of tools: name, description, parameters as a schema.</li>
+<li>The model answers with a request instead of text: <code>{&quot;name&quot;: &quot;weather&quot;, &quot;arguments&quot;: {&quot;city&quot;: &quot;Pune&quot;}}</code>.</li>
+<li>Your code checks and runs it.</li>
+<li>The result goes back as a new message.</li>
+<li>The model answers, or asks for another tool.</li>
+</ol>
+<figure class="example"><figcaption><b>The loop, with a stand-in for the model</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: The loop, with a stand-in for the model"><span class="k">import</span> json
+<span class="k">def</span> stock(item): <span class="k">return</span> {<span class="s">&#34;pump&#34;</span>: <span class="n">3</span>, <span class="s">&#34;bell&#34;</span>: <span class="n">0</span>}.get(item, <span class="s">&#34;unknown item&#34;</span>)
+<span class="k">def</span> price(item): <span class="k">return</span> {<span class="s">&#34;pump&#34;</span>: <span class="n">18.5</span>, <span class="s">&#34;bell&#34;</span>: <span class="n">7.0</span>}.get(item, <span class="s">&#34;unknown item&#34;</span>)
+TOOLS = {<span class="s">&#34;stock&#34;</span>: stock, <span class="s">&#34;price&#34;</span>: price}
+
+script = iter([{<span class="s">&#34;tool&#34;</span>: <span class="s">&#34;stock&#34;</span>, <span class="s">&#34;arguments&#34;</span>: {<span class="s">&#34;item&#34;</span>: <span class="s">&#34;pump&#34;</span>}}, {<span class="s">&#34;tool&#34;</span>: <span class="s">&#34;price&#34;</span>, <span class="s">&#34;arguments&#34;</span>: {<span class="s">&#34;item&#34;</span>: <span class="s">&#34;pump&#34;</span>}},
+               {<span class="s">&#34;text&#34;</span>: <span class="s">&#34;Yes, we have 3 pumps in stock, at €18.50 each.&#34;</span>}])
+<span class="k">def</span> model(messages): <span class="k">return</span> next(script)                         <span class="m"># a real model decides here, from the messages</span>
+
+messages = [{<span class="s">&#34;role&#34;</span>: <span class="s">&#34;user&#34;</span>, <span class="s">&#34;content&#34;</span>: <span class="s">&#34;Do you have pumps, and what do they cost?&#34;</span>}]
+<span class="k">for</span> _ <span class="k">in</span> range(<span class="n">10</span>):                                              <span class="m"># never without a limit</span>
+    answer = model(messages)
+    <span class="k">if</span> <span class="s">&#34;text&#34;</span> <span class="k">in</span> answer: print(<span class="s">&#34;answer:&#34;</span>, answer[<span class="s">&#34;text&#34;</span>]); <span class="k">break</span>
+    <span class="k">try</span>: result = TOOLS[answer[<span class="s">&#34;tool&#34;</span>]](**answer[<span class="s">&#34;arguments&#34;</span>])
+    <span class="k">except</span> Exception <span class="k">as</span> error: result = <span class="s">f&#34;Error: {error}&#34;</span>        <span class="m"># the model may correct itself</span>
+    print(<span class="s">&#34;call:  &#34;</span>, answer[<span class="s">&#34;tool&#34;</span>], json.dumps(answer[<span class="s">&#34;arguments&#34;</span>]), <span class="s">&#34;→&#34;</span>, result)
+    messages.append({<span class="s">&#34;role&#34;</span>: <span class="s">&#34;tool&#34;</span>, <span class="s">&#34;name&#34;</span>: answer[<span class="s">&#34;tool&#34;</span>], <span class="s">&#34;content&#34;</span>: str(result)})</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: The loop, with a stand-in for the model">call:   stock {&quot;item&quot;: &quot;pump&quot;} → 3
+call:   price {&quot;item&quot;: &quot;pump&quot;} → 18.5
+answer: Yes, we have 3 pumps in stock, at €18.50 each.</pre></figure>
+<p>This loop, by the way, is already the core of an <a href="#what-is-an-agent">agent</a>.</p>
+<h2>Describe tools well</h2>
+<p>The description is the model’s only manual.</p>
+<ul>
+<li><strong>When</strong> to use it, and when not.</li>
+<li>What each parameter means, with an example: <code>date: like 2026-03-02</code>.</li>
+<li>What comes back.</li>
+<li>Few, clearly different tools. With 60 similar ones, the choice becomes poor.</li>
+<li><strong>Errors that help:</strong> “Unknown city ‘Puna’. Did you mean ‘Pune’?” beats “Error 400”.</li>
+<li><strong>Short results.</strong> 5,000 lines of raw data fill the context.</li>
+</ul>
+<h2>Safety</h2>
+<p>Treat arguments from the model like input from a stranger.</p>
+<ul>
+<li>Check types, ranges and <strong>permissions</strong>: may <em>this user</em> see this order?</li>
+<li>Never put them unchecked into SQL or a shell.</li>
+<li>Reading may be free. Writing, paying, deleting and sending should need a <a href="#human-in-the-loop">person’s yes</a>.</li>
+<li>Make calls repeatable without harm, with an ID that prevents double bookings.</li>
+</ul>
+<h2>Several at once</h2>
+<p>If calls don’t depend on each other, models can ask for several in one step. Run them at the same time.</p>
+<quick-check><p>Who runs the function in tool calling?</p><ul><li>The model</li><li right>Your program, after checking the request</li><li>The provider of the model, always</li></ul><div>That’s the point at which you keep control. Some providers offer their own tools as well, such as web search, which run on their side.</div></quick-check>
+<h2>Sources and further reading</h2>
+<ul class="links"><li><a href="https://arxiv.org/abs/2302.04761">Schick and others: Toolformer</a></li><li><a href="https://huggingface.co/docs/transformers/chat_extras">Hugging Face: Tool use</a></li><li><a href="https://gorilla.cs.berkeley.edu/leaderboard.html">Berkeley Function-Calling Leaderboard</a></li></ul>

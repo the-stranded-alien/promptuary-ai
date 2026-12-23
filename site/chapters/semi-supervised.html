@@ -1,0 +1,38 @@
+<h1>Few labels, much data</h1>
+<p class="lead">Ten thousand X-rays, but only two hundred have a doctor’s opinion. Labels are expensive and data is cheap. How do you use both?</p>
+<h2>Label the right ones: active learning</h2>
+<p>Instead of labelling at random, let the model ask about the examples it is <strong>least sure</strong> of. Train, ask, label, repeat.</p>
+<figure class="example"><figcaption><b>Ask about the doubtful ones</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: Ask about the doubtful ones"><span class="k">import</span> numpy <span class="k">as</span> np
+<span class="k">from</span> sklearn.datasets <span class="k">import</span> load_digits
+<span class="k">from</span> sklearn.linear_model <span class="k">import</span> LogisticRegression
+X, y = load_digits(return_X_y=<span class="k">True</span>); X = X / <span class="n">16</span>
+<span class="k">def</span> learn(choose, seed):
+    rng = np.random.default_rng(seed)
+    order = rng.permutation(len(X)); pool, test = list(order[:<span class="n">1200</span>]), order[<span class="n">1200</span>:]
+    have = [pool.pop() <span class="k">for</span> _ <span class="k">in</span> range(<span class="n">20</span>)]
+    <span class="k">while</span> len(have) &#60; <span class="n">140</span>:
+        model = LogisticRegression(max_iter=<span class="n">300</span>).fit(X[have], y[have])
+        <span class="k">if</span> choose == <span class="s">&#34;doubtful&#34;</span>:
+            p = np.sort(model.predict_proba(X[pool]), axis=<span class="n">1</span>)
+            best = np.argsort(p[:, -<span class="n">1</span>] - p[:, -<span class="n">2</span>])[:<span class="n">20</span>]             <span class="m"># smallest lead of the first guess</span>
+        <span class="k">else</span>: best = rng.choice(len(pool), <span class="n">20</span>, replace=<span class="k">False</span>)
+        <span class="k">for</span> i <span class="k">in</span> sorted(best, reverse=<span class="k">True</span>): have.append(pool.pop(i))
+    <span class="k">return</span> LogisticRegression(max_iter=<span class="n">300</span>).fit(X[have], y[have]).score(X[test], y[test])
+<span class="k">for</span> choose <span class="k">in</span> (<span class="s">&#34;random&#34;</span>, <span class="s">&#34;doubtful&#34;</span>):
+    print(<span class="s">f&#34;140 labels, {choose:&#60;9}{np.mean([learn(choose, s) for s in range(8)]):.3f}&#34;</span>)</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: Ask about the doubtful ones">140 labels, random   0.906
+140 labels, doubtful 0.938</pre></figure>
+<h2>Use the unlabelled ones: semi-supervised learning</h2>
+<ul>
+<li><strong>Self-training:</strong> the model labels what it is very sure about, and learns from that. Simple, but it can talk itself into its own mistakes.</li>
+<li><strong>Label spreading:</strong> labels flow along a graph of similar examples.</li>
+<li><strong>Consistency:</strong> a photo and its slightly changed copy must get the same answer. This is the idea behind methods such as FixMatch.</li>
+</ul>
+<p>These only help if similar things tend to have the same label.</p>
+<h2>Learn first, label later: self-supervised learning</h2>
+<p>Train a large model on a task that needs no labels: fill in hidden words, or tell whether two crops come from the same photo. Then adapt it with your few labels. Today this usually wins, and somebody has often done the expensive part for you. See <a href="#transfer-learning">transfer learning</a> and <a href="#self-supervised-vision">contrastive learning</a>.</p>
+<h2>Labels from rules and models: weak supervision</h2>
+<p>Write several rough rules (“contains <em>refund</em>: complaint”), and combine their votes into noisy labels. Or let a large language model label the examples, and check a sample by hand. Much cheaper than people, but you have to measure how often it’s wrong.</p>
+<div class="remember"><p>Before you pay for thousands of labels, try a pretrained model with a few hundred. Then label the examples it is unsure about.</p></div>
+<quick-check><p>You can afford 200 labels out of 10,000 photos. What is a good plan?</p><ul><li>Label the first 200</li><li right>Start from a pretrained model, label some at random, then those it’s unsure about</li><li>Train a large network from zero on 200 photos</li></ul><div>The pretrained model already knows what images look like, and doubtful examples teach it the most. Keep a random part as an honest test set.</div></quick-check>
+<h2>Sources and further reading</h2>
+<ul class="links"><li><a href="https://lilianweng.github.io/posts/2021-12-05-semi-supervised/">Lilian Weng: Learning with not enough data</a></li><li><a href="https://burrsettles.com/pub/settles.activelearning.pdf">Burr Settles: Active learning literature survey</a></li><li><a href="https://scikit-learn.org/stable/modules/semi_supervised.html">scikit-learn: Semi-supervised learning</a></li></ul>

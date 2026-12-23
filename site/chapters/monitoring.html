@@ -1,0 +1,71 @@
+<h1>Watch for change: drift</h1>
+<p class="lead">A model learns the world of yesterday. Then prices rise, a competitor opens, a sensor gets dusty. Nothing crashes. The answers just get worse.</p>
+<h2>Three kinds of change</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Name</th>
+<th>What changes?</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Data drift</strong></td>
+<td>the inputs <span class="m"><math><mrow><mi>P</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math></span></td>
+<td>suddenly many young customers</td>
+</tr>
+<tr>
+<td><strong>Concept drift</strong></td>
+<td>the relation <span class="m"><math><mrow><mi>P</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>y</mi><mo lspace="0.22em" rspace="0.22em" stretchy="false">|</mo><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math></span></td>
+<td>what used to be harmless is fraud now</td>
+</tr>
+<tr>
+<td><strong>Label drift</strong></td>
+<td>the frequency <span class="m"><math><mrow><mi>P</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>y</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math></span></td>
+<td>illness in winter</td>
+</tr>
+</tbody>
+</table></div>
+<p>And the most common “drift” of all: <strong>a bug in the pipeline.</strong> Someone changed metres into feet.</p>
+<live-chart name="drift" heading="Two distributions move apart"></live-chart>
+<h2>Measure it</h2>
+<figure class="example"><figcaption><b>Notice that something has changed</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: Notice that something has changed"><span class="k">import</span> numpy <span class="k">as</span> np
+<span class="k">from</span> scipy.stats <span class="k">import</span> ks_2samp
+rng = np.random.default_rng(<span class="n">0</span>)
+before = rng.normal(<span class="n">50</span>, <span class="n">10</span>, <span class="n">5000</span>)
+<span class="k">def</span> psi(a, b, bins=<span class="n">10</span>):
+    edges = np.quantile(a, np.linspace(<span class="n">0</span>, <span class="n">1</span>, bins + <span class="n">1</span>)); edges[<span class="n">0</span>], edges[-<span class="n">1</span>] = -np.inf, np.inf
+    p, q = (np.clip(np.histogram(x, edges)[<span class="n">0</span>] / len(x), 1e-<span class="n">4</span>, <span class="k">None</span>) <span class="k">for</span> x <span class="k">in</span> (a, b))
+    <span class="k">return</span> ((q - p) * np.log(q / p)).sum()
+<span class="k">for</span> name, now <span class="k">in</span> ((<span class="s">&#34;same&#34;</span>, rng.normal(<span class="n">50</span>, <span class="n">10</span>, <span class="n">5000</span>)), (<span class="s">&#34;0.8 higher&#34;</span>, rng.normal(<span class="n">50.8</span>, <span class="n">10</span>, <span class="n">5000</span>)), (<span class="s">&#34;8 higher&#34;</span>, rng.normal(<span class="n">58</span>, <span class="n">10</span>, <span class="n">5000</span>))):
+    print(<span class="s">f&#34;{name:&#60;11} PSI {psi(before, now):.3f}   p-value {ks_2samp(before, now).pvalue:.4f}&#34;</span>)</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: Notice that something has changed">same        PSI 0.005   p-value 0.0755
+0.8 higher  PSI 0.011   p-value 0.0001
+8 higher    PSI 0.610   p-value 0.0000</pre></figure>
+<p>With a lot of data, a <a href="#hypothesis-tests">test</a> finds even harmless changes significant. So look at the <strong>size</strong>: a PSI below 0.1 is calm, and above 0.25 is worth a look. These are habits, not laws.</p>
+<h2>What really counts</h2>
+<p>Drift alone isn’t damage. What counts is: <strong>are the predictions still right?</strong> Often you learn it only weeks later (does the customer pay back the loan?). Until then, watch stand-ins:</p>
+<ul>
+<li>the distribution of the <strong>predictions</strong>: suddenly twice as many “fraud”?</li>
+<li>the share of missing values and unknown categories</li>
+<li>complaints, corrections by hand</li>
+<li>a small sample that people check</li>
+</ul>
+<h2>When it happens</h2>
+<ol>
+<li>Bug or real change? First look at the pipeline.</li>
+<li>Harmful? For whom?</li>
+<li>Retrain with new data, adjust the threshold, or go back to a simple rule.</li>
+</ol>
+<h2>When to retrain?</h2>
+<ul>
+<li><strong>On a schedule:</strong> simple and predictable. Usually enough.</li>
+<li><strong>When a measure falls:</strong> needs quick labels.</li>
+<li><strong>How much history?</strong> Try it: train on data from the last 3, 6 and 12 months, and test on the newest.</li>
+</ul>
+<p>Beware of <strong>feedback loops</strong>: a model that decides who gets a loan sees repayments only from those it accepted. Allow a small random sample, or it will only ever confirm itself.</p>
+<h2>Good alarms</h2>
+<p>Every alarm needs someone who can do something. Ten false ones a day, and nobody will read the eleventh.</p>
+<quick-check><p>The distribution of a feature has changed clearly, but the accuracy is stable. What do you do?</p><ul><li>Retrain at once</li><li right>Find the cause and keep watching. There’s no damage yet</li><li>Switch off the model</li></ul><div>Drift is a hint, not proof of harm. But the cause could be a bug, so look.</div></quick-check>
+<h2>Sources and further reading</h2>
+<ul class="links"><li><a href="https://www.evidentlyai.com/ml-in-production/data-drift">Evidently AI: Data drift guide</a></li><li><a href="https://huyenchip.com/2022/02/07/data-distribution-shifts-and-monitoring.html">Chip Huyen: Data distribution shifts and monitoring</a></li><li><a href="https://arxiv.org/abs/2007.06299">Klaise and others: Monitoring and explainability of models in production</a></li></ul>

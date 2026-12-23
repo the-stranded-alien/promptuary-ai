@@ -1,0 +1,62 @@
+<h1>GPUs and mixed precision</h1>
+<p class="lead">A processor has a few fast, clever cores. A graphics card has thousands of simple ones. Matrix multiplication is a mountain of simple work, and so graphics cards made deep learning possible.</p>
+<h2>Two limits</h2>
+<ul>
+<li><strong>Computing speed:</strong> operations per second (FLOP/s).</li>
+<li><strong>Memory speed:</strong> how fast numbers travel from the card’s memory to its cores.</li>
+</ul>
+<p>Today, cores often <strong>wait for data</strong>. Training with large batches is mostly limited by computing. Writing text word by word is mostly limited by memory.</p>
+<p>And then there is the <strong>size</strong> of the memory: does the model fit at all?</p>
+<h2>How much memory?</h2>
+<live-chart name="memory" heading="Memory to run and to train a model"></live-chart>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Format</th>
+<th>Bytes per number</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>float32</td>
+<td>4</td>
+</tr>
+<tr>
+<td>bfloat16, float16</td>
+<td>2</td>
+</tr>
+<tr>
+<td>int8</td>
+<td>1</td>
+</tr>
+<tr>
+<td>4-bit</td>
+<td>0.5</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>To run</strong> a model: weights × bytes, plus room for the conversation. 7 billion weights at 2 bytes are 14 GB.</p>
+<p><strong>To train</strong> it fully with Adam, count roughly 16 bytes for each weight: weights, gradients, two averages and a precise copy. 7 billion weights need over 100 GB. That’s why <a href="#lora">LoRA</a> is so popular.</p>
+<h2>Mixed precision</h2>
+<p>Do the large multiplications in 16 bits, and keep sensitive parts, such as sums and the weights themselves, in 32. It is about twice as fast, with half the memory for the values in between.</p>
+<figure class="example"><figcaption><b>Four words change in the loop</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: Four words change in the loop"><span class="k">for</span> x, y <span class="k">in</span> loader:
+    optimiser.zero_grad()
+    <span class="k">with</span> torch.autocast(<span class="s">&#34;cuda&#34;</span>, dtype=torch.bfloat16):   <span class="m"># new</span>
+        loss = loss_of(model(x), y)
+    loss.backward()
+    optimiser.step()</pre></figure>
+<p><strong>bfloat16</strong> has the same range as float32 with fewer digits. <strong>float16</strong> has a small range, so tiny gradients become zero, and you need a <code>GradScaler</code>. Use bfloat16 where you can.</p>
+<h2>Make it faster, in this order</h2>
+<ol>
+<li>Is the card busy? <code>nvidia-smi</code> shows it. If it isn’t, fix the data loading: more workers, <code>pin_memory=True</code>, prepared data.</li>
+<li>Mixed precision.</li>
+<li><code>torch.compile(model)</code>.</li>
+<li>A larger batch, up to the limit of memory.</li>
+<li>Fused optimisers, and <a href="#efficient-attention">faster attention</a>.</li>
+</ol>
+<p>Don’t call <code>loss.item()</code> in every step. It makes the card stop and wait.</p>
+<h2>Other chips</h2>
+<p><strong>TPUs</strong> (Google) are built for large matrices. <strong>NPUs</strong> in phones and laptops save energy. Apple’s M chips share memory between processor and graphics, so they can run surprisingly large models, slowly.</p>
+<quick-check><p>A model has 3 billion weights. How much memory do the weights need in bfloat16?</p><ul><li>3 GB</li><li right>6 GB</li><li>12 GB</li></ul><div>3 billion × 2 bytes. Add room for the inputs and the values in between.</div></quick-check>
+<h2>Sources and further reading</h2>
+<ul class="links"><li><a href="https://horace.io/brrr_intro.html">Horace He: Making deep learning go brrrr from first principles</a></li><li><a href="https://docs.pytorch.org/docs/stable/amp.html">PyTorch: Automatic mixed precision</a></li><li><a href="https://huggingface.co/docs/transformers/model_memory_anatomy">Hugging Face: Model training anatomy</a></li></ul>

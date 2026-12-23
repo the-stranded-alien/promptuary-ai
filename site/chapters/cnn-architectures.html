@@ -1,0 +1,88 @@
+<h1>Famous vision networks</h1>
+<p class="lead">Each of these networks solved one problem that had stopped the ones before it. Read them as a chain of ideas, not a list of names.</p>
+<h2>The chain</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Year</th>
+<th>Network</th>
+<th>The idea</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1998</td>
+<td><strong>LeNet</strong></td>
+<td>Convolution, pooling, repeat. Read numbers on bank cheques</td>
+</tr>
+<tr>
+<td>2012</td>
+<td><strong>AlexNet</strong></td>
+<td>Deeper, with ReLU, dropout, and graphics cards</td>
+</tr>
+<tr>
+<td>2014</td>
+<td><strong>VGG</strong></td>
+<td>Only 3 × 3 kernels, up to 19 layers. Simple and heavy</td>
+</tr>
+<tr>
+<td>2014</td>
+<td><strong>GoogLeNet</strong></td>
+<td>Several kernel sizes side by side. 1 × 1 convolutions save work</td>
+</tr>
+<tr>
+<td>2015</td>
+<td><strong>ResNet</strong></td>
+<td>Shortcuts. Over 100 layers</td>
+</tr>
+<tr>
+<td>2017</td>
+<td><strong>MobileNet</strong></td>
+<td>Split convolutions, for phones</td>
+</tr>
+<tr>
+<td>2019</td>
+<td><strong>EfficientNet</strong></td>
+<td>Grow depth, width and image size together</td>
+</tr>
+<tr>
+<td>2020</td>
+<td><strong>Vision transformer</strong></td>
+<td>No convolution at all: see <a href="#vit">the next step</a></td>
+</tr>
+<tr>
+<td>2022</td>
+<td><strong>ConvNeXt</strong></td>
+<td>A CNN with everything learned from transformers. Just as good</td>
+</tr>
+</tbody>
+</table></div>
+<h2>The puzzle that ResNet solved</h2>
+<p>A 56-layer network was worse than a 20-layer one, <strong>even on the training data</strong>. So it wasn’t overfitting. The deeper one could simply copy its input in the extra layers, but training didn’t find that.</p>
+<p>The solution: let each block learn only the <strong>change</strong>.</p>
+<div class="maths" tabindex="0" role="region" aria-label="Formula 1"><math display="block" class="tml-display" style="display:block math;"><mrow><mi>𝐲</mi><mo>=</mo><mi>𝐱</mi><mo>+</mo><mi>f</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>𝐱</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math></div>
+<step-diagram name="residual" heading="The shortcut around a block"></step-diagram>
+<p>Doing nothing is now easy: <span class="m"><math><mrow><mi>f</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>𝐱</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><mn>0</mn></mrow></math></span>. And the gradient has a free path to the first layer. This idea is in every deep network today.</p>
+<figure class="example"><figcaption><b>A residual block</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: A residual block"><span class="k">import</span> torch
+<span class="k">from</span> torch <span class="k">import</span> nn
+
+<span class="k">class</span> Block(nn.Module):
+    <span class="k">def</span> __init__(self, channels):
+        super().__init__()
+        self.f = nn.Sequential(
+            nn.Conv2d(channels, channels, <span class="n">3</span>, padding=<span class="n">1</span>, bias=<span class="k">False</span>), nn.BatchNorm2d(channels), nn.ReLU(),
+            nn.Conv2d(channels, channels, <span class="n">3</span>, padding=<span class="n">1</span>, bias=<span class="k">False</span>), nn.BatchNorm2d(channels))
+    <span class="k">def</span> forward(self, x):
+        <span class="k">return</span> torch.relu(x + self.f(x))
+
+print(tuple(nn.Sequential(*[Block(<span class="n">64</span>) <span class="k">for</span> _ <span class="k">in</span> range(<span class="n">20</span>)])(torch.randn(<span class="n">2</span>, <span class="n">64</span>, <span class="n">16</span>, <span class="n">16</span>)).shape))</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: A residual block">(2, 64, 16, 16)</pre></figure>
+<h2>Two cheap tricks</h2>
+<ul>
+<li><strong>1 × 1 convolution:</strong> mixes channels at each pixel. Use it to go from 256 to 64 channels before an expensive layer.</li>
+<li><strong>Depthwise separable convolution:</strong> first each channel alone, then a 1 × 1 to mix. For 3 × 3 kernels, it takes eight to nine times less work.</li>
+</ul>
+<h2>What do I use today?</h2>
+<p>Don’t design your own. Take a pretrained ResNet-50, ConvNeXt or a vision transformer, and <a href="#transfer-learning">adapt it</a>. On a phone: MobileNet or EfficientNet. The choice of network matters less than the pretraining and the data.</p>
+<quick-check><p>Why was the plain 56-layer network worse than the 20-layer one?</p><ul><li>It overfitted</li><li right>It was harder to train: even its training error was higher</li><li>It had too few weights</li></ul><div>High training error means a problem with optimisation. Shortcuts fixed it.</div></quick-check>
+<h2>Sources and further reading</h2>
+<ul class="links"><li><a href="https://arxiv.org/abs/1512.03385">He and others: Deep Residual Learning</a></li><li><a href="https://arxiv.org/abs/2201.03545">Liu and others: A ConvNet for the 2020s</a></li><li><a href="https://arxiv.org/abs/1704.04861">Howard and others: MobileNets</a></li><li><a href="https://d2l.ai/chapter_convolutional-modern/index.html">Dive into Deep Learning: Modern CNNs</a></li></ul>

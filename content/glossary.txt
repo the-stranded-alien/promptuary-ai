@@ -1,0 +1,227 @@
+A/B test | Two versions are shown to random groups, to find out which one works better. | ab-tests
+A2A | A protocol with which agents from different makers hand each other tasks. | a2a
+Ablation | Leaving out one part of a system to see how much it contributed. | read-a-paper
+Accuracy | The share of right answers. Misleading if one class is rare. | classification-metrics
+Activation function | The bend after each layer. Without it, a deep network would be a straight line. | activations
+Actor-critic | One network chooses actions, and another judges them. | actor-critic
+Adam | An optimiser that gives each weight a step size of its own. | optimisers
+Adversarial example | An input changed so slightly that people don’t notice, but the model gets it wrong. | robustness
+Agent | A language model that uses tools in a loop to reach a goal. | what-is-an-agent
+Alignment | Making sure that a system does what people really want. | alignment
+Attention | Each word collects information from the others, weighted by how well they fit. | self-attention
+AUC | The chance that a model ranks a random positive example above a random negative one. | classification-metrics
+Autoencoder | A network that squeezes data into a short code and rebuilds it. | vae
+Autograd | Software that works out gradients by itself. | backprop
+Autoregressive | Producing one piece after another, each based on the ones before. | generative-overview
+Backpropagation | Working out all gradients from the end to the beginning, with the chain rule. | backprop
+Backtest | Testing a forecast on the past, as if you were living through it. | forecasting-ml
+Bag of words | A text as word counts, without the order. | text-as-numbers
+Bagging | Training many models on random samples and averaging them. | random-forests
+Bandit | A choice among options with unknown rewards, where each try teaches you something. | bandits
+Baseline | The simplest solution, which every other one has to beat. | projects-first
+Batch | The examples used for one training step. | training-loop
+Batch normalisation | Bringing each channel to a common scale across the batch. | init-norm
+Bayes’ theorem | The rule for changing a belief when new evidence arrives. | probability
+Beam search | Keeping the best few beginnings while writing, instead of only one. | seq2seq
+Bellman equation | The value of a place is the reward now plus the discounted value of the next place. | mdp
+Benchmark | A public test for comparing models. | llm-evaluation
+BERT | A transformer that reads in both directions and was trained by filling in gaps. | model-families
+Bias (error) | The error of a model that is too simple. | bias-variance
+Bias (in a neuron) | A number added to the weighted sum. | neurons
+BM25 | The classic formula for searching by words. | rag-retrieval
+Boosting | Trees built one after another, each correcting what is left. | boosting
+Bootstrap | Estimating uncertainty by drawing from your own data again and again. | confidence
+Byte-pair encoding | Building tokens by gluing the most common pair, again and again. | tokenisation
+Calibration | When the model says 80%, it happens in 80% of cases. | calibration
+Canary release | A new version goes to a few users first. | release-models
+Causal inference | Finding out what really causes what. | causality
+Central limit theorem | Averages of many values follow a bell curve, whatever the values look like. | sampling
+Chain of thought | Intermediate steps that a model writes before it answers. | reasoning-models
+Chain rule | The slope of a chain of steps is the product of the single slopes. | gradients
+CLIP | A model that puts images and text into the same space. | clip
+Clustering | Finding groups without labels. | kmeans
+Cold start | A new user or product about which nothing is known. | recommenders
+Concept drift | The relation between input and answer changes over time. | monitoring
+Confidence interval | A range made by a method that catches the true value in, say, 95% of studies. | confidence
+Confounder | A common cause that makes two things look connected. | causality
+Confusion matrix | A table of right and wrong answers for each class. | classification-metrics
+Contamination | Test questions ended up in the training data. | llm-evaluation
+Context window | How many tokens a model can read at once. | context-engineering
+Contrastive learning | Pulling matching pairs together and pushing the others apart. | self-supervised-vision
+Convolution | A small window of weights slides over an image and looks for one pattern. | convolution
+Correlation | How closely two values move together, from −1 to 1. | describe-data
+Cosine similarity | How similar the directions of two vectors are, from −1 to 1. | vectors
+Cross-attention | Attention in which one side asks and the other side answers. | multi-head
+Cross-entropy | The usual loss for classes: minus the logarithm of the probability of the right one. | information
+Cross-validation | Each part of the data is the test once, and the scores are averaged. | validation
+Data augmentation | Making new training examples by changing old ones without changing their meaning. | dl-regularisation
+Data drift | The inputs look different from those in training. | monitoring
+Data leakage | Information from the answer or the future slips into training. | validation
+Decision tree | A model made of yes-or-no questions. | decision-trees
+Deep learning | Machine learning with networks of many layers. | what-is-ai
+Derivative | How strongly the output changes when you change the input a little. | derivatives
+Differential privacy | A promise that the result hardly depends on any single person. | privacy
+Diffusion model | Creates images by removing noise step by step. | diffusion
+Dimensionality reduction | Describing data with fewer numbers while keeping what matters. | pca
+Discount factor | How much less a later reward is worth. | rl-intro
+Distillation | A small model learns from a large one. | distillation
+Dot product | Multiply in pairs and add up. It measures how well two vectors fit. | vectors
+DPO | Learning from preferences without a separate reward model. | rlhf
+Dropout | Switching off random neurons during training. | dl-regularisation
+Early stopping | Ending the training when the validation result no longer improves. | dl-regularisation
+Eigenvector | A direction that a matrix only stretches and doesn’t turn. | eigen-svd
+ELBO | The lower bound of the likelihood that a VAE maximises. | vae
+Embedding | A list of numbers for a word, a text or a thing, so that similar ones lie close together. | word-embeddings
+Encoder–decoder | One part reads the input, the other writes the output. | seq2seq
+Ensemble | Several models that decide together. | ensembles
+Entropy | How surprising a random result is, on average. | information
+Epoch | Once through all training data. | training-loop
+Exploration | Trying something new instead of what has worked so far. | bandits
+F1 score | One number from precision and recall that is only high if both are. | classification-metrics
+Feature | A property that a model uses as input. | features
+Feature store | A place that holds features for training and for live use, defined only once. | feature-stores
+Federated learning | The model travels to the devices, and the data stays there. | edge
+Few-shot | Showing a model a few examples in the prompt. | prompting
+FID | The distance between real and generated images, seen by a pretrained network. | generative-eval
+Fine-tuning | Training a finished model a little further for your task. | transfer-learning
+Flow matching | Learning the direction from noise to data along straight paths. | flow-matching
+Foundation model | A large model trained on very much data, as a base for many tasks. | pretraining
+GAN | A forger and a detective train each other. | gans
+Gaussian mixture | Data as a mixture of several bell curves. | gmm
+Generalisation | Working well on data the model has never seen. | bias-variance
+Goodhart’s law | When a measure becomes a target, it stops being a good measure. | reward-design
+GPU | A graphics card. It does thousands of simple calculations at the same time. | gpus
+Gradient | All slopes together. It points in the direction in which the value rises most steeply. | gradients
+Gradient clipping | Shortening gradients that are too long. | optimisers
+Gradient descent | Going downhill in small steps until the loss is low. | gradient-descent
+Graph neural network | Nodes learn by passing messages to their neighbours. | gnn
+Grouped-query attention | Several attention heads share their keys and values. | multi-head
+GRPO | Reinforcement for language models, with the average of a group as the baseline. | reasoning-models
+Guardrail | A check that stops unwanted inputs, outputs or actions. | prompt-injection
+Hallucination | A model states something invented as if it were a fact. | hallucination
+Harness | Everything around the model that makes an agent work: loop, tools, memory, limits. | long-running-agents
+HNSW | A graph in layers for quick searches among many vectors. | vector-search
+Hyperparameter | A setting that you choose before training. | tuning
+Hypothesis test | Asks whether the data would be surprising if there were no effect. | hypothesis-tests
+Idempotent | Doing it twice has the same effect as doing it once. | long-running-agents
+Imbalanced data | One class is much rarer than the other. | imbalance
+Inference (statistics) | Drawing conclusions about the whole from a sample. | estimation
+Inference (using a model) | Running a trained model to get answers. | inference
+Instruction tuning | Teaching a base model to follow requests. | sft
+IoU | Shared area divided by total area. | object-detection
+Jailbreak | A trick that gets around the trained caution of a model. | robustness
+k-means | Finds k groups by moving centres. | kmeans
+k-nearest neighbours | Looks at the most similar known examples and lets them vote. | knn
+KL divergence | How different two distributions are. | information
+Knowledge graph | Facts as connections between things. | graph-uses
+KV cache | Stored keys and values, so that old tokens aren’t calculated again. | efficient-attention
+Label | The right answer in the training data. | kinds-of-learning
+Language model | A model that predicts how a text continues. | what-is-an-llm
+Latent space | The space of the short codes inside a model. | vae
+Layer normalisation | Bringing all numbers of one example to a common scale. | init-norm
+Learning rate | The size of a step in training. | gradient-descent
+Likelihood | How well a setting explains the data that you saw. | estimation
+Linear regression | Predicts a number with a weighted sum. | linear-regression
+Logistic regression | Predicts a probability with a weighted sum and a sigmoid. | logistic-regression
+Logits | The raw scores before the softmax. | activations
+LoRA | Fine-tuning through a small extra detour, while the model stays frozen. | lora
+Loss function | One number for how wrong the model is. | loss-functions
+LSTM | A recurrent network with gates that can remember for longer. | rnn
+MAE | Mean absolute error: how far off the predictions are on average. | regression-metrics
+Markov decision process | States, actions, chances and rewards. The frame for reinforcement learning. | mdp
+Masked language model | Learns by filling in hidden words. | model-families
+Matrix | A table of numbers that turns vectors into other vectors. | matrices
+MCP | A common plug between AI applications and tools. | mcp
+MCTS | Looking ahead by playing out many lines, and following the promising ones further. | model-based-rl
+Mixture of experts | Many small networks, of which only a few work for each token. | moe
+MLOps | Everything needed to run models reliably. | mlops-intro
+Model card | A short description of what a model is for, how it was tested and where it fails. | fairness
+Monte Carlo | Estimating by trying many random cases. | td-learning
+Multimodal | Handles several kinds of input, such as text, images and sound. | multimodal
+Naive Bayes | A quick classifier that treats all features as independent. | naive-bayes
+NDCG | A measure for lists in which good results should be at the top. | ranking
+Neuron | A weighted sum followed by a bend. | neurons
+Normal distribution | The bell curve. | distributions
+One-hot encoding | One column for each category, with a single 1. | features
+Optimiser | The rule for changing weights from gradients. | optimisers
+Outlier | A value far away from the others. | anomalies
+Overfitting | Learning the training data by heart, noise included. | bias-variance
+p-value | How often you’d see such an extreme result if there were no effect. | hypothesis-tests
+Parameter | A number that the model learns. | neurons
+PCA | Finds the directions in which the data is spread out most. | pca
+Perplexity | How many choices a language model hesitates between, on average. | pretraining
+Policy | What an agent does in which situation. | rl-intro
+Positional encoding | Tells a transformer where each word stands. | positions
+Posterior | Your belief after seeing the data. | bayesian
+PPO | A widely used method of reinforcement learning that keeps each change small. | actor-critic
+Precision | How many of the alarms were right. | classification-metrics
+Pretraining | The first and longest training, on very much general data. | pretraining
+Prior | Your belief before seeing the data. | bayesian
+Prompt | The text that you give a model. | prompting
+Prompt caching | Reusing the calculation for the same beginning of a prompt. | inference
+Prompt injection | Foreign text gives orders to your model. | prompt-injection
+Propensity score | The chance of being treated, given what is known about a person. | causality
+Pruning | Cutting away what a model hardly needs. | distillation
+Q-learning | Learns how good each action is, assuming the best behaviour afterwards. | td-learning
+Quantisation | Storing weights with fewer bits. | quantisation
+RAG | First search in documents, then answer from them. | rag
+Random forest | Many different trees that vote. | random-forests
+ReAct | Think, act, look, and repeat. | react-loop
+Reasoning model | A model trained to work out problems step by step before answering. | reasoning-models
+Recall | How many of the real cases were found. | classification-metrics
+Red teaming | Attacking your own system to find its weak points. | prompt-injection
+Regularisation | Anything that keeps a model from becoming too complicated. | regularisation
+Reinforcement learning | Learning from rewards by trying things out. | rl-intro
+ReLU | Keeps positive numbers and turns negative ones into 0. | activations
+Reranker | A more exact model that sorts the first search results again. | rag-retrieval
+Residual connection | Adds the input of a block to its output. | cnn-architectures
+Reward hacking | Earning the reward without doing what was meant. | reward-design
+RLHF | Learning from people’s preferences by reinforcement. | rlhf
+RMSE | The root of the mean squared error. Large errors count more. | regression-metrics
+ROC curve | Hits against false alarms, for all thresholds. | classification-metrics
+RoPE | Writes the position into queries and keys by turning them. | positions
+Sandbox | A sealed place in which code can do no harm. | agent-tools
+Scaling law | How the error falls as model, data and computing grow. | scaling-laws
+Self-supervised learning | The data itself supplies the answers, for example a hidden word. | self-supervised-vision
+SHAP | Shares out a prediction fairly among the features. | explain-models
+Sigmoid | Squeezes any number into the range from 0 to 1. | logistic-regression
+Skill | A folder with instructions that an agent opens when it needs them. | agent-tools
+Softmax | Turns scores into probabilities that add up to 1. | activations
+Speculative decoding | A small model proposes tokens, and the large one checks several at once. | inference
+Standard deviation | The typical distance from the mean. | describe-data
+State space model | A sequence model with a memory of fixed size, such as Mamba. | state-space
+Stochastic gradient descent | Gradient descent with a small random part of the data for each step. | gradient-descent
+Structured output | An answer in a fixed form that code can read. | structured-output
+Supervised learning | Learning from examples with the right answer. | kinds-of-learning
+Support vector machine | Looks for the widest street between two classes. | svm
+Synthetic data | Data that was made by a computer, not observed. | pretraining
+System prompt | The standing instructions for a model. | llm-api
+t-SNE | Draws data with many dimensions as a map. Only near neighbours can be trusted. | tsne-umap
+Temperature | How boldly the next token is drawn. | sampling-text
+Tensor | A table of numbers with any number of dimensions. | pytorch
+Test set | Data that is used only once, at the end. | validation
+TF-IDF | Word counts in which rare words count more. | text-as-numbers
+Token | A piece of text, often three or four letters long. | tokenisation
+Tool calling | A model asks your program to run a function. | tool-calling
+top-p | Draws only from the likeliest tokens that together have probability p. | sampling-text
+Trace | The record of a run with all its steps. | agent-observability
+Transfer learning | Using what was learned on one task for another. | transfer-learning
+Transformer | The network of attention and feed-forward blocks behind today’s language models. | transformer-block
+UMAP | A map of data with many dimensions, similar to t-SNE and quicker. | tsne-umap
+Underfitting | Too simple to catch the pattern. | bias-variance
+Unsupervised learning | Finding structure without right answers. | kinds-of-learning
+Uplift | How much an action changes the behaviour of a person. | uplift
+Validation set | Data for choosing between models. | validation
+Value function | How much reward to expect from here. | mdp
+Vanishing gradient | The learning signal fades on the way through many layers. | activations
+Variance (error) | The error of a model that depends too much on its particular training data. | bias-variance
+Vector | A list of numbers. Also an arrow in space. | vectors
+Vector database | Stores vectors and quickly finds the nearest ones. | vector-search
+Vision transformer | A transformer that reads an image as a row of patches. | vit
+Warm-up | Raising the learning rate slowly at the start. | lr-schedules
+Weight | A learned number that says how much an input counts. | neurons
+Weight decay | Pulling weights a little towards zero in each step. | optimisers
+Word error rate | Wrong, missing and extra words, divided by the words spoken. | speech
+World model | A learned simulation of how the surroundings react. | model-based-rl
+XGBoost | A fast, widely used library for boosted trees. | boosting
+Zero-shot | Solving a task without any examples. | clip

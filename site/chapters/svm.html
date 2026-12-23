@@ -1,0 +1,39 @@
+<h1>Support vector machines</h1>
+<p class="lead">Many lines can separate two groups. A support vector machine picks the one with the widest street between them.</p>
+<h2>The widest street</h2>
+<p>The distance from the line to the nearest points is the <strong>margin</strong>. Only the points on the edge of the street matter. They are the <strong>support vectors</strong>. Remove any other point, and the line stays where it is.</p>
+<div class="maths" tabindex="0" role="region" aria-label="Formula 1"><math display="block" class="tml-display" style="display:block math;"><mrow><munder><mi>min</mi><mrow><mi>𝐰</mi><mo separator="true">,</mo><mi>b</mi></mrow></munder><mo>⁡</mo><mspace width="0.1667em"></mspace><mspace width="0.2778em"></mspace><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>‖</mi><mi>𝐰</mi><msup><mi>‖</mi><mn>2</mn></msup><mo>+</mo><mi>C</mi><mrow><munder><mo movablelimits="false">∑</mo><mi>i</mi></munder></mrow><mrow><mi>max</mi><mo>⁡</mo></mrow><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>0</mn><mo separator="true">,</mo><mspace width="0.2778em"></mspace><mn>1</mn><mo>−</mo><msub><mi>y</mi><mi>i</mi></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msup><mi>𝐰</mi><mi>⊤</mi></msup><msub><mi>𝐱</mi><mi>i</mi></msub><mo>+</mo><mi>b</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math></div>
+<p>The first part makes the street wide. The second, the <strong>hinge loss</strong>, charges for points on the wrong side or inside the street. <span class="m"><math><mi>C</mi></math></span> sets the balance: large <span class="m"><math><mi>C</mi></math></span>, few mistakes and a narrow street; small <span class="m"><math><mi>C</mi></math></span>, a wide street and some mistakes.</p>
+<live-chart name="svm-margin" heading="Wide street or few mistakes?"></live-chart>
+<h2>The kernel trick</h2>
+<p>Some groups can’t be separated by a line: a ring around a dot, for example. Add a new feature, the distance from the centre, and suddenly a flat cut works.</p>
+<p>Computing many new features is expensive. But an SVM only ever needs <strong>dot products</strong> between examples. A <strong>kernel</strong> gives you the dot product in the large space directly, without going there:</p>
+<ul>
+<li><strong>Polynomial:</strong> <span class="m"><math><msup><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msup><mi>𝐱</mi><mi>⊤</mi></msup><mi>𝐳</mi><mo>+</mo><mn>1</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mi>d</mi></msup></math></span></li>
+<li><strong>RBF (Gaussian):</strong> <span class="m"><math><mrow><mrow><mi>exp</mi><mo>⁡</mo></mrow><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mo form="prefix" stretchy="false">−</mo><mi>γ</mi><mi>‖</mi><mi>𝐱</mi><mo>−</mo><mi>𝐳</mi><msup><mi>‖</mi><mn>2</mn></msup><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math></span>. This one stands for a space with infinitely many dimensions.</li>
+</ul>
+<figure class="example"><figcaption><b>A ring around a dot</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: A ring around a dot"><span class="k">from</span> sklearn.datasets <span class="k">import</span> make_circles
+<span class="k">from</span> sklearn.model_selection <span class="k">import</span> cross_val_score
+<span class="k">from</span> sklearn.svm <span class="k">import</span> SVC
+X, y = make_circles(<span class="n">400</span>, noise=<span class="n">0.1</span>, factor=<span class="n">0.4</span>, random_state=<span class="n">0</span>)
+<span class="k">for</span> kernel <span class="k">in</span> (<span class="s">&#34;linear&#34;</span>, <span class="s">&#34;rbf&#34;</span>):
+    print(<span class="s">f&#34;{kernel:&#60;7} {cross_val_score(SVC(kernel=kernel), X, y).mean():.2f}&#34;</span>)
+<span class="k">for</span> gamma <span class="k">in</span> (<span class="n">0.01</span>, <span class="n">1</span>, <span class="n">1000</span>):
+    model = SVC(gamma=gamma).fit(X, y)
+    print(<span class="s">f&#34;gamma={gamma:&#60;5} training {model.score(X, y):.2f}, cross-validated {cross_val_score(SVC(gamma=gamma), X, y).mean():.2f}, support vectors {model.n_support_.sum()}&#34;</span>)</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: A ring around a dot">linear  0.55
+rbf     1.00
+gamma=0.01  training 0.73, cross-validated 0.68, support vectors 400
+gamma=1     training 1.00, cross-validated 1.00, support vectors 46
+gamma=1000  training 1.00, cross-validated 0.86, support vectors 388</pre></figure>
+<p>A very large <span class="m"><math><mi>γ</mi></math></span> makes every point an island: perfect in training, poor on new data.</p>
+<h2>When to use one</h2>
+<ul>
+<li>Good with a few thousand examples, many features, and clear gaps.</li>
+<li>Slow for large data: training time grows faster than the square of the number of examples. <code>LinearSVC</code> and <code>SGDClassifier</code> go further.</li>
+<li>Scale the features. Tune <span class="m"><math><mi>C</mi></math></span> and <span class="m"><math><mi>γ</mi></math></span> together, on a logarithmic scale.</li>
+<li>It gives a score, not a probability. For that, <a href="#calibration">calibrate it</a>.</li>
+</ul>
+<p>Before 2012, SVMs were the leading method in many fields. Today, boosted trees and neural networks have taken over most of their work, but the ideas of margin and kernel live on. <strong>Gaussian processes</strong> use kernels too, and add something precious: a measure of how unsure they are at each point.</p>
+<quick-check><p>You delete a training example far away from the street. What happens to the line?</p><ul><li>It moves away from the gap</li><li right>Nothing</li><li>The model must be trained from zero</li></ul><div>Only the support vectors on the edge of the street, or inside it, hold the line.</div></quick-check>
+<h2>Sources and further reading</h2>
+<ul class="links"><li><a href="https://cs229.stanford.edu/main_notes.pdf">Stanford CS229: main notes, kernels and SVMs</a></li><li><a href="https://scikit-learn.org/stable/modules/svm.html">scikit-learn: Support vector machines</a></li><li><a href="https://distill.pub/2019/visual-exploration-gaussian-processes/">A visual exploration of Gaussian processes</a></li></ul>

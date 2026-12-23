@@ -1,0 +1,88 @@
+<h1>Hierarchical and density clustering</h1>
+<p class="lead">Groups come in all shapes: families inside families, or a crescent around a dot. These methods don’t assume round groups, and some don’t ask for their number.</p>
+<h2>Hierarchical: build a family tree</h2>
+<p>Start with every point alone. Join the two closest groups. Repeat until one is left. The result is a tree, a <strong>dendrogram</strong>, and you can cut it at any height.</p>
+<p>“Closest” can mean different things:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Linkage</th>
+<th>Distance between groups</th>
+<th>Tends to give</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Single</td>
+<td>their two nearest points</td>
+<td>long chains</td>
+</tr>
+<tr>
+<td>Complete</td>
+<td>their two farthest points</td>
+<td>compact groups</td>
+</tr>
+<tr>
+<td>Average</td>
+<td>the average of all pairs</td>
+<td>something in between</td>
+</tr>
+<tr>
+<td>Ward</td>
+<td>the growth in spread</td>
+<td>even, round groups. The usual choice</td>
+</tr>
+</tbody>
+</table></div>
+<p>It is easy to explain but slow: fine for a few thousand points.</p>
+<h2>DBSCAN: groups are crowded places</h2>
+<p>A point with at least <code>min_samples</code> neighbours within the distance <code>eps</code> is a <strong>core point</strong>. Core points that touch form a group. Points near none are <strong>noise</strong>.</p>
+<figure class="example"><figcaption><b>Two crescents</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: Two crescents"><span class="k">import</span> numpy <span class="k">as</span> np
+<span class="k">from</span> sklearn.cluster <span class="k">import</span> DBSCAN, HDBSCAN, KMeans
+<span class="k">from</span> sklearn.datasets <span class="k">import</span> make_moons
+<span class="k">from</span> sklearn.metrics <span class="k">import</span> adjusted_rand_score
+X, real = make_moons(<span class="n">500</span>, noise=<span class="n">0.06</span>, random_state=<span class="n">0</span>)
+X = np.r_[X, [[<span class="n">3</span>, <span class="n">3</span>], [-<span class="n">2</span>, <span class="n">2</span>]]]                    <span class="m"># two strangers</span>
+real = np.r_[real, [-<span class="n">1</span>, -<span class="n">1</span>]]
+<span class="k">for</span> name, model <span class="k">in</span> ((<span class="s">&#34;k-means&#34;</span>, KMeans(<span class="n">2</span>, n_init=<span class="n">10</span>, random_state=<span class="n">0</span>)), (<span class="s">&#34;DBSCAN&#34;</span>, DBSCAN(eps=<span class="n">0.2</span>)), (<span class="s">&#34;HDBSCAN&#34;</span>, HDBSCAN(min_cluster_size=<span class="n">20</span>))):
+    found = model.fit_predict(X)
+    print(<span class="s">f&#34;{name:&#60;8} groups {len(set(found) - {-1})}, noise {np.sum(found == -1)}, agreement with the truth {adjusted_rand_score(real, found):.2f}&#34;</span>)</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: Two crescents">k-means  groups 2, noise 0, agreement with the truth 0.25
+DBSCAN   groups 2, noise 2, agreement with the truth 1.00
+HDBSCAN  groups 2, noise 2, agreement with the truth 1.00</pre></figure>
+<p>It finds any shape and points out strangers. Its weak spot: one <code>eps</code> for everything fails when some groups are dense and others thin. <strong>HDBSCAN</strong> tries all distances and keeps the groups that last. It is a very good default.</p>
+<h2>Which one?</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Your data</th>
+<th>Try</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Round groups, many points</td>
+<td>k-means</td>
+</tr>
+<tr>
+<td>Overlapping groups, you want probabilities</td>
+<td><a href="#gmm">Gaussian mixtures</a></td>
+</tr>
+<tr>
+<td>Odd shapes, noise, unknown number</td>
+<td>HDBSCAN</td>
+</tr>
+<tr>
+<td>You want to see groups inside groups</td>
+<td>Hierarchical</td>
+</tr>
+<tr>
+<td>A network of connections</td>
+<td><a href="#graphs">Community detection</a>, spectral clustering</td>
+</tr>
+</tbody>
+</table></div>
+<h2>How good is it?</h2>
+<p>Without labels: silhouette, and above all whether the groups help someone. With some labels: the <strong>adjusted Rand index</strong> compares two groupings. 1 means the same, and 0 is what chance gives.</p>
+<quick-check><p>You want groups of any shape, and you expect some points that belong to none. What do you use?</p><ul><li>k-means</li><li right>HDBSCAN</li><li>Ward</li></ul><div>It finds dense regions of any shape and marks the rest as noise. k-means puts every point into a group.</div></quick-check>
+<h2>Sources and further reading</h2>
+<ul class="links"><li><a href="https://scikit-learn.org/stable/modules/clustering.html">scikit-learn: Comparing clustering algorithms</a></li><li><a href="https://hdbscan.readthedocs.io/en/latest/how_hdbscan_works.html">HDBSCAN: How it works</a></li></ul>

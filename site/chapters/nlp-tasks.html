@@ -1,0 +1,104 @@
+<h1>The classic language tasks</h1>
+<p class="lead">Before you ask a large language model to do everything, know the names of the jobs. Each has its own data, measures, and small models that are quick and cheap.</p>
+<h2>The list</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Task</th>
+<th>Example</th>
+<th>Measure</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Text classification</strong></td>
+<td>complaint or praise?</td>
+<td>F1</td>
+</tr>
+<tr>
+<td><strong>Named entity recognition (NER)</strong></td>
+<td>find people, places, amounts</td>
+<td>F1 for whole entities</td>
+</tr>
+<tr>
+<td><strong>Part-of-speech tagging, parsing</strong></td>
+<td>noun, verb, who does what</td>
+<td>accuracy</td>
+</tr>
+<tr>
+<td><strong>Question answering</strong></td>
+<td>find the answer in a text</td>
+<td>exact match, F1</td>
+</tr>
+<tr>
+<td><strong>Summarisation</strong></td>
+<td>five lines from five pages</td>
+<td>ROUGE, people</td>
+</tr>
+<tr>
+<td><strong>Translation</strong></td>
+<td>Hindi to English</td>
+<td>COMET, BLEU</td>
+</tr>
+<tr>
+<td><strong>Similarity, search</strong></td>
+<td>the same meaning?</td>
+<td>recall@k, NDCG</td>
+</tr>
+<tr>
+<td><strong>Coreference</strong></td>
+<td>who is “she”?</td>
+<td>CoNLL score</td>
+</tr>
+<tr>
+<td><strong>Natural language inference</strong></td>
+<td>does A follow from B?</td>
+<td>accuracy</td>
+</tr>
+<tr>
+<td><strong>Topic modelling</strong></td>
+<td>what are these texts about?</td>
+<td>people</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Marking words: the BIO scheme</h2>
+<p>An entity can have several words. <strong>B</strong> begins one, <strong>I</strong> is inside, <strong>O</strong> is outside:</p>
+<figure class="example"><figcaption><b>Labels for each word</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: Labels for each word">Marie  Curie  moved  to  Paris  in  1891
+B-PER  I-PER  O      O   B-LOC  O   B-DATE</pre></figure>
+<p>A model labels each word, and simple code collects the entities. If you count single words, results look better than they are. Count whole entities.</p>
+<h2>Topics</h2>
+<p><strong>LDA</strong> (latent Dirichlet allocation, not the classifier with the same letters) describes each document as a mixture of topics, and each topic as a mixture of words. Newer tools such as <strong>BERTopic</strong> cluster embeddings and then look for typical words. Both give <em>suggestions</em> that a person has to name.</p>
+<h2>Which tool today?</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>Choose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fixed classes, many texts, fast and cheap</td>
+<td>TF-IDF, or a small fine-tuned encoder such as ModernBERT</td>
+</tr>
+<tr>
+<td>No training data, or the task changes weekly</td>
+<td>A large language model with a good prompt</td>
+</tr>
+<tr>
+<td>Later cheap, but no data now</td>
+<td>Let the large model label, check a sample, train a small one</td>
+</tr>
+<tr>
+<td>Personal data that mustn’t leave</td>
+<td>A small model on your own computer</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="example"><figcaption><b>Ready-made models in one line each</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: Ready-made models in one line each"><span class="k">from</span> transformers <span class="k">import</span> pipeline
+find = pipeline(<span class="s">&#34;ner&#34;</span>, aggregation_strategy=<span class="s">&#34;simple&#34;</span>)
+print(find(<span class="s">&#34;Marie Curie moved to Paris in 1891.&#34;</span>))</pre></figure>
+<quick-check><p>You sort 2 million short messages a day into 8 fixed groups, and have 20,000 labelled ones. What do you use?</p><ul><li>A large language model for each message</li><li right>A small fine-tuned encoder, or TF-IDF with a linear model</li><li>Topic modelling</li></ul><div>You have labels and a fixed task. A small model is a hundred times cheaper and often just as good.</div></quick-check>
+<h2>Sources and further reading</h2>
+<ul class="links"><li><a href="https://huggingface.co/learn/llm-course/chapter7/1">Hugging Face: LLM Course, main NLP tasks</a></li><li><a href="https://web.stanford.edu/class/cs224n/">Stanford CS224N</a></li><li><a href="https://maartengr.github.io/BERTopic/">BERTopic documentation</a></li></ul>

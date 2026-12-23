@@ -1,0 +1,67 @@
+<h1>Overfitting, bias and variance</h1>
+<p class="lead">A student who learns last year’s exam by heart gets every old question right and fails the new one. Models do the same. Avoiding it is the central problem of machine learning.</p>
+<h2>Two ways to fail</h2>
+<ul>
+<li><strong>Underfitting:</strong> the model is too simple. It is bad even on the examples it has seen.</li>
+<li><strong>Overfitting:</strong> the model is too flexible. It learns the noise too. It is perfect on seen examples and bad on new ones.</li>
+</ul>
+<p>What counts is the error on <strong>new</strong> data, the <strong>generalisation error</strong>.</p>
+<live-chart name="overfit" heading="Training error and test error"></live-chart>
+<p>The training error always falls as the model grows. The test error falls first, then rises again. You want the bottom of that curve.</p>
+<h2>Where the error comes from</h2>
+<p>Imagine training the same kind of model on many different samples:</p>
+<div class="maths" tabindex="0" role="region" aria-label="Formula 1"><math display="block" class="tml-display" style="display:block math;"><mrow><mtext>error</mtext><mrow><mspace width="0.2778em"></mspace><mo>=</mo><mspace width="0.2778em"></mspace></mrow><msup><mtext>bias</mtext><mn>2</mn></msup><mrow><mspace width="0.222em"></mspace><mo>+</mo><mspace width="0.222em"></mspace></mrow><mtext>variance</mtext><mrow><mspace width="0.222em"></mspace><mo>+</mo><mspace width="0.222em"></mspace></mrow><mtext>noise</mtext></mrow></math></div>
+<ul>
+<li><strong>Bias:</strong> how far off are they <em>on average</em>? High for models that are too simple.</li>
+<li><strong>Variance:</strong> how much do they differ <em>from each other</em>? High for models that are too flexible.</li>
+<li><strong>Noise:</strong> what nobody can predict.</li>
+</ul>
+<figure class="example"><figcaption><b>Measure bias and variance</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: Measure bias and variance"><span class="k">import</span> numpy <span class="k">as</span> np
+rng = np.random.default_rng(<span class="n">0</span>)
+truth = <span class="k">lambda</span> x: np.sin(<span class="n">2</span> * np.pi * x)
+grid = np.linspace(<span class="n">0.05</span>, <span class="n">0.95</span>, <span class="n">50</span>)
+<span class="k">for</span> degree <span class="k">in</span> (<span class="n">1</span>, <span class="n">4</span>, <span class="n">12</span>):
+    guesses = []
+    <span class="k">for</span> _ <span class="k">in</span> range(<span class="n">300</span>):                                   <span class="m"># 300 samples: the same 25 places, new noise</span>
+        x = np.linspace(<span class="n">0</span>, <span class="n">1</span>, <span class="n">25</span>)
+        y = truth(x) + rng.normal(<span class="n">0</span>, <span class="n">0.3</span>, <span class="n">25</span>)
+        guesses.append(np.polynomial.Polynomial.fit(x, y, degree)(grid))
+    guesses = np.array(guesses)
+    bias2, variance = ((guesses.mean(<span class="n">0</span>) - truth(grid)) ** <span class="n">2</span>).mean(), guesses.var(<span class="n">0</span>).mean()
+    print(<span class="s">f&#34;degree {degree:&#62;2}: bias² {bias2:.3f}  variance {variance:.3f}&#34;</span>)</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: Measure bias and variance">degree  1: bias² 0.177  variance 0.006
+degree  4: bias² 0.005  variance 0.014
+degree 12: bias² 0.000  variance 0.039</pre></figure>
+<h2>What to do about it</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>You see</th>
+<th>Name</th>
+<th>Try</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bad on training data, bad on new data</td>
+<td>Underfitting</td>
+<td>A larger model, better features, less regularisation, longer training</td>
+</tr>
+<tr>
+<td>Good on training data, bad on new data</td>
+<td>Overfitting</td>
+<td><strong>More data</strong>, a simpler model, <a href="#regularisation">regularisation</a>, stopping earlier</td>
+</tr>
+<tr>
+<td>Good on both</td>
+<td>Done</td>
+<td>Check for leaks, then move on</td>
+</tr>
+</tbody>
+</table></div>
+<h2>A learning curve</h2>
+<p>Draw both errors against the <strong>amount of data</strong>. If the two curves have met and both are high, more data won’t help: you need a better model. If there is a wide gap, more data will help.</p>
+<h2>The strange case of very large models</h2>
+<p>Make a network so large that it fits every training example exactly, and then make it even larger. The test error can fall <strong>again</strong>. This is called <strong>double descent</strong>. Among the many solutions that fit, training tends to find a smooth one. The classic picture is still a good guide for ordinary models, but it isn’t the whole story.</p>
+<quick-check><p>Training error 1%, test error 18%. What is this, and what helps?</p><ul><li>Underfitting. Use a larger model</li><li right>Overfitting. More data or regularisation</li><li>Noise. Nothing helps</li></ul><div>The gap between the two errors is the sign of overfitting.</div></quick-check>
+<h2>Sources and further reading</h2>
+<ul class="links"><li><a href="https://arxiv.org/abs/1812.11118">Belkin and others: Reconciling modern machine learning and the bias-variance trade-off</a></li><li><a href="https://mlu-explain.github.io/bias-variance/">MLU-Explain: The bias-variance tradeoff</a></li><li><a href="https://www.statlearning.com/">An Introduction to Statistical Learning, chapter 2</a></li></ul>

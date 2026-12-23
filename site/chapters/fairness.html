@@ -1,0 +1,68 @@
+<h1>Fairness</h1>
+<p class="lead">A company let a program judge applications. It had learned from ten years of decisions in which mostly men were hired. So it marked down CVs that contained the word “women’s”. Nobody had programmed that.</p>
+<h2>Where unfairness comes from</h2>
+<ul>
+<li><strong>History:</strong> the data shows how it was, not how it should be.</li>
+<li><strong>Who is missing:</strong> few dark-skinned faces in the data → many errors for them.</li>
+<li><strong>The wrong measure:</strong> “costs in the health system” as a stand-in for “illness”. Whoever had less access cost less, and was taken for healthy.</li>
+<li><strong>Stand-ins:</strong> postcode, first name and school give away origin. Leaving out the column doesn’t help.</li>
+<li><strong>Feedback:</strong> more patrols → more recorded crime → more patrols.</li>
+</ul>
+<h2>Measure</h2>
+<p>Compare the groups with each other:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Idea</th>
+<th>Equal should be</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Demographic parity</strong></td>
+<td>the share of “yes”</td>
+</tr>
+<tr>
+<td><strong>Equal opportunity</strong></td>
+<td>the share of suitable people who are accepted</td>
+</tr>
+<tr>
+<td><strong>Equalised odds</strong></td>
+<td>that, and the false alarms too</td>
+</tr>
+<tr>
+<td><strong>Calibration</strong></td>
+<td>what a score of 70% means</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="example"><figcaption><b>Fair by which measure?</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: Fair by which measure?"><span class="k">import</span> numpy <span class="k">as</span> np
+rng = np.random.default_rng(<span class="n">0</span>)
+n = 20_000; group = rng.integers(<span class="n">0</span>, <span class="n">2</span>, n)
+suitable = rng.random(n) &#60; np.where(group == <span class="n">0</span>, .<span class="n">5</span>, .<span class="n">3</span>)                       <span class="m"># different shares in the data</span>
+score = <span class="n">1</span> / (<span class="n">1</span> + np.exp(-(rng.normal(<span class="n">0</span>, <span class="n">1</span>, n) + np.where(suitable, <span class="n">1.2</span>, -<span class="n">1.2</span>))))
+<span class="k">def</span> report(name, yes):
+    <span class="k">for</span> g <span class="k">in</span> (<span class="n">0</span>, <span class="n">1</span>):
+        m = group == g
+        print(<span class="s">f&#34;{name:&#60;15} group {&#39;AB&#39;[g]}: yes {yes[m].mean():.0%} | of the suitable {yes[m &#38; suitable].mean():.0%} | false yes {yes[m &#38; ~suitable].mean():.0%}&#34;</span>)
+report(<span class="s">&#34;same threshold&#34;</span>, score &#62; .<span class="n">5</span>)
+limit_b = np.quantile(score[group == <span class="n">1</span>], <span class="n">1</span> - (score[group == <span class="n">0</span>] &#62; .<span class="n">5</span>).mean())
+report(<span class="s">&#34;same share&#34;</span>, score &#62; np.where(group == <span class="n">0</span>, .<span class="n">5</span>, limit_b))</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: Fair by which measure?">same threshold  group A: yes 48% | of the suitable 88% | false yes 11%
+same threshold  group B: yes 35% | of the suitable 88% | false yes 12%
+same share      group A: yes 48% | of the suitable 88% | false yes 11%
+same share      group B: yes 48% | of the suitable 96% | false yes 28%</pre></figure>
+<live-chart name="fairness" heading="Move the thresholds"></live-chart>
+<p>In the first case, suitable people have the same chance in both groups, but group B gets fewer places. In the second, the share is equal, but more unsuitable people are accepted in B.</p>
+<h2>Not everything at once</h2>
+<p>It’s mathematically proven: if the groups differ in their base rate, these ideas can’t all be met together (apart from perfect prediction). So fairness isn’t a button. It’s a <strong>decision</strong> that people must make, give reasons for, and answer for.</p>
+<h2>What to do</h2>
+<ol>
+<li><strong>Ask first:</strong> should a machine decide this at all? Who bears the consequences of mistakes?</li>
+<li><strong>Measure for each group</strong>, and for combinations such as older women too.</li>
+<li><strong>Repair:</strong> better data (usually the best), weights, or adjusted thresholds.</li>
+<li><strong>Way out:</strong> people must learn of the decision, object, and reach a human.</li>
+<li><strong>Write it down:</strong> a <strong>model card</strong> says what it was made for, how it was tested, and where it fails.</li>
+</ol>
+<quick-check><p>You delete the column “gender” from the data. Is the model fair now?</p><ul><li>Yes, it can’t know it any more</li><li right>No. Other columns may give it away, and now you can’t check it either</li><li>Only if there’s enough data</li></ul><div>To measure unfairness, you need the attribute at least in the test.</div></quick-check>
+<h2>Sources and further reading</h2>
+<ul class="links"><li><a href="https://fairmlbook.org/">Barocas, Hardt and Narayanan: Fairness and Machine Learning, free online</a></li><li><a href="https://proceedings.mlr.press/v81/buolamwini18a.html">Buolamwini and Gebru: Gender Shades</a></li><li><a href="https://doi.org/10.1126/science.aax2342">Obermeyer and others: Dissecting racial bias in an algorithm used to manage health</a></li><li><a href="https://arxiv.org/abs/1810.03993">Mitchell and others: Model cards</a></li></ul>

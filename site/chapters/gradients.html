@@ -1,0 +1,57 @@
+<h1>Gradients and the chain rule</h1>
+<p class="lead">A model has many numbers, not one. The gradient collects the slope for each of them. The chain rule tells you how to get it through many steps.</p>
+<h2>Partial derivatives and the gradient</h2>
+<p>A partial derivative <span class="m"><math><mfrac><mrow><mi>∂</mi><mi>f</mi></mrow><mrow><mi>∂</mi><mi>x</mi></mrow></mfrac></math></span> is the slope when only <span class="m"><math><mi>x</mi></math></span> moves and everything else stands still. Put all of them in one vector and you have the <strong>gradient</strong>:</p>
+<div class="maths" tabindex="0" role="region" aria-label="Formula 1"><math display="block" class="tml-display" style="display:block math;"><mrow><mo form="prefix" stretchy="false">∇</mo><mi>f</mi><mo>=</mo><mrow><mo fence="true" form="prefix" stretchy="true">(</mo><mfrac><mrow><mi>∂</mi><mi>f</mi></mrow><mrow><mi>∂</mi><msub><mi>x</mi><mn>1</mn></msub></mrow></mfrac><mo separator="true">,</mo><mi>…</mi><mo separator="true">,</mo><mfrac><mrow><mi>∂</mi><mi>f</mi></mrow><mrow><mi>∂</mi><msub><mi>x</mi><mi>n</mi></msub></mrow></mfrac><mo fence="true" form="postfix" stretchy="true">)</mo></mrow></mrow></math></div>
+<p>It points in the direction in which <span class="m"><math><mi>f</mi></math></span> grows <strong>fastest</strong>. Go the opposite way and <span class="m"><math><mi>f</mi></math></span> shrinks fastest. Picture a hiker in fog: the gradient is the direction in which the ground under your feet rises most steeply.</p>
+<h2>The chain rule</h2>
+<p>If <span class="m"><math><mi>y</mi></math></span> depends on <span class="m"><math><mi>u</mi></math></span>, and <span class="m"><math><mi>u</mi></math></span> depends on <span class="m"><math><mi>x</mi></math></span>, the effects multiply:</p>
+<div class="maths" tabindex="0" role="region" aria-label="Formula 2"><math display="block" class="tml-display" style="display:block math;"><mrow><mfrac><mrow><mi>d</mi><mi>y</mi></mrow><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mi>d</mi><mi>y</mi></mrow><mrow><mi>d</mi><mi>u</mi></mrow></mfrac><mo>⋅</mo><mfrac><mrow><mi>d</mi><mi>u</mi></mrow><mrow><mi>d</mi><mi>x</mi></mrow></mfrac></mrow></math></div>
+<p>Three gears: if the first turns the second twice as fast, and the second turns the third three times as fast, the first turns the third six times as fast.</p>
+<p>A neural network is a long chain of simple steps. <strong>Backpropagation</strong> is the chain rule, worked out from the end to the beginning. If something is used twice, its effects from both paths are <strong>added</strong>.</p>
+<step-diagram name="chain-rule" heading="Work backwards through a small calculation"></step-diagram>
+<figure class="example"><figcaption><b>By hand, and by PyTorch</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: By hand, and by PyTorch"><span class="k">import</span> torch
+
+w = torch.tensor(<span class="n">2.0</span>, requires_grad=<span class="k">True</span>)
+b = torch.tensor(<span class="n">1.0</span>, requires_grad=<span class="k">True</span>)
+x, target = <span class="n">3.0</span>, <span class="n">10.0</span>
+
+guess = w * x + b                  <span class="m"># 7</span>
+loss = (guess - target) ** <span class="n">2</span>       <span class="m"># 9</span>
+loss.backward()                    <span class="m"># the chain rule, for every number at once</span>
+
+print(<span class="s">&#34;PyTorch:&#34;</span>, w.grad.item(), b.grad.item())
+print(<span class="s">&#34;By hand:&#34;</span>, <span class="n">2</span> * (<span class="n">7</span> - <span class="n">10</span>) * <span class="n">3</span>, <span class="n">2</span> * (<span class="n">7</span> - <span class="n">10</span>) * <span class="n">1</span>)</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: By hand, and by PyTorch">PyTorch: -18.0 -6.0
+By hand: -18 -6</pre></figure>
+<h2>Jacobian and Hessian</h2>
+<ul>
+<li>If a function has many inputs <strong>and</strong> many outputs, its derivatives form a matrix, the <strong>Jacobian</strong>. The chain rule becomes a product of matrices.</li>
+<li>The second derivatives of a function with one output form the <strong>Hessian</strong>. It describes how the ground curves. For a model with a million parameters it would have <span class="m"><math><msup><mn>10</mn><mn>12</mn></msup></math></span> numbers, so deep learning works around it.</li>
+</ul>
+<h2>Rules for vectors</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Gradient by <span class="m"><math><mi>𝐱</mi></math></span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="m"><math><mrow><msup><mi>𝐚</mi><mi>⊤</mi></msup><mi>𝐱</mi></mrow></math></span></td>
+<td><span class="m"><math><mi>𝐚</mi></math></span></td>
+</tr>
+<tr>
+<td><span class="m"><math><mrow><msup><mi>𝐱</mi><mi>⊤</mi></msup><mi>𝐱</mi></mrow></math></span></td>
+<td><span class="m"><math><mrow><mn>2</mn><mi>𝐱</mi></mrow></math></span></td>
+</tr>
+<tr>
+<td><span class="m"><math><mrow><mi>‖</mi><mi>A</mi><mi>𝐱</mi><mo>−</mo><mi>𝐛</mi><msup><mi>‖</mi><mn>2</mn></msup></mrow></math></span></td>
+<td><span class="m"><math><mrow><mn>2</mn><msup><mi>A</mi><mi class="tml-lrg-pad">⊤</mi></msup><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>A</mi><mi>𝐱</mi><mo>−</mo><mi>𝐛</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math></span></td>
+</tr>
+</tbody>
+</table></div>
+<p>A gradient always has the shape of the thing you take it by. That check finds most mistakes.</p>
+<quick-check><p>A weight influences the loss through two different paths. What is its gradient?</p><ul><li>The larger of the two</li><li>The product of both</li><li right>The sum of both</li></ul><div>Along one path you multiply. Different paths you add.</div></quick-check>
+<h2>Sources and further reading</h2>
+<ul class="links"><li><a href="https://explained.ai/matrix-calculus/">The Matrix Calculus You Need For Deep Learning</a></li><li><a href="https://cs231n.github.io/optimization-2/">Stanford CS231n: Backpropagation, intuitions</a></li><li><a href="https://d2l.ai/chapter_preliminaries/autograd.html">Dive into Deep Learning: Automatic differentiation</a></li></ul>

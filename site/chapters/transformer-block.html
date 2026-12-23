@@ -1,0 +1,79 @@
+<h1>The transformer block</h1>
+<p class="lead">A transformer is one block, repeated. If you understand the block, you understand the whole thing. A large language model just has more and wider ones.</p>
+<h2>Two steps</h2>
+<ol>
+<li><strong>Attention:</strong> words exchange information.</li>
+<li><strong>Feed-forward:</strong> each word thinks for itself. A small network with one wide hidden layer, usually four times as wide.</li>
+</ol>
+<p>Around each step there’s a normalisation and a <a href="#cnn-architectures">shortcut</a>.</p>
+<step-diagram name="transformer-block" heading="A word’s way through one block"></step-diagram>
+<div class="maths" tabindex="0" role="region" aria-label="Formula 1"><math display="block" class="tml-display" style="display:block math;"><mrow><mi>𝐱</mi><mo stretchy="false">←</mo><mi>𝐱</mi><mo>+</mo><mtext>Attention</mtext><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mtext>Norm</mtext><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>𝐱</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mspace width="2em"></mspace><mi>𝐱</mi><mo stretchy="false">←</mo><mi>𝐱</mi><mo>+</mo><mtext>FFN</mtext><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mtext>Norm</mtext><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>𝐱</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math></div>
+<p>A useful picture: the shortcut path is a <strong>conveyor belt</strong> that runs from the first layer to the last. Each block reads from it and adds something to it.</p>
+<h2>Before and after</h2>
+<ol>
+<li><strong>Tokens to vectors:</strong> an embedding table.</li>
+<li><strong>Blocks:</strong> 12 in a small model, 100 or more in a large one.</li>
+<li><strong>Vectors to words:</strong> a last norm and a matrix give one score for each token of the vocabulary. Softmax turns them into probabilities.</li>
+</ol>
+<h2>Where are the weights?</h2>
+<figure class="example"><figcaption><b>Count the weights of a GPT-2</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: Count the weights of a GPT-2"><span class="k">def</span> weights(vocabulary, size, layers, places, wide=<span class="n">4</span>):
+    embedding = vocabulary * size + places * size
+    attention = <span class="n">4</span> * size * size + <span class="n">4</span> * size
+    feed_forward = <span class="n">2</span> * wide * size * size + (wide + <span class="n">1</span>) * size
+    norms = <span class="n">2</span> * <span class="n">2</span> * size
+    total = embedding + layers * (attention + feed_forward + norms) + <span class="n">2</span> * size
+    <span class="k">return</span> total, layers * feed_forward / total
+total, share = weights(<span class="n">50257</span>, <span class="n">768</span>, <span class="n">12</span>, <span class="n">1024</span>)
+print(<span class="s">f&#34;{total:,} weights, {share:.0%} of them in the feed-forward parts&#34;</span>)</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: Count the weights of a GPT-2">124,439,808 weights, 46% of them in the feed-forward parts</pre></figure>
+<p>That is exactly the size of the smallest GPT-2. About half the weights sit in the feed-forward parts. Much of what the model <em>knows</em> seems to be stored there.</p>
+<h2>What changed since 2017</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Then</th>
+<th>Today</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Norm</td>
+<td>after each step</td>
+<td><strong>before</strong> it, which is more stable</td>
+</tr>
+<tr>
+<td>Kind of norm</td>
+<td>LayerNorm</td>
+<td>RMSNorm</td>
+</tr>
+<tr>
+<td>Activation</td>
+<td>ReLU</td>
+<td>SwiGLU</td>
+</tr>
+<tr>
+<td>Position</td>
+<td>sine</td>
+<td>RoPE</td>
+</tr>
+<tr>
+<td>Heads</td>
+<td>full</td>
+<td>grouped, or latent</td>
+</tr>
+<tr>
+<td>Bias terms</td>
+<td>yes</td>
+<td>mostly left out</td>
+</tr>
+<tr>
+<td>Feed-forward</td>
+<td>one network</td>
+<td>often a <a href="#moe">mixture of experts</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>Surprisingly little, for such a fast field. Most of the progress came from data, size and training.</p>
+<quick-check><p>What does the feed-forward part do that attention doesn’t?</p><ul><li>It connects words with each other</li><li right>It processes each position by itself, with a bend</li><li>It adds positions</li></ul><div>Attention moves information between words. The feed-forward part works on what has arrived.</div></quick-check>
+<h2>Sources and further reading</h2>
+<ul class="links"><li><a href="https://arxiv.org/abs/1706.03762">Vaswani and others: Attention is all you need</a></li><li><a href="https://bbycroft.net/llm">LLM Visualization</a></li><li><a href="https://cs336.stanford.edu/">Stanford CS336: Language modeling from scratch</a></li><li><a href="https://magazine.sebastianraschka.com/p/the-big-llm-architecture-comparison">Sebastian Raschka: The big LLM architecture comparison</a></li></ul>

@@ -1,0 +1,56 @@
+<h1>Planning and world models</h1>
+<p class="lead">A chess player doesn’t try every move on the board. They play it through in their head. Agents that can imagine need far fewer real attempts.</p>
+<h2>Learn the world, then dream</h2>
+<p><strong>Model-based</strong> methods learn how the environment answers: <span class="m"><math><mrow><mi>s</mi><mo separator="true">,</mo><mi>a</mi><mo>→</mo><msup><mi>s</mi><mo lspace="0em" rspace="0em" class="tml-prime tml-sml-pad">′</mo></msup><mo separator="true">,</mo><mi>r</mi></mrow></math></span>. Then they can</p>
+<ul>
+<li><strong>plan:</strong> play through many action sequences in the model and take the first step of the best (<strong>model predictive control</strong>),</li>
+<li><strong>dream:</strong> train the policy in invented experience (<strong>Dyna</strong>, <strong>Dreamer</strong>).</li>
+</ul>
+<p>DreamerV3 learned to find diamonds in Minecraft without human examples, with one set of settings for more than 150 tasks.</p>
+<p>The danger: the agent exploits mistakes of the model. It finds places where the dream is wonderful and wrong. Short dreams, and several models that must agree, protect against this.</p>
+<h2>Search: MCTS</h2>
+<p>With known rules, as in board games, you can look ahead. <strong>Monte Carlo tree search</strong> repeats four steps:</p>
+<step-diagram name="mcts" heading="Four steps, a thousand times"></step-diagram>
+<ol>
+<li><strong>Select:</strong> go down the tree. Prefer moves that look good or were rarely tried (as with <a href="#bandits">UCB</a>).</li>
+<li><strong>Expand:</strong> add a new position.</li>
+<li><strong>Simulate:</strong> play to the end at random, or ask a network for a judgement.</li>
+<li><strong>Back up:</strong> carry the result up the whole path.</li>
+</ol>
+<figure class="example"><figcaption><b>MCTS plays noughts and crosses</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: MCTS plays noughts and crosses"><span class="k">import</span> math, random
+random.seed(<span class="n">0</span>)
+LINES = [(<span class="n">0</span>,<span class="n">1</span>,<span class="n">2</span>),(<span class="n">3</span>,<span class="n">4</span>,<span class="n">5</span>),(<span class="n">6</span>,<span class="n">7</span>,<span class="n">8</span>),(<span class="n">0</span>,<span class="n">3</span>,<span class="n">6</span>),(<span class="n">1</span>,<span class="n">4</span>,<span class="n">7</span>),(<span class="n">2</span>,<span class="n">5</span>,<span class="n">8</span>),(<span class="n">0</span>,<span class="n">4</span>,<span class="n">8</span>),(<span class="n">2</span>,<span class="n">4</span>,<span class="n">6</span>)]
+<span class="k">def</span> winner(b): <span class="k">return</span> next((b[x] <span class="k">for</span> x, y, z <span class="k">in</span> LINES <span class="k">if</span> b[x] != <span class="s">&#34; &#34;</span> <span class="k">and</span> b[x] == b[y] == b[z]), <span class="s">&#34;draw&#34;</span> <span class="k">if</span> <span class="s">&#34; &#34;</span> <span class="k">not</span> <span class="k">in</span> b <span class="k">else</span> <span class="k">None</span>)
+other = {<span class="s">&#34;X&#34;</span>: <span class="s">&#34;O&#34;</span>, <span class="s">&#34;O&#34;</span>: <span class="s">&#34;X&#34;</span>}; free = <span class="k">lambda</span> b: [i <span class="k">for</span> i <span class="k">in</span> range(<span class="n">9</span>) <span class="k">if</span> b[i] == <span class="s">&#34; &#34;</span>]; put = <span class="k">lambda</span> b, i, p: b[:i] + p + b[i + <span class="n">1</span>:]
+<span class="k">class</span> Node:
+    <span class="k">def</span> __init__(self, board, player, parent=<span class="k">None</span>): self.b, self.p, self.up, self.kids, self.n, self.w = board, player, parent, {}, <span class="n">0</span>, <span class="n">0</span>
+<span class="k">def</span> mcts(board, player, rounds):
+    root = Node(board, player)
+    <span class="k">for</span> _ <span class="k">in</span> range(rounds):
+        node = root
+        <span class="k">while</span> winner(node.b) <span class="k">is</span> <span class="k">None</span> <span class="k">and</span> len(node.kids) == len(free(node.b)):                      <span class="m"># 1 select</span>
+            node = max(node.kids.values(), key=<span class="k">lambda</span> k: k.w / k.n + <span class="n">1.4</span> * math.sqrt(math.log(node.n) / k.n))
+        <span class="k">if</span> winner(node.b) <span class="k">is</span> <span class="k">None</span>:                                                                 <span class="m"># 2 expand</span>
+            i = random.choice([i <span class="k">for</span> i <span class="k">in</span> free(node.b) <span class="k">if</span> i <span class="k">not</span> <span class="k">in</span> node.kids])
+            node.kids[i] = Node(put(node.b, i, node.p), other[node.p], node); node = node.kids[i]
+        b, p = node.b, node.p
+        <span class="k">while</span> winner(b) <span class="k">is</span> <span class="k">None</span>: b, p = put(b, random.choice(free(b)), p), other[p]                <span class="m"># 3 simulate</span>
+        won = winner(b)
+        <span class="k">while</span> node: node.n += <span class="n">1</span>; node.w += .<span class="n">5</span> <span class="k">if</span> won == <span class="s">&#34;draw&#34;</span> <span class="k">else</span> won == other[node.p]; node = node.up   <span class="m"># 4 back up</span>
+    <span class="k">return</span> max(root.kids, key=<span class="k">lambda</span> i: root.kids[i].n)
+<span class="k">def</span> game(first):
+    b, p = <span class="s">&#34; &#34;</span> * <span class="n">9</span>, first
+    <span class="k">while</span> winner(b) <span class="k">is</span> <span class="k">None</span>: b = put(b, mcts(b, p, <span class="n">300</span>) <span class="k">if</span> p == <span class="s">&#34;X&#34;</span> <span class="k">else</span> random.choice(free(b)), p); p = other[p]
+    <span class="k">return</span> winner(b)
+results = [game(<span class="s">&#34;XO&#34;</span>[i % <span class="n">2</span>]) <span class="k">for</span> i <span class="k">in</span> range(<span class="n">40</span>)]
+print({k: results.count(k) <span class="k">for</span> k <span class="k">in</span> (<span class="s">&#34;X&#34;</span>, <span class="s">&#34;draw&#34;</span>, <span class="s">&#34;O&#34;</span>)}, <span class="s">&#34;(X thinks, O plays at random)&#34;</span>)</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: MCTS plays noughts and crosses">{'X': 37, 'draw': 3, 'O': 0} (X thinks, O plays at random)</pre></figure>
+<h2>From AlphaGo to MuZero</h2>
+<ul>
+<li><strong>AlphaGo</strong> (2016): search + networks that had learned from human games. Beat one of the best players in the world, Lee Sedol.</li>
+<li><strong>AlphaZero</strong> (2017): only the rules, playing against itself. Search improves the network, and the network improves the search.</li>
+<li><strong>MuZero</strong> (2019): doesn’t even know the rules, but learns a model of its own.</li>
+</ul>
+<p>Similar ideas return in language models that <a href="#reasoning-models">search for answers and check them</a>.</p>
+<quick-check><p>What is the main advantage of a learned model of the environment?</p><ul><li>It never makes mistakes</li><li right>The agent needs fewer real attempts, because it can practise in the model</li><li>It makes rewards unnecessary</li></ul><div>The price: errors in the model, which the agent gladly exploits.</div></quick-check>
+<h2>Sources and further reading</h2>
+<ul class="links"><li><a href="https://arxiv.org/abs/1712.01815">Silver and others: AlphaZero</a></li><li><a href="https://arxiv.org/abs/1911.08265">Schrittwieser and others: MuZero</a></li><li><a href="https://arxiv.org/abs/2301.04104">Hafner and others: DreamerV3</a></li></ul>

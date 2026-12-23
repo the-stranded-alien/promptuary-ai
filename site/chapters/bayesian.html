@@ -1,0 +1,64 @@
+<h1>Bayesian statistics</h1>
+<p class="lead">Bayesian statistics treats what you don’t know as a distribution. You start with a belief, see data, and update it. The answer is not one number, but a whole range with probabilities.</p>
+<h2>Prior, likelihood, posterior</h2>
+<div class="maths" tabindex="0" role="region" aria-label="Formula 1"><math display="block" class="tml-display" style="display:block math;"><mrow><mrow><munder><munder><mrow><mi>p</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>θ</mi><mo lspace="0.22em" rspace="0.22em" stretchy="false">|</mo><mtext>data</mtext><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow><mo stretchy="true" style="math-depth:0;">⏟</mo></munder><mtext>posterior</mtext></munder></mrow><mo>∝</mo><mrow><munder><munder><mrow><mi>p</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mtext>data</mtext><mo lspace="0.22em" rspace="0.22em" stretchy="false">|</mo><mi>θ</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow><mo stretchy="true" style="math-depth:0;">⏟</mo></munder><mtext>likelihood</mtext></munder></mrow><mspace width="0.2778em"></mspace><mrow><munder><munder><mrow><mi>p</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>θ</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow><mo stretchy="true" style="math-depth:0;">⏟</mo></munder><mtext>prior</mtext></munder></mrow></mrow></math></div>
+<p>What you believe afterwards = what the data says × what you believed before. Today’s posterior is tomorrow’s prior.</p>
+<live-chart name="beta-update" heading="A belief about a coin, updated with every toss"></live-chart>
+<h2>The Beta distribution does it with addition</h2>
+<p>For yes-or-no data, start with a <span class="m"><math><mrow><mtext>Beta</mtext><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>a</mi><mo separator="true">,</mo><mi>b</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math></span> belief. After <span class="m"><math><mi>s</mi></math></span> successes and <span class="m"><math><mi>f</mi></math></span> failures, it is <span class="m"><math><mrow><mtext>Beta</mtext><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>a</mi><mo>+</mo><mi>s</mi><mo separator="true">,</mo><mi>b</mi><mo>+</mo><mi>f</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math></span>. No integral needed.</p>
+<figure class="example"><figcaption><b>An A/B test that answers the question you have</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: An A/B test that answers the question you have"><span class="k">import</span> numpy <span class="k">as</span> np
+rng = np.random.default_rng(<span class="n">0</span>)
+<span class="m"># 40 of 800 bought with A, 58 of 810 with B. Prior: Beta(1, 1), everything is possible</span>
+a = rng.beta(<span class="n">1</span> + <span class="n">40</span>, <span class="n">1</span> + <span class="n">760</span>, 200_000)
+b = rng.beta(<span class="n">1</span> + <span class="n">58</span>, <span class="n">1</span> + <span class="n">752</span>, 200_000)
+print(<span class="s">f&#34;Chance that B is better: {(b &#62; a).mean():.1%}&#34;</span>)
+print(<span class="s">f&#34;Improvement, 95% interval: {np.percentile(b - a, 2.5):+.2%} to {np.percentile(b - a, 97.5):+.2%}&#34;</span>)
+print(<span class="s">f&#34;Expected loss if we choose B and are wrong: {np.maximum(a - b, 0).mean():.4%}&#34;</span>)</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: An A/B test that answers the question you have">Chance that B is better: 96.5%
+Improvement, 95% interval: -0.19% to +4.51%
+Expected loss if we choose B and are wrong: 0.0169%</pre></figure>
+<p>“B is better with this probability” is what people <em>think</em> a p-value says. Here it is really what you get, provided the prior is reasonable.</p>
+<h2>When there is no neat formula</h2>
+<p>Most real models have none. Then you draw samples from the posterior with <strong>Markov chain Monte Carlo (MCMC)</strong>: a walk that visits likely places more often. Tools such as PyMC and Stan do this. You describe the model, and they do the sampling. A faster but rougher way is <strong>variational inference</strong>, which you will meet in the <a href="#vae">VAE</a>.</p>
+<h2>Borrowing strength</h2>
+<p>You compare 50 schools, some with 8 pupils. The best and the worst are always small schools, because small groups vary more. A <strong>hierarchical model</strong> assumes that the schools have something in common and pulls extreme small groups towards the average. It is one of the most useful ideas in applied statistics.</p>
+<h2>Bayesian or classical?</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<td></td>
+<th>Classical</th>
+<th>Bayesian</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Unknown value</td>
+<td>fixed</td>
+<td>has a distribution</td>
+</tr>
+<tr>
+<td>Answer</td>
+<td>p-value, confidence interval</td>
+<td>probability, credible interval</td>
+</tr>
+<tr>
+<td>Earlier knowledge</td>
+<td>left out</td>
+<td>in the prior, for all to see</td>
+</tr>
+<tr>
+<td>Little data</td>
+<td>weak</td>
+<td>stronger, but the prior matters</td>
+</tr>
+<tr>
+<td>Effort</td>
+<td>low</td>
+<td>higher</td>
+</tr>
+</tbody>
+</table></div>
+<p>With much data, both usually agree.</p>
+<quick-check><p>You start with Beta(1, 1), and see 3 successes and 1 failure. What is your new belief?</p><ul><li>Beta(3, 1)</li><li right>Beta(4, 2)</li><li>Beta(0.75, 0.25)</li></ul><div>Add the successes to the first number and the failures to the second.</div></quick-check>
+<h2>Sources and further reading</h2>
+<ul class="links"><li><a href="https://github.com/rmcelreath/stat_rethinking_2024">Statistical Rethinking, lectures free online</a></li><li><a href="https://github.com/CamDavidsonPilon/Probabilistic-Programming-and-Bayesian-Methods-for-Hackers">Bayesian Methods for Hackers, free online</a></li><li><a href="https://www.pymc.io/welcome.html">PyMC documentation</a></li></ul>

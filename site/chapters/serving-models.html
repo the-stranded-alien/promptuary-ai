@@ -1,0 +1,81 @@
+<h1>Put a model into service</h1>
+<p class="lead">Your model should answer when someone asks. There are four ways, and the simplest that will do is the right one.</p>
+<h2>Four ways</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Way</th>
+<th>When</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>In advance (batch)</strong></td>
+<td>an answer from last night is fine</td>
+<td>recommendations by mail</td>
+</tr>
+<tr>
+<td><strong>On request (online)</strong></td>
+<td>depends on what’s happening now</td>
+<td>fraud when paying</td>
+</tr>
+<tr>
+<td><strong>On a stream</strong></td>
+<td>reacts to events</td>
+<td>sensor alarms</td>
+</tr>
+<tr>
+<td><strong>On the device</strong></td>
+<td>must work offline, stays private</td>
+<td>keyboard, camera</td>
+</tr>
+</tbody>
+</table></div>
+<h2>A small service</h2>
+<figure class="example"><figcaption><b>A service with FastAPI</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: A service with FastAPI"><span class="k">from</span> contextlib <span class="k">import</span> asynccontextmanager
+<span class="k">import</span> joblib
+<span class="k">from</span> fastapi <span class="k">import</span> FastAPI
+<span class="k">from</span> pydantic <span class="k">import</span> BaseModel, Field
+
+<span class="k">class</span> House(BaseModel):
+    area: float = Field(gt=<span class="n">0</span>, lt=<span class="n">2000</span>)
+    rooms: int = Field(ge=<span class="n">1</span>, le=<span class="n">50</span>)
+<span class="d">
+@asynccontextmanager</span>
+<span class="k">async</span> <span class="k">def</span> start(app):
+    app.state.model = joblib.load(<span class="s">&#34;model.joblib&#34;</span>)       <span class="m"># load once, not for each request</span>
+    <span class="k">yield</span>
+
+app = FastAPI(lifespan=start)
+<span class="d">
+@app.get</span>(<span class="s">&#34;/health&#34;</span>)
+<span class="k">def</span> health(): <span class="k">return</span> {<span class="s">&#34;ok&#34;</span>: <span class="k">True</span>}
+<span class="d">
+@app.post</span>(<span class="s">&#34;/predict&#34;</span>)
+<span class="k">def</span> predict(house: House):
+    price = app.state.model.predict([[house.area, house.rooms]])[<span class="n">0</span>]
+    <span class="k">return</span> {<span class="s">&#34;price&#34;</span>: round(float(price)), <span class="s">&#34;model&#34;</span>: <span class="s">&#34;2026-11-03&#34;</span>}</pre></figure>
+<p>Three habits: check the input, load the model once at the start, and send the <strong>version</strong> of the model with the answer.</p>
+<p><strong>Warning:</strong> <code>joblib</code> and <code>pickle</code> files can run foreign code when loaded. Only open files you made yourself. <strong>ONNX</strong> and <strong>safetensors</strong> are safer.</p>
+<h2>Pack it: containers</h2>
+<p>A <strong>container</strong> holds the program with everything it needs, so that it runs the same everywhere.</p>
+<figure class="example"><figcaption><b>Dockerfile</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: Dockerfile">FROM python:3.12-slim
+WORKDIR /app
+COPY requirements.lock .
+RUN pip install --no-cache-dir -r requirements.lock
+COPY . .
+USER nobody
+CMD [&quot;uvicorn&quot;, &quot;service:app&quot;, &quot;--host&quot;, &quot;0.0.0.0&quot;, &quot;--port&quot;, &quot;8000&quot;]</pre></figure>
+<p>First the libraries, then the code: that way, a change in the code doesn’t install everything again.</p>
+<h2>Fast enough?</h2>
+<p>Look at the <strong>slowest 1%</strong> (p99), not only the mean. If a page asks ten services, one of them is often slow.</p>
+<figure class="example"><figcaption><b>Rare becomes common</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: Rare becomes common"><span class="k">for</span> n <span class="k">in</span> (<span class="n">1</span>, <span class="n">10</span>, <span class="n">50</span>): print(<span class="s">f&#34;{n:&#62;2} services, each slow in 1% of cases: the page is slow in {1 - .99 ** n:.0%}&#34;</span>)</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: Rare becomes common"> 1 services, each slow in 1% of cases: the page is slow in 1%
+10 services, each slow in 1% of cases: the page is slow in 10%
+50 services, each slow in 1% of cases: the page is slow in 39%</pre></figure>
+<p>What helps: smaller models, <a href="#quantisation">quantising</a>, ONNX Runtime, collecting requests into small groups, storing frequent answers, and computing expensive features in advance.</p>
+<h2>Plan for failure</h2>
+<p>What happens if the model doesn’t answer within 200 ms? Have a plain substitute ready: the most popular items, yesterday’s value, a fixed rule. The page must not break because a recommendation is missing.</p>
+<quick-check><p>Why should the service return the version of the model as well?</p><ul><li>For advertising</li><li right>So that you can later trace every answer to the model that made it</li><li>Because the law always demands it</li></ul><div>When something goes wrong, it’s the first question: which version was that?</div></quick-check>
+<h2>Sources and further reading</h2>
+<ul class="links"><li><a href="https://fastapi.tiangolo.com/">FastAPI documentation</a></li><li><a href="https://onnxruntime.ai/docs/">ONNX Runtime</a></li><li><a href="https://github.com/DataTalksClub/mlops-zoomcamp/tree/main/04-deployment">DataTalks.Club: MLOps Zoomcamp, deployment</a></li></ul>

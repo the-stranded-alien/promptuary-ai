@@ -1,0 +1,69 @@
+<h1>Learn from rewards</h1>
+<p class="lead">Nobody explains to a child how to ride a bicycle in formulas. They try, fall, and get better. Reinforcement learning works like this: act, see what happens, do more of what paid off.</p>
+<h2>The loop</h2>
+<step-diagram name="rl-loop" heading="Agent and environment"></step-diagram>
+<ul>
+<li>The <strong>agent</strong> sees a <strong>state</strong> <span class="m"><math><mi>s</mi></math></span>: the position of the pieces.</li>
+<li>It chooses an <strong>action</strong> <span class="m"><math><mi>a</mi></math></span>: a move.</li>
+<li>The <strong>environment</strong> answers with a <strong>reward</strong> <span class="m"><math><mi>r</mi></math></span> and a new state.</li>
+<li>The agent wants the largest <strong>sum of rewards</strong> in the long run, not the next one.</li>
+</ul>
+<p>Its behaviour is the <strong>policy</strong> <span class="m"><math><mrow><mi>π</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>a</mi><mo lspace="0.22em" rspace="0.22em" stretchy="false">|</mo><mi>s</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math></span>: what do I do in which situation?</p>
+<h2>Why it’s different</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<td></td>
+<th>Supervised</th>
+<th>Reinforcement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Feedback</td>
+<td>the right answer</td>
+<td>only a number: good or bad</td>
+</tr>
+<tr>
+<td>When?</td>
+<td>at once</td>
+<td>often much later. Which of the 40 moves lost the game?</td>
+</tr>
+<tr>
+<td>Data</td>
+<td>given</td>
+<td>depends on what the agent does</td>
+</tr>
+</tbody>
+</table></div>
+<p>This brings two basic problems:</p>
+<ul>
+<li><strong>Credit assignment:</strong> which action earned the reward?</li>
+<li><strong>Exploration or exploitation:</strong> go to your favourite restaurant, or try a new one?</li>
+</ul>
+<h2>Later counts less</h2>
+<p>A reward today is worth more than one tomorrow. The <strong>discount</strong> <span class="m"><math><mi>γ</mi></math></span>, between 0 and 1, says how much:</p>
+<div class="maths" tabindex="0" role="region" aria-label="Formula 1"><math display="block" class="tml-display" style="display:block math;"><mrow><msub><mi>G</mi><mi>t</mi></msub><mo>=</mo><msub><mi>r</mi><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>+</mo><mi>γ</mi><msub><mi>r</mi><mrow><mi>t</mi><mo>+</mo><mn>2</mn></mrow></msub><mo>+</mo><msup><mi>γ</mi><mn>2</mn></msup><msub><mi>r</mi><mrow><mi>t</mi><mo>+</mo><mn>3</mn></mrow></msub><mo>+</mo><mi>…</mi></mrow></math></div>
+<live-chart name="discount" heading="How far does the agent look ahead?"></live-chart>
+<figure class="example"><figcaption><b>A first agent</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: A first agent"><span class="k">import</span> gymnasium <span class="k">as</span> gym
+env = gym.make(<span class="s">&#34;CartPole-v1&#34;</span>)                             <span class="m"># balance a pole on a cart</span>
+<span class="k">def</span> play(policy, games=<span class="n">50</span>):
+    total = <span class="n">0</span>
+    <span class="k">for</span> seed <span class="k">in</span> range(games):
+        state, _ = env.reset(seed=seed); env.action_space.seed(seed); over = <span class="k">False</span>
+        <span class="k">while</span> <span class="k">not</span> over:
+            state, reward, fallen, time_up, _ = env.step(policy(state)); total += reward; over = fallen <span class="k">or</span> time_up
+    <span class="k">return</span> total / games
+print(<span class="s">&#34;random:                 &#34;</span>, play(<span class="k">lambda</span> s: env.action_space.sample()))
+print(<span class="s">&#34;follow the pole:        &#34;</span>, play(<span class="k">lambda</span> s: int(s[<span class="n">2</span>] &#62; <span class="n">0</span>)))
+print(<span class="s">&#34;follow it, with foresight:&#34;</span>, play(<span class="k">lambda</span> s: int(s[<span class="n">2</span>] + s[<span class="n">3</span>] &#62; <span class="n">0</span>)))</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: A first agent">random:                  26.48
+follow the pole:         39.12
+follow it, with foresight: 496.68</pre></figure>
+<p>500 is the maximum. A single good rule almost solves it. So try something simple before you train.</p>
+<h2>Where it works</h2>
+<p>Games (chess, Go, StarCraft), robots, chip layout, cooling of data centres, and the training of language models: <a href="#rlhf">people’s preferences</a> and <a href="#reasoning-models">reasoning</a>.</p>
+<h2>When not</h2>
+<p>If you know the right answers, use supervised learning. If each decision stands alone, use a <a href="#bandits">bandit</a>. Reinforcement learning needs a great many attempts, so you need a simulator, or a place where mistakes are cheap.</p>
+<quick-check><p>What makes reinforcement learning harder than supervised learning?</p><ul><li>It has more labels</li><li right>Rewards are late and sparse, and the data depends on the agent’s own actions</li><li>It only works in games</li></ul><div>Nobody tells the agent the best action, only how it went.</div></quick-check>
+<h2>Sources and further reading</h2>
+<ul class="links"><li><a href="http://incompleteideas.net/book/the-book-2nd.html">Sutton and Barto: Reinforcement Learning, free online</a></li><li><a href="https://huggingface.co/learn/deep-rl-course/unit0/introduction">Hugging Face: Deep RL course</a></li><li><a href="https://web.stanford.edu/class/cs234/">Stanford CS234: Reinforcement learning</a></li><li><a href="https://gymnasium.farama.org/">Gymnasium documentation</a></li></ul>

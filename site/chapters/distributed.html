@@ -1,0 +1,55 @@
+<h1>Training on many GPUs</h1>
+<p class="lead">The largest models are trained on tens of thousands of cards for months. The ideas behind that are few, and you can use the first of them with two cards.</p>
+<h2>Data parallel</h2>
+<p>Each card holds a full copy of the model and works on its own part of the batch. Then all cards average their gradients (<strong>all-reduce</strong>) and take the same step.</p>
+<step-diagram name="data-parallel" heading="Same model, different data"></step-diagram>
+<p>In PyTorch: <code>DistributedDataParallel</code>, started with <code>torchrun --nproc_per_node=4 train.py</code>. Simple, and nearly 4 times as fast. The condition: the model fits on one card.</p>
+<h2>When the model is too large</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>What is split</th>
+<th>Costs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Sharded data parallel (FSDP, ZeRO)</strong></td>
+<td>weights, gradients and optimiser state. Each card holds a piece and fetches the rest when needed</td>
+<td>communication</td>
+</tr>
+<tr>
+<td><strong>Tensor parallel</strong></td>
+<td>each large matrix</td>
+<td>needs very fast links, so inside one machine</td>
+</tr>
+<tr>
+<td><strong>Pipeline parallel</strong></td>
+<td>the layers: card 1 has layers 1 to 10, card 2 has 11 to 20</td>
+<td>cards wait for each other</td>
+</tr>
+<tr>
+<td><strong>Expert parallel</strong></td>
+<td>the experts of a <a href="#moe">mixture of experts</a></td>
+<td>uneven load</td>
+</tr>
+</tbody>
+</table></div>
+<p>Large runs combine them, for example: tensor parallel inside a machine, pipeline between machines, data parallel over groups of machines.</p>
+<h2>The network is the brake</h2>
+<p>Inside a machine, cards exchange hundreds of gigabytes a second (NVLink). Between machines it’s much slower. So the art is to compute and send at the same time, and to send less.</p>
+<p>A quick estimate: a 70-billion model has 140 GB of gradients in 16 bits. Over a link with 50 GB/s, that is nearly 3 seconds, for <strong>each</strong> step. This is why splitting and overlapping matter.</p>
+<h2>Saving memory without more cards</h2>
+<ul>
+<li><strong>Gradient checkpointing:</strong> compute some values twice instead of keeping them. About 30% slower, with much less memory.</li>
+<li><strong>Gradient accumulation:</strong> several small batches for one step.</li>
+<li><strong>Offloading:</strong> park the optimiser state in ordinary memory. Slow, but it fits.</li>
+</ul>
+<h2>Things break</h2>
+<p>With 10,000 cards, one fails every few hours. Save the state often, and be able to continue. Look out for cards that quietly compute wrong numbers.</p>
+<h2>Scaling honestly</h2>
+<p>Double the cards, and you never get double the speed. <strong>Efficiency</strong> is the real speed-up divided by the number of cards. Below about 70%, look at the communication first.</p>
+<quick-check><p>Your model fits on one card, and you have four cards in one computer. What do you use?</p><ul><li>Tensor parallel</li><li right>Data parallel</li><li>Pipeline parallel</li></ul><div>It is the simplest and most efficient as long as the model fits.</div></quick-check>
+<h2>Sources and further reading</h2>
+<ul class="links"><li><a href="https://huggingface.co/spaces/nanotron/ultrascale-playbook">Hugging Face: The Ultra-Scale Playbook</a></li><li><a href="https://docs.pytorch.org/tutorials/beginner/dist_overview.html">PyTorch: Distributed overview</a></li><li><a href="https://arxiv.org/abs/1910.02054">Rajbhandari and others: ZeRO</a></li><li><a href="https://jax-ml.github.io/scaling-book/">How to scale your model</a></li></ul>

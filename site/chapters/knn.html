@@ -1,0 +1,41 @@
+<h1>Nearest neighbours</h1>
+<p class="lead">To guess the price of a flat, look at the five most similar flats that were sold. That is the whole algorithm.</p>
+<h2>How it works</h2>
+<ol>
+<li>Keep all training examples.</li>
+<li>For a new one, find the <span class="m"><math><mi>k</mi></math></span> closest.</li>
+<li>Classification: they vote. Regression: take their average.</li>
+</ol>
+<p>There is no training. All the work happens when you ask. That makes it easy to start and slow to use with many examples.</p>
+<live-chart name="knn" heading="Change k and watch the border"></live-chart>
+<h2>Choosing k</h2>
+<ul>
+<li><span class="m"><math><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow></math></span>: every point gets its own island. Overfitting.</li>
+<li>Very large <span class="m"><math><mi>k</mi></math></span>: everybody gets the most common answer. Underfitting.</li>
+</ul>
+<figure class="example"><figcaption><b>Find k with cross-validation</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: Find k with cross-validation"><span class="k">from</span> sklearn.datasets <span class="k">import</span> load_wine
+<span class="k">from</span> sklearn.model_selection <span class="k">import</span> cross_val_score
+<span class="k">from</span> sklearn.neighbors <span class="k">import</span> KNeighborsClassifier
+<span class="k">from</span> sklearn.pipeline <span class="k">import</span> make_pipeline
+<span class="k">from</span> sklearn.preprocessing <span class="k">import</span> StandardScaler
+X, y = load_wine(return_X_y=<span class="k">True</span>)
+<span class="k">for</span> k <span class="k">in</span> (<span class="n">1</span>, <span class="n">5</span>, <span class="n">15</span>, <span class="n">75</span>, <span class="n">125</span>):
+    raw = cross_val_score(KNeighborsClassifier(k), X, y, cv=<span class="n">5</span>).mean()
+    scaled = cross_val_score(make_pipeline(StandardScaler(), KNeighborsClassifier(k)), X, y, cv=<span class="n">5</span>).mean()
+    print(<span class="s">f&#34;k={k:&#62;3}  without scaling {raw:.2f}   scaled {scaled:.2f}&#34;</span>)</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: Find k with cross-validation">k=  1  without scaling 0.73   scaled 0.95
+k=  5  without scaling 0.69   scaled 0.95
+k= 15  without scaling 0.71   scaled 0.96
+k= 75  without scaling 0.70   scaled 0.94
+k=125  without scaling 0.65   scaled 0.40</pre></figure>
+<p><strong>Scaling matters a lot.</strong> Without it, the feature with the largest numbers decides alone.</p>
+<h2>Weak spots</h2>
+<ul>
+<li><strong>Many dimensions.</strong> Everything becomes <a href="#vectors">equally far away</a>. Reduce the dimensions first.</li>
+<li><strong>Useless features</strong> disturb the distance.</li>
+<li><strong>Speed.</strong> A simple search looks at every example. Trees help in few dimensions. For millions of vectors, one uses approximate search such as <strong>HNSW</strong>.</li>
+</ul>
+<h2>Old idea, new life</h2>
+<p>Search in documents for a chat assistant is nearest neighbours: turn the question into a vector, find the closest pieces of text. The <a href="#vector-search">lesson on vector search</a> builds on this one.</p>
+<quick-check><p>What does a k-nearest-neighbours model learn during training?</p><ul><li>A weight for each feature</li><li>The centre of each class</li><li right>Nothing. It stores the examples</li></ul><div>That is why it is called a lazy learner. The cost comes when you ask.</div></quick-check>
+<h2>Sources and further reading</h2>
+<ul class="links"><li><a href="https://scikit-learn.org/stable/modules/neighbors.html">scikit-learn: Nearest neighbours</a></li><li><a href="https://cs231n.github.io/classification/">Stanford CS231n: Image classification and kNN</a></li></ul>

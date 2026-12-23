@@ -1,0 +1,66 @@
+<h1>Measure a classifier</h1>
+<p class="lead">“95% accurate” can be excellent or worthless. It depends on what you count, and on what each mistake costs.</p>
+<h2>The confusion matrix</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<td></td>
+<th>Model says yes</th>
+<th>Model says no</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Really yes</strong></td>
+<td>True positive (TP)</td>
+<td>False negative (FN): missed</td>
+</tr>
+<tr>
+<td><strong>Really no</strong></td>
+<td>False positive (FP): false alarm</td>
+<td>True negative (TN)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Everything else is made from these four numbers:</p>
+<ul>
+<li><strong>Accuracy</strong> <span class="m"><math><mrow><mo>=</mo><mfrac><mrow><mi>T</mi><mi>P</mi><mo>+</mo><mi>T</mi><mi>N</mi></mrow><mtext>all</mtext></mfrac></mrow></math></span>: how often is it right?</li>
+<li><strong>Precision</strong> <span class="m"><math><mrow><mo>=</mo><mfrac><mrow><mi>T</mi><mi>P</mi></mrow><mrow><mi>T</mi><mi>P</mi><mo>+</mo><mi>F</mi><mi>P</mi></mrow></mfrac></mrow></math></span>: if it says yes, how often is that true?</li>
+<li><strong>Recall</strong> <span class="m"><math><mrow><mo>=</mo><mfrac><mrow><mi>T</mi><mi>P</mi></mrow><mrow><mi>T</mi><mi>P</mi><mo>+</mo><mi>F</mi><mi>N</mi></mrow></mfrac></mrow></math></span>: how many of the real ones does it find?</li>
+<li><strong>F1</strong> <span class="m"><math><mrow><mo>=</mo><mn>2</mn><mo>⋅</mo><mfrac><mrow><mi>P</mi><mo>⋅</mo><mi>R</mi></mrow><mrow><mi>P</mi><mo>+</mo><mi>R</mi></mrow></mfrac></mrow></math></span>: one number for both. It is low if either of them is low.</li>
+</ul>
+<p>For a spam filter, precision matters: losing a real mail is bad. For a cancer check, recall matters: missing a case is worse than one more examination.</p>
+<h2>The threshold moves everything</h2>
+<live-chart name="threshold" heading="Move the threshold and watch the four numbers"></live-chart>
+<p>Lower the threshold and you find more, with more false alarms. There’s no free lunch. The choice belongs to the people who carry the cost, not to a default of 0.5.</p>
+<h2>Curves: all thresholds at once</h2>
+<ul>
+<li>The <strong>ROC curve</strong> draws the share found (recall) against the share of false alarms. The area under it, <strong>ROC AUC</strong>, is the chance that a random positive gets a higher score than a random negative. 0.5 is a coin toss.</li>
+<li>The <strong>precision-recall curve</strong> is more honest when positives are rare.</li>
+</ul>
+<figure class="example"><figcaption><b>Rare cases make some numbers look good</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: Rare cases make some numbers look good"><span class="k">import</span> numpy <span class="k">as</span> np
+<span class="k">from</span> sklearn.metrics <span class="k">import</span> (accuracy_score, average_precision_score, precision_score, recall_score, roc_auc_score)
+rng = np.random.default_rng(<span class="n">0</span>)
+real = rng.random(100_000) &#60; <span class="n">0.01</span>                      <span class="m"># 1% are fraud</span>
+score = rng.normal(size=100_000) + <span class="n">2.2</span> * real          <span class="m"># frauds score higher</span>
+guess = score &#62; <span class="n">2</span>
+<span class="k">for</span> name, value <span class="k">in</span> [(<span class="s">&#34;accuracy&#34;</span>, accuracy_score(real, guess)), (<span class="s">&#34;precision&#34;</span>, precision_score(real, guess)),
+                    (<span class="s">&#34;recall&#34;</span>, recall_score(real, guess)), (<span class="s">&#34;ROC AUC&#34;</span>, roc_auc_score(real, score)),
+                    (<span class="s">&#34;average precision&#34;</span>, average_precision_score(real, score))]:
+    print(<span class="s">f&#34;{name:&#60;18}{value:.2f}&#34;</span>)</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: Rare cases make some numbers look good">accuracy          0.97
+precision         0.19
+recall            0.56
+ROC AUC           0.94
+average precision 0.34</pre></figure>
+<p>Accuracy 0.97 and AUC 0.94 sound great. Yet four of five alarms are false.</p>
+<h2>Put a price on it</h2>
+<p>If a missed fraud costs 500 euros and a false alarm costs 10, calculate the cost of each threshold and take the cheapest. That beats any F-score, and everybody understands it.</p>
+<h2>More than two classes</h2>
+<ul>
+<li><strong>Macro average:</strong> each class counts the same, however rare.</li>
+<li><strong>Weighted or micro average:</strong> each example counts the same.</li>
+<li>Look at the confusion matrix itself. Which two classes get mixed up?</li>
+</ul>
+<quick-check><p>A test for a rare illness should miss as few ill people as possible. Which number do you watch most?</p><ul><li>Accuracy</li><li>Precision</li><li right>Recall</li></ul><div>Recall is the share of ill people that are found. Accuracy would be high even for a test that always says “healthy”.</div></quick-check>
+<h2>Sources and further reading</h2>
+<ul class="links"><li><a href="https://developers.google.com/machine-learning/crash-course/classification">Google ML Crash Course: Classification</a></li><li><a href="https://scikit-learn.org/stable/modules/model_evaluation.html">scikit-learn: Metrics and scoring</a></li><li><a href="https://scikit-learn.org/stable/modules/classification_threshold.html">scikit-learn: Tuning the decision threshold</a></li></ul>

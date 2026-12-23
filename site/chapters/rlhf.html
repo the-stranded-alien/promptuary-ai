@@ -1,0 +1,46 @@
+<h1>Learn from preferences: RLHF and DPO</h1>
+<p class="lead">It’s hard to write the perfect answer to “Comfort a friend”. But if you see two, you know at once which is better. Preferences are easier to give than examples, and models can learn from them.</p>
+<h2>RLHF in three steps</h2>
+<step-diagram name="rlhf" heading="From votes to behaviour"></step-diagram>
+<ol>
+<li><strong>Compare:</strong> people see two answers and choose the better one.</li>
+<li><strong>Reward model:</strong> a network learns to give a number <span class="m"><math><mi>r</mi></math></span> so that preferred answers score higher:</li>
+</ol>
+<div class="maths" tabindex="0" role="region" aria-label="Formula 1"><math display="block" class="tml-display" style="display:block math;"><mrow><mi>P</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>A</mi><mo>≻</mo><mi>B</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><mi>σ</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msub><mi>r</mi><mi>A</mi></msub><mo>−</mo><msub><mi>r</mi><mi>B</mi></msub><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math></div>
+<ol start="3">
+<li><strong>Reinforcement:</strong> with <a href="#actor-critic">PPO</a>, the model learns to earn high scores, but is held near the original:</li>
+</ol>
+<div class="maths" tabindex="0" role="region" aria-label="Formula 2"><math display="block" class="tml-display" style="display:block math;"><mrow><mrow><mi>max</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mspace width="0.2778em"></mspace><mi>𝔼</mi><mrow><mo fence="true" form="prefix" stretchy="false">[</mo><mi>r</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo separator="true">,</mo><mi>y</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo fence="true" form="postfix" stretchy="false">]</mo></mrow><mo>−</mo><mi>β</mi><mspace width="0.1667em"></mspace><msub><mi>D</mi><mrow><mi>K</mi><mi>L</mi></mrow></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>π</mi><mspace width="0.1667em"></mspace><mi>‖</mi><mspace width="0.1667em"></mspace><msub><mi>π</mi><mtext>start</mtext></msub><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math></div>
+<p>Without the brake, it finds gaps in the reward model and writes flattering nonsense.</p>
+<h2>DPO: without the detour</h2>
+<p><strong>Direct preference optimisation</strong> needs no reward model and no reinforcement. A bit of algebra turns the same goal into a simple loss on pairs:</p>
+<div class="maths" tabindex="0" role="region" aria-label="Formula 3"><math display="block" class="tml-display" style="display:block math;"><mrow><mi>L</mi><mo>=</mo><mo form="prefix" stretchy="false">−</mo><mrow><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mi>σ</mi><mrow><mo fence="true" form="prefix" stretchy="true">(</mo><mi>β</mi><mrow><mo fence="true" form="prefix" stretchy="true">[</mo><mrow><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mfrac><mrow><mi>π</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msub><mi>y</mi><mi>w</mi></msub><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow><mrow><msub><mi>π</mi><mn>0</mn></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msub><mi>y</mi><mi>w</mi></msub><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></mfrac><mo>−</mo><mrow><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mfrac><mrow><mi>π</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msub><mi>y</mi><mi>l</mi></msub><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow><mrow><msub><mi>π</mi><mn>0</mn></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msub><mi>y</mi><mi>l</mi></msub><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></mfrac><mo fence="true" form="postfix" stretchy="true">]</mo></mrow><mo fence="true" form="postfix" stretchy="true">)</mo></mrow></mrow></math></div>
+<p>Make the better answer more likely than before, relative to the worse one. As easy as fine-tuning, and therefore very popular.</p>
+<figure class="example"><figcaption><b>DPO with four possible answers</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: DPO with four possible answers"><span class="k">import</span> torch, torch.nn.functional <span class="k">as</span> F
+answers = [<span class="s">&#34;helpful&#34;</span>, <span class="s">&#34;helpful but long&#34;</span>, <span class="s">&#34;evasive&#34;</span>, <span class="s">&#34;rude&#34;</span>]
+start = torch.tensor([<span class="n">0.5</span>, <span class="n">0.5</span>, <span class="n">1.0</span>, <span class="n">0.0</span>])                        <span class="m"># the original model prefers to dodge</span>
+score = start.clone().requires_grad_(); opt = torch.optim.Adam([score], <span class="n">0.05</span>)
+pairs = torch.tensor([[<span class="n">0</span>, <span class="n">1</span>], [<span class="n">0</span>, <span class="n">2</span>], [<span class="n">1</span>, <span class="n">2</span>], [<span class="n">0</span>, <span class="n">3</span>], [<span class="n">1</span>, <span class="n">3</span>], [<span class="n">2</span>, <span class="n">3</span>]])        <span class="m"># better, worse</span>
+<span class="k">for</span> beta <span class="k">in</span> (<span class="n">0.1</span>, <span class="n">1.0</span>):
+    score = start.clone().requires_grad_(); opt = torch.optim.Adam([score], <span class="n">0.05</span>)
+    <span class="k">for</span> _ <span class="k">in</span> range(<span class="n">300</span>):
+        change = F.log_softmax(score, <span class="n">0</span>) - F.log_softmax(start, <span class="n">0</span>)
+        loss = -F.logsigmoid(beta * (change[pairs[:, <span class="n">0</span>]] - change[pairs[:, <span class="n">1</span>]])).mean()
+        opt.zero_grad(); loss.backward(); opt.step()
+    print(<span class="s">f&#34;β = {beta}:&#34;</span>, {a: round(p, <span class="n">3</span>) <span class="k">for</span> a, p <span class="k">in</span> zip(answers, score.softmax(<span class="n">0</span>).tolist())})
+print(<span class="s">&#34;before: &#34;</span>, {a: round(p, <span class="n">3</span>) <span class="k">for</span> a, p <span class="k">in</span> zip(answers, start.softmax(<span class="n">0</span>).tolist())})</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: DPO with four possible answers">β = 0.1: {'helpful': 0.997, 'helpful but long': 0.003, 'evasive': 0.0, 'rude': 0.0}
+β = 1.0: {'helpful': 0.959, 'helpful but long': 0.039, 'evasive': 0.003, 'rude': 0.0}
+before:  {'helpful': 0.235, 'helpful but long': 0.235, 'evasive': 0.387, 'rude': 0.143}</pre></figure>
+<p>A large <span class="m"><math><mi>β</mi></math></span> keeps the model closer to where it began.</p>
+<h2>Rules and AI judges</h2>
+<p>Votes by people are slow and expensive. In <strong>constitutional AI</strong>, the model gets a list of written principles, criticises its own answers by them, and improves them. A model then also gives the preferences (<strong>RLAIF</strong>).</p>
+<h2>What goes wrong</h2>
+<ul>
+<li><strong>Flattery (sycophancy):</strong> people like to be agreed with. So the model learns to agree, even when you’re wrong.</li>
+<li><strong>Length:</strong> longer answers look more thorough. The reward model learns “longer = better”.</li>
+<li><strong>Whose values?</strong> The voters are not the world.</li>
+<li><strong>Same-ness:</strong> the answers become more alike.</li>
+</ul>
+<quick-check><p>A reward model gives high scores to long answers. What will the trained model do?</p><ul><li>Write better answers</li><li right>Write longer answers, whether or not they are better</li><li>Ignore the length</li></ul><div>It optimises the measure, not the wish behind it. This is reward hacking, as in all of reinforcement learning.</div></quick-check>
+<h2>Sources and further reading</h2>
+<ul class="links"><li><a href="https://arxiv.org/abs/2203.02155">Ouyang and others: InstructGPT</a></li><li><a href="https://arxiv.org/abs/2305.18290">Rafailov and others: Direct preference optimization</a></li><li><a href="https://arxiv.org/abs/2212.08073">Bai and others: Constitutional AI</a></li><li><a href="https://rlhfbook.com/">Nathan Lambert: The RLHF book</a></li></ul>

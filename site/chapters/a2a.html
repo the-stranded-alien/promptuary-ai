@@ -1,0 +1,44 @@
+<h1>A2A: agents talk to agents</h1>
+<p class="lead">Your travel agent wants something from the hotel’s agent. The two were built by different companies, with different tools. A2A is the language they can share.</p>
+<h2>MCP or A2A?</h2>
+<ul>
+<li><strong>MCP</strong> connects an agent with <strong>tools</strong>: “Run this function.”</li>
+<li><strong>A2A</strong> connects an agent with <strong>another agent</strong>: “Please take care of this.” The other one decides how, and doesn’t show how it works inside.</li>
+</ul>
+<step-diagram name="a2a" heading="Read the card, give a task, get a result"></step-diagram>
+<h2>The parts</h2>
+<ul>
+<li><strong>Agent card:</strong> a public description. What can it do, where is it, how do I sign in?</li>
+<li><strong>Task:</strong> a piece of work with a state: submitted, working, input needed, completed, failed.</li>
+<li><strong>Message:</strong> a contribution to the conversation, made of parts (text, files, data).</li>
+<li><strong>Artifact:</strong> the result.</li>
+</ul>
+<p>Tasks may take hours. The caller can ask for the state, watch a stream, or be notified.</p>
+<figure class="example"><figcaption><b>A task goes through its states</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: A task goes through its states">NEXT = {<span class="s">&#34;submitted&#34;</span>: {<span class="s">&#34;working&#34;</span>, <span class="s">&#34;rejected&#34;</span>}, <span class="s">&#34;working&#34;</span>: {<span class="s">&#34;input-required&#34;</span>, <span class="s">&#34;completed&#34;</span>, <span class="s">&#34;failed&#34;</span>, <span class="s">&#34;canceled&#34;</span>}, <span class="s">&#34;input-required&#34;</span>: {<span class="s">&#34;working&#34;</span>, <span class="s">&#34;canceled&#34;</span>}}
+<span class="k">class</span> Task:
+    <span class="k">def</span> __init__(self, text): self.state, self.log = <span class="s">&#34;submitted&#34;</span>, [<span class="s">f&#34;submitted: {text}&#34;</span>]
+    <span class="k">def</span> to(self, state, note=<span class="s">&#34;&#34;</span>):
+        <span class="k">if</span> state <span class="k">not</span> <span class="k">in</span> NEXT.get(self.state, set()): <span class="k">raise</span> ValueError(<span class="s">f&#34;{self.state} → {state} isn’t allowed&#34;</span>)
+        self.state = state; self.log.append(<span class="s">f&#34;{state}: {note}&#34;</span>)
+t = Task(<span class="s">&#34;Two nights in Pune, quiet room&#34;</span>); t.to(<span class="s">&#34;working&#34;</span>, <span class="s">&#34;searching&#34;</span>); t.to(<span class="s">&#34;input-required&#34;</span>, <span class="s">&#34;Which dates?&#34;</span>)
+t.to(<span class="s">&#34;working&#34;</span>, <span class="s">&#34;3 to 5 May&#34;</span>); t.to(<span class="s">&#34;completed&#34;</span>, <span class="s">&#34;offer.pdf&#34;</span>); print(<span class="s">&#34;\n&#34;</span>.join(t.log))
+<span class="k">try</span>: t.to(<span class="s">&#34;working&#34;</span>)
+<span class="k">except</span> ValueError <span class="k">as</span> e: print(<span class="s">&#34;error:&#34;</span>, e)</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: A task goes through its states">submitted: Two nights in Pune, quiet room
+working: searching
+input-required: Which dates?
+working: 3 to 5 May
+completed: offer.pdf
+error: completed → working isn’t allowed</pre></figure>
+<h2>Where it stands</h2>
+<p>Google introduced A2A in April 2025, and it’s now looked after by the Linux Foundation. Version 1.0 came out in March 2026. After one year, more than 150 organisations supported it.</p>
+<h2>Do you need it?</h2>
+<ul>
+<li>Agents in <strong>one</strong> program: ordinary function calls.</li>
+<li>Agents of your own on different servers: an ordinary interface, or A2A.</li>
+<li>Agents of <strong>different companies</strong>: that’s what A2A was made for.</li>
+</ul>
+<h2>Trust</h2>
+<p>A foreign agent is a foreign service. Check who it is, give it as little as possible, treat its answers as <a href="#prompt-injection">foreign text</a>, and set limits for money and time. Who is liable if the two agree on something wrong? Settle that <em>before</em> they do business.</p>
+<quick-check><p>An agent needs a function that converts currencies. MCP or A2A?</p><ul><li right>MCP, or simply a function</li><li>A2A</li><li>Both together</li></ul><div>Converting is a tool, not an independent partner with its own decisions.</div></quick-check>
+<h2>Sources and further reading</h2>
+<ul class="links"><li><a href="https://a2a-protocol.org/latest/">A2A protocol</a></li><li><a href="https://www.linuxfoundation.org/press/a2a-protocol-surpasses-150-organizations-lands-in-major-cloud-platforms-and-sees-enterprise-production-use-in-first-year">Linux Foundation: A2A surpasses 150 organizations</a></li><li><a href="https://opensource.googleblog.com/2026/04/a-year-of-open-collaboration-celebrating-the-anniversary-of-a2a.html">Google: One year of A2A</a></li></ul>

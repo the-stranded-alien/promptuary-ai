@@ -1,0 +1,48 @@
+<h1>Explore data</h1>
+<p class="lead">Exploratory data analysis means getting to know your data before you ask it for answers. It is detective work: look, wonder, look closer.</p>
+<h2>A route that works</h2>
+<ol>
+<li><strong>Shape.</strong> How many rows and columns? What does one row stand for?</li>
+<li><strong>One column at a time.</strong> Histogram for numbers, counts for categories. Strange peaks? Impossible values?</li>
+<li><strong>The target.</strong> How is the thing you want to predict spread out? Is one class rare?</li>
+<li><strong>Pairs.</strong> Each column against the target. Then columns against each other.</li>
+<li><strong>Time and groups.</strong> Does it look the same each month, in each country?</li>
+<li><strong>Write down</strong> what surprised you.</li>
+</ol>
+<figure class="example"><figcaption><b>A first look at 178 wines</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: A first look at 178 wines"><span class="k">import</span> pandas <span class="k">as</span> pd
+<span class="k">from</span> sklearn.datasets <span class="k">import</span> load_diabetes, load_wine
+
+wine = load_wine(as_frame=<span class="k">True</span>).frame
+print(wine.shape, <span class="s">&#34;| classes:&#34;</span>, wine.target.value_counts().sort_index().tolist())
+print(wine[[<span class="s">&#34;alcohol&#34;</span>, <span class="s">&#34;color_intensity&#34;</span>, <span class="s">&#34;proline&#34;</span>]].describe().loc[[<span class="s">&#34;min&#34;</span>, <span class="s">&#34;50%&#34;</span>, <span class="s">&#34;max&#34;</span>]].round(<span class="n">1</span>))
+print(wine.corr()[<span class="s">&#34;target&#34;</span>].drop(<span class="s">&#34;target&#34;</span>).sort_values(key=abs, ascending=<span class="k">False</span>).head(<span class="n">3</span>).round(<span class="n">2</span>))
+print(wine.groupby(<span class="s">&#34;target&#34;</span>)[<span class="s">&#34;proline&#34;</span>].agg([<span class="s">&#34;mean&#34;</span>, <span class="s">&#34;std&#34;</span>]).round(<span class="n">0</span>))</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: A first look at 178 wines">(178, 14) | classes: [59, 71, 48]
+     alcohol  color_intensity  proline
+min     11.0              1.3    278.0
+50%     13.0              4.7    673.5
+max     14.8             13.0   1680.0
+flavanoids                     -0.85
+od280/od315_of_diluted_wines   -0.79
+total_phenols                  -0.72
+Name: target, dtype: float64
+          mean    std
+target               
+0       1116.0  222.0
+1        520.0  157.0
+2        630.0  115.0</pre></figure>
+<p><code>proline</code> is large for the first class and small for the others, so it will help a model a lot.</p>
+<h2>What to look out for</h2>
+<ul>
+<li><strong>Spikes</strong> at round numbers, 0, −1 or 999: often codes for “unknown”.</li>
+<li><strong>A column that explains the target almost perfectly.</strong> Usually a leak: something that was filled in <em>after</em> the result was known.</li>
+<li><strong>A sudden change over time.</strong> A new form, a new sensor, a new definition.</li>
+<li><strong>Two groups in one.</strong> A histogram with two humps often means two kinds of things.</li>
+<li><strong>Columns that say the same.</strong> Weight in kilograms and in pounds.</li>
+</ul>
+<h2>Look at the test set?</h2>
+<p>Split off your test data <strong>before</strong> you explore deeply. Every pattern you see influences the choices you make, and the test set must stay a surprise.</p>
+<h2>Reading a correlation table</h2>
+<p>It shows only straight-line relations, only between pairs, and it’s disturbed by extremes. A value near zero doesn’t mean “no relation”. Draw the chart.</p>
+<quick-check><p>In a table of loans, the column “number of reminders sent” predicts almost perfectly who won’t pay back. What do you do?</p><ul><li>Celebrate and use it</li><li right>Remove it. It is only known after the problem has started</li><li>Scale it</li></ul><div>When you decide about a new loan, no reminder has been sent yet. It’s a leak from the future.</div></quick-check>
+<h2>Sources and further reading</h2>
+<ul class="links"><li><a href="https://bookdown.org/rdpeng/exdata/">Roger Peng: Exploratory Data Analysis with R, free online</a></li><li><a href="https://developers.google.com/machine-learning/guides/good-data-analysis">Google: Good data analysis</a></li><li><a href="https://www.kaggle.com/learn/data-visualization">Kaggle Learn: Data Visualization</a></li></ul>

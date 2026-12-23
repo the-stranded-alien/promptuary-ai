@@ -1,0 +1,57 @@
+<h1>Good tools for agents</h1>
+<p class="lead">An agent is only as good as its tools. A tool isn’t just a function for programmers, but an interface for a reader who sees nothing but its name and three sentences.</p>
+<h2>Tools for tasks, not for interfaces</h2>
+<p>Don’t wrap each endpoint of an API.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Poor</th>
+<th>Better</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>list_users</code>, <code>list_events</code>, <code>create_event</code></td>
+<td><code>schedule_meeting(people, length, week)</code></td>
+</tr>
+<tr>
+<td><code>read_log(file)</code> → 80,000 lines</td>
+<td><code>search_log(text, around=5)</code></td>
+</tr>
+<tr>
+<td><code>get_customer</code>, <code>get_orders</code>, <code>get_notes</code></td>
+<td><code>customer_overview(id)</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Fewer steps, fewer mistakes, less ballast.</p>
+<h2>The checklist</h2>
+<ul>
+<li><strong>Name:</strong> a verb and an object, with a group in front if there are many: <code>calendar_find_free</code>.</li>
+<li><strong>Description:</strong> when to use it, when not, and one example.</li>
+<li><strong>Parameters:</strong> clear (<code>customer_id</code>, not <code>id</code>), with fixed choices.</li>
+<li><strong>Result:</strong> what’s needed for the <em>next</em> step. Names, not only cryptic IDs.</li>
+<li><strong>Limits:</strong> cut long results, and say so: “Showing 20 of 340. Narrow it with <code>after</code>.”</li>
+<li><strong>Errors as advice.</strong></li>
+</ul>
+<figure class="example"><figcaption><b>An answer that helps</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: An answer that helps"><span class="k">from</span> difflib <span class="k">import</span> get_close_matches
+CITIES = {<span class="s">&#34;Pune&#34;</span>: <span class="n">27</span>, <span class="s">&#34;Nagpur&#34;</span>: <span class="n">31</span>, <span class="s">&#34;Mumbai&#34;</span>: <span class="n">29</span>}
+<span class="k">def</span> weather(city: str) -&#62; str:
+    <span class="m">&#34;&#34;&#34;Current temperature in a city in India. Not for forecasts: use `forecast` for those. Example: weather(&#34;Pune&#34;)&#34;&#34;&#34;</span>
+    <span class="k">if</span> city <span class="k">in</span> CITIES: <span class="k">return</span> <span class="s">f&#34;{city}: {CITIES[city]} °C now&#34;</span>
+    near = get_close_matches(city, CITIES, <span class="n">1</span>)
+    <span class="k">return</span> <span class="s">f&#34;Unknown city {city!r}.&#34;</span> + (<span class="s">f&#34; Did you mean {near[0]!r}?&#34;</span> <span class="k">if</span> near <span class="k">else</span> <span class="s">f&#34; Known: {&#39;, &#39;.join(CITIES)}.&#34;</span>)
+<span class="k">for</span> c <span class="k">in</span> (<span class="s">&#34;Pune&#34;</span>, <span class="s">&#34;Nagpurr&#34;</span>, <span class="s">&#34;Oslo&#34;</span>): print(weather(c))</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: An answer that helps">Pune: 27 °C now
+Unknown city 'Nagpurr'. Did you mean 'Nagpur'?
+Unknown city 'Oslo'. Known: Pune, Nagpur, Mumbai.</pre></figure>
+<h2>Too many tools</h2>
+<p>Their descriptions fill the context, and the choice gets worse. Ways out: groups that are loaded only when needed, a <strong>tool search</strong>, or several specialised agents.</p>
+<h2>Give it a computer</h2>
+<p>Instead of 50 tools: a file system and a safe place to <strong>run code</strong>. The agent writes a short program that filters 10,000 rows, and only the result enters the context. This is powerful, but needs a <strong>sandbox</strong>: a sealed environment without your keys and, if possible, without free access to the network.</p>
+<h2>Skills</h2>
+<p>A <strong>skill</strong> is a folder with instructions, examples and scripts for one kind of task. The agent first sees only the name and one sentence, and opens the rest when it fits. So it can know a hundred procedures without carrying them all along.</p>
+<h2>Test the tools</h2>
+<p>Let the agent do 20 real tasks and read the records. Where does it take the wrong tool? Where does it need three attempts? Change the <em>description</em> first, and the code after that.</p>
+<quick-check><p>A tool returns 50,000 rows. What’s the best solution?</p><ul><li>A model with a larger window</li><li right>Filters and pages in the tool, or let code evaluate the data and return only the result</li><li>Send the rows in several messages</li></ul><div>What isn’t needed for the next step doesn’t belong in the context.</div></quick-check>
+<h2>Sources and further reading</h2>
+<ul class="links"><li><a href="https://www.anthropic.com/engineering/writing-tools-for-agents">Anthropic: Writing effective tools for agents</a></li><li><a href="https://arxiv.org/abs/2402.01030">Wang and others: Executable code actions elicit better LLM agents (CodeAct)</a></li><li><a href="https://agentskills.io/">Agent Skills</a></li></ul>

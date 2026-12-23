@@ -1,0 +1,36 @@
+<h1>Combine models</h1>
+<p class="lead">Two good models that make different mistakes are better together. Forests and boosting combine trees. You can also combine whole models of different kinds.</p>
+<h2>Three ways</h2>
+<ul>
+<li><strong>Voting or averaging.</strong> Average the probabilities. Simple, and surprisingly hard to beat.</li>
+<li><strong>Weighted averaging.</strong> Better models count more. Choose the weights on validation data.</li>
+<li><strong>Stacking.</strong> A small second model learns how to combine the first ones.</li>
+</ul>
+<step-diagram name="stacking" heading="A model that listens to other models"></step-diagram>
+<h2>Do stacking without a leak</h2>
+<p>The second model must learn from predictions on data the first models had <strong>not</strong> seen. Otherwise it trusts the one that learned by heart. So use cross-validation: each example is predicted by models trained on the other folds. scikit-learn does this inside <code>StackingClassifier</code>.</p>
+<figure class="example"><figcaption><b>Three models, alone and together</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: Three models, alone and together"><span class="k">from</span> sklearn.datasets <span class="k">import</span> make_classification
+<span class="k">from</span> sklearn.ensemble <span class="k">import</span> RandomForestClassifier, StackingClassifier, VotingClassifier
+<span class="k">from</span> sklearn.linear_model <span class="k">import</span> LogisticRegression
+<span class="k">from</span> sklearn.model_selection <span class="k">import</span> cross_val_score
+<span class="k">from</span> sklearn.neighbors <span class="k">import</span> KNeighborsClassifier
+<span class="k">from</span> sklearn.pipeline <span class="k">import</span> make_pipeline
+<span class="k">from</span> sklearn.preprocessing <span class="k">import</span> StandardScaler
+<span class="k">from</span> sklearn.svm <span class="k">import</span> SVC
+X, y = make_classification(<span class="n">1200</span>, <span class="n">20</span>, n_informative=<span class="n">8</span>, n_redundant=<span class="n">4</span>, flip_y=<span class="n">0.05</span>, random_state=<span class="n">3</span>)
+parts = [(<span class="s">&#34;forest&#34;</span>, RandomForestClassifier(<span class="n">150</span>, random_state=<span class="n">0</span>)),
+         (<span class="s">&#34;svm&#34;</span>, make_pipeline(StandardScaler(), SVC(probability=<span class="k">True</span>, random_state=<span class="n">0</span>))),
+         (<span class="s">&#34;knn&#34;</span>, make_pipeline(StandardScaler(), KNeighborsClassifier(<span class="n">15</span>)))]
+together = [(<span class="s">&#34;average&#34;</span>, VotingClassifier(parts, voting=<span class="s">&#34;soft&#34;</span>)), (<span class="s">&#34;stacking&#34;</span>, StackingClassifier(parts, LogisticRegression()))]
+<span class="k">for</span> name, model <span class="k">in</span> parts + together:
+    print(<span class="s">f&#34;{name:&#60;9}{cross_val_score(model, X, y, cv=4).mean():.3f}&#34;</span>)</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: Three models, alone and together">forest   0.863
+svm      0.870
+knn      0.831
+average  0.871
+stacking 0.872</pre></figure>
+<p>Here the gain over the best single model is tiny. That is quite normal.</p>
+<h2>Is it worth it?</h2>
+<p>In competitions, nearly always. In a product, often not: three models mean three times the cost, the delay and the things that can break, for perhaps half a point. One middle way is to let the large ensemble teach a small model. That is <a href="#distillation">distillation</a>.</p>
+<quick-check><p>When does averaging two models help the most?</p><ul><li>When they are nearly the same</li><li right>When both are good and make different mistakes</li><li>When one is much worse than the other</li></ul><div>Mistakes only cancel out when they differ. Two copies of the same model bring nothing.</div></quick-check>
+<h2>Sources and further reading</h2>
+<ul class="links"><li><a href="https://scikit-learn.org/stable/modules/ensemble.html#voting-classifier">scikit-learn: Voting and stacking</a></li><li><a href="https://scikit-learn.org/stable/modules/ensemble.html">scikit-learn: Ensembles</a></li></ul>

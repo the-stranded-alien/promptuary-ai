@@ -1,0 +1,47 @@
+<h1>How an AI project goes</h1>
+<p class="lead">In courses, projects start with a clean table and end with a score. In real life, both the beginning and the end are where most of the work is.</p>
+<h2>The six steps</h2>
+<step-diagram name="project-loop" heading="A project is a circle, not a line"></step-diagram>
+<ol>
+<li><strong>Understand the problem.</strong> What decision will change because of this model? Who uses the answer? What does each kind of mistake cost?</li>
+<li><strong>Get the data.</strong> Where is it? May you use it? Is it the same data you will have when the model is running?</li>
+<li><strong>Explore and prepare.</strong> Look at it. Fix, join, clean. This often takes more time than everything else together.</li>
+<li><strong>Build models.</strong> Start with the simplest thing that could work.</li>
+<li><strong>Evaluate.</strong> Compare with a baseline, on data the model has never seen. Look at the mistakes one by one.</li>
+<li><strong>Put it to work and watch it.</strong> The world changes, and the model doesn’t notice. Then the circle starts again.</li>
+</ol>
+<p>An older, still popular description of the same circle is called <strong>CRISP-DM</strong>.</p>
+<h2>Start with a baseline</h2>
+<p>A <strong>baseline</strong> is the simplest possible answer: always predict the average, or last week’s value, or the most common class. If 95% of customers stay, a “model” that always says “stays” is right 95% of the time and completely useless. Without the baseline you might have been proud of 94%.</p>
+<figure class="example"><figcaption><b>A baseline that looks good and is useless</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: A baseline that looks good and is useless"><span class="k">import</span> numpy <span class="k">as</span> np
+
+rng = np.random.default_rng(<span class="n">0</span>)
+cancelled = rng.random(<span class="n">1000</span>) &#60; <span class="n">0.05</span>          <span class="m"># 5% of customers cancel</span>
+
+always_stays = np.zeros(<span class="n">1000</span>, dtype=bool)    <span class="m"># the laziest model of all</span>
+accuracy = (always_stays == cancelled).mean()
+found = (always_stays &#38; cancelled).sum()
+
+print(<span class="s">f&#34;Right for {accuracy:.0%} of customers&#34;</span>)
+print(<span class="s">f&#34;Found {found} of {cancelled.sum()} customers who cancel&#34;</span>)</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: A baseline that looks good and is useless">Right for 96% of customers
+Found 0 of 45 customers who cancel</pre></figure>
+<h2>Do you need machine learning at all?</h2>
+<p>Ask these questions before you start:</p>
+<ul>
+<li>Would a simple rule do? “Flag orders over 5,000 euros” costs nothing to run and everybody understands it.</li>
+<li>Is there enough data, with answers?</li>
+<li>Can you live with some wrong answers?</li>
+<li>Will somebody act on the result? A perfect forecast that nobody uses is worth nothing.</li>
+</ul>
+<h2>Why projects fail</h2>
+<p>It is rarely the algorithm. More often:</p>
+<ul>
+<li>Nobody agreed what success means.</li>
+<li>The data used in training is not available later, when the prediction is needed. This is a kind of <strong>leakage</strong>, and it has <a href="#validation">its own lesson</a>.</li>
+<li>The model works, but doesn’t fit into the way people work.</li>
+<li>Nobody watches it after launch, and it slowly gets worse.</li>
+</ul>
+<div class="remember"><p>Decide how you will measure success, and build the baseline, before you train the first model.</p></div>
+<quick-check><p>You have a new project. What do you build first?</p><ul><li>The largest neural network you can afford</li><li right>A simple baseline, and a way to measure success</li><li>A dashboard</li></ul><div>The baseline tells you whether anything you build later is worth its cost. The measure tells you when you are done.</div></quick-check>
+<h2>Sources and further reading</h2>
+<ul class="links"><li><a href="https://developers.google.com/machine-learning/guides/rules-of-ml">Google: Rules of Machine Learning</a></li><li><a href="https://fullstackdeeplearning.com/course/2022/lecture-1-course-vision-and-when-to-use-ml/">Full Stack Deep Learning 2022: when to use ML</a></li><li><a href="https://developers.google.com/machine-learning/problem-framing">Google: Problem framing</a></li></ul>

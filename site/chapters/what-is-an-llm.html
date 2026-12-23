@@ -1,0 +1,38 @@
+<h1>What a language model is</h1>
+<p class="lead">A large language model does one thing: it guesses the next piece of text. How can something so simple write poems, find bugs and explain a contract?</p>
+<h2>One question, again and again</h2>
+<p>Text in → a probability for each token in the vocabulary → draw one → add it → start over. More is not happening. Everything else is a consequence of doing this <em>very</em> well.</p>
+<step-diagram name="next-token" heading="One token at a time"></step-diagram>
+<p>To guess the next word in a crime story just before the detective names the murderer, it helps to have understood the story. Whoever wants to continue any text needs grammar, facts, and something like reasoning.</p>
+<figure class="example"><figcaption><b>The smallest language model</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: The smallest language model"><span class="k">from</span> collections <span class="k">import</span> Counter, defaultdict
+<span class="k">import</span> random
+random.seed(<span class="n">4</span>)
+text = <span class="s">&#34;the cat sat on the mat . the dog sat on the rug . the cat saw the dog . the dog saw the cat on the mat .&#34;</span>.split()
+after = defaultdict(Counter)
+<span class="k">for</span> a, b <span class="k">in</span> zip(text, text[<span class="n">1</span>:]): after[a][b] += <span class="n">1</span>
+print(<span class="s">&#34;after &#39;the&#39;:&#34;</span>, dict(after[<span class="s">&#34;the&#34;</span>]))
+word, out = <span class="s">&#34;the&#34;</span>, [<span class="s">&#34;the&#34;</span>]
+<span class="k">for</span> _ <span class="k">in</span> range(<span class="n">12</span>):
+    word = random.choices(list(after[word]), after[word].values())[<span class="n">0</span>]; out.append(word)
+print(<span class="s">&#34; &#34;</span>.join(out))</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: The smallest language model">after 'the': {'cat': 3, 'mat': 2, 'dog': 3, 'rug': 1}
+the cat sat on the cat saw the dog saw the mat .</pre></figure>
+<p>This one looks at a single word. A large model looks at hundreds of thousands of tokens and has billions of weights. The question is the same.</p>
+<h2>The three stages of making</h2>
+<ol>
+<li><strong><a href="#pretraining">Pretraining</a>:</strong> read a large part of the web. Result: a <strong>base model</strong> that continues text. Ask it a question, and it may answer with more questions.</li>
+<li><strong><a href="#sft">Instruction tuning</a>:</strong> examples of good answers. Now it behaves like an assistant.</li>
+<li><strong>Reinforcement:</strong> learn from <a href="#rlhf">preferences</a> and from <a href="#reasoning-models">checkable tasks</a>.</li>
+</ol>
+<step-diagram name="llm-stages" heading="From text to assistant"></step-diagram>
+<h2>What it is not</h2>
+<ul>
+<li><strong>Not a database.</strong> It doesn’t look things up. It rebuilds what fits, true or not. See <a href="#hallucination">hallucination</a>.</li>
+<li><strong>Not up to date.</strong> Its knowledge ends on a certain day, unless you give it <a href="#tool-calling">tools</a> or <a href="#rag">documents</a>.</li>
+<li><strong>Not learning from you while you chat.</strong> The weights stay the same. It only sees what is in the current context.</li>
+<li><strong>Not one person.</strong> It can play many roles. The assistant is one that it was trained to play.</li>
+</ul>
+<h2>Does it understand?</h2>
+<p>People disagree, partly because they mean different things by the word. More useful questions are: which tasks does it solve, where does it fail, and can I check it?</p>
+<quick-check><p>You tell a model your name today, and tomorrow, in a new conversation, it doesn’t know it. Why?</p><ul><li>It was switched off</li><li right>Its weights don’t change during a chat, and the new context is empty</li><li>It forgot on purpose</li></ul><div>Products with “memory” save notes and put them into the context again. The model itself hasn’t changed.</div></quick-check>
+<h2>Sources and further reading</h2>
+<ul class="links"><li><a href="https://karpathy.ai/">Karpathy: Deep dive into LLMs like ChatGPT</a></li><li><a href="https://huggingface.co/learn/llm-course/chapter1/1">Hugging Face: LLM course</a></li><li><a href="https://arxiv.org/abs/2005.14165">Brown and others: Language models are few-shot learners</a></li></ul>

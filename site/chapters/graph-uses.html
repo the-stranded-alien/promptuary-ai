@@ -1,0 +1,34 @@
+<h1>Molecules, knowledge and maps</h1>
+<p class="lead">Graph learning has had some of its largest successes far away from social networks.</p>
+<h2>Molecules and proteins</h2>
+<p>Atoms are nodes and bonds are edges. Networks predict whether a substance dissolves, is poisonous, or acts on a target. For shapes in space, the result must turn along when the molecule is turned (<strong>equivariance</strong>), and special networks have this built in.</p>
+<p><strong>AlphaFold 2</strong> predicts the 3D shape of a protein from its sequence, for which its makers received a part of the Nobel Prize in Chemistry in 2024. It isn’t a pure graph network, but it reasons about pairs of building blocks, as on the edges of a graph.</p>
+<h2>Knowledge graphs</h2>
+<p>Facts as triples: <em>(Marie Curie, born in, Warsaw)</em>. Millions of them make a map of knowledge, such as Wikidata.</p>
+<p><strong>Missing facts</strong> can be guessed. <strong>TransE</strong> learns vectors so that <em>start + relation ≈ end</em>:</p>
+<figure class="example"><figcaption><b>Guess a missing fact</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: Guess a missing fact"><span class="k">import</span> numpy <span class="k">as</span> np
+rng = np.random.default_rng(<span class="n">1</span>)
+facts = [(<span class="s">&#34;Paris&#34;</span>, <span class="s">&#34;capital of&#34;</span>, <span class="s">&#34;France&#34;</span>), (<span class="s">&#34;Rome&#34;</span>, <span class="s">&#34;capital of&#34;</span>, <span class="s">&#34;Italy&#34;</span>), (<span class="s">&#34;Berlin&#34;</span>, <span class="s">&#34;capital of&#34;</span>, <span class="s">&#34;Germany&#34;</span>),
+         (<span class="s">&#34;France&#34;</span>, <span class="s">&#34;lies in&#34;</span>, <span class="s">&#34;Europe&#34;</span>), (<span class="s">&#34;Italy&#34;</span>, <span class="s">&#34;lies in&#34;</span>, <span class="s">&#34;Europe&#34;</span>), (<span class="s">&#34;Germany&#34;</span>, <span class="s">&#34;lies in&#34;</span>, <span class="s">&#34;Europe&#34;</span>), (<span class="s">&#34;Madrid&#34;</span>, <span class="s">&#34;capital of&#34;</span>, <span class="s">&#34;Spain&#34;</span>)]
+names = sorted({w <span class="k">for</span> f <span class="k">in</span> facts <span class="k">for</span> w <span class="k">in</span> (f[<span class="n">0</span>], f[<span class="n">2</span>])}); links = sorted({f[<span class="n">1</span>] <span class="k">for</span> f <span class="k">in</span> facts})
+E = {n: rng.normal(size=<span class="n">16</span>) <span class="k">for</span> n <span class="k">in</span> names}; R = {l: rng.normal(size=<span class="n">16</span>) <span class="k">for</span> l <span class="k">in</span> links}
+<span class="k">for</span> _ <span class="k">in</span> range(<span class="n">3000</span>):
+    h, r, t = facts[rng.integers(len(facts))]; wrong = names[rng.integers(len(names))]
+    d_right, d_wrong = E[h] + R[r] - E[t], E[h] + R[r] - E[wrong]
+    <span class="k">if</span> wrong != t <span class="k">and</span> d_right @ d_right + <span class="n">1</span> &#62; d_wrong @ d_wrong:         <span class="m"># right must be closer than wrong, by a margin</span>
+        E[h] -= .<span class="n">05</span> * (d_right - d_wrong); R[r] -= .<span class="n">05</span> * (d_right - d_wrong); E[t] += .<span class="n">05</span> * d_right; E[wrong] -= .<span class="n">05</span> * d_wrong
+ask = <span class="k">lambda</span> h, r: sorted((n <span class="k">for</span> n <span class="k">in</span> names <span class="k">if</span> n != h), key=<span class="k">lambda</span> n: np.linalg.norm(E[h] + R[r] - E[n]))[:<span class="n">2</span>]
+print(<span class="s">&#34;Rome is the capital of:&#34;</span>, ask(<span class="s">&#34;Rome&#34;</span>, <span class="s">&#34;capital of&#34;</span>), <span class="s">&#34;\nSpain lies in (never said):&#34;</span>, ask(<span class="s">&#34;Spain&#34;</span>, <span class="s">&#34;lies in&#34;</span>))</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: Guess a missing fact">Rome is the capital of: ['Italy', 'France'] 
+Spain lies in (never said): ['Europe', 'Germany']</pre></figure>
+<p>Language models use knowledge graphs too, to look up connected facts: see <a href="#advanced-rag">graph RAG</a>.</p>
+<h2>Recommend</h2>
+<p>People and products form a graph with two kinds of nodes. Pinterest and others use graph networks on billions of edges.</p>
+<h2>Weather and traffic</h2>
+<p><strong>GraphCast</strong> lays a mesh over the globe and passes messages between its points. On many measures it was better than the classic forecast, and took a minute instead of hours on a supercomputer. Arrival times on maps come from graph networks over road sections.</p>
+<h2>Fraud</h2>
+<p>One account looks harmless. Twenty accounts that share a phone and a card don’t. Edges show what single rows hide.</p>
+<h2>Do you need it?</h2>
+<p>Ask first: <strong>do the connections carry information that the columns don’t?</strong> If a few columns such as “number of shared cards” capture it, stay with the simple model.</p>
+<quick-check><p>In TransE, what should “Paris + capital of” be close to?</p><ul><li>Rome</li><li right>France</li><li>Europe</li></ul><div>Each relation is a step in the space, from the start to the end of the fact.</div></quick-check>
+<h2>Sources and further reading</h2>
+<ul class="links"><li><a href="https://papers.nips.cc/paper/5071-translating-embeddings-for-modeling-multi-relational-data">Bordes and others: Translating embeddings (TransE)</a></li><li><a href="https://www.nature.com/articles/s41586-021-03819-2">Jumper and others: AlphaFold 2</a></li><li><a href="https://arxiv.org/abs/2212.12794">Lam and others: GraphCast</a></li><li><a href="https://www.nobelprize.org/prizes/chemistry/2024/summary/">The Nobel Prize in Chemistry 2024</a></li></ul>

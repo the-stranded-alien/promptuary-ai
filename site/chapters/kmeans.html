@@ -1,0 +1,41 @@
+<h1>k-means clustering</h1>
+<p class="lead">You have thousands of customers and no labels. Are there groups among them? k-means is the first thing to try.</p>
+<h2>The algorithm</h2>
+<ol>
+<li>Choose how many groups you want: <span class="m"><math><mi>k</mi></math></span>.</li>
+<li>Place <span class="m"><math><mi>k</mi></math></span> centres at random.</li>
+<li>Give each point to its nearest centre.</li>
+<li>Move each centre to the middle of its points.</li>
+<li>Repeat 3 and 4 until nothing changes.</li>
+</ol>
+<live-chart name="kmeans" heading="Watch the centres find their places"></live-chart>
+<p>It makes the sum of squared distances to the centres (the <strong>inertia</strong>) smaller at every step, so it always stops. But it may stop at a poor solution, depending on the start. The usual start, <strong>k-means++</strong>, spreads the first centres out. Run it several times and keep the best (<code>n_init=10</code>).</p>
+<h2>How many groups?</h2>
+<p>There’s rarely a true answer. Some help:</p>
+<ul>
+<li><strong>Elbow:</strong> draw the inertia against <span class="m"><math><mi>k</mi></math></span> and look for the bend. Often there isn’t one.</li>
+<li><strong>Silhouette:</strong> for each point, is it closer to its own group than to the next one? From −1 (wrong group) to 1 (perfect).</li>
+<li><strong>Use:</strong> if marketing can handle four kinds of letters, you need four groups.</li>
+</ul>
+<figure class="example"><figcaption><b>Which k fits best?</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: Which k fits best?"><span class="k">import</span> numpy <span class="k">as</span> np
+<span class="k">from</span> sklearn.cluster <span class="k">import</span> KMeans
+<span class="k">from</span> sklearn.datasets <span class="k">import</span> make_blobs
+<span class="k">from</span> sklearn.metrics <span class="k">import</span> silhouette_score
+X, _ = make_blobs(<span class="n">600</span>, centers=<span class="n">4</span>, cluster_std=<span class="n">1.1</span>, random_state=<span class="n">2</span>)
+<span class="k">for</span> k <span class="k">in</span> range(<span class="n">2</span>, <span class="n">8</span>):
+    model = KMeans(k, n_init=<span class="n">10</span>, random_state=<span class="n">0</span>).fit(X)
+    print(<span class="s">f&#34;k={k}: inertia {model.inertia_:6.0f}, silhouette {silhouette_score(X, model.labels_):.2f}&#34;</span>)</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: Which k fits best?">k=2: inertia   7270, silhouette 0.54
+k=3: inertia   2239, silhouette 0.65
+k=4: inertia   1352, silhouette 0.59
+k=5: inertia   1202, silhouette 0.55
+k=6: inertia   1080, silhouette 0.46
+k=7: inertia    973, silhouette 0.42</pre></figure>
+<p>The silhouette is highest for 3. The data was made with <strong>4</strong> groups, but two of them touch. No measure can settle this for you. Look at the groups, and ask what they are for.</p>
+<h2>What it assumes</h2>
+<p>Round groups of similar size. Long, bent or very different groups are cut in strange ways. Look at <a href="#clustering-more">other methods</a> then. <strong>Scale the features first:</strong> the one with the largest numbers wins otherwise.</p>
+<p>And one warning: k-means finds groups in <strong>anything</strong>, even in pure noise. Check that the groups are still there with another sample, and that they mean something to people who know the subject.</p>
+<h2>Uses</h2>
+<p>Customer groups, colours of an image (compression), a first look at text vectors, and speeding up vector search by looking only in the nearest groups.</p>
+<quick-check><p>You run k-means twice and get different groups. Why?</p><ul><li>The data has changed</li><li right>It starts at random and can stop at different solutions</li><li>k is too large</li></ul><div>Run it several times and keep the solution with the lowest inertia. Fix the seed to repeat it.</div></quick-check>
+<h2>Sources and further reading</h2>
+<ul class="links"><li><a href="https://scikit-learn.org/stable/modules/clustering.html">scikit-learn: Clustering</a></li><li><a href="https://developers.google.com/machine-learning/clustering">Google: Clustering course</a></li><li><a href="https://www.naftaliharris.com/blog/visualizing-k-means-clustering/">Naftali Harris: Visualizing k-means</a></li></ul>

@@ -1,0 +1,73 @@
+<h1>Where data comes from</h1>
+<p class="lead">Before any model, somebody decided what to measure, how, and for whom. Those decisions limit everything that follows.</p>
+<h2>Kinds of data</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Kind</th>
+<th>Examples</th>
+<th>Usual tools</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Tables</strong></td>
+<td>orders, sensors, surveys</td>
+<td>SQL, pandas</td>
+</tr>
+<tr>
+<td><strong>Text</strong></td>
+<td>mails, reviews, contracts</td>
+<td><a href="#text-as-numbers">language processing</a></td>
+</tr>
+<tr>
+<td><strong>Images, video</strong></td>
+<td>X-rays, traffic cameras</td>
+<td><a href="#convolution">vision</a></td>
+</tr>
+<tr>
+<td><strong>Sound</strong></td>
+<td>calls, machines</td>
+<td><a href="#speech">speech</a></td>
+</tr>
+<tr>
+<td><strong>Time series</strong></td>
+<td>prices, temperature</td>
+<td><a href="#time-series">time series</a></td>
+</tr>
+<tr>
+<td><strong>Graphs</strong></td>
+<td>friends, molecules, roads</td>
+<td><a href="#graphs">graph networks</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>In a table, a column is a <strong>number</strong> (continuous or counted), a <strong>category</strong> without order (city), a category with order (small, medium, large), a date, or free text. The kind decides what you may do with it. An average postcode has no meaning.</p>
+<h2>Where to get it</h2>
+<ul>
+<li><strong>Your own systems:</strong> databases, logs. Closest to the problem, and often the messiest.</li>
+<li><strong>APIs:</strong> ask a service for data, politely and within its limits.</li>
+<li><strong>Open data:</strong> <a href="https://www.kaggle.com/datasets">Kaggle</a>, <a href="https://huggingface.co/datasets">Hugging Face</a>, the <a href="https://archive.ics.uci.edu/">UCI repository</a>, <a href="https://www.openml.org/">OpenML</a>, and the open data sites of cities and countries.</li>
+<li><strong>Web pages:</strong> allowed only sometimes. Read the terms and <code>robots.txt</code>, and think about the law and the people in the data.</li>
+<li><strong>Labels made by people:</strong> see below.</li>
+<li><strong>Synthetic data:</strong> made by a simulation or a model. Good for tests and rare cases. It repeats the mistakes of whatever made it.</li>
+</ul>
+<h2>Labels are measurements too</h2>
+<p>If two people label the same photo, do they agree? Measure it. <strong>Cohen’s kappa</strong> compares their agreement with what luck alone would give: 0 means luck, 1 means perfect.</p>
+<figure class="example"><figcaption><b>Two people, 90% agreement, and yet</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: Two people, 90% agreement, and yet"><span class="k">from</span> sklearn.metrics <span class="k">import</span> cohen_kappa_score
+a = [<span class="s">&#34;ok&#34;</span>] * <span class="n">90</span> + [<span class="s">&#34;bad&#34;</span>] * <span class="n">5</span> + [<span class="s">&#34;ok&#34;</span>] * <span class="n">5</span>
+b = [<span class="s">&#34;ok&#34;</span>] * <span class="n">90</span> + [<span class="s">&#34;ok&#34;</span>] * <span class="n">5</span> + [<span class="s">&#34;bad&#34;</span>] * <span class="n">5</span>
+print(<span class="s">&#34;agree on&#34;</span>, sum(x == y <span class="k">for</span> x, y <span class="k">in</span> zip(a, b)), <span class="s">&#34;of 100, kappa&#34;</span>, round(cohen_kappa_score(a, b), <span class="n">2</span>))</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: Two people, 90% agreement, and yet">agree on 90 of 100, kappa -0.05</pre></figure>
+<p>They agree on 90 of 100, but never on a single bad case. If people can’t agree, no model can learn it. Write clearer instructions first.</p>
+<h2>Ask these questions of every data set</h2>
+<ol>
+<li>Who collected it, when, and what for?</li>
+<li>Who or what is <strong>missing</strong>?</li>
+<li>What does one row stand for?</li>
+<li>May I use it for this? Are there people in it?</li>
+<li>Will the same data exist when the model is running?</li>
+</ol>
+<p>A one-page answer to these is called a <strong>datasheet</strong>, and it saves the next person weeks.</p>
+<quick-check><p>A hospital trains a model on patients who were given an X-ray. Later it is used for everybody at the entrance. What is the problem?</p><ul><li right>The training data doesn’t look like the people it is used on</li><li>X-rays are images, not tables</li><li>There are too many patients</li></ul><div>Doctors ordered an X-ray for a reason. The people without one are missing from the data.</div></quick-check>
+<h2>Sources and further reading</h2>
+<ul class="links"><li><a href="https://arxiv.org/abs/1803.09010">Gebru and others: Datasheets for Datasets</a></li><li><a href="https://sites.research.google/datacardsplaybook/">Google: Data Cards Playbook</a></li><li><a href="https://datasetsearch.research.google.com/">Dataset Search</a></li></ul>

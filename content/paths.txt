@@ -1,0 +1,27 @@
+New to all this
+You have never written code. Go from zero to your first models, slowly and without gaps.
+welcome how-to-learn what-is-ai kinds-of-learning set-up python-basics python-functions numpy pandas plotting vectors derivatives probability describe-data eda linear-regression gradient-descent logistic-regression validation classification-metrics decision-trees random-forests kmeans neurons training-loop what-is-an-llm prompting projects-first
+
+Data scientist
+Answer questions with data, test ideas, and predict what happens next.
+python-basics numpy pandas pandas-groups plotting sql sql-windows cleaning eda features storytelling probability distributions describe-data sampling estimation confidence hypothesis-tests ab-tests bayesian causality linear-regression logistic-regression bias-variance validation classification-metrics regression-metrics regularisation boosting calibration explain-models kmeans pca time-series forecasting-ml recommenders uplift system-design
+
+Machine learning engineer
+Build models, bring them into service and keep them healthy.
+good-code vectors matrices gradients linear-regression gradient-descent logistic-regression bias-variance validation classification-metrics regularisation boosting tuning pipelines neurons backprop pytorch training-loop optimisers debug-training transfer-learning self-attention transformer-block mlops-intro experiments feature-stores serving-models release-models monitoring orchestration quantisation inference system-design
+
+AI engineer
+Build products with language models and agents. You need little mathematics for this one.
+python-basics python-functions good-code what-is-an-llm tokenisation llm-api sampling-text prompting structured-output tool-calling embeddings-search vector-search rag rag-retrieval rag-evaluation context-engineering prompt-injection what-is-an-agent react-loop workflow-patterns agent-tools agent-memory planning mcp multi-agent-systems human-in-the-loop agent-evaluation agent-observability agent-safety llm-evaluation llmops inference
+
+Deep learning and research
+From the chain rule to training language models and reading papers.
+vectors matrices eigen-svd gradients optimisation probability information neurons activations loss-functions backprop pytorch training-loop optimisers lr-schedules init-norm dl-regularisation debug-training convolution cnn-architectures vit self-supervised-vision clip self-attention multi-head positions transformer-block build-a-gpt efficient-attention moe state-space pretraining scaling-laws sft lora rlhf reasoning-models vae diffusion flow-matching read-a-paper capstones
+
+Reinforcement learning
+Learn by trial and reward, from slot machines to robots and reasoning models.
+probability gradients neurons training-loop rl-intro bandits mdp td-learning dqn policy-gradients actor-critic reward-design continuous-control model-based-rl offline-rl multi-agent-rl rlhf reasoning-models
+
+For managers and the curious
+Understand what AI can do, where it fails and what to ask. No code.
+what-is-ai history-of-ai kinds-of-learning ml-lifecycle jobs-in-ai classification-metrics what-is-an-llm hallucination prompting rag what-is-an-agent workflow-patterns human-in-the-loop llm-evaluation fairness privacy regulation copyright energy alignment keep-up

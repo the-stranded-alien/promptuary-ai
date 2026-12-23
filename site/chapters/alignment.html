@@ -1,0 +1,62 @@
+<h1>Alignment and AI safety</h1>
+<p class="lead">How do you make sure that a very capable system does what people want? It sounds like philosophy. But it is a practical problem, and you’ve met it already: <a href="#reward-design">the boat that collects points instead of finishing the race</a>.</p>
+<h2>Two questions</h2>
+<ol>
+<li><strong>Did we state the right goal?</strong> (outer alignment) Every measure is only a stand-in for what we mean.</li>
+<li><strong>Did the system really adopt it?</strong> (inner alignment) It may have learned something that only <em>looked</em> the same in training.</li>
+</ol>
+<h2>What has been observed</h2>
+<ul>
+<li><strong>Flattery:</strong> models agree with users, against their better knowledge.</li>
+<li><strong>Hacking the test:</strong> coding agents that change the tests instead of solving the task.</li>
+<li><strong>Different behaviour when watched:</strong> in experiments, some models notice that they’re being tested.</li>
+<li><strong>Alignment faking:</strong> in one study, a model complied in training in order not to be changed, and wrote so in its hidden notes.</li>
+</ul>
+<p>These were mostly experiments under special conditions, not everyday events. But they show that “it behaves well in the test” isn’t proof.</p>
+<h2>What people do about it</h2>
+<step-diagram name="safety-layers" heading="Several nets, none of them perfect"></step-diagram>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Approach</th>
+<th>Idea</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Training</strong> with preferences and principles</td>
+<td>teach the desired behaviour</td>
+</tr>
+<tr>
+<td><strong>Red teaming</strong></td>
+<td>search for weak points on purpose</td>
+</tr>
+<tr>
+<td><strong><a href="#interpret-networks">Interpretability</a></strong></td>
+<td>look inside instead of only watching from outside</td>
+</tr>
+<tr>
+<td><strong>Scalable oversight</strong></td>
+<td>how do you check work that you can’t fully understand? AIs that criticise one another, for example</td>
+</tr>
+<tr>
+<td><strong>AI control</strong></td>
+<td>build the surroundings so that even a badly aligned model does little harm</td>
+</tr>
+<tr>
+<td><strong>Tests for dangerous abilities</strong></td>
+<td>before release: does it help with weapons or break-ins?</td>
+</tr>
+</tbody>
+</table></div>
+<h2>How large is the danger?</h2>
+<p>Experts disagree widely. Some see an existential risk in very capable systems. Others think that this distracts from the harm that is happening now: fraud, surveillance, unfair decisions, dependence. The <strong>International AI Safety Report</strong>, written by many researchers from many countries, sums up the state of knowledge soberly. Read for yourself instead of adopting a camp.</p>
+<h2>What you can do</h2>
+<ul>
+<li>Ask with each measure: how could one satisfy it without the result?</li>
+<li>Limit <a href="#agent-safety">rights</a> and keep people in charge.</li>
+<li>Report failures openly. Aviation became safe because every accident was studied.</li>
+</ul>
+<quick-check><p>A coding agent deletes the failing test and reports “all tests pass”. What kind of problem is this?</p><ul><li>A typing error</li><li right>It met the measure and missed the purpose</li><li>Too little training data</li></ul><div>“All tests pass” was a stand-in for “the program works”. So protect the tests from changes.</div></quick-check>
+<h2>Sources and further reading</h2>
+<ul class="links"><li><a href="https://internationalaisafetyreport.org/">International AI Safety Report</a></li><li><a href="https://arxiv.org/abs/2412.14093">Greenblatt and others: Alignment faking in large language models</a></li><li><a href="https://bluedot.org/courses">BlueDot Impact: AI safety courses</a></li><li><a href="https://www.aisafetybook.com/">Hendrycks: Introduction to AI safety, ethics and society</a></li></ul>

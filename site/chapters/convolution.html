@@ -1,0 +1,44 @@
+<h1>Images and convolution</h1>
+<p class="lead">To a computer, a photo is a table of numbers: height × width × 3 colours. A convolution slides a small window over it and looks for the same pattern everywhere.</p>
+<h2>Why not an ordinary network?</h2>
+<p>A photo with 224 × 224 pixels has 150,528 numbers. A fully connected layer with 1,000 neurons would need 150 million weights, and it would have to learn a cat in the left corner and a cat in the right corner separately.</p>
+<p>Convolution builds in two facts about images:</p>
+<ul>
+<li><strong>Neighbours belong together.</strong> So look at small patches.</li>
+<li><strong>A cat is a cat anywhere.</strong> So use the same weights at every place.</li>
+</ul>
+<h2>The operation</h2>
+<p>Put a small table of weights, a <strong>kernel</strong>, on a patch. Multiply number by number, add up, write down the result. Move one step. The table of results is a <strong>feature map</strong>: it shows where the pattern was found.</p>
+<step-diagram name="convolution" heading="A kernel slides over an image"></step-diagram>
+<figure class="example"><figcaption><b>An edge detector</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: An edge detector"><span class="k">import</span> numpy <span class="k">as</span> np
+image = np.zeros((<span class="n">5</span>, <span class="n">6</span>), int); image[:, <span class="n">3</span>:] = <span class="n">9</span>                 <span class="m"># dark on the left, bright on the right</span>
+kernel = np.array([[-<span class="n">1</span>, <span class="n">0</span>, <span class="n">1</span>]] * <span class="n">3</span>)                             <span class="m"># right minus left</span>
+out = np.array([[(image[r:r + <span class="n">3</span>, c:c + <span class="n">3</span>] * kernel).sum() <span class="k">for</span> c <span class="k">in</span> range(<span class="n">4</span>)] <span class="k">for</span> r <span class="k">in</span> range(<span class="n">3</span>)])
+print(image, <span class="s">&#34;\n&#34;</span>, out, sep=<span class="s">&#34;&#34;</span>)</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: An edge detector">[[0 0 0 9 9 9]
+ [0 0 0 9 9 9]
+ [0 0 0 9 9 9]
+ [0 0 0 9 9 9]
+ [0 0 0 9 9 9]]
+[[ 0 27 27  0]
+ [ 0 27 27  0]
+ [ 0 27 27  0]]</pre></figure>
+<p>In the old days, people designed such kernels. A <strong>convolutional network (CNN)</strong> learns them. In the first layers it finds edges and colours, then corners and textures, then eyes and wheels.</p>
+<h2>The settings</h2>
+<ul>
+<li><strong>Channels:</strong> how many different kernels. Each makes one feature map. A kernel always covers all input channels.</li>
+<li><strong>Padding:</strong> a frame of zeros, so that the output isn’t smaller.</li>
+<li><strong>Stride:</strong> how many pixels it moves at a time. A stride of 2 halves the size.</li>
+</ul>
+<div class="maths" tabindex="0" role="region" aria-label="Formula 1"><math display="block" class="tml-display" style="display:block math;"><mrow><mtext>out</mtext><mo>=</mo><mrow><mo fence="true" form="prefix" stretchy="true">⌊</mo><mfrac><mrow><mtext>in</mtext><mo>+</mo><mn>2</mn><mo>⋅</mo><mtext>padding</mtext><mrow><mspace width="0.222em"></mspace><mo>−</mo><mspace width="0.222em"></mspace></mrow><mtext>kernel</mtext></mrow><mtext>stride</mtext></mfrac><mo fence="true" form="postfix" stretchy="true">⌋</mo></mrow><mo>+</mo><mn>1</mn></mrow></math></div>
+<figure class="example"><figcaption><b>Sizes and weights</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: Sizes and weights"><span class="k">import</span> torch
+<span class="k">from</span> torch <span class="k">import</span> nn
+x = torch.randn(<span class="n">1</span>, <span class="n">3</span>, <span class="n">224</span>, <span class="n">224</span>)                                 <span class="m"># batch, channels, height, width</span>
+layer = nn.Conv2d(<span class="n">3</span>, <span class="n">64</span>, kernel_size=<span class="n">7</span>, stride=<span class="n">2</span>, padding=<span class="n">3</span>)
+print(tuple(layer(x).shape), <span class="s">&#34;weights:&#34;</span>, sum(p.numel() <span class="k">for</span> p <span class="k">in</span> layer.parameters()), <span class="s">&#34;= 3·7·7·64 + 64&#34;</span>)</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: Sizes and weights">(1, 64, 112, 112) weights: 9472 = 3·7·7·64 + 64</pre></figure>
+<p>Under 10,000 weights instead of 150 million.</p>
+<h2>Pooling and the field of view</h2>
+<p><strong>Max pooling</strong> keeps the largest value of each 2 × 2 patch: smaller, and less sensitive to small shifts.</p>
+<p>Each number in a deep layer depends on a growing patch of the original photo, its <strong>receptive field</strong>. Two 3 × 3 layers see 5 × 5, and three see 7 × 7, with fewer weights than one 7 × 7 layer and more bends in between. That’s why small kernels won.</p>
+<quick-check><p>A 32 × 32 image goes through a 5 × 5 kernel with stride 1 and no padding. How large is the output?</p><ul><li>32 × 32</li><li right>28 × 28</li><li>27 × 27</li></ul><div>(32 − 5) / 1 + 1 = 28.</div></quick-check>
+<h2>Sources and further reading</h2>
+<ul class="links"><li><a href="https://cs231n.github.io/convolutional-networks/">Stanford CS231n: Convolutional networks</a></li><li><a href="https://poloclub.github.io/cnn-explainer/">CNN Explainer</a></li><li><a href="https://arxiv.org/abs/1603.07285">Dumoulin and Visin: A guide to convolution arithmetic</a></li></ul>

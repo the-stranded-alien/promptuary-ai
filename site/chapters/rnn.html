@@ -1,0 +1,47 @@
+<h1>Recurrent networks</h1>
+<p class="lead">A sentence has an order and any length. A recurrent network reads it word by word and keeps a memory, as you do.</p>
+<h2>A loop with a memory</h2>
+<div class="maths" tabindex="0" role="region" aria-label="Formula 1"><math display="block" class="tml-display" style="display:block math;"><mrow><msub><mi>𝐡</mi><mi>t</mi></msub><mo>=</mo><mrow><mi>tanh</mi><mo>⁡</mo></mrow><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msub><mi>W</mi><mi>h</mi></msub><msub><mi>𝐡</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>+</mo><msub><mi>W</mi><mi>x</mi></msub><msub><mi>𝐱</mi><mi>t</mi></msub><mo>+</mo><mi>𝐛</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math></div>
+<p>The new memory <span class="m"><math><msub><mi>𝐡</mi><mi>t</mi></msub></math></span> is made from the old memory and the new word. The same weights are used at each step, so the network can read texts of any length.</p>
+<step-diagram name="rnn" heading="One word after another"></step-diagram>
+<h2>What you can build</h2>
+<ul>
+<li><strong>One output at the end:</strong> is this review positive?</li>
+<li><strong>One output for each word:</strong> is it a name, a place, a verb?</li>
+<li><strong>Text in, text out:</strong> translation, with two networks (<a href="#seq2seq">next lesson</a>).</li>
+<li><strong>Predict the next word:</strong> a language model.</li>
+</ul>
+<figure class="example"><figcaption><b>A network that learns to count brackets</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: A network that learns to count brackets"><span class="k">import</span> torch
+<span class="k">from</span> torch <span class="k">import</span> nn
+torch.manual_seed(<span class="n">0</span>)
+<span class="k">def</span> batch(n, length):                                    <span class="m"># +1 opens, −1 closes; does it end balanced or above?</span>
+    x = torch.randint(<span class="n">0</span>, <span class="n">2</span>, (n, length)) * <span class="n">2.0</span> - <span class="n">1</span>
+    <span class="k">return</span> x[..., <span class="k">None</span>], (x.sum(<span class="n">1</span>) &#62;= <span class="n">0</span>).float()
+<span class="k">class</span> Reader(nn.Module):
+    <span class="k">def</span> __init__(self):
+        super().__init__(); self.rnn = nn.GRU(<span class="n">1</span>, <span class="n">16</span>, batch_first=<span class="k">True</span>); self.out = nn.Linear(<span class="n">16</span>, <span class="n">1</span>)
+    <span class="k">def</span> forward(self, x): <span class="k">return</span> self.out(self.rnn(x)[<span class="n">0</span>][:, -<span class="n">1</span>])[:, <span class="n">0</span>]
+net = Reader(); opt = torch.optim.Adam(net.parameters(), 1e-<span class="n">2</span>)
+<span class="k">for</span> _ <span class="k">in</span> range(<span class="n">400</span>):
+    x, y = batch(<span class="n">128</span>, <span class="n">15</span>); opt.zero_grad()
+    nn.functional.binary_cross_entropy_with_logits(net(x), y).backward(); opt.step()
+<span class="k">for</span> length <span class="k">in</span> (<span class="n">15</span>, <span class="n">40</span>):
+    x, y = batch(<span class="n">4000</span>, length); print(<span class="s">f&#34;length {length}: {((net(x) &#62; 0) == y).float().mean():.1%} right&#34;</span>)</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: A network that learns to count brackets">length 15: 100.0% right
+length 40: 87.2% right</pre></figure>
+<p>It was trained on length 15 only. On length 40 it still gets most cases right, but it counts less exactly: the memory drifts.</p>
+<h2>The problem: forgetting</h2>
+<p>Backpropagation goes back through <strong>every step</strong>. It multiplies by nearly the same matrix again and again. After 50 words the gradient has vanished, or exploded. Exploding is easy to fix: <a href="#optimisers">clip it</a>. Vanishing means that the network can’t learn that a word at the start matters at the end.</p>
+<h2>LSTM and GRU: a memory with gates</h2>
+<p>The <strong>LSTM</strong> (1997) has a second memory, the cell, on which information can travel unchanged. Three gates decide, with values between 0 and 1:</p>
+<ul>
+<li><strong>Forget:</strong> what do we delete?</li>
+<li><strong>Input:</strong> what do we add?</li>
+<li><strong>Output:</strong> what do we show now?</li>
+</ul>
+<div class="maths" tabindex="0" role="region" aria-label="Formula 2"><math display="block" class="tml-display" style="display:block math;"><mrow><msub><mi>𝐜</mi><mi>t</mi></msub><mo>=</mo><msub><mi>𝐟</mi><mi>t</mi></msub><mo>⊙</mo><msub><mi>𝐜</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>+</mo><msub><mi>𝐢</mi><mi>t</mi></msub><mo>⊙</mo><msub><mover><mi>𝐜</mi><mo stretchy="false" style="math-depth:0;">~</mo></mover><mi>t</mi></msub></mrow></math></div>
+<p>The plus sign is the point. Adding, instead of multiplying, lets the gradient pass. It’s the same trick as the <a href="#cnn-architectures">residual connection</a>, 18 years earlier. The <strong>GRU</strong> is simpler, with two gates, and often just as good.</p>
+<h2>Where are they now?</h2>
+<p>For text, transformers took over: they see all words at once and use graphics cards much better. Recurrent networks live on in small devices, in live signals, and in a new form: <a href="#state-space">state space models</a>.</p>
+<quick-check><p>What do the gates of an LSTM solve?</p><ul><li>They make the network faster</li><li right>They let information and gradients survive over many steps</li><li>They reduce the number of words</li></ul><div>The cell passes values on by adding, so a gradient needn’t shrink at each step.</div></quick-check>
+<h2>Sources and further reading</h2>
+<ul class="links"><li><a href="https://colah.github.io/posts/2015-08-Understanding-LSTMs/">Christopher Olah: Understanding LSTM networks</a></li><li><a href="https://karpathy.github.io/2015/05/21/rnn-effectiveness/">Karpathy: The unreasonable effectiveness of recurrent neural networks</a></li><li><a href="https://doi.org/10.1162/neco.1997.9.8.1735">Hochreiter and Schmidhuber: Long short-term memory</a></li></ul>

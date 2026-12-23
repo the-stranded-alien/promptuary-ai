@@ -1,0 +1,49 @@
+<h1>A/B tests</h1>
+<p class="lead">An A/B test shows two versions to two random groups and compares them. It is the most reliable way to find out whether a change <em>causes</em> an improvement.</p>
+<h2>Why random groups?</h2>
+<p>If users choose the version themselves, the groups differ in many ways: the curious click on the new button. Random assignment makes the groups alike in everything, including things you never thought of. The only difference left is your change.</p>
+<h2>Plan before you start</h2>
+<ol>
+<li><strong>One main measure.</strong> Decide it now. Also choose a few <strong>guardrails</strong> that must not get worse, such as loading time or refunds.</li>
+<li><strong>The smallest effect you care about.</strong></li>
+<li><strong>How many users you need</strong> for that:</li>
+</ol>
+<div class="maths" tabindex="0" role="region" aria-label="Formula 1"><math display="block" class="tml-display" style="display:block math;"><mrow><mi>n</mi><mo>≈</mo><mfrac><mrow><mn>16</mn><mspace width="0.1667em"></mspace><msup><mi>σ</mi><mn>2</mn></msup></mrow><msup><mi>δ</mi><mn>2</mn></msup></mfrac><mtext> in each group</mtext></mrow></math></div>
+<p>This rule of thumb gives 80% power at <span class="m"><math><mrow><mi>α</mi><mo>=</mo><mn>0.05</mn></mrow></math></span>. <span class="m"><math><mi>δ</mi></math></span> is the difference you want to see. For a share, <span class="m"><math><mrow><msup><mi>σ</mi><mn>2</mn></msup><mo>=</mo><mi>p</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math></span>. Half the effect needs four times the users.</p>
+<live-chart name="sample-size" heading="How many users do you need?"></live-chart>
+<figure class="example"><figcaption><b>Plan it, then read the result</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: Plan it, then read the result"><span class="k">from</span> statsmodels.stats.proportion <span class="k">import</span> proportions_ztest, confint_proportions_2indep, proportion_effectsize
+<span class="k">from</span> statsmodels.stats.power <span class="k">import</span> NormalIndPower
+
+effect = proportion_effectsize(<span class="n">0.055</span>, <span class="n">0.050</span>)
+n = NormalIndPower().solve_power(effect, power=<span class="n">0.8</span>, alpha=<span class="n">0.05</span>)
+print(<span class="s">f&#34;To see 5.0% become 5.5%, you need {n:,.0f} users in each group&#34;</span>)
+
+bought, users = [<span class="n">1734</span>, <span class="n">1562</span>], [31_000, 31_000]
+z, p = proportions_ztest(bought, users)
+low, high = confint_proportions_2indep(*[v <span class="k">for</span> pair <span class="k">in</span> zip(bought, users) <span class="k">for</span> v <span class="k">in</span> pair])
+print(<span class="s">f&#34;new {bought[0]/users[0]:.2%}, old {bought[1]/users[1]:.2%}, p = {p:.4f}, difference {low:.2%} to {high:.2%}&#34;</span>)</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: Plan it, then read the result">To see 5.0% become 5.5%, you need 31,217 users in each group
+new 5.59%, old 5.04%, p = 0.0021, difference 0.20% to 0.91%</pre></figure>
+<h2>The most common mistake: peeking</h2>
+<p>You look every day and stop as soon as p &lt; 0.05. That feels sensible, and it wrecks the test. Every look is another chance for a false alarm.</p>
+<figure class="example"><figcaption><b>What daily peeking does</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: What daily peeking does"><span class="k">import</span> numpy <span class="k">as</span> np
+<span class="k">from</span> scipy <span class="k">import</span> stats
+rng = np.random.default_rng(<span class="n">0</span>)
+once = peek = <span class="n">0</span>
+<span class="k">for</span> _ <span class="k">in</span> range(<span class="n">1000</span>):
+    a, b = rng.normal(size=(<span class="n">2</span>, <span class="n">2000</span>))             <span class="m"># no difference at all</span>
+    ps = [stats.ttest_ind(a[:n], b[:n]).pvalue <span class="k">for</span> n <span class="k">in</span> range(<span class="n">100</span>, <span class="n">2001</span>, <span class="n">100</span>)]
+    once += ps[-<span class="n">1</span>] &#60; <span class="n">0.05</span>
+    peek += min(ps) &#60; <span class="n">0.05</span>
+print(<span class="s">f&#34;False alarms: look once {once / 1000:.0%}, look 20 times {peek / 1000:.0%}&#34;</span>)</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: What daily peeking does">False alarms: look once 6%, look 20 times 23%</pre></figure>
+<p>Fix the number of users in advance, or use a method made for looking often (<strong>sequential testing</strong>).</p>
+<h2>Other traps</h2>
+<ul>
+<li><strong>Broken groups.</strong> You planned 50:50 and got 50.8:49.2 among a million users. Something is wrong with the assignment. This is called a sample ratio mismatch. Don’t trust the result.</li>
+<li><strong>Novelty.</strong> People click on anything new. Let the test run for whole weeks.</li>
+<li><strong>Groups that touch.</strong> If two friends chat and only one has the new feature, the groups influence each other. Assign whole cities or teams instead.</li>
+<li><strong>Segments afterwards.</strong> “It works for women over 40 in Oslo” is p-hacking unless you planned it.</li>
+</ul>
+<p>When you’d rather earn while you learn, look at <a href="#bandits">bandits</a>.</p>
+<quick-check><p>Your test should run for 14 days. On day 5, p is 0.03. What do you do?</p><ul><li>Stop and launch</li><li right>Keep going until the planned end</li><li>Stop and declare it a failure</li></ul><div>p-values wander. Stopping at the first good moment multiplies the false alarms.</div></quick-check>
+<h2>Sources and further reading</h2>
+<ul class="links"><li><a href="https://experimentguide.com/">Kohavi, Tang, Xu: Trustworthy Online Controlled Experiments</a></li><li><a href="https://www.evanmiller.org/how-not-to-run-an-ab-test.html">Evan Miller: How not to run an A/B test</a></li><li><a href="https://www.statsmodels.org/stable/stats.html">statsmodels: Power and sample size</a></li></ul>

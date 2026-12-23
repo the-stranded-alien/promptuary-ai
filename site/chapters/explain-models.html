@@ -1,0 +1,55 @@
+<h1>Explain a model</h1>
+<p class="lead">“The computer says no” isn’t an answer. Explanations help you find mistakes, win trust, and, for some decisions, obey the law.</p>
+<h2>Two questions</h2>
+<ul>
+<li><strong>Global:</strong> which features matter to the model overall?</li>
+<li><strong>Local:</strong> why did <em>this</em> person get <em>this</em> result?</li>
+</ul>
+<p>The best explanation is a model that needs none: a short list of weights, a small tree. Try one first. The loss in quality is often tiny.</p>
+<h2>Permutation importance</h2>
+<p>Shuffle one column in the test data. How much worse does the model get? If nothing happens, the model doesn’t need it.</p>
+<figure class="example"><figcaption><b>Find the useless column</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: Find the useless column"><span class="k">import</span> numpy <span class="k">as</span> np
+<span class="k">from</span> sklearn.ensemble <span class="k">import</span> RandomForestRegressor
+<span class="k">from</span> sklearn.inspection <span class="k">import</span> permutation_importance
+<span class="k">from</span> sklearn.model_selection <span class="k">import</span> train_test_split
+rng = np.random.default_rng(<span class="n">0</span>)
+size, rooms, noise = rng.uniform(<span class="n">30</span>, <span class="n">150</span>, <span class="n">800</span>), rng.integers(<span class="n">1</span>, <span class="n">6</span>, <span class="n">800</span>), rng.normal(size=<span class="n">800</span>)
+price = <span class="n">3</span> * size + <span class="n">20</span> * rooms + rng.normal(<span class="n">0</span>, <span class="n">20</span>, <span class="n">800</span>)
+X = np.c_[size, rooms, noise]
+a, b, c, d = train_test_split(X, price, random_state=<span class="n">0</span>)
+forest = RandomForestRegressor(<span class="n">200</span>, random_state=<span class="n">0</span>).fit(a, c)
+<span class="k">for</span> name, value <span class="k">in</span> zip([<span class="s">&#34;size&#34;</span>, <span class="s">&#34;rooms&#34;</span>, <span class="s">&#34;noise&#34;</span>], permutation_importance(forest, b, d, random_state=<span class="n">0</span>).importances_mean):
+    print(<span class="s">f&#34;{name:&#60;6} {value:.3f}&#34;</span>)</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: Find the useless column">size   1.769
+rooms  0.118
+noise  -0.000</pre></figure>
+<p><strong>Careful:</strong> if two columns say almost the same, shuffling one does little, because the other steps in. Both then look unimportant.</p>
+<h2>Shapley values</h2>
+<p>This idea comes from game theory. Three friends share a taxi: how do you split the bill fairly? Work out how much each adds, in every possible order, and take the average.</p>
+<p>For a model: how much does each feature move this prediction away from the average prediction? <strong>SHAP</strong> computes this, and it is fast for trees. The parts add up exactly:</p>
+<div class="maths" tabindex="0" role="region" aria-label="Formula 1"><math display="block" class="tml-display" style="display:block math;"><mrow><mi>f</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><mi>𝔼</mi><mrow><mo fence="true" form="prefix" stretchy="false">[</mo><mi>f</mi><mo fence="true" form="postfix" stretchy="false">]</mo></mrow><mo>+</mo><msub><mi>ϕ</mi><mn>1</mn></msub><mo>+</mo><msub><mi>ϕ</mi><mn>2</mn></msub><mo>+</mo><mi>⋯</mi><mo>+</mo><msub><mi>ϕ</mi><mi>n</mi></msub></mrow></math></div>
+<figure class="example"><figcaption><b>Shapley values by hand for a tiny model</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: Shapley values by hand for a tiny model"><span class="k">from</span> itertools <span class="k">import</span> permutations
+average = {<span class="s">&#34;size&#34;</span>: <span class="n">80</span>, <span class="s">&#34;rooms&#34;</span>: <span class="n">3</span>}
+flat = {<span class="s">&#34;size&#34;</span>: <span class="n">120</span>, <span class="s">&#34;rooms&#34;</span>: <span class="n">2</span>}
+price = <span class="k">lambda</span> v: <span class="n">3</span> * v[<span class="s">&#34;size&#34;</span>] + <span class="n">20</span> * v[<span class="s">&#34;rooms&#34;</span>] + <span class="n">0.2</span> * v[<span class="s">&#34;size&#34;</span>] * v[<span class="s">&#34;rooms&#34;</span>]
+
+share = dict.fromkeys(flat, <span class="n">0.0</span>)
+orders = list(permutations(flat))
+<span class="k">for</span> order <span class="k">in</span> orders:
+    v = dict(average)
+    <span class="k">for</span> feature <span class="k">in</span> order:
+        before = price(v); v[feature] = flat[feature]
+        share[feature] += (price(v) - before) / len(orders)
+print(<span class="s">&#34;average flat&#34;</span>, price(average), <span class="s">&#34;| this flat&#34;</span>, price(flat))
+print({k: round(s, <span class="n">1</span>) <span class="k">for</span> k, s <span class="k">in</span> share.items()}, <span class="s">&#34;| sum&#34;</span>, round(sum(share.values()), <span class="n">1</span>))</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: Shapley values by hand for a tiny model">average flat 348.0 | this flat 448.0
+{'size': 140.0, 'rooms': -40.0} | sum 100.0</pre></figure>
+<h2>Other tools</h2>
+<ul>
+<li><strong>Partial dependence</strong> and <strong>ICE plots:</strong> how does the prediction change as one feature moves?</li>
+<li><strong>LIME:</strong> fits a simple model around one example. Quick, but it can give another answer each time.</li>
+<li><strong>Counterfactuals:</strong> “With 300 euros more income, you would have got the loan.” Often the most useful answer for the person concerned.</li>
+</ul>
+<h2>What an explanation isn’t</h2>
+<p>It explains the <strong>model</strong>, not the world. If the model learned that people with umbrellas live longer, SHAP will say so faithfully. For causes, you need <a href="#causality">causal methods</a>.</p>
+<quick-check><p>Two features are nearly identical. Permutation importance is low for both. What does that mean?</p><ul><li>Neither is useful</li><li right>Maybe both are: each can replace the other</li><li>The model is broken</li></ul><div>When one is shuffled, the model still has the other. Shuffle them together to see their joint value.</div></quick-check>
+<h2>Sources and further reading</h2>
+<ul class="links"><li><a href="https://christophm.github.io/interpretable-ml-book/">Molnar: Interpretable Machine Learning, free online</a></li><li><a href="https://arxiv.org/abs/1705.07874">Lundberg and Lee: SHAP</a></li><li><a href="https://arxiv.org/abs/1811.10154">Rudin: Stop explaining black box models for high stakes decisions</a></li></ul>

@@ -1,0 +1,71 @@
+<h1>NumPy: fast numbers</h1>
+<p class="lead">NumPy stores numbers in tight blocks of memory and works on whole blocks at once. Almost everything else in this course, including PyTorch, copies its way of thinking.</p>
+<h2>Arrays</h2>
+<figure class="example"><figcaption><b>Making arrays</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: Making arrays"><span class="k">import</span> numpy <span class="k">as</span> np
+
+a = np.array([[<span class="n">1</span>, <span class="n">2</span>, <span class="n">3</span>], [<span class="n">4</span>, <span class="n">5</span>, <span class="n">6</span>]])
+print(a.shape, a.dtype)          <span class="m"># 2 rows, 3 columns</span>
+print(np.zeros((<span class="n">2</span>, <span class="n">2</span>)))
+print(np.arange(<span class="n">0</span>, <span class="n">1</span>, <span class="n">0.25</span>), np.linspace(<span class="n">0</span>, <span class="n">1</span>, <span class="n">3</span>))</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: Making arrays">(2, 3) int64
+[[0. 0.]
+ [0. 0.]]
+[0.   0.25 0.5  0.75] [0.  0.5 1. ]</pre></figure>
+<p>The <strong>shape</strong> is the first thing to look at when something goes wrong. Many bugs in deep learning are shape bugs.</p>
+<h2>No loops</h2>
+<p>Work on the whole array at once. This is shorter, and usually many times faster, because the loop runs in compiled code.</p>
+<figure class="example"><figcaption><b>A loop and an array say the same thing</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: A loop and an array say the same thing"><span class="k">import</span> numpy <span class="k">as</span> np
+
+prices = np.array([<span class="n">12.5</span>, <span class="n">8.0</span>, <span class="n">15.0</span>, <span class="n">9.5</span>])
+copies = np.array([<span class="n">3</span>, <span class="n">0</span>, <span class="n">1</span>, <span class="n">2</span>])
+
+slow = sum(p * c <span class="k">for</span> p, c <span class="k">in</span> zip(prices, copies))
+fast = prices @ copies            <span class="m"># @ multiplies and adds up</span>
+print(slow, fast)
+print(prices * <span class="n">1.07</span>)              <span class="m"># every price plus 7%</span>
+print(prices[copies &#62; <span class="n">0</span>])         <span class="m"># only what is in stock</span></pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: A loop and an array say the same thing">71.5 71.5
+[13.375  8.56  16.05  10.165]
+[12.5 15.   9.5]</pre></figure>
+<p><code>copies &gt; 0</code> makes an array of true and false. Used as an index, it keeps the true ones.</p>
+<h2>Axis</h2>
+<p><code>axis</code> says which direction disappears. <code>axis=0</code> goes down the rows and leaves one result per column.</p>
+<figure class="example"><figcaption><b>Which way to add</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: Which way to add"><span class="k">import</span> numpy <span class="k">as</span> np
+
+sales = np.array([[<span class="n">5</span>, <span class="n">1</span>, <span class="n">0</span>],
+                  [<span class="n">2</span>, <span class="n">4</span>, <span class="n">3</span>]])      <span class="m"># 2 shops, 3 days</span>
+print(<span class="s">&#34;per day &#34;</span>, sales.sum(axis=<span class="n">0</span>))
+print(<span class="s">&#34;per shop&#34;</span>, sales.sum(axis=<span class="n">1</span>))
+print(<span class="s">&#34;all     &#34;</span>, sales.sum())</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: Which way to add">per day  [7 5 3]
+per shop [6 9]
+all      15</pre></figure>
+<h2>Broadcasting</h2>
+<p>When shapes differ, NumPy stretches dimensions of size 1 to fit. It compares shapes from the <strong>right</strong>: each pair must be equal, or one of them 1.</p>
+<step-diagram name="broadcasting" heading="How (3, 1) and (4,) become (3, 4)"></step-diagram>
+<figure class="example"><figcaption><b>Take the average away from each column</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: Take the average away from each column"><span class="k">import</span> numpy <span class="k">as</span> np
+
+x = np.array([[<span class="n">1.0</span>, <span class="n">200.0</span>], [<span class="n">3.0</span>, <span class="n">400.0</span>], [<span class="n">5.0</span>, <span class="n">600.0</span>]])   <span class="m"># shape (3, 2)</span>
+centred = x - x.mean(axis=<span class="n">0</span>)                               <span class="m"># minus shape (2,)</span>
+print(centred)
+print((np.arange(<span class="n">3</span>).reshape(<span class="n">3</span>, <span class="n">1</span>) * np.arange(<span class="n">4</span>)))         <span class="m"># (3, 1) and (4,)</span></pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: Take the average away from each column">[[  -2. -200.]
+ [   0.    0.]
+ [   2.  200.]]
+[[0 0 0 0]
+ [0 1 2 3]
+ [0 2 4 6]]</pre></figure>
+<p>It is powerful, and it hides mistakes. If <code>y</code> has shape <code>(100,)</code> and <code>prediction</code> has shape <code>(100, 1)</code>, their difference has shape <code>(100, 100)</code> and no error appears.</p>
+<figure class="example"><figcaption><b>The classic silent mistake</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: The classic silent mistake"><span class="k">import</span> numpy <span class="k">as</span> np
+
+y = np.array([<span class="n">1.0</span>, <span class="n">2.0</span>, <span class="n">3.0</span>])
+prediction = np.array([[<span class="n">1.0</span>], [<span class="n">2.0</span>], [<span class="n">3.0</span>]])
+print(<span class="s">&#34;wrong shape:&#34;</span>, (y - prediction).shape, <span class="s">&#34;error:&#34;</span>, ((y - prediction) ** <span class="n">2</span>).mean())
+print(<span class="s">&#34;right shape:&#34;</span>, (y - prediction[:, <span class="n">0</span>]).shape, <span class="s">&#34;error:&#34;</span>, ((y - prediction[:, <span class="n">0</span>]) ** <span class="n">2</span>).mean())</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: The classic silent mistake">wrong shape: (3, 3) error: 1.3333333333333333
+right shape: (3,) error: 0.0</pre></figure>
+<h2>Random numbers you can repeat</h2>
+<p>Always make a generator with a <strong>seed</strong>. The same seed gives the same numbers, so others can repeat your work.</p>
+<figure class="example"><figcaption><b>A seed</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: A seed"><span class="k">import</span> numpy <span class="k">as</span> np
+rng = np.random.default_rng(seed=<span class="n">42</span>)
+print(rng.normal(size=<span class="n">3</span>).round(<span class="n">3</span>), rng.integers(<span class="n">1</span>, <span class="n">7</span>, size=<span class="n">5</span>))</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: A seed">[ 0.305 -1.04   0.75 ] [1 5 2 1 4]</pre></figure>
+<div class="remember"><p>Check <code>.shape</code> first. If two arrays don’t have the shape you expect, nothing after that line can be trusted.</p></div>
+<quick-check><p>Shapes <code>(5, 1)</code> and <code>(3,)</code> are added. What is the shape of the result?</p><ul><li>An error</li><li><code>(5,)</code></li><li right><code>(5, 3)</code></li></ul><div>From the right: 1 and 3 give 3, then 5 and nothing gives 5. Both arrays are stretched.</div></quick-check>
+<quick-check><p><code>x</code> has the shape (100, 4): 100 flowers, 4 measurements. Which gives the average of each measurement?</p><ul><li right><code>x.mean(axis=0)</code></li><li><code>x.mean(axis=1)</code></li><li><code>x.mean()</code></li></ul><div><code>axis=0</code> removes the 100 rows, and one average for each of the 4 columns stays.</div></quick-check>
+<h2>Sources and further reading</h2>
+<ul class="links"><li><a href="https://numpy.org/doc/stable/user/absolute_beginners.html">NumPy: the absolute basics for beginners</a></li><li><a href="https://numpy.org/doc/stable/user/basics.broadcasting.html">NumPy: Broadcasting</a></li><li><a href="https://cs231n.github.io/python-numpy-tutorial/">Stanford CS231n: Python and NumPy tutorial</a></li></ul>

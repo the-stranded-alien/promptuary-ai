@@ -1,0 +1,38 @@
+<h1>Judge what was generated</h1>
+<p class="lead">There’s no right answer to “draw a dog”. So how do you say that one model is better than another?</p>
+<h2>Three questions</h2>
+<ol>
+<li><strong>Quality:</strong> does each picture look real?</li>
+<li><strong>Variety:</strong> are they all different, and does the whole range of the data appear?</li>
+<li><strong>Obedience:</strong> does it show what I asked for?</li>
+</ol>
+<p>A model can shine at one and fail at the others.</p>
+<h2>FID</h2>
+<p>The <strong>Fréchet inception distance</strong> describes real and generated pictures with a pretrained network, fits a bell-shaped cloud to each, and measures the distance between the clouds:</p>
+<div class="maths" tabindex="0" role="region" aria-label="Formula 1"><math display="block" class="tml-display" style="display:block math;"><mrow><mtext>FID</mtext><mo>=</mo><mi>‖</mi><msub><mi>μ</mi><mi>r</mi></msub><mo>−</mo><msub><mi>μ</mi><mi>g</mi></msub><msup><mi>‖</mi><mn>2</mn></msup><mo>+</mo><mtext>Tr</mtext><mrow><mo fence="true" form="prefix" stretchy="true">(</mo><msub><mrow><mi mathvariant="normal">Σ</mi><mspace></mspace></mrow><mi>r</mi></msub><mo>+</mo><msub><mrow><mi mathvariant="normal">Σ</mi><mspace></mspace></mrow><mi>g</mi></msub><mo>−</mo><mn>2</mn><msup><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msub><mrow><mi mathvariant="normal">Σ</mi><mspace></mspace></mrow><mi>r</mi></msub><msub><mrow><mi mathvariant="normal">Σ</mi><mspace></mspace></mrow><mi>g</mi></msub><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mrow><mn>1</mn><mi>/</mi><mn>2</mn></mrow></msup><mo fence="true" form="postfix" stretchy="true">)</mo></mrow></mrow></math></div>
+<p>Lower is better.</p>
+<figure class="example"><figcaption><b>FID depends on the number of samples</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: FID depends on the number of samples"><span class="k">import</span> numpy <span class="k">as</span> np
+<span class="k">from</span> scipy.linalg <span class="k">import</span> sqrtm
+rng = np.random.default_rng(<span class="n">0</span>)
+<span class="k">def</span> fid(a, b):
+    ca, cb = np.cov(a.T), np.cov(b.T)
+    <span class="k">return</span> ((a.mean(<span class="n">0</span>) - b.mean(<span class="n">0</span>)) ** <span class="n">2</span>).sum() + np.trace(ca + cb - <span class="n">2</span> * sqrtm(ca @ cb).real)
+<span class="k">for</span> n <span class="k">in</span> (<span class="n">200</span>, <span class="n">1000</span>, 10_000):
+    print(<span class="s">f&#34;{n:&#62;6} samples from the SAME distribution: {fid(rng.normal(size=(n, 64)), rng.normal(size=(n, 64))):.2f}&#34;</span>)</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: FID depends on the number of samples">   200 samples from the SAME distribution: 11.29
+  1000 samples from the SAME distribution: 2.21
+ 10000 samples from the SAME distribution: 0.21</pre></figure>
+<p>The same distribution should give 0, but small samples give much more. So compare FID values only for the same number of pictures and the same preparation.</p>
+<h2>Others</h2>
+<ul>
+<li><strong>Precision and recall for generators:</strong> separate quality from variety.</li>
+<li><strong>CLIP score:</strong> does the picture match the text?</li>
+<li><strong>Question answering:</strong> a model that sees checks a list: “Is there a fox? Is it wearing a raincoat? Is it blue?”</li>
+<li><strong>Likelihood:</strong> only for models that can compute it. High likelihood does not mean beautiful.</li>
+</ul>
+<h2>People</h2>
+<p>In the end, people decide. Show two pictures side by side, without names and in random order: <em>which one is better?</em> From many such votes, a rating is calculated as in chess (<strong>Elo</strong>, or Bradley–Terry). Ask about quality and obedience separately.</p>
+<h2>Copied?</h2>
+<p>Search for the nearest training picture of each generated one. If they’re almost the same, the model has learned by heart. FID would <em>reward</em> that.</p>
+<quick-check><p>A model that outputs the training pictures unchanged gets which FID?</p><ul><li right>An excellent one</li><li>A very poor one</li><li>None at all</li></ul><div>FID compares only the two clouds. That’s why you also have to check for copies.</div></quick-check>
+<h2>Sources and further reading</h2>
+<ul class="links"><li><a href="https://arxiv.org/abs/1706.08500">Heusel and others: FID</a></li><li><a href="https://arxiv.org/abs/1904.06991">Kynkäänniemi and others: Improved precision and recall for generative models</a></li><li><a href="https://arxiv.org/abs/1511.01844">Theis and others: A note on the evaluation of generative models</a></li></ul>

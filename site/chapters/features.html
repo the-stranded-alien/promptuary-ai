@@ -1,0 +1,71 @@
+<h1>Make good features</h1>
+<p class="lead">A feature is a column that a model reads. For tables, good features help more than a clever algorithm. This is where knowledge of the subject turns into better predictions.</p>
+<h2>Numbers</h2>
+<ul>
+<li><strong>Scale them</strong> so that all have a similar size. Needed for anything that uses distances or gradients: nearest neighbours, SVM, linear models with a penalty, neural networks. <strong>Trees don’t need it.</strong></li>
+<li><strong>Logarithm</strong> for long tails, such as income.</li>
+<li><strong>Ratios and differences:</strong> price per square metre says more than price and size alone.</li>
+</ul>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Scaler</th>
+<th>Formula</th>
+<th>Use it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Standard</td>
+<td><span class="m"><math><mrow><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo>−</mo><mtext>mean</mtext><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mi>/</mi><mtext>sd</mtext></mrow></math></span></td>
+<td>the usual choice</td>
+</tr>
+<tr>
+<td>Min-max</td>
+<td><span class="m"><math><mrow><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo>−</mo><mrow><mi>min</mi><mo>⁡</mo></mrow><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mi>/</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mrow><mi>max</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mo form="prefix" stretchy="false">−</mo><mrow><mi>min</mi><mo>⁡</mo></mrow><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math></span></td>
+<td>when the range must be 0 to 1</td>
+</tr>
+<tr>
+<td>Robust</td>
+<td><span class="m"><math><mrow><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo>−</mo><mtext>median</mtext><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mi>/</mi><mtext>IQR</mtext></mrow></math></span></td>
+<td>with outliers</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Categories</h2>
+<figure class="example"><figcaption><b>Three ways to turn cities into numbers</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: Three ways to turn cities into numbers"><span class="k">import</span> pandas <span class="k">as</span> pd
+<span class="k">from</span> sklearn.preprocessing <span class="k">import</span> OneHotEncoder, TargetEncoder
+
+city = pd.DataFrame({<span class="s">&#34;city&#34;</span>: [<span class="s">&#34;Oslo&#34;</span>, <span class="s">&#34;Pune&#34;</span>, <span class="s">&#34;Oslo&#34;</span>, <span class="s">&#34;Lima&#34;</span>, <span class="s">&#34;Pune&#34;</span>, <span class="s">&#34;Oslo&#34;</span>] * <span class="n">20</span>})
+bought = pd.Series([<span class="n">1</span>, <span class="n">0</span>, <span class="n">1</span>, <span class="n">0</span>, <span class="n">1</span>, <span class="n">1</span>] * <span class="n">20</span>)
+print(OneHotEncoder(sparse_output=<span class="k">False</span>).fit_transform(city)[:<span class="n">3</span>])      <span class="m"># one column for each city</span>
+encoder = TargetEncoder(random_state=<span class="n">0</span>).fit(city, bought)
+print(dict(zip(encoder.categories_[<span class="n">0</span>], encoder.encodings_[<span class="n">0</span>].round(<span class="n">2</span>).tolist())))</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: Three ways to turn cities into numbers">[[0. 1. 0.]
+ [0. 0. 1.]
+ [0. 1. 0.]]
+{'Lima': 0.0, 'Oslo': 1.0, 'Pune': 0.5}</pre></figure>
+<ul>
+<li><strong>One-hot:</strong> one column for each value. Fine for up to a few dozen.</li>
+<li><strong>Ordinal:</strong> 1, 2, 3, for things with an order, and for trees.</li>
+<li><strong>Target encoding:</strong> replace a city by the average result in that city. Strong for many values, and dangerous: it uses the answer. scikit-learn’s version computes it on other rows than the one it encodes.</li>
+</ul>
+<h2>Dates and circles</h2>
+<p>A date hides many features: weekday, month, holiday, days since the last order. Hours are a circle: 23 and 0 are neighbours. Tell the model with sine and cosine:</p>
+<figure class="example"><figcaption><b>23 o’clock is close to midnight</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: 23 o’clock is close to midnight"><span class="k">import</span> numpy <span class="k">as</span> np
+hour = np.array([<span class="n">0</span>, <span class="n">12</span>, <span class="n">23</span>])
+circle = np.c_[np.sin(<span class="n">2</span> * np.pi * hour / <span class="n">24</span>), np.cos(<span class="n">2</span> * np.pi * hour / <span class="n">24</span>)]
+print(<span class="s">&#34;0 to 23:&#34;</span>, np.linalg.norm(circle[<span class="n">0</span>] - circle[<span class="n">2</span>]).round(<span class="n">2</span>), <span class="s">&#34;| 0 to 12:&#34;</span>, np.linalg.norm(circle[<span class="n">0</span>] - circle[<span class="n">1</span>]).round(<span class="n">2</span>))</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: 23 o’clock is close to midnight">0 to 23: 0.26 | 0 to 12: 2.0</pre></figure>
+<h2>Combinations</h2>
+<p>A linear model can’t see that a balcony is worth more in a quiet street, unless you add the product <code>balcony × quiet</code>. Trees and neural networks find such <strong>interactions</strong> themselves.</p>
+<h2>Fewer can be better</h2>
+<p>Useless columns add noise, cost, and more ways to break. To choose:</p>
+<ul>
+<li><strong>Filter:</strong> drop columns that never change, or that are copies of others.</li>
+<li><strong>Built-in:</strong> the <a href="#regularisation">lasso</a> sets useless weights to zero.</li>
+<li><strong>Try it:</strong> remove a feature and measure. <a href="#explain-models">Permutation importance</a> does that quickly.</li>
+</ul>
+<p>For images, sound and text, deep networks learn the features themselves. For tables, your own ideas still count.</p>
+<div class="remember"><p>Ask of every feature: will I know this value at the moment of the prediction?</p></div>
+<quick-check><p>You use a decision tree. Do you need to scale the features?</p><ul><li>Yes, always</li><li right>No. A tree only asks whether a value is above or below a limit</li><li>Only the categories</li></ul><div>Scaling keeps the order of the values, so the tree finds the same splits.</div></quick-check>
+<h2>Sources and further reading</h2>
+<ul class="links"><li><a href="https://scikit-learn.org/stable/modules/preprocessing.html">scikit-learn: Preprocessing data</a></li><li><a href="https://www.kaggle.com/learn/feature-engineering">Kaggle Learn: Feature Engineering</a></li><li><a href="https://bookdown.org/max/FES/">Feature Engineering and Selection, free online</a></li></ul>

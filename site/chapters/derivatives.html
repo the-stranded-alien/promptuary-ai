@@ -1,0 +1,64 @@
+<h1>Derivatives</h1>
+<p class="lead">A derivative answers: if I change this a little, how much does that change? Training a model is asking this question millions of times.</p>
+<h2>The slope</h2>
+<p>For a function <span class="m"><math><mrow><mi>f</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math></span>, the derivative <span class="m"><math><mrow><msup><mi>f</mi><mo lspace="0em" rspace="0em" class="tml-prime tml-lrg-pad">′</mo></msup><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math></span> is the slope at the point <span class="m"><math><mi>x</mi></math></span>:</p>
+<div class="maths" tabindex="0" role="region" aria-label="Formula 1"><math display="block" class="tml-display" style="display:block math;"><mrow><msup><mi>f</mi><mo lspace="0em" rspace="0em" class="tml-prime tml-lrg-pad">′</mo></msup><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><munder><mi>lim</mi><mrow><mi>h</mi><mo>→</mo><mn>0</mn></mrow></munder><mo>⁡</mo><mspace width="0.1667em"></mspace><mfrac><mrow><mi>f</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo>+</mo><mi>h</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>−</mo><mi>f</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow><mi>h</mi></mfrac></mrow></math></div>
+<ul>
+<li>Positive slope: the function rises. To make it smaller, go left.</li>
+<li>Negative slope: it falls. To make it smaller, go right.</li>
+<li>Slope zero: flat. Perhaps a minimum, a maximum, or neither.</li>
+</ul>
+<p>So the derivative tells you which way to go to make something smaller. If that something is the error of a model, you have the main idea of training.</p>
+<live-chart name="slope" heading="The slope at a point"></live-chart>
+<h2>The rules worth knowing</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Derivative</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="m"><math><msup><mi>x</mi><mi class="tml-sml-pad">n</mi></msup></math></span></td>
+<td><span class="m"><math><mrow><mi>n</mi><msup><mi>x</mi><mrow class="tml-sml-pad"><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msup></mrow></math></span></td>
+</tr>
+<tr>
+<td><span class="m"><math><msup><mi>e</mi><mi class="tml-sml-pad">x</mi></msup></math></span></td>
+<td><span class="m"><math><msup><mi>e</mi><mi class="tml-sml-pad">x</mi></msup></math></span></td>
+</tr>
+<tr>
+<td><span class="m"><math><mrow><mrow><mi>ln</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mi>x</mi></mrow></math></span></td>
+<td><span class="m"><math><mrow><mn>1</mn><mi>/</mi><mi>x</mi></mrow></math></span></td>
+</tr>
+<tr>
+<td><span class="m"><math><mrow><mi>f</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>+</mo><mi>g</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math></span></td>
+<td><span class="m"><math><mrow><msup><mi>f</mi><mo lspace="0em" rspace="0em" class="tml-prime tml-lrg-pad">′</mo></msup><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>+</mo><msup><mi>g</mi><mo lspace="0em" rspace="0em" class="tml-prime tml-sml-pad">′</mo></msup><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math></span></td>
+</tr>
+<tr>
+<td><span class="m"><math><mrow><mi>f</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mspace width="0.1667em"></mspace><mi>g</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math></span></td>
+<td><span class="m"><math><mrow><msup><mi>f</mi><mo lspace="0em" rspace="0em" class="tml-prime tml-lrg-pad">′</mo></msup><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mspace width="0.1667em"></mspace><mi>g</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>+</mo><mi>f</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mspace width="0.1667em"></mspace><msup><mi>g</mi><mo lspace="0em" rspace="0em" class="tml-prime tml-sml-pad">′</mo></msup><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math></span></td>
+</tr>
+<tr>
+<td><span class="m"><math><mrow><mi>f</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>g</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math></span></td>
+<td><span class="m"><math><mrow><msup><mi>f</mi><mo lspace="0em" rspace="0em" class="tml-prime tml-lrg-pad">′</mo></msup><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>g</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>⋅</mo><msup><mi>g</mi><mo lspace="0em" rspace="0em" class="tml-prime tml-sml-pad">′</mo></msup><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math></span>, the <strong>chain rule</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h2>Check with a tiny step</h2>
+<p>You can always test a derivative with numbers. This trick is how people find mistakes in hand-written training code.</p>
+<figure class="example"><figcaption><b>A formula against a small step</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: A formula against a small step"><span class="k">import</span> math
+
+f  = <span class="k">lambda</span> x: x**<span class="n">2</span> * math.exp(-x)
+df = <span class="k">lambda</span> x: (<span class="n">2</span> * x - x**<span class="n">2</span>) * math.exp(-x)     <span class="m"># by the product rule</span>
+h = 1e-<span class="n">5</span>
+<span class="k">for</span> x <span class="k">in</span> (<span class="n">0.5</span>, <span class="n">2.0</span>, <span class="n">3.0</span>):
+    print(<span class="s">f&#34;x={x}: formula {df(x):+.6f}, small step {(f(x + h) - f(x - h)) / (2 * h):+.6f}&#34;</span>)</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: A formula against a small step">x=0.5: formula +0.454898, small step +0.454898
+x=2.0: formula +0.000000, small step +0.000000
+x=3.0: formula -0.149361, small step -0.149361</pre></figure>
+<p>Stepping to both sides, <span class="m"><math><mfrac><mrow><mi>f</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo>+</mo><mi>h</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>−</mo><mi>f</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo>−</mo><mi>h</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow><mrow><mn>2</mn><mi>h</mi></mrow></mfrac></math></span>, is much more exact than stepping to one.</p>
+<h2>Second derivatives</h2>
+<p>The derivative of the derivative says how the slope changes: whether the curve bends up (a valley) or down (a hill). At a flat point, a positive second derivative means you are at a minimum.</p>
+<quick-check><p>The loss has slope −3 with respect to a weight. How should the weight change to reduce the loss?</p><ul><li right>Increase it</li><li>Decrease it</li><li>Leave it</li></ul><div>A negative slope means the loss falls as the weight grows.</div></quick-check>
+<h2>Sources and further reading</h2>
+<ul class="links"><li><a href="https://www.3blue1brown.com/topics/calculus">3Blue1Brown: Essence of calculus</a></li><li><a href="https://www.khanacademy.org/math/differential-calculus">Khan Academy: Differential calculus</a></li><li><a href="https://d2l.ai/chapter_preliminaries/calculus.html">Dive into Deep Learning: Calculus</a></li></ul>

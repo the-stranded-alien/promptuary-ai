@@ -1,0 +1,54 @@
+<h1>Notebooks, Git and code that lasts</h1>
+<p class="lead">A notebook is perfect for trying things. It is a poor home for code that others depend on. This lesson is about moving from one to the other.</p>
+<h2>Notebooks: good servants</h2>
+<p>They mix code, charts and notes, and keep results in memory while you explore. Their weak spot is <strong>hidden state</strong>: cells can be run in any order, so what you see may not be what the code does.</p>
+<ul>
+<li><em>Restart and run all</em> before you share, or trust, a notebook.</li>
+<li>Move functions you use twice into a <code>.py</code> file and import them.</li>
+<li>One notebook, one question. Start it with a sentence that says which.</li>
+</ul>
+<h2>A project folder</h2>
+<figure class="example"><figcaption><b>A simple, common layout</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: A simple, common layout">my-project/
+├── README.md          what it is, how to run it
+├── pyproject.toml     the libraries and their versions
+├── data/              never in Git; say in the README where it comes from
+├── notebooks/         experiments
+├── src/my_project/    code that is imported
+└── tests/</pre></figure>
+<p><strong>Write down your versions.</strong> With uv, <code>uv add pandas</code> records it and <code>uv.lock</code> pins every library exactly. A colleague runs <code>uv sync</code> and gets the same environment. “It worked on my computer” is nearly always a version problem.</p>
+<h2>Git in six commands</h2>
+<figure class="example"><figcaption><b>The daily routine</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: The daily routine">git switch -c try-new-features     # a branch for your experiment
+git status                         # what has changed?
+git diff                           # what exactly?
+git add src/features.py
+git commit -m &quot;Add the number of days since the last order&quot;
+git push -u origin try-new-features</pre></figure>
+<p>Don’t commit data, passwords or API keys. Put them in <code>.gitignore</code> <strong>before</strong> the first commit. A key that was committed once is in the history forever: replace it.</p>
+<h2>Tests for data code</h2>
+<p>You can’t test that a model is right. You can test the code around it.</p>
+<figure class="example"><figcaption><b>Small tests catch big mistakes</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: Small tests catch big mistakes"><span class="k">import</span> pandas <span class="k">as</span> pd
+
+<span class="k">def</span> days_since_last_order(orders: pd.DataFrame, today: str) -&#62; pd.Series:
+    last = orders.groupby(<span class="s">&#34;customer&#34;</span>)[<span class="s">&#34;day&#34;</span>].max()
+    <span class="k">return</span> (pd.Timestamp(today) - last).dt.days
+
+<span class="k">def</span> test_uses_the_latest_order():
+    orders = pd.DataFrame({<span class="s">&#34;customer&#34;</span>: [<span class="s">&#34;Ana&#34;</span>, <span class="s">&#34;Ana&#34;</span>], <span class="s">&#34;day&#34;</span>: pd.to_datetime([<span class="s">&#34;2026-03-01&#34;</span>, <span class="s">&#34;2026-03-09&#34;</span>])})
+    assert days_since_last_order(orders, <span class="s">&#34;2026-03-10&#34;</span>)[<span class="s">&#34;Ana&#34;</span>] == <span class="n">1</span>
+
+<span class="k">def</span> test_empty_table_gives_empty_result():
+    empty = pd.DataFrame({<span class="s">&#34;customer&#34;</span>: pd.Series(dtype=str), <span class="s">&#34;day&#34;</span>: pd.Series(dtype=<span class="s">&#34;datetime64[ns]&#34;</span>)})
+    assert len(days_since_last_order(empty, <span class="s">&#34;2026-03-10&#34;</span>)) == <span class="n">0</span>
+
+test_uses_the_latest_order(); test_empty_table_gives_empty_result()
+print(<span class="s">&#34;2 passed&#34;</span>)</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: Small tests catch big mistakes">2 passed</pre></figure>
+<p>In a project, <code>pytest</code> finds and runs all functions called <code>test_…</code>. Also test your data: no negative prices, no unknown countries, no dates in the future.</p>
+<h2>Make results repeatable</h2>
+<ol>
+<li>Set the seed of every random generator.</li>
+<li>Save the settings and the version of the data with each result.</li>
+<li>Keep the steps in code, never in “then I changed the file by hand”.</li>
+</ol>
+<quick-check><p>A colleague’s notebook shows a great result, but you get an error when you run it from top to bottom. What probably happened?</p><ul><li>Your Python is broken</li><li right>Cells were run in another order, or one was deleted after it ran</li><li>The data is too large</li></ul><div>The notebook showed a state that the code no longer produces. <em>Restart and run all</em> finds this in a minute.</div></quick-check>
+<h2>Sources and further reading</h2>
+<ul class="links"><li><a href="https://goodresearch.dev/">The Good Research Code Handbook</a></li><li><a href="https://git-scm.com/book/en/v2">Pro Git, free online</a></li><li><a href="https://book.the-turing-way.org/">The Turing Way: reproducible research</a></li><li><a href="https://docs.astral.sh/uv/">uv documentation</a></li></ul>

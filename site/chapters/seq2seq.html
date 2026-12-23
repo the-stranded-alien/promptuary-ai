@@ -1,0 +1,37 @@
+<h1>Translation and the birth of attention</h1>
+<p class="lead">One network reads a German sentence, another writes it in English. Between them there was a bottleneck, and the way out of it became the most important idea of the decade.</p>
+<h2>Encoder and decoder</h2>
+<p>The <strong>encoder</strong> reads the input and squeezes it into one vector. The <strong>decoder</strong> starts from it and writes, word by word. Each word it writes is its next input.</p>
+<p>The bottleneck: a sentence of 50 words must fit into one vector of fixed size. Long sentences went wrong.</p>
+<h2>Attention: look back</h2>
+<p>Why remember everything, if you can look it up? Keep <strong>all</strong> states of the encoder. For each word it writes, the decoder asks: which input words matter now?</p>
+<step-diagram name="attention-translation" heading="Which word matters right now?"></step-diagram>
+<ol>
+<li>Compare the decoder’s state with each input state: a <strong>score</strong>.</li>
+<li>Softmax turns the scores into shares that add up to 1.</li>
+<li>The weighted average of the input states is the <strong>context</strong>.</li>
+</ol>
+<div class="maths" tabindex="0" role="region" aria-label="Formula 1"><math display="block" class="tml-display" style="display:block math;"><mrow><msub><mi>α</mi><mi>i</mi></msub><mo>=</mo><mtext>softmax</mtext><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mtext>score</mtext><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>𝐬</mi><mo separator="true">,</mo><msub><mi>𝐡</mi><mi>i</mi></msub><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mspace width="2em"></mspace><mi>𝐜</mi><mo>=</mo><mrow><munder><mo movablelimits="false">∑</mo><mi>i</mi></munder></mrow><msub><mi>α</mi><mi>i</mi></msub><msub><mi>𝐡</mi><mi>i</mi></msub></mrow></math></div>
+<p>The network learns by itself which words belong together. Three years later, someone asked: if attention works so well, do we need the recurrent part at all? The answer was the <a href="#self-attention">transformer</a>.</p>
+<h2>How to train it</h2>
+<p>During training, the decoder gets the <strong>correct</strong> previous word, not its own guess. This is called <strong>teacher forcing</strong>. It’s fast, but the network never practises recovering from its own mistakes.</p>
+<h2>How to write: decoding</h2>
+<ul>
+<li><strong>Greedy:</strong> always take the most likely next word. Quick, but one early mistake can’t be undone.</li>
+<li><strong>Beam search:</strong> keep the best <span class="m"><math><mi>k</mi></math></span> beginnings at each step. Good for translation, where there’s a right answer.</li>
+<li><strong>Sampling:</strong> draw at random. Good for free text. See <a href="#sampling-text">sampling</a>.</li>
+</ul>
+<figure class="example"><figcaption><b>Greedy misses the best sentence</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: Greedy misses the best sentence"><span class="k">import</span> math
+next_word = {<span class="s">&#34;&#34;</span>: {<span class="s">&#34;the&#34;</span>: .<span class="n">5</span>, <span class="s">&#34;a&#34;</span>: .<span class="n">4</span>, <span class="s">&#34;one&#34;</span>: .<span class="n">1</span>}, <span class="s">&#34;the&#34;</span>: {<span class="s">&#34;cat&#34;</span>: .<span class="n">4</span>, <span class="s">&#34;dog&#34;</span>: .<span class="n">35</span>, <span class="s">&#34;end&#34;</span>: .<span class="n">25</span>}, <span class="s">&#34;a&#34;</span>: {<span class="s">&#34;dog&#34;</span>: .<span class="n">9</span>, <span class="s">&#34;cat&#34;</span>: .<span class="n">1</span>}, <span class="s">&#34;one&#34;</span>: {<span class="s">&#34;cat&#34;</span>: <span class="n">1</span>}}
+<span class="k">def</span> beam(width):
+    beams = [((), <span class="n">0.0</span>)]
+    <span class="k">for</span> _ <span class="k">in</span> range(<span class="n">2</span>):
+        grown = [(w + (n,), s + math.log(p)) <span class="k">for</span> w, s <span class="k">in</span> beams <span class="k">for</span> n, p <span class="k">in</span> next_word[w[-<span class="n">1</span>] <span class="k">if</span> w <span class="k">else</span> <span class="s">&#34;&#34;</span>].items()]
+        beams = sorted(grown, key=<span class="k">lambda</span> b: -b[<span class="n">1</span>])[:width]
+    <span class="k">return</span> <span class="s">f&#34;{&#39; &#39;.join(beams[0][0])} ({math.exp(beams[0][1]):.2f})&#34;</span>
+print(<span class="s">&#34;greedy:&#34;</span>, beam(<span class="n">1</span>), <span class="s">&#34;| beam of 2:&#34;</span>, beam(<span class="n">2</span>))</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: Greedy misses the best sentence">greedy: the cat (0.20) | beam of 2: a dog (0.36)</pre></figure>
+<h2>Measure it</h2>
+<p><strong>BLEU</strong> counts how many short word groups match a human translation. <strong>ROUGE</strong> does the same for summaries. They are cheap and crude: a perfect translation with other words scores badly. Learned measures such as <strong>COMET</strong> agree better with people.</p>
+<quick-check><p>What was the bottleneck of the first encoder–decoder networks?</p><ul><li>Too few layers</li><li right>The whole input had to fit into one vector of fixed size</li><li>Beam search was slow</li></ul><div>Attention removed it: the decoder can look at every input word again.</div></quick-check>
+<h2>Sources and further reading</h2>
+<ul class="links"><li><a href="https://arxiv.org/abs/1409.0473">Bahdanau and others: Neural machine translation by jointly learning to align and translate</a></li><li><a href="https://arxiv.org/abs/1409.3215">Sutskever and others: Sequence to sequence learning</a></li><li><a href="https://jalammar.github.io/visualizing-neural-machine-translation-mechanics-of-seq2seq-models-with-attention/">Jay Alammar: Visualizing a neural machine translation model</a></li></ul>

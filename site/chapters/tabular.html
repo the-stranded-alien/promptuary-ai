@@ -1,0 +1,33 @@
+<h1>Tables today</h1>
+<p class="lead">Most business data is tables. While images and text moved to neural networks, tables stayed with trees. That is slowly getting more interesting.</p>
+<h2>A recipe that works</h2>
+<ol>
+<li><strong>Baseline:</strong> the mean, or the most common class. Then a linear model.</li>
+<li><strong>Boosted trees</strong> with early stopping and the default settings.</li>
+<li><strong>Better features</strong> and more data. This is where most of the gain is.</li>
+<li><strong>Tune</strong> for an hour, not a week.</li>
+<li><strong>Average</strong> boosted trees from two libraries, if half a point is worth it.</li>
+<li>Look at the largest mistakes. Go back to 3.</li>
+</ol>
+<h2>Why trees are so strong here</h2>
+<ul>
+<li>Tables have steps and gaps: “under 18” or “over 5,000” is a sharp border. Trees make sharp borders; networks prefer smooth curves.</li>
+<li>Useless columns hardly disturb trees.</li>
+<li>Columns have no natural order. In a photo, neighbouring pixels belong together, and networks use that. In a table, there is nothing like it.</li>
+</ul>
+<h2>Neural networks for tables</h2>
+<p>They make sense when:</p>
+<ul>
+<li>the table is very large,</li>
+<li>rows contain text or images as well,</li>
+<li>you want to train several goals at once, or reuse what was learned,</li>
+<li>the model has to be part of a larger network.</li>
+</ul>
+<p>The key step is to turn each category into an <a href="#word-embeddings">embedding</a>, and to treat numbers with care. A simple network with good regularisation is a better start than an exotic one.</p>
+<h2>Models trained on a million tables</h2>
+<p><strong>TabPFN</strong> takes another way. A transformer is trained on millions of artificial tables. For a new table, you give it the training rows and the test rows together, and it answers at once, with no training of its own. For small tables (up to some ten thousand rows), it is often as good as tuned trees, or better.</p>
+<h2>AutoML</h2>
+<p>Tools like <a href="https://auto.gluon.ai/">AutoGluon</a> try many models and combine them. Great for finding out what is possible in an hour. They don’t find leaks for you, don’t know what a mistake costs, and don’t ask whether the question makes sense.</p>
+<quick-check><p>You have 8,000 rows with 40 mixed columns, and want a strong result this afternoon. What do you do?</p><ul><li>Train a transformer from zero</li><li right>Boosted trees with early stopping, and TabPFN to compare</li><li>Collect a million rows first</li></ul><div>Both work well at this size with little tuning. A network from zero needs far more data.</div></quick-check>
+<h2>Sources and further reading</h2>
+<ul class="links"><li><a href="https://doi.org/10.1038/s41586-024-08328-6">Hollmann and others (2025): Accurate predictions on small data with a tabular foundation model</a></li><li><a href="https://arxiv.org/abs/2207.08815">Grinsztajn and others: Why do tree-based models still outperform deep learning on tabular data?</a></li><li><a href="https://auto.gluon.ai/">AutoGluon documentation</a></li></ul>

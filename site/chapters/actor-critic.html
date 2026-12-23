@@ -1,0 +1,62 @@
+<h1>Actor-critic and PPO</h1>
+<p class="lead">One acts, the other judges. Together they learn faster than either alone. Add one safety rule, and you have the most widely used method of the last ten years.</p>
+<h2>Actor and critic</h2>
+<ul>
+<li>The <strong>actor</strong> is the policy.</li>
+<li>The <strong>critic</strong> guesses <span class="m"><math><mrow><mi>V</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>s</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math></span>.</li>
+</ul>
+<p>The critic tells how much better an action was than expected, the <strong>advantage</strong>:</p>
+<div class="maths" tabindex="0" role="region" aria-label="Formula 1"><math display="block" class="tml-display" style="display:block math;"><mrow><mi>A</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>s</mi><mo separator="true">,</mo><mi>a</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><mi>r</mi><mo>+</mo><mi>γ</mi><mi>V</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msup><mi>s</mi><mo lspace="0em" rspace="0em" class="tml-prime tml-sml-pad">′</mo></msup><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>−</mo><mi>V</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>s</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math></div>
+<p><strong>GAE</strong> (generalised advantage estimation) mixes short and long looks ahead with one number, <span class="m"><math><mi>λ</mi></math></span>, usually 0.95. Short looks scatter little but trust the critic. Long ones are the reverse.</p>
+<h2>The danger of large steps</h2>
+<p>In supervised learning, a poor step is repaired by the next batch. Here, a poor step gives a poor policy, which collects poor data, which makes the next step worse. A run may never recover.</p>
+<h2>PPO: don’t go too far</h2>
+<p><strong>Proximal policy optimization</strong> compares the new chance of an action with the old one, <span class="m"><math><mrow><mi>ρ</mi><mo>=</mo><msub><mi>π</mi><mtext>new</mtext></msub><mi>/</mi><msub><mi>π</mi><mtext>old</mtext></msub></mrow></math></span>, and cuts off the profit beyond ±20%:</p>
+<div class="maths" tabindex="0" role="region" aria-label="Formula 2"><math display="block" class="tml-display" style="display:block math;"><mrow><mi>L</mi><mo>=</mo><mrow><mi>min</mi><mo>⁡</mo></mrow><mrow><mo fence="true" form="prefix" stretchy="true">(</mo><mi>ρ</mi><mi>A</mi><mo separator="true">,</mo><mspace width="0.2778em"></mspace><mtext>clip</mtext><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>ρ</mi><mo separator="true">,</mo><mn>1</mn><mo>−</mo><mi>ϵ</mi><mo separator="true">,</mo><mn>1</mn><mo>+</mo><mi>ϵ</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mi>A</mi><mo fence="true" form="postfix" stretchy="true">)</mo></mrow></mrow></math></div>
+<live-chart name="ppo-clip" heading="Beyond the border, there’s nothing more to gain"></live-chart>
+<p>So you can use the same data for several rounds without running away.</p>
+<figure class="example"><figcaption><b>PPO on the pole, with eight games at once</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: PPO on the pole, with eight games at once"><span class="k">import</span> numpy <span class="k">as</span> np, torch, gymnasium <span class="k">as</span> gym
+<span class="k">from</span> torch <span class="k">import</span> nn
+torch.manual_seed(<span class="n">0</span>)
+envs = gym.make_vec(<span class="s">&#34;CartPole-v1&#34;</span>, num_envs=<span class="n">8</span>, vectorization_mode=<span class="s">&#34;sync&#34;</span>)
+actor = nn.Sequential(nn.Linear(<span class="n">4</span>, <span class="n">64</span>), nn.Tanh(), nn.Linear(<span class="n">64</span>, <span class="n">64</span>), nn.Tanh(), nn.Linear(<span class="n">64</span>, <span class="n">2</span>))
+critic = nn.Sequential(nn.Linear(<span class="n">4</span>, <span class="n">64</span>), nn.Tanh(), nn.Linear(<span class="n">64</span>, <span class="n">64</span>), nn.Tanh(), nn.Linear(<span class="n">64</span>, <span class="n">1</span>))
+opt = torch.optim.Adam([*actor.parameters(), *critic.parameters()], 1e-<span class="n">3</span>)
+T, gamma, lam = <span class="n">128</span>, <span class="n">0.99</span>, <span class="n">0.95</span>
+s = torch.tensor(envs.reset(seed=<span class="n">0</span>)[<span class="n">0</span>]); length, done_lengths = np.zeros(<span class="n">8</span>), []
+<span class="k">for</span> round_ <span class="k">in</span> range(<span class="n">40</span>):
+    S, A, L, R, D, V = [], [], [], [], [], []
+    <span class="k">for</span> _ <span class="k">in</span> range(T):                                             <span class="m"># 1 collect</span>
+        <span class="k">with</span> torch.no_grad():
+            dist = torch.distributions.Categorical(logits=actor(s)); a = dist.sample(); v = critic(s)[:, <span class="n">0</span>]
+        t, r, fallen, late, _ = envs.step(a.numpy()); d = fallen | late
+        <span class="k">for</span> store, value <span class="k">in</span> zip((S, A, L, R, D, V), (s, a, dist.log_prob(a), torch.tensor(r, dtype=torch.float32), torch.tensor(d, dtype=torch.float32), v)): store.append(value)
+        length += <span class="n">1</span>; done_lengths += length[d].tolist(); length[d] = <span class="n">0</span>; s = torch.tensor(t)
+    <span class="k">with</span> torch.no_grad(): V.append(critic(s)[:, <span class="n">0</span>])
+    adv, g = [], <span class="n">0</span>
+    <span class="k">for</span> i <span class="k">in</span> reversed(range(T)):                                   <span class="m"># 2 how much better than expected?</span>
+        delta = R[i] + gamma * V[i + <span class="n">1</span>] * (<span class="n">1</span> - D[i]) - V[i]
+        g = delta + gamma * lam * (<span class="n">1</span> - D[i]) * g; adv.insert(<span class="n">0</span>, g)
+    S, A, L, adv, val = (torch.stack(x).flatten(<span class="n">0</span>, <span class="n">1</span>) <span class="k">for</span> x <span class="k">in</span> (S, A, L, adv, V[:-<span class="n">1</span>])); goal = adv + val
+    <span class="k">for</span> _ <span class="k">in</span> range(<span class="n">4</span>):                                             <span class="m"># 3 learn, but not too far</span>
+        <span class="k">for</span> b <span class="k">in</span> torch.randperm(len(S)).split(<span class="n">256</span>):
+            dist = torch.distributions.Categorical(logits=actor(S[b])); ratio = (dist.log_prob(A[b]) - L[b]).exp()
+            z = (adv[b] - adv[b].mean()) / (adv[b].std() + 1e-<span class="n">8</span>)
+            loss = -torch.min(ratio * z, ratio.clamp(<span class="n">0.8</span>, <span class="n">1.2</span>) * z).mean() + <span class="n">0.5</span> * (critic(S[b])[:, <span class="n">0</span>] - goal[b]).pow(<span class="n">2</span>).mean() - <span class="n">0.01</span> * dist.entropy().mean()
+            opt.zero_grad(); loss.backward(); nn.utils.clip_grad_norm_([*actor.parameters(), *critic.parameters()], <span class="n">0.5</span>); opt.step()
+    <span class="k">if</span> round_ <span class="k">in</span> (<span class="n">0</span>, <span class="n">9</span>, <span class="n">19</span>, <span class="n">39</span>): print(<span class="s">f&#34;after {(round_ + 1) * T * 8:&#62;6,} steps: the pole stands for {np.mean(done_lengths[-20:]):.0f}&#34;</span>)</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: PPO on the pole, with eight games at once">after  1,024 steps: the pole stands for 28
+after 10,240 steps: the pole stands for 100
+after 20,480 steps: the pole stands for 238
+after 40,960 steps: the pole stands for 245</pre></figure>
+<p>The small <strong>entropy</strong> bonus rewards uncertainty, so that the agent doesn’t settle too soon.</p>
+<h2>Details decide</h2>
+<p>A study found 37 small implementation details in PPO that change the result: how rewards are scaled, how weights start, and so on. So use a tested library: <strong>Stable-Baselines3</strong> for everyday use, <strong>CleanRL</strong> for reading and learning.</p>
+<h2>Relatives</h2>
+<ul>
+<li><strong>A2C, A3C:</strong> the same without the limit. Many agents at the same time.</li>
+<li><strong>TRPO:</strong> the stricter, more complicated predecessor.</li>
+<li><strong>IMPALA:</strong> for thousands of machines.</li>
+</ul>
+<quick-check><p>What does the clipping in PPO prevent?</p><ul><li>That rewards get too large</li><li right>That the policy moves too far from the one that collected the data</li><li>That the critic overfits</li></ul><div>The data was collected by the old policy, and says little about a very different one.</div></quick-check>
+<h2>Sources and further reading</h2>
+<ul class="links"><li><a href="https://arxiv.org/abs/1707.06347">Schulman and others: Proximal policy optimization</a></li><li><a href="https://iclr-blog-track.github.io/2022/03/25/ppo-implementation-details/">The 37 implementation details of PPO</a></li><li><a href="https://stable-baselines3.readthedocs.io/">Stable-Baselines3</a></li><li><a href="https://docs.cleanrl.dev/">CleanRL</a></li></ul>

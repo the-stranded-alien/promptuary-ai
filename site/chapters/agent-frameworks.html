@@ -1,0 +1,61 @@
+<h1>Frameworks</h1>
+<p class="lead">You can build an agent with 30 lines of Python. So what are frameworks for? For everything that comes after: saving, resuming, watching, approving, streaming.</p>
+<h2>What they take off your hands</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Task</th>
+<th>By yourself</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The loop and tool calls</td>
+<td>easy</td>
+</tr>
+<tr>
+<td>Different model providers</td>
+<td>tedious</td>
+</tr>
+<tr>
+<td>Save the state and resume after a crash</td>
+<td>hard</td>
+</tr>
+<tr>
+<td>Wait for a person, for days if needed</td>
+<td>hard</td>
+</tr>
+<tr>
+<td>Records and test tools</td>
+<td>much work</td>
+</tr>
+</tbody>
+</table></div>
+<h2>A rough map</h2>
+<ul>
+<li><strong>Graphs with a memory:</strong> LangGraph. You draw nodes and edges, and the state is saved after each step.</li>
+<li><strong>Lean kits from model makers:</strong> OpenAI Agents SDK, Google ADK, Claude Agent SDK, Microsoft Agent Framework.</li>
+<li><strong>Typed Python:</strong> Pydantic AI.</li>
+<li><strong>Teams and roles:</strong> CrewAI.</li>
+<li><strong>Documents and search:</strong> LlamaIndex, Haystack.</li>
+<li><strong>In TypeScript:</strong> Mastra, Vercel AI SDK.</li>
+<li><strong>Reliable processes in general:</strong> Temporal and others. Not made for AI, but strong when things take long.</li>
+</ul>
+<p>All of them, with drawings, code and a comparison, are in our course <strong><a href="https://ai-frameworks.promptuary.in">AI Frameworks</a></strong>.</p>
+<h2>How to choose</h2>
+<ol>
+<li>First write the loop <strong>yourself</strong>. One afternoon. Then you know what you’re buying.</li>
+<li>Name what you need: resuming? Approval? Many providers?</li>
+<li>Try two with the <em>same</em> small task.</li>
+<li>Look: can I see the exact prompt that is sent? How do I get out again?</li>
+</ol>
+<h2>Warning signs</h2>
+<ul>
+<li>You can’t find out what is sent to the model.</li>
+<li>You’re fighting against the framework more than against the problem.</li>
+<li>Everything is an “agent”, even a fixed sequence.</li>
+</ul>
+<div class="remember"><p>The framework is replaceable. Your prompts, tools and test cases are what’s valuable. Keep them independent of it.</p></div>
+<quick-check><p>When is a framework really worth it?</p><ul><li>Always, since it is more professional</li><li right>When you need things like resuming, approval and records</li><li>Only for beginners</li></ul><div>The loop alone is quickly written. A reliable operation isn’t.</div></quick-check>
+<h2>Sources and further reading</h2>
+<ul class="links"><li><a href="https://ai-frameworks.promptuary.in">AI Frameworks: our course</a></li><li><a href="https://docs.langchain.com/oss/python/langgraph/overview">LangGraph documentation</a></li><li><a href="https://pydantic.dev/docs/ai/overview/">Pydantic AI documentation</a></li></ul>

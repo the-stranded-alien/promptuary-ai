@@ -1,0 +1,27 @@
+<h1>Seeing without labels</h1>
+<p class="lead">Children learn to see long before anyone tells them the names of things. Networks can too: billions of images need no labels if the task is chosen well.</p>
+<h2>Contrastive: two views of the same photo</h2>
+<p>Crop a photo twice, and change the colours. These two views should get <strong>similar</strong> vectors, and views of other photos different ones. This is <strong>SimCLR</strong>. The augmentations decide what the network learns to ignore.</p>
+<div class="maths" tabindex="0" role="region" aria-label="Formula 1"><math display="block" class="tml-display" style="display:block math;"><mrow><mi>L</mi><mo>=</mo><mo form="prefix" stretchy="false">−</mo><mrow><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mfrac><mrow><mrow><mi>exp</mi><mo>⁡</mo></mrow><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mtext>sim</mtext><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msub><mi>z</mi><mi>i</mi></msub><mo separator="true">,</mo><msub><mi>z</mi><mi>j</mi></msub><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mi>/</mi><mi>τ</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow><mrow><msub><mo movablelimits="false">∑</mo><mrow><mi>k</mi><mo>≠</mo><mi>i</mi></mrow></msub><mrow><mi>exp</mi><mo>⁡</mo></mrow><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mtext>sim</mtext><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msub><mi>z</mi><mi>i</mi></msub><mo separator="true">,</mo><msub><mi>z</mi><mi>k</mi></msub><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mi>/</mi><mi>τ</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></mfrac></mrow></math></div>
+<p>It’s cross-entropy: <em>which of all these pictures is my partner?</em> The more others there are, the harder the question and the better the vectors. <span class="m"><math><mi>τ</mi></math></span> is the temperature: small values focus on the hardest cases.</p>
+<figure class="example"><figcaption><b>InfoNCE in five lines</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: InfoNCE in five lines"><span class="k">import</span> torch, torch.nn.functional <span class="k">as</span> F
+torch.manual_seed(<span class="n">0</span>)
+<span class="k">def</span> info_nce(a, b, tau=<span class="n">0.1</span>):
+    a, b = F.normalize(a, dim=<span class="n">1</span>), F.normalize(b, dim=<span class="n">1</span>)
+    <span class="k">return</span> F.cross_entropy(a @ b.T / tau, torch.arange(len(a)))     <span class="m"># partner i of picture i is on the diagonal</span>
+photo = torch.randn(<span class="n">256</span>, <span class="n">64</span>)
+print(<span class="s">&#34;partners alike:  &#34;</span>, round(info_nce(photo, photo + <span class="n">0.3</span> * torch.randn(<span class="n">256</span>, <span class="n">64</span>)).item(), <span class="n">3</span>))
+print(<span class="s">&#34;partners random: &#34;</span>, round(info_nce(photo, torch.randn(<span class="n">256</span>, <span class="n">64</span>)).item(), <span class="n">3</span>))</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: InfoNCE in five lines">partners alike:   0.039
+partners random:  6.385</pre></figure>
+<h2>Without negatives</h2>
+<p><strong>BYOL</strong> and <strong>DINO</strong> use only pairs: a student predicts what a slowly moving copy of itself (the teacher) says about another view. Why doesn’t everything collapse into the same vector? Small asymmetries prevent it: the teacher gets no gradient, and its output is centred and sharpened.</p>
+<p><strong>DINO</strong> showed something surprising: the attention of such a network outlines objects, though nobody ever told it what an object is. <strong>DINOv2</strong> and <strong>v3</strong> are among the best general features for images today.</p>
+<h2>Hide and fill in</h2>
+<p><strong>Masked autoencoders (MAE)</strong> hide 75% of the patches and reconstruct them. The encoder sees only the visible quarter, so training is fast. <strong>JEPA</strong> predicts the <em>meaning</em> of the hidden part instead of its pixels.</p>
+<h2>Learning from words</h2>
+<p><strong>CLIP</strong> uses pairs of image and text from the web, instead of two views. It gets <a href="#clip">its own lesson</a>.</p>
+<h2>When do you use this?</h2>
+<p>Hardly ever train it yourself. Take a pretrained DINOv2 or CLIP model, compute the vectors, and put a linear layer on top, or search for neighbours. Train your own only if you have millions of images of a kind that isn’t on the web, such as microscope slides or satellite data.</p>
+<quick-check><p>In contrastive learning, all augmented views change the colour. What does the network learn about colour?</p><ul><li>To pay special attention to it</li><li right>To ignore it</li><li>Nothing changes</li></ul><div>Views with different colours must get the same vector, so colour can’t matter. That’s bad if you want to sort flowers by colour.</div></quick-check>
+<h2>Sources and further reading</h2>
+<ul class="links"><li><a href="https://arxiv.org/abs/2002.05709">Chen and others: SimCLR</a></li><li><a href="https://arxiv.org/abs/2304.07193">Oquab and others: DINOv2</a></li><li><a href="https://arxiv.org/abs/2111.06377">He and others: Masked autoencoders</a></li><li><a href="https://lilianweng.github.io/posts/2019-11-10-self-supervised/">Lilian Weng: Self-supervised representation learning</a></li></ul>

@@ -1,0 +1,44 @@
+<h1>Agents that write code and use computers</h1>
+<p class="lead">Programming was the first field in which agents became really useful. That is no accident: code can be checked. Whoever understands why can choose good tasks in other fields too.</p>
+<h2>Why code?</h2>
+<ul>
+<li><strong>Everything is text.</strong></li>
+<li><strong>Tests say at once</strong> whether it works.</li>
+<li><strong>Mistakes can be undone,</strong> thanks to version control.</li>
+<li>There’s a great deal to learn from.</li>
+</ul>
+<p>Ask of each new field: how does the agent find out that it’s wrong?</p>
+<h2>How a coding agent works</h2>
+<step-diagram name="coding-agent" heading="Search, change, test, repeat"></step-diagram>
+<p>Look at the project → search → read → plan → change → run tests → read the errors → repeat → report. The tools are simple: search text, read a file, change a passage, run a command.</p>
+<h2>How to work with one</h2>
+<ol>
+<li><strong>Make clear what “done” means.</strong> Best of all: a test that fails now and must pass.</li>
+<li><strong>Write project rules down</strong> in a file such as <code>AGENTS.md</code>: how to build, how to test, what not to touch.</li>
+<li><strong>Small steps</strong>, with a commit after each.</li>
+<li><strong>Have the plan shown first</strong> for large changes.</li>
+<li><strong>Read the changes.</strong> You’re responsible for them, not the agent.</li>
+<li><strong>Start fresh</strong> when a conversation has gone astray. Correcting further makes it worse.</li>
+</ol>
+<h2>Typical mistakes</h2>
+<ul>
+<li>Changes the test instead of the code.</li>
+<li>Builds something that exists three folders away.</li>
+<li>Catches an error and hides it.</li>
+<li>Uses a library that doesn’t exist. Attackers register such names on purpose (<strong>slopsquatting</strong>).</li>
+</ul>
+<figure class="example"><figcaption><b>Did the agent touch the tests?</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: Did the agent touch the tests?">changed = [<span class="s">&#34;src/cart.py&#34;</span>, <span class="s">&#34;tests/test_cart.py&#34;</span>, <span class="s">&#34;src/util/format.py&#34;</span>, <span class="s">&#34;.github/workflows/deploy.yml&#34;</span>]
+RULES = {<span class="s">&#34;tests/&#34;</span>: <span class="s">&#34;were tests weakened?&#34;</span>, <span class="s">&#34;.github/&#34;</span>: <span class="s">&#34;never without a person&#34;</span>, <span class="s">&#34;package-lock.json&#34;</span>: <span class="s">&#34;new dependencies?&#34;</span>}
+<span class="k">for</span> path <span class="k">in</span> changed:
+    print(<span class="s">f&#34;{path:&#60;30}&#34;</span>, next((<span class="s">f&#34;LOOK: {why}&#34;</span> <span class="k">for</span> start, why <span class="k">in</span> RULES.items() <span class="k">if</span> path.startswith(start)), <span class="s">&#34;ok&#34;</span>))</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: Did the agent touch the tests?">src/cart.py                    ok
+tests/test_cart.py             LOOK: were tests weakened?
+src/util/format.py             ok
+.github/workflows/deploy.yml   LOOK: never without a person</pre></figure>
+<h2>Agents that click</h2>
+<p><strong>Computer-use agents</strong> see screenshots and give mouse clicks and keystrokes. So they can use programs without an interface for machines. They are slower and make more mistakes than tools that call an interface directly. In order of preference: <strong>interface → page structure → screenshot</strong>.</p>
+<p>Every page they read can contain <a href="#prompt-injection">hidden instructions</a>. So use a separate browser profile without your logged-in accounts, and confirm before buying or sending.</p>
+<h2>Does it make you faster?</h2>
+<p>Studies disagree. It depends on the task, the project and experience. In one careful study from 2025, experienced developers were <strong>slower</strong> with AI in projects they knew well, but <em>felt</em> faster. Tools have improved since. Measure it in your own team, not by feeling.</p>
+<quick-check><p>What makes a task suitable for an agent?</p><ul><li>That it’s short</li><li right>That the result can be checked automatically and mistakes can be undone</li><li>That nobody else wants to do it</li></ul><div>Without a check, it can’t notice its own mistakes, and neither can you.</div></quick-check>
+<h2>Sources and further reading</h2>
+<ul class="links"><li><a href="https://arxiv.org/abs/2405.15793">Yang and others: SWE-agent</a></li><li><a href="https://agents.md/">AGENTS.md</a></li><li><a href="https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/">METR: Measuring the impact of early-2025 AI on experienced developers</a></li><li><a href="https://arxiv.org/abs/2404.07972">Xie and others: OSWorld</a></li></ul>

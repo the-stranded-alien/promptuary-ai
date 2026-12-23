@@ -1,0 +1,57 @@
+<h1>The loop: think, act, look</h1>
+<p class="lead">In the end, every agent is a <code>while</code> loop. If you’ve written one yourself, no framework is a mystery any more.</p>
+<h2>ReAct</h2>
+<p><strong>Re</strong>asoning + <strong>Act</strong>ing: write a thought, take an action, read what came back. Then again. The thoughts keep the plan together, and the observations keep the agent in touch with reality.</p>
+<step-diagram name="react" heading="Thought, action, observation"></step-diagram>
+<figure class="example"><figcaption><b>One run</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: One run">Thought: I need the population of both cities.
+Action:  search(&quot;population Pune&quot;)
+Result:  about 7.4 million in the metropolitan area
+Thought: Now the second one.
+Action:  search(&quot;population Nagpur&quot;)
+…</pre></figure>
+<h2>An agent in 30 lines</h2>
+<figure class="example"><figcaption><b>A complete loop with limits</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: A complete loop with limits"><span class="k">import</span> json, time
+FILES = {<span class="s">&#34;sales.csv&#34;</span>: <span class="s">&#34;month,amount\njan,120\nfeb,abc\nmar,150&#34;</span>}
+<span class="k">def</span> list_files(): <span class="k">return</span> list(FILES)
+<span class="k">def</span> read_file(name): <span class="k">return</span> FILES[name]
+<span class="k">def</span> write_file(name, text): FILES[name] = text; <span class="k">return</span> <span class="s">f&#34;{len(text)} characters written&#34;</span>
+<span class="k">def</span> add_up(name):
+    <span class="k">return</span> sum(float(line.split(<span class="s">&#34;,&#34;</span>)[<span class="n">1</span>]) <span class="k">for</span> line <span class="k">in</span> FILES[name].splitlines()[<span class="n">1</span>:])
+TOOLS = {f.__name__: f <span class="k">for</span> f <span class="k">in</span> (list_files, read_file, write_file, add_up)}
+
+plan = iter([(<span class="s">&#34;list_files&#34;</span>, {}), (<span class="s">&#34;add_up&#34;</span>, {<span class="s">&#34;name&#34;</span>: <span class="s">&#34;sales.csv&#34;</span>}), (<span class="s">&#34;read_file&#34;</span>, {<span class="s">&#34;name&#34;</span>: <span class="s">&#34;sales.csv&#34;</span>}),
+             (<span class="s">&#34;write_file&#34;</span>, {<span class="s">&#34;name&#34;</span>: <span class="s">&#34;clean.csv&#34;</span>, <span class="s">&#34;text&#34;</span>: <span class="s">&#34;month,amount\njan,120\nmar,150&#34;</span>}), (<span class="s">&#34;add_up&#34;</span>, {<span class="s">&#34;name&#34;</span>: <span class="s">&#34;clean.csv&#34;</span>}),
+             <span class="s">&#34;The total is 270. The amount for February can’t be read (“abc”), so I left it out. Please check it.&#34;</span>])
+<span class="k">def</span> model(history): <span class="k">return</span> next(plan)                       <span class="m"># stand-in: a real model reads the history and decides</span>
+
+<span class="k">def</span> agent(goal, max_steps=<span class="n">10</span>, max_seconds=<span class="n">60</span>):
+    history, start = [{<span class="s">&#34;role&#34;</span>: <span class="s">&#34;user&#34;</span>, <span class="s">&#34;text&#34;</span>: goal}], time.time()
+    <span class="k">for</span> step <span class="k">in</span> range(<span class="n">1</span>, max_steps + <span class="n">1</span>):
+        <span class="k">if</span> time.time() - start &#62; max_seconds: <span class="k">return</span> <span class="s">&#34;Stopped: out of time&#34;</span>
+        move = model(history)
+        <span class="k">if</span> isinstance(move, str): <span class="k">return</span> move
+        name, args = move
+        <span class="k">try</span>: result = TOOLS[name](**args)
+        <span class="k">except</span> Exception <span class="k">as</span> error: result = <span class="s">f&#34;ERROR {type(error).__name__}: {error}&#34;</span>
+        print(<span class="s">f&#34;{step}. {name}({json.dumps(args)[:48]}) → {str(result)[:60]!r}&#34;</span>)
+        history.append({<span class="s">&#34;role&#34;</span>: <span class="s">&#34;tool&#34;</span>, <span class="s">&#34;text&#34;</span>: str(result)})
+    <span class="k">return</span> <span class="s">&#34;Stopped: too many steps&#34;</span>
+print(<span class="s">&#34;→&#34;</span>, agent(<span class="s">&#34;What is the total of the sales?&#34;</span>))</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: A complete loop with limits">1. list_files({}) → &quot;['sales.csv']&quot;
+2. add_up({&quot;name&quot;: &quot;sales.csv&quot;}) → &quot;ERROR ValueError: could not convert string to float: 'abc'&quot;
+3. read_file({&quot;name&quot;: &quot;sales.csv&quot;}) → 'month,amount\njan,120\nfeb,abc\nmar,150'
+4. write_file({&quot;name&quot;: &quot;clean.csv&quot;, &quot;text&quot;: &quot;month,amount\njan) → '28 characters written'
+5. add_up({&quot;name&quot;: &quot;clean.csv&quot;}) → '270.0'
+→ The total is 270. The amount for February can’t be read (“abc”), so I left it out. Please check it.</pre></figure>
+<p>Look at step 2: the tool fails, the agent reads the error message, looks into the file and finds another way. <strong>That</strong> is what makes it an agent.</p>
+<h2>When does it stop?</h2>
+<ul>
+<li><strong>The model says so:</strong> no further tool call.</li>
+<li><strong>A limit:</strong> steps, time, tokens, money. Never without one.</li>
+<li><strong>A test passes:</strong> the best one.</li>
+<li><strong>It’s going in circles:</strong> the same call with the same result, three times.</li>
+</ul>
+<h2>“Done!” isn’t proof</h2>
+<p>Models like to report success. Check with something outside: run the tests, count the rows, open the page. Ask for evidence in the final message: what did you check, and what not?</p>
+<quick-check><p>A tool raises an error. What should the loop do?</p><ul><li>End the program</li><li right>Give the model the error message as the result</li><li>Ignore it and carry on</li></ul><div>With a clear message, the model can correct itself. Only repeated failures should end the run.</div></quick-check>
+<h2>Sources and further reading</h2>
+<ul class="links"><li><a href="https://arxiv.org/abs/2210.03629">Yao and others: ReAct</a></li><li><a href="https://ai-frameworks.promptuary.in">AI Frameworks: our course with a drawing for every step</a></li><li><a href="https://huggingface.co/learn/agents-course/unit1/introduction">Hugging Face: AI agents course, unit 1</a></li></ul>

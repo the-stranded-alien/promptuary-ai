@@ -1,0 +1,74 @@
+<h1>SQL window functions</h1>
+<p class="lead">A group turns many rows into one. A <strong>window</strong> looks at many rows and keeps them all. That lets you ask for rankings, running totals, and “compared with last time”.</p>
+<h2>The shape</h2>
+<p><code>function() OVER (PARTITION BY … ORDER BY …)</code></p>
+<p><code>PARTITION BY</code> says which rows belong together. <code>ORDER BY</code> puts them in order.</p>
+<figure class="example"><figcaption><b>Rank, previous value, running total</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: Rank, previous value, running total"><span class="k">import</span> duckdb
+db = duckdb.connect()
+db.sql(<span class="m">&#34;&#34;&#34;CREATE TABLE sales AS SELECT * FROM (VALUES
+  (&#39;Oslo&#39;, 1, 10), (&#39;Oslo&#39;, 2, 14), (&#39;Oslo&#39;, 3, 9), (&#39;Pune&#39;, 1, 20), (&#39;Pune&#39;, 2, 18), (&#39;Pune&#39;, 3, 25)
+) t(shop, month, sold)&#34;&#34;&#34;</span>)
+print(db.sql(<span class="m">&#34;&#34;&#34;
+  SELECT shop, month, sold,
+         sold - LAG(sold) OVER (PARTITION BY shop ORDER BY month) AS change,
+         SUM(sold)  OVER (PARTITION BY shop ORDER BY month)       AS so_far,
+         RANK()     OVER (PARTITION BY shop ORDER BY sold DESC)   AS place
+  FROM sales ORDER BY shop, month
+&#34;&#34;&#34;</span>))</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: Rank, previous value, running total">┌─────────┬───────┬───────┬────────┬────────┬───────┐
+│  shop   │ month │ sold  │ change │ so_far │ place │
+│ varchar │ int32 │ int32 │ int32  │ int128 │ int64 │
+├─────────┼───────┼───────┼────────┼────────┼───────┤
+│ Oslo    │     1 │    10 │   NULL │     10 │     2 │
+│ Oslo    │     2 │    14 │      4 │     24 │     1 │
+│ Oslo    │     3 │     9 │     -5 │     33 │     3 │
+│ Pune    │     1 │    20 │   NULL │     20 │     2 │
+│ Pune    │     2 │    18 │     -2 │     38 │     3 │
+│ Pune    │     3 │    25 │      7 │     63 │     1 │
+└─────────┴───────┴───────┴────────┴────────┴───────┘</pre></figure>
+<h2>The one you will use most: the latest row of each</h2>
+<figure class="example"><figcaption><b>Each customer’s latest order</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: Each customer’s latest order"><span class="k">import</span> duckdb
+db = duckdb.connect()
+db.sql(<span class="m">&#34;&#34;&#34;CREATE TABLE orders AS SELECT * FROM (VALUES
+  (&#39;Ana&#39;, DATE &#39;2026-03-01&#39;, &#39;Dune&#39;), (&#39;Ana&#39;, DATE &#39;2026-03-09&#39;, &#39;Emma&#39;), (&#39;Ben&#39;, DATE &#39;2026-03-04&#39;, &#39;Ulysses&#39;)
+) t(customer, day, book)&#34;&#34;&#34;</span>)
+print(db.sql(<span class="m">&#34;&#34;&#34;
+  SELECT customer, day, book FROM (
+    SELECT *, ROW_NUMBER() OVER (PARTITION BY customer ORDER BY day DESC) AS n FROM orders
+  ) WHERE n = 1 ORDER BY customer
+&#34;&#34;&#34;</span>))</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: Each customer’s latest order">┌──────────┬────────────┬─────────┐
+│ customer │    day     │  book   │
+│ varchar  │    date    │ varchar │
+├──────────┼────────────┼─────────┤
+│ Ana      │ 2026-03-09 │ Emma    │
+│ Ben      │ 2026-03-04 │ Ulysses │
+└──────────┴────────────┴─────────┘</pre></figure>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Function</th>
+<th>On equal values 10, 10, 8</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ROW_NUMBER()</code></td>
+<td>1, 2, 3</td>
+</tr>
+<tr>
+<td><code>RANK()</code></td>
+<td>1, 1, 3</td>
+</tr>
+<tr>
+<td><code>DENSE_RANK()</code></td>
+<td>1, 1, 2</td>
+</tr>
+</tbody>
+</table></div>
+<h2>A moving average</h2>
+<p><code>AVG(sold) OVER (ORDER BY day ROWS BETWEEN 6 PRECEDING AND CURRENT ROW)</code> is the average of the last seven <strong>rows</strong>. If days are missing, that isn’t the last seven days. Fill the gaps first.</p>
+<p>For machine learning, end the window at <code>1 PRECEDING</code>. If today’s value is inside the feature that predicts today, you have <a href="#validation">leakage</a>.</p>
+<h2>Why a query is slow</h2>
+<p>Put <code>EXPLAIN</code> before it and look for the step that touches the most rows. The usual cures: read fewer columns, filter early, and add an index on the columns you search by.</p>
+<quick-check><p>Two shops sold the same amount and share second place. The next one should be third, not fourth. Which function?</p><ul><li><code>RANK()</code></li><li right><code>DENSE_RANK()</code></li><li><code>ROW_NUMBER()</code></li></ul><div><code>DENSE_RANK</code> leaves no gap after a tie.</div></quick-check>
+<h2>Sources and further reading</h2>
+<ul class="links"><li><a href="https://duckdb.org/docs/stable/sql/functions/window_functions">DuckDB: Window functions</a></li><li><a href="https://www.postgresql.org/docs/current/tutorial-window.html">PostgreSQL: Window functions tutorial</a></li><li><a href="https://use-the-index-luke.com/">Use The Index, Luke</a></li></ul>

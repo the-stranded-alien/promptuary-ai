@@ -1,0 +1,47 @@
+<h1>Diffusion models</h1>
+<p class="lead">Destroying a picture is easy: add noise until nothing is left. Learn to undo one small step of it, and you can make pictures from pure noise.</p>
+<h2>Forward: add noise</h2>
+<p>Mix the picture with random noise, a bit more each time. Nicely, you can jump straight to any step <span class="m"><math><mi>t</mi></math></span>:</p>
+<div class="maths" tabindex="0" role="region" aria-label="Formula 1"><math display="block" class="tml-display" style="display:block math;"><mrow><msub><mi>𝐱</mi><mi>t</mi></msub><mo>=</mo><msqrt><msub><mover><mi>α</mi><mo stretchy="false" class="wbk-acc" style="math-depth:0;">‾</mo></mover><mi>t</mi></msub></msqrt><mspace width="0.1667em"></mspace><msub><mi>𝐱</mi><mn>0</mn></msub><mo>+</mo><msqrt><mrow><mn>1</mn><mo>−</mo><msub><mover><mi>α</mi><mo stretchy="false" class="wbk-acc" style="math-depth:0;">‾</mo></mover><mi>t</mi></msub></mrow></msqrt><mspace width="0.1667em"></mspace><mi>𝝐</mi></mrow></math></div>
+<p><span class="m"><math><msub><mover><mi>α</mi><mo stretchy="false" class="wbk-acc" style="math-depth:0;">‾</mo></mover><mi>t</mi></msub></math></span> falls from 1 (all picture) to nearly 0 (all noise). The noise schedule decides how fast.</p>
+<live-chart name="noise-schedule" heading="How much picture is left?"></live-chart>
+<h2>Backward: remove it</h2>
+<p>A network gets the noisy picture and the step <span class="m"><math><mi>t</mi></math></span>, and guesses the noise that was added. The loss could hardly be simpler:</p>
+<div class="maths" tabindex="0" role="region" aria-label="Formula 2"><math display="block" class="tml-display" style="display:block math;"><mrow><mi>L</mi><mo>=</mo><mi>‖</mi><mi>𝝐</mi><mo>−</mo><msub><mi>𝝐</mi><mi>θ</mi></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msub><mi>𝐱</mi><mi>t</mi></msub><mo separator="true">,</mo><mi>t</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><msup><mi>‖</mi><mn>2</mn></msup></mrow></math></div>
+<step-diagram name="diffusion" heading="From noise to a picture"></step-diagram>
+<p>To create: start with pure noise, guess the noise, remove a little of it, add a pinch of new noise, repeat.</p>
+<figure class="example"><figcaption><b>A complete diffusion model for points on a ring</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: A complete diffusion model for points on a ring"><span class="k">import</span> torch
+<span class="k">from</span> torch <span class="k">import</span> nn
+torch.manual_seed(<span class="n">0</span>)
+T = <span class="n">60</span>
+beta = torch.linspace(1e-<span class="n">3</span>, <span class="n">0.15</span>, T); alpha = <span class="n">1</span> - beta; left = alpha.cumprod(<span class="n">0</span>)
+<span class="k">def</span> ring(n): a = torch.rand(n) * <span class="n">2</span> * torch.pi; <span class="k">return</span> torch.stack([a.cos(), a.sin()], <span class="n">1</span>) * <span class="n">2</span>
+net = nn.Sequential(nn.Linear(<span class="n">3</span>, <span class="n">128</span>), nn.SiLU(), nn.Linear(<span class="n">128</span>, <span class="n">128</span>), nn.SiLU(), nn.Linear(<span class="n">128</span>, <span class="n">2</span>))
+opt = torch.optim.Adam(net.parameters(), 2e-<span class="n">3</span>)
+<span class="k">for</span> step <span class="k">in</span> range(<span class="n">3000</span>):
+    x, t, noise = ring(<span class="n">256</span>), torch.randint(<span class="n">0</span>, T, (<span class="n">256</span>,)), torch.randn(<span class="n">256</span>, <span class="n">2</span>)
+    noisy = left[t, <span class="k">None</span>].sqrt() * x + (<span class="n">1</span> - left[t, <span class="k">None</span>]).sqrt() * noise
+    loss = ((net(torch.cat([noisy, t[:, <span class="k">None</span>] / T], <span class="n">1</span>)) - noise) ** <span class="n">2</span>).mean()
+    opt.zero_grad(); loss.backward(); opt.step()
+x = torch.randn(<span class="n">2000</span>, <span class="n">2</span>)                                                   <span class="m"># pure noise</span>
+print(<span class="s">f&#34;before: distance from the centre {x.norm(dim=1).mean():.2f} ± {x.norm(dim=1).std():.2f}&#34;</span>)
+<span class="k">with</span> torch.inference_mode():
+    <span class="k">for</span> t <span class="k">in</span> reversed(range(T)):
+        guess = net(torch.cat([x, torch.full((<span class="n">2000</span>, <span class="n">1</span>), t / T)], <span class="n">1</span>))
+        x = (x - beta[t] / (<span class="n">1</span> - left[t]).sqrt() * guess) / alpha[t].sqrt()
+        <span class="k">if</span> t: x += beta[t].sqrt() * torch.randn_like(x)
+print(<span class="s">f&#34;after:  distance from the centre {x.norm(dim=1).mean():.2f} ± {x.norm(dim=1).std():.2f}  (the ring is at 2)&#34;</span>)</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: A complete diffusion model for points on a ring">before: distance from the centre 1.28 ± 0.65
+after:  distance from the centre 2.02 ± 0.11  (the ring is at 2)</pre></figure>
+<h2>Why does it work so well?</h2>
+<ul>
+<li><strong>Many easy steps</strong> instead of one impossible one.</li>
+<li><strong>A stable loss.</strong> No opponent as in a GAN.</li>
+<li><strong>Coarse to fine.</strong> Early steps decide the layout, late ones the details.</li>
+</ul>
+<p>Guessing the noise, guessing the clean picture, and estimating the <a href="#flows">score</a> are the same thing in different clothes.</p>
+<h2>Faster</h2>
+<p>A thousand steps were normal at first. <strong>DDIM</strong> removes the randomness and skips steps. Better solvers (DPM-Solver) need about 20. <strong>Distillation</strong> trains a student that does it in one to four.</p>
+<p>The network used to be a <a href="#segmentation">U-Net</a>. Today, it’s mostly a transformer (<strong>DiT</strong>).</p>
+<quick-check><p>What exactly does the network of a diffusion model learn?</p><ul><li>To add noise</li><li right>To guess the noise in a noisy picture</li><li>To say whether a picture is real</li></ul><div>If you know the noise, you can remove it. The rest is repetition.</div></quick-check>
+<h2>Sources and further reading</h2>
+<ul class="links"><li><a href="https://arxiv.org/abs/2006.11239">Ho and others: Denoising diffusion probabilistic models</a></li><li><a href="https://lilianweng.github.io/posts/2021-07-11-diffusion-models/">Lilian Weng: What are diffusion models?</a></li><li><a href="https://huggingface.co/learn/diffusion-course/unit0/1">Hugging Face: Diffusion models course</a></li><li><a href="https://poloclub.github.io/diffusion-explainer/">Diffusion Explainer</a></li></ul>

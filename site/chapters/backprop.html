@@ -1,0 +1,76 @@
+<h1>Backpropagation</h1>
+<p class="lead">A network has a million weights, and the answer was wrong. Which weight is to blame, and by how much? Backpropagation finds out for all of them in one sweep.</p>
+<h2>Forward, then backward</h2>
+<p><strong>Forward:</strong> put the input in, compute layer by layer, keep the values in between, get the loss.</p>
+<p><strong>Backward:</strong> start at the loss with the number 1. Walk back. At each step, multiply by the local slope. That is the <a href="#gradients">chain rule</a>, and nothing more.</p>
+<step-diagram name="backprop" heading="Follow the blame through a small network"></step-diagram>
+<p>The clever part is the direction. Going backwards, all the gradients together cost only about two to three times as much as one forward pass. Testing each weight on its own would need a million passes.</p>
+<h2>Local rules</h2>
+<p>Each operation only needs to know its own slope:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>What it does with the incoming gradient</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="m"><math><mrow><mi>a</mi><mo>+</mo><mi>b</mi></mrow></math></span></td>
+<td>passes it on unchanged to both</td>
+</tr>
+<tr>
+<td><span class="m"><math><mrow><mi>a</mi><mo>×</mo><mi>b</mi></mrow></math></span></td>
+<td>gives <span class="m"><math><mi>a</mi></math></span> the gradient times <span class="m"><math><mi>b</mi></math></span>, and <span class="m"><math><mi>b</mi></math></span> the gradient times <span class="m"><math><mi>a</mi></math></span></td>
+</tr>
+<tr>
+<td><span class="m"><math><mrow><mrow><mi>max</mi><mo>⁡</mo></mrow><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>0</mn><mo separator="true">,</mo><mi>a</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math></span></td>
+<td>passes it on if <span class="m"><math><mrow><mi>a</mi><mo>&gt;</mo><mn>0</mn></mrow></math></span>, else nothing</td>
+</tr>
+<tr>
+<td>used twice</td>
+<td>adds up what comes back</td>
+</tr>
+</tbody>
+</table></div>
+<h2>An autograd engine in 25 lines</h2>
+<p>PyTorch does the same, for tensors. This toy version does it for single numbers. It follows Andrej Karpathy’s <em>micrograd</em>.</p>
+<figure class="example"><figcaption><b>Backpropagation from scratch</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: Backpropagation from scratch"><span class="k">class</span> Value:
+    <span class="k">def</span> __init__(self, data, parents=(), back=<span class="k">lambda</span>: <span class="k">None</span>):
+        self.data, self.grad, self.parents, self.back = data, <span class="n">0.0</span>, parents, back
+    <span class="k">def</span> __add__(self, other):
+        out = Value(self.data + other.data, (self, other))
+        <span class="k">def</span> back(): self.grad += out.grad; other.grad += out.grad
+        out.back = back; <span class="k">return</span> out
+    <span class="k">def</span> __mul__(self, other):
+        out = Value(self.data * other.data, (self, other))
+        <span class="k">def</span> back(): self.grad += other.data * out.grad; other.grad += self.data * out.grad
+        out.back = back; <span class="k">return</span> out
+    <span class="k">def</span> relu(self):
+        out = Value(max(<span class="n">0</span>, self.data), (self,))
+        <span class="k">def</span> back(): self.grad += (out.data &#62; <span class="n">0</span>) * out.grad
+        out.back = back; <span class="k">return</span> out
+    <span class="k">def</span> backward(self):
+        order, seen = [], set()
+        <span class="k">def</span> visit(v):
+            <span class="k">if</span> v <span class="k">not</span> <span class="k">in</span> seen:
+                seen.add(v); [visit(p) <span class="k">for</span> p <span class="k">in</span> v.parents]; order.append(v)
+        visit(self); self.grad = <span class="n">1.0</span>
+        <span class="k">for</span> v <span class="k">in</span> reversed(order): v.back()
+
+w, x, b, v = Value(<span class="n">2.0</span>), Value(<span class="n">3.0</span>), Value(-<span class="n">1.0</span>), Value(<span class="n">0.5</span>)
+out = (w * x + b).relu() * v
+out.backward()
+print(<span class="s">&#34;result&#34;</span>, out.data, <span class="s">&#34;| gradients: w&#34;</span>, w.grad, <span class="s">&#34; b&#34;</span>, b.grad, <span class="s">&#34; v&#34;</span>, v.grad)
+
+<span class="k">import</span> torch
+W, B, V = (torch.tensor(n, requires_grad=<span class="k">True</span>) <span class="k">for</span> n <span class="k">in</span> (<span class="n">2.0</span>, -<span class="n">1.0</span>, <span class="n">0.5</span>))
+(torch.relu(W * <span class="n">3.0</span> + B) * V).backward()
+print(<span class="s">&#34;PyTorch agrees:&#34;</span>, W.grad.item(), B.grad.item(), V.grad.item())</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: Backpropagation from scratch">result 2.5 | gradients: w 1.5  b 0.5  v 5.0
+PyTorch agrees: 1.5 0.5 5.0</pre></figure>
+<p>Note the <code>+=</code>. Forgetting it is the classic mistake: a value that is used twice would lose half of its gradient.</p>
+<h2>What it costs</h2>
+<p>The values in between must stay in memory until the backward pass. That’s why training needs far more memory than using a model. <strong>Gradient checkpointing</strong> saves memory: it throws some of them away and computes them again when needed.</p>
+<quick-check><p>Why does backpropagation go from the end to the beginning?</p><ul><li>Because the loss is at the end by tradition</li><li right>There is one loss and many weights, so going backwards computes all gradients in one sweep</li><li>It could go forwards at the same cost</li></ul><div>Forward mode needs one sweep for each weight. Backward mode needs one for each output, and there is only one.</div></quick-check>
+<h2>Sources and further reading</h2>
+<ul class="links"><li><a href="https://karpathy.ai/zero-to-hero.html">Karpathy: The spelled-out intro to neural networks and backpropagation</a></li><li><a href="https://github.com/karpathy/micrograd">Karpathy: micrograd</a></li><li><a href="https://colah.github.io/posts/2015-08-Backprop/">Christopher Olah: Calculus on computational graphs</a></li><li><a href="https://www.3blue1brown.com/lessons/backpropagation">3Blue1Brown: Backpropagation</a></li></ul>

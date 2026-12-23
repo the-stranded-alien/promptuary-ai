@@ -1,0 +1,33 @@
+<h1>Imitation and offline learning</h1>
+<p class="lead">Often you may not experiment: with patients, with cars, with customers’ money. But there are records of what others did. How much can be learned from them?</p>
+<h2>Imitation: copy the expert</h2>
+<p><strong>Behaviour cloning</strong> is plain supervised learning: situation in, the expert’s action out. Simple, and often surprisingly good.</p>
+<p>Its weak point: small mistakes add up. The learner drifts a little off the road, into a situation that the expert never showed, and makes a larger mistake there.</p>
+<step-diagram name="drift" heading="One small error leads to the next"></step-diagram>
+<p><strong>DAgger</strong> repairs it: let the learner drive, have the expert say what they <em>would</em> have done there, add that to the data, and repeat. In robotics, predicting a whole <strong>chunk</strong> of actions at once helps too, and so do <a href="#diffusion">diffusion</a> policies, which can represent several good ways.</p>
+<h2>Learn the goal, not the action</h2>
+<p><strong>Inverse reinforcement learning</strong> asks: which reward would explain this behaviour? A goal can be carried over to new situations, while copied movements can’t. The preference models in <a href="#rlhf">RLHF</a> are related.</p>
+<h2>Offline reinforcement learning</h2>
+<p>Can you become <em>better</em> than the records? Yes, by putting together good parts of different attempts.</p>
+<p>The trap: Q-learning takes the maximum over all actions, including those that nobody ever tried. Their values are pure guesses, and the maximum picks out the most overrated.</p>
+<figure class="example"><figcaption><b>The trap of actions nobody tried</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: The trap of actions nobody tried"><span class="k">import</span> numpy <span class="k">as</span> np
+rng = np.random.default_rng(<span class="n">0</span>)
+true = np.zeros(<span class="n">20</span>)                                           <span class="m"># 20 actions, all worth exactly 0</span>
+tried = np.array([<span class="n">400</span>] * <span class="n">5</span> + [<span class="n">2</span>] * <span class="n">15</span>)                        <span class="m"># five are common, fifteen very rare</span>
+guess = np.array([rng.normal(<span class="n">0</span>, <span class="n">1</span>, n).mean() <span class="k">for</span> n <span class="k">in</span> tried])
+best = guess.argmax()
+print(<span class="s">f&#34;plain maximum: action {best}, tried {tried[best]} times, expected {guess[best]:.2f}, really {true[best]:.0f}&#34;</span>)
+careful = guess - <span class="n">3</span> / np.sqrt(tried); best = careful.argmax()
+print(<span class="s">f&#34;with caution:  action {best}, tried {tried[best]} times, expected {guess[best]:.2f}, really {true[best]:.0f}&#34;</span>)</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: The trap of actions nobody tried">plain maximum: action 18, tried 2 times, expected 1.45, really 0
+with caution:  action 3, tried 400 times, expected 0.06, really 0</pre></figure>
+<p>So all methods share one thought: <strong>stay near the data.</strong></p>
+<ul>
+<li><strong>CQL:</strong> press down the values of unseen actions.</li>
+<li><strong>IQL:</strong> never ask about actions outside the data.</li>
+<li><strong>Decision transformer:</strong> treat it as text. “I want 90 points. State, action, state…” What comes next?</li>
+</ul>
+<h2>Is the new policy better? Check before using it</h2>
+<p><strong>Off-policy evaluation</strong> estimates the value of a new policy from old records. <strong>Importance weighting</strong> counts cases more in which the new policy would have acted like the old one. This becomes very uncertain when the two differ a lot. In the end, only a careful real test decides.</p>
+<quick-check><p>Why does plain Q-learning fail on old records?</p><ul><li>There’s too little memory</li><li right>It overrates actions that hardly occur in the data</li><li>Old records have no rewards</li></ul><div>Normally, the agent would try the overrated action and be corrected. Offline, nobody corrects it.</div></quick-check>
+<h2>Sources and further reading</h2>
+<ul class="links"><li><a href="https://arxiv.org/abs/2005.01643">Levine and others: Offline reinforcement learning tutorial</a></li><li><a href="https://arxiv.org/abs/1011.0686">Ross and others: DAgger</a></li><li><a href="https://arxiv.org/abs/2006.04779">Kumar and others: Conservative Q-learning</a></li><li><a href="https://arxiv.org/abs/2106.01345">Chen and others: Decision transformer</a></li></ul>

@@ -1,0 +1,62 @@
+<h1>Set up your computer</h1>
+<p class="lead">You can read everything without installing anything. To run and change the examples, you need Python and a few libraries.</p>
+<h2>The quickest way: a notebook in the browser</h2>
+<p><a href="https://colab.research.google.com/">Google Colab</a> and <a href="https://www.kaggle.com/code">Kaggle Notebooks</a> give you Python in a web page, with most libraries of this course installed and some free time on a graphics card. You need an account with them, and your code runs on their computers. Paste an example into a cell and press Shift+Enter.</p>
+<h2>On your own computer</h2>
+<p>Install <a href="https://docs.astral.sh/uv/">uv</a>, a tool that manages Python and libraries. Then make a folder for your experiments:</p>
+<figure class="example"><figcaption><b>macOS and Linux</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: macOS and Linux">curl -LsSf https://astral.sh/uv/install.sh | sh
+uv init ai-course &amp;&amp; cd ai-course
+uv add numpy pandas scipy scikit-learn matplotlib statsmodels duckdb jupyterlab
+uv run jupyter lab</pre></figure>
+<p>On Windows, install uv with <code>winget install astral-sh.uv</code> and use the same commands from the second line on.</p>
+<p>The last command opens JupyterLab in your browser. Make a new notebook, paste an example, press Shift+Enter.</p>
+<p>For the deep learning modules, add PyTorch and Gymnasium. The download is large.</p>
+<figure class="example"><figcaption><b>Add the deep learning libraries</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: Add the deep learning libraries">uv add torch torchvision gymnasium transformers</pre></figure>
+<h2>Check that it works</h2>
+<figure class="example"><figcaption><b>Your first check</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: Your first check"><span class="k">import</span> sys, numpy, pandas, sklearn
+
+print(<span class="s">&#34;Python&#34;</span>, sys.version.split()[<span class="n">0</span>])
+<span class="k">for</span> library <span class="k">in</span> (numpy, pandas, sklearn):
+    print(library.__name__, library.__version__)</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: Your first check">Python 3.14.0
+numpy 2.5.5
+pandas 3.1.2
+sklearn 1.10.0</pre></figure>
+<p>These are the versions the examples of this course were run with. Newer ones are usually fine. Your numbers may differ slightly in the last digits, because computers add in different orders.</p>
+<h2>Do I need a graphics card?</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>You want to</th>
+<th>What you need</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Learn data science and classical machine learning</td>
+<td>Any laptop</td>
+</tr>
+<tr>
+<td>Train small neural networks</td>
+<td>Any laptop, a little patience</td>
+</tr>
+<tr>
+<td>Fine-tune an image or language model</td>
+<td>A graphics card with 8 to 24 GB of memory, your own or rented by the hour</td>
+</tr>
+<tr>
+<td>Run a small language model at home</td>
+<td>8 GB of memory or more, with a tool such as <a href="https://ollama.com/">Ollama</a></td>
+</tr>
+<tr>
+<td>Train a large language model</td>
+<td>Thousands of graphics cards. Nobody does this at home</td>
+</tr>
+</tbody>
+</table></div>
+<p>Apple computers with an M chip can use their built-in graphics part for PyTorch: the device is called <code>mps</code>.</p>
+<h2>When something goes wrong</h2>
+<ul>
+<li><strong>“No module named …”</strong> The library is missing in this environment. Run <code>uv add</code> with its name.</li>
+<li><strong>The notebook gives strange results.</strong> Cells were run out of order. Choose <em>Restart and run all</em>.</li>
+<li><strong>An error you don’t understand.</strong> Read the <em>last</em> line first. It says what went wrong. The lines above say where.</li>
+</ul>

@@ -1,0 +1,36 @@
+<h1>Show what you can do</h1>
+<p class="lead">Certificates say that you listened. A project says that you can do it. Two or three good ones are enough.</p>
+<h2>What people look at</h2>
+<p>Someone gives your page two minutes. In that time, they must see:</p>
+<ol>
+<li><strong>What it is,</strong> in one sentence, for people outside the field.</li>
+<li><strong>The result:</strong> a picture, a number, something to try.</li>
+<li><strong>Why it’s right:</strong> compared with what, and how tested?</li>
+<li><strong>What you did yourself.</strong></li>
+</ol>
+<h2>A README that works</h2>
+<figure class="example"><figcaption><b>In this order</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: In this order"># Which bike station runs empty?
+Predicts for 300 stations whether they will be empty in the next hour.
+[a picture or a link to try it]
+
+Result: finds 71% of empty stations at 60% precision. &quot;Same as last week&quot; finds 48%.
+Try it: uv run app.py
+How it works: … (a drawing)
+Where it fails: at events and in the first week of a new station
+Data and licence: …</pre></figure>
+<p>The section “Where it fails” does more for your credibility than ten decimal places.</p>
+<h2>Write about it</h2>
+<p>An article forces you to understand it. Choose a small, concrete question: “Why my model was brilliant with test data and useless in practice”. Others have the same problem.</p>
+<h2>Take part</h2>
+<ul>
+<li><strong>Open source:</strong> begin with the documentation or a small bug. Read the guidelines first.</li>
+<li><strong>Kaggle:</strong> good for the craft of features and validation. Read the winners’ solutions.</li>
+<li><strong>Meet people:</strong> local groups, study circles, conferences. Many jobs are never advertised.</li>
+</ul>
+<h2>Honest with AI</h2>
+<p>Of course you can use AI help. But you must be able to explain and change every line. An interviewer notices after two questions.</p>
+<figure class="example"><figcaption><b>Two minutes are short</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: Two minutes are short">text = <span class="s">&#34;Predicts which of 300 bike stations will be empty in the next hour, so vans can refill them in time.&#34;</span>
+words = len(text.split()); print(<span class="s">f&#34;{words} words, about {words / 230 * 60:.0f} seconds of reading:&#34;</span>, <span class="s">&#34;good&#34;</span> <span class="k">if</span> words &#60;= <span class="n">30</span> <span class="k">else</span> <span class="s">&#34;shorten it&#34;</span>)</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: Two minutes are short">20 words, about 5 seconds of reading: good</pre></figure>
+<quick-check><p>Which sentence belongs at the top of the README?</p><ul><li>“This project uses PyTorch, FastAPI and Docker”</li><li right>“Predicts which bike stations will be empty in the next hour”</li><li>“My final project for course X”</li></ul><div>First the use, then the technology.</div></quick-check>
+<h2>Sources and further reading</h2>
+<ul class="links"><li><a href="https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes">GitHub: About READMEs</a></li><li><a href="https://www.kaggle.com/competitions">Kaggle: Competitions</a></li><li><a href="https://github.com/firstcontributions/first-contributions">First Contributions</a></li></ul>

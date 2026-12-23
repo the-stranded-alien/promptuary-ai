@@ -1,0 +1,63 @@
+<h1>Principal component analysis</h1>
+<p class="lead">A shadow on the wall shows a hand in two dimensions. Turn the hand well, and you can tell what it is. PCA finds the direction of light that keeps the most.</p>
+<h2>The idea</h2>
+<p>Look for the direction in which the data varies the most. That’s the first <strong>principal component</strong>. The second is at a right angle to it and takes most of what is left, and so on. Keep the first few and drop the rest.</p>
+<live-chart name="pca" heading="Turn the line and watch how much it keeps"></live-chart>
+<p>These directions are the <a href="#eigen-svd">eigenvectors</a> of the covariance matrix. Their eigenvalues say how much variance each one holds. In practice, one computes them with the SVD.</p>
+<figure class="example"><figcaption><b>64 pixels, how many do you need?</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: 64 pixels, how many do you need?"><span class="k">import</span> numpy <span class="k">as</span> np
+<span class="k">from</span> sklearn.datasets <span class="k">import</span> load_digits
+<span class="k">from</span> sklearn.decomposition <span class="k">import</span> PCA
+<span class="k">from</span> sklearn.linear_model <span class="k">import</span> LogisticRegression
+<span class="k">from</span> sklearn.model_selection <span class="k">import</span> cross_val_score
+<span class="k">from</span> sklearn.pipeline <span class="k">import</span> make_pipeline
+X, y = load_digits(return_X_y=<span class="k">True</span>)                          <span class="m"># small pictures of handwritten digits</span>
+kept = PCA().fit(X).explained_variance_ratio_.cumsum()
+<span class="k">for</span> n <span class="k">in</span> (<span class="n">2</span>, <span class="n">10</span>, <span class="n">20</span>, <span class="n">40</span>):
+    score = cross_val_score(make_pipeline(PCA(n), LogisticRegression(max_iter=<span class="n">3000</span>)), X, y, cv=<span class="n">3</span>).mean()
+    print(<span class="s">f&#34;{n:&#62;2} components keep {kept[n - 1]:.0%} of the variance, and give {score:.0%} right answers&#34;</span>)</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: 64 pixels, how many do you need?"> 2 components keep 29% of the variance, and give 59% right answers
+10 components keep 74% of the variance, and give 89% right answers
+20 components keep 89% of the variance, and give 90% right answers
+40 components keep 99% of the variance, and give 93% right answers</pre></figure>
+<h2>Before you use it</h2>
+<ul>
+<li><strong>Centre</strong> the data (PCA does it), and <strong>scale</strong> it if the units differ. Without scaling, the feature with the largest numbers becomes the first component.</li>
+<li><strong>How many?</strong> Enough for 90 or 95% of the variance, or as many as work best in cross-validation.</li>
+</ul>
+<h2>What it is good for</h2>
+<p>Fewer columns for a slower model. Removing noise. Drawing data in two dimensions. Removing correlation between features.</p>
+<h2>What it can’t do</h2>
+<ul>
+<li>It sees only straight directions. A rolled-up sheet stays rolled up. See <a href="#tsne-umap">t-SNE and UMAP</a>.</li>
+<li><strong>Large variance isn’t the same as important.</strong> The thing you want to predict may hide in a small direction.</li>
+<li>Components are mixtures of all features, so they can be hard to name.</li>
+</ul>
+<h2>Relatives</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Difference</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Truncated SVD</strong></td>
+<td>Works on huge tables with many zeros, such as word counts</td>
+</tr>
+<tr>
+<td><strong>NMF</strong></td>
+<td>Only positive parts, which are easier to interpret</td>
+</tr>
+<tr>
+<td><strong>ICA</strong></td>
+<td>Looks for independent sources: separate two voices in a recording</td>
+</tr>
+<tr>
+<td><strong>Autoencoder</strong></td>
+<td>A neural network does the same with curves: see <a href="#vae">autoencoders</a></td>
+</tr>
+</tbody>
+</table></div>
+<quick-check><p>The first component keeps 95% of the variance, but the model gets much worse with it alone. How can that be?</p><ul><li>PCA was computed wrongly</li><li right>What predicts the target lies in the other 5%</li><li>The data wasn’t shuffled</li></ul><div>PCA never looks at the target. The direction with the most variance need not be the useful one.</div></quick-check>
+<h2>Sources and further reading</h2>
+<ul class="links"><li><a href="https://setosa.io/ev/principal-component-analysis/">Setosa: Principal component analysis explained visually</a></li><li><a href="https://scikit-learn.org/stable/modules/decomposition.html">scikit-learn: Decomposing signals in components</a></li><li><a href="https://www.statlearning.com/">An Introduction to Statistical Learning, chapter 12</a></li></ul>

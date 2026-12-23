@@ -1,0 +1,33 @@
+<h1>Turn text into numbers</h1>
+<p class="lead">Computers calculate; words don’t. The first step of every language system is to turn text into numbers. The simplest ways are old, fast, and still very good for many jobs.</p>
+<h2>Clean up first?</h2>
+<p>The classic steps: lower case, remove punctuation, cut into words, drop very common ones (“the”, “and”), and reduce words to their base form (<strong>lemma</strong>: “ran” → “run”).</p>
+<p>Don’t do it out of habit. “Not good” without “not” is “good”. Modern models want the text as it is.</p>
+<h2>Bag of words</h2>
+<p>Count how often each word occurs. A document becomes a long row of counts, mostly zeros. The order is lost: “dog bites man” equals “man bites dog”. Pairs of words (<strong>n-grams</strong>) bring a little of it back.</p>
+<h2>TF-IDF</h2>
+<p>Common words say little, rare ones say much:</p>
+<div class="maths" tabindex="0" role="region" aria-label="Formula 1"><math display="block" class="tml-display" style="display:block math;"><mrow><mtext>tf-idf</mtext><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>w</mi><mo separator="true">,</mo><mi>d</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><mtext>count</mtext><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>w</mi><mo separator="true">,</mo><mi>d</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>⋅</mo><mrow><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mfrac><mtext>documents</mtext><mrow><mtext>documents with </mtext><mi>w</mi></mrow></mfrac></mrow></math></div>
+<figure class="example"><figcaption><b>A complaint sorter in six lines</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: A complaint sorter in six lines"><span class="k">from</span> sklearn.feature_extraction.text <span class="k">import</span> TfidfVectorizer
+<span class="k">from</span> sklearn.linear_model <span class="k">import</span> LogisticRegression
+<span class="k">from</span> sklearn.pipeline <span class="k">import</span> make_pipeline
+texts = [<span class="s">&#34;my parcel is late&#34;</span>, <span class="s">&#34;where is my order&#34;</span>, <span class="s">&#34;package never arrived&#34;</span>, <span class="s">&#34;tracking shows no parcel&#34;</span>,
+         <span class="s">&#34;I was charged twice&#34;</span>, <span class="s">&#34;refund my money please&#34;</span>, <span class="s">&#34;wrong amount on the invoice&#34;</span>, <span class="s">&#34;card was charged again&#34;</span>]
+kind = [<span class="s">&#34;delivery&#34;</span>] * <span class="n">4</span> + [<span class="s">&#34;payment&#34;</span>] * <span class="n">4</span>
+model = make_pipeline(TfidfVectorizer(ngram_range=(<span class="n">1</span>, <span class="n">2</span>), sublinear_tf=<span class="k">True</span>), LogisticRegression(C=<span class="n">10</span>)).fit(texts, kind)
+print(model.predict([<span class="s">&#34;the parcel has not arrived&#34;</span>, <span class="s">&#34;you charged the wrong amount&#34;</span>, <span class="s">&#34;my cash is gone&#34;</span>]))</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: A complaint sorter in six lines">['delivery' 'payment' 'delivery']</pre></figure>
+<p>The last answer is a guess: the model has never seen “cash” and doesn’t know that it’s related to “money”. That is the great weakness of counting. <a href="#word-embeddings">Word vectors</a> repair it.</p>
+<h2>When is this still the right tool?</h2>
+<ul>
+<li>Sorting mails or tickets into fixed groups, with some hundred examples or more</li>
+<li>Thousands of documents a second, on a normal computer</li>
+<li>When you must explain which words led to the decision</li>
+<li>As a baseline. A great deal of money has been spent on large models that hardly beat it</li>
+</ul>
+<h2>Search patterns</h2>
+<p>For things with a fixed form (dates, order numbers), use a <strong>regular expression</strong>. It’s exact, free and instant.</p>
+<figure class="example"><figcaption><b>Some jobs don’t need a model</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: Some jobs don’t need a model"><span class="k">import</span> re
+print(re.findall(<span class="s">r&#34;\b[A-Z]{2}-\d{4}\b&#34;</span>, <span class="s">&#34;Orders AB-1234 and XY-9876 are late, but not A-12.&#34;</span>))</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: Some jobs don’t need a model">['AB-1234', 'XY-9876']</pre></figure>
+<quick-check><p>Two texts use completely different words for the same thing. What does TF-IDF say about their similarity?</p><ul><li>They are very similar</li><li right>They have nothing in common</li><li>It depends on their length</li></ul><div>TF-IDF only sees equal words. For meaning, you need embeddings.</div></quick-check>
+<h2>Sources and further reading</h2>
+<ul class="links"><li><a href="https://scikit-learn.org/stable/modules/feature_extraction.html#text-feature-extraction">scikit-learn: Text feature extraction</a></li><li><a href="https://web.stanford.edu/~jurafsky/slp3/">Jurafsky and Martin: Speech and Language Processing, free online</a></li><li><a href="https://spacy.io/usage/spacy-101">spaCy: 101</a></li></ul>

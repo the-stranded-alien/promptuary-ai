@@ -1,0 +1,54 @@
+<h1>When one search isn’t enough</h1>
+<p class="lead">“Which of our suppliers were also mentioned in the audit reports of the last three years?” No single passage answers that. For such questions, there are other designs.</p>
+<h2>Let the model search: agentic RAG</h2>
+<p>Instead of one fixed search, the model gets search as a <a href="#tool-calling">tool</a>. It searches, reads, notices what is missing, and searches again.</p>
+<step-diagram name="agentic-rag" heading="Search, read, search again"></step-diagram>
+<p>It’s slower and more expensive, and clearly better for questions with several steps. For simple questions, it’s a waste. A small classifier in front can decide the way.</p>
+<p>Interestingly, plain tools often suffice: a word search and “open this file” work very well in code, because names there are exact.</p>
+<h2>Graph RAG</h2>
+<p>Have a model extract people, companies and relations from the texts, and build a <a href="#graphs">graph</a>. Then you can follow <strong>connections</strong> across documents. For broad questions (“What are the main themes?”), one summarises the communities of the graph beforehand.</p>
+<p>It costs a great deal to build and to keep up to date. Worth it with densely linked knowledge: investigations, medicine, law. Try good hybrid search first.</p>
+<h2>Tables and databases</h2>
+<p>“What was the average order value in May?” isn’t a search question. Here, the model writes <a href="#sql">SQL</a>:</p>
+<ul>
+<li>Give it the schema, with descriptions and examples of values.</li>
+<li><strong>Read-only</strong> access with a time limit.</li>
+<li>Show the query with the answer.</li>
+<li>For key figures, better a fixed list of tested queries (a <strong>semantic layer</strong>).</li>
+</ul>
+<h2>Pictures of pages</h2>
+<p><strong>ColPali</strong> and its successors compute vectors directly from the picture of a page, with one vector for each patch. Tables, diagrams and layout are kept, without text recognition. It needs more memory.</p>
+<h2>Which one?</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Design</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>“How long is the return period?”</td>
+<td>simple RAG</td>
+</tr>
+<tr>
+<td>“Compare the terms of A and B”</td>
+<td>split the question, or agentic</td>
+</tr>
+<tr>
+<td>“How is X connected with Y?”</td>
+<td>graph</td>
+</tr>
+<tr>
+<td>“How many in May?”</td>
+<td>SQL</td>
+</tr>
+<tr>
+<td>“What are these 5,000 comments about?”</td>
+<td>cluster and summarise, no search</td>
+</tr>
+</tbody>
+</table></div>
+<quick-check><p>A user asks: “How many orders did we have yesterday?” What is the right design?</p><ul><li>Search by meaning in the order documents</li><li right>A query to the database</li><li>A larger context window</li></ul><div>Counting is a job for a database. A search returns examples, not totals.</div></quick-check>
+<h2>Sources and further reading</h2>
+<ul class="links"><li><a href="https://arxiv.org/abs/2404.16130">Edge and others: From local to global, a graph RAG approach</a></li><li><a href="https://arxiv.org/abs/2407.01449">Faysse and others: ColPali</a></li><li><a href="https://arxiv.org/abs/2310.11511">Asai and others: Self-RAG</a></li></ul>

@@ -1,0 +1,46 @@
+<h1>Policy gradients</h1>
+<p class="lead">Why learn values at all, if we want behaviour? Let the network give chances for each action, and nudge them: more of what went well, less of what didn’t.</p>
+<h2>The formula</h2>
+<div class="maths" tabindex="0" role="region" aria-label="Formula 1"><math display="block" class="tml-display" style="display:block math;"><mrow><msub><mo form="prefix" stretchy="false">∇</mo><mi>θ</mi></msub><mi>J</mi><mo>=</mo><mi>𝔼</mi><mrow><mo fence="true" form="prefix" stretchy="true">[</mo><msub><mo form="prefix" stretchy="false">∇</mo><mi>θ</mi></msub><mrow><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><msub><mi>π</mi><mi>θ</mi></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>a</mi><mo lspace="0.22em" rspace="0.22em" stretchy="false">|</mo><mi>s</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>⋅</mo><mi>G</mi><mo fence="true" form="postfix" stretchy="true">]</mo></mrow></mrow></math></div>
+<p>In words: make the action you took more likely, in proportion to how well it went. We need no knowledge of the environment’s rules, because they drop out of the formula.</p>
+<p>This is <strong>REINFORCE</strong>. In code, it looks like <a href="#logistic-regression">classification</a> in which the “right” class is what you did, weighted by success.</p>
+<step-diagram name="policy-gradient" heading="Do more of what worked"></step-diagram>
+<h2>The scatter</h2>
+<p>If all rewards are positive, <em>every</em> action becomes more likely, only some more than others. It works on average, but very noisily. Subtract a <strong>baseline</strong>, such as the usual result: then you only strengthen what was better than expected. The mean of the gradient stays the same, and the noise shrinks.</p>
+<figure class="example"><figcaption><b>A baseline calms the gradient</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: A baseline calms the gradient"><span class="k">import</span> numpy <span class="k">as</span> np
+rng = np.random.default_rng(<span class="n">0</span>)
+rewards, p = np.array([<span class="n">10.0</span>, <span class="n">11.0</span>]), np.array([<span class="n">0.5</span>, <span class="n">0.5</span>])      <span class="m"># action 1 is slightly better</span>
+a = rng.integers(<span class="n">0</span>, <span class="n">2</span>, 100_000); r = rewards[a] + rng.normal(<span class="n">0</span>, <span class="n">1</span>, a.size)
+slope = (a == <span class="n">1</span>) - p[<span class="n">1</span>]                                        <span class="m"># gradient of log π for a softmax</span>
+<span class="k">for</span> name, b <span class="k">in</span> ((<span class="s">&#34;without baseline&#34;</span>, <span class="n">0</span>), (<span class="s">&#34;with baseline&#34;</span>, r.mean())):
+    g = slope * (r - b); print(<span class="s">f&#34;{name:&#60;17} mean {g.mean():.3f}   scatter {g.std():.2f}&#34;</span>)</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: A baseline calms the gradient">without baseline  mean 0.244   scatter 5.27
+with baseline     mean 0.249   scatter 0.50</pre></figure>
+<h2>For and against</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>For</th>
+<th>Against</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Actions can be continuous: angles, forces</td>
+<td>Needs a great deal of experience</td>
+</tr>
+<tr>
+<td>Can learn to act at random on purpose (poker!)</td>
+<td>On-policy: old data is thrown away</td>
+</tr>
+<tr>
+<td>Improves directly what we care about</td>
+<td>Noisy, and can land in a poor corner</td>
+</tr>
+</tbody>
+</table></div>
+<h2>The next step</h2>
+<p>Instead of the whole return of one game, use an estimate of how much better the action was than usual. That needs a value network again. The two together are <a href="#actor-critic">actor and critic</a>.</p>
+<p>Training a language model with rewards uses the same formula: the state is the text so far, the action the next token. See <a href="#reasoning-models">reasoning models</a>.</p>
+<quick-check><p>What does the baseline change?</p><ul><li>The best policy</li><li right>Only the noise in the gradient, not its mean</li><li>The rewards of the environment</li></ul><div>It asks “better than usual?” instead of “positive?”.</div></quick-check>
+<h2>Sources and further reading</h2>
+<ul class="links"><li><a href="https://lilianweng.github.io/posts/2018-04-08-policy-gradient/">Lilian Weng: Policy gradient algorithms</a></li><li><a href="https://karpathy.github.io/2016/05/31/rl/">Karpathy: Pong from pixels</a></li><li><a href="https://spinningup.openai.com/en/latest/spinningup/rl_intro3.html">Spinning Up: Intro to policy optimization</a></li></ul>

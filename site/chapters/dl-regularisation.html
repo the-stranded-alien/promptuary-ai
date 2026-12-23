@@ -1,0 +1,45 @@
+<h1>Stop a network from learning by heart</h1>
+<p class="lead">A network with a million weights can learn random labels by heart. So what makes it learn something general?</p>
+<h2>More data is best</h2>
+<p>If you can’t get more, make more. <strong>Data augmentation</strong> changes examples without changing their meaning:</p>
+<ul>
+<li><strong>Images:</strong> crop, flip, turn, change the colours, cover a part.</li>
+<li><strong>Mixed examples:</strong> <strong>Mixup</strong> blends two photos and their labels. <strong>CutMix</strong> pastes a piece of one into the other.</li>
+<li><strong>Text:</strong> translate to another language and back.</li>
+<li><strong>Sound:</strong> add noise, hide a few frequencies.</li>
+</ul>
+<p>Ask each time whether the label survives. Flip a 6 and it’s nothing. Turn it, and it’s a 9.</p>
+<h2>Dropout</h2>
+<p>During training, switch off each neuron with probability <span class="m"><math><mi>p</mi></math></span>, at random, for each batch.</p>
+<step-diagram name="dropout" heading="Every batch trains another network"></step-diagram>
+<p>No neuron can rely on a particular partner, so knowledge is spread out. It is as if you trained many networks and averaged them. PyTorch divides the remaining values by <span class="m"><math><mrow><mn>1</mn><mo>−</mo><mi>p</mi></mrow></math></span> so that the total stays the same. At test time, everything is on.</p>
+<figure class="example"><figcaption><b>A network that only gets 100 examples</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: A network that only gets 100 examples"><span class="k">import</span> torch
+<span class="k">from</span> torch <span class="k">import</span> nn
+<span class="k">from</span> sklearn.datasets <span class="k">import</span> load_digits
+X, y = load_digits(return_X_y=<span class="k">True</span>)
+X, y = torch.tensor(X / <span class="n">16</span>, dtype=torch.float32), torch.tensor(y)
+<span class="k">def</span> train(dropout, decay):
+    results = []
+    <span class="k">for</span> seed <span class="k">in</span> range(<span class="n">5</span>):
+        torch.manual_seed(seed); pick = torch.randperm(len(X)); a, b = pick[:<span class="n">100</span>], pick[<span class="n">100</span>:]
+        net = nn.Sequential(nn.Linear(<span class="n">64</span>, <span class="n">256</span>), nn.ReLU(), nn.Dropout(dropout), nn.Linear(<span class="n">256</span>, <span class="n">256</span>), nn.ReLU(), nn.Dropout(dropout), nn.Linear(<span class="n">256</span>, <span class="n">10</span>))
+        opt = torch.optim.AdamW(net.parameters(), lr=1e-<span class="n">3</span>, weight_decay=decay)
+        <span class="k">for</span> _ <span class="k">in</span> range(<span class="n">300</span>):
+            opt.zero_grad(); nn.functional.cross_entropy(net(X[a]), y[a]).backward(); opt.step()
+        net.eval(); results.append((net(X[b]).argmax(<span class="n">1</span>) == y[b]).float().mean().item())
+    <span class="k">return</span> sum(results) / <span class="n">5</span>
+print(<span class="s">f&#34;nothing {train(0, 0):.3f} | dropout {train(0.5, 0):.3f} | weight decay {train(0, 1.0):.3f}&#34;</span>)</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: A network that only gets 100 examples">nothing 0.897 | dropout 0.900 | weight decay 0.896</pre></figure>
+<p>Here none of them changes much, although the network has far more weights than examples. That is a useful lesson: these tools are worth a point or two at best, and sometimes nothing. More data would do far more.</p>
+<h2>Other tools</h2>
+<ul>
+<li><strong>Weight decay:</strong> keep the weights small. Typical values are 0.01 to 0.1 with AdamW.</li>
+<li><strong>Early stopping:</strong> stop when the validation loss hasn’t improved for some epochs, and go back to the best version.</li>
+<li><strong>Label smoothing:</strong> don’t ask for 100% certainty.</li>
+<li><strong>Stochastic depth:</strong> skip whole layers at random.</li>
+<li><strong>A pretrained model:</strong> the strongest regulariser of all. See <a href="#transfer-learning">transfer learning</a>.</li>
+</ul>
+<h2>What large models use</h2>
+<p>Language models see each text only about once, so they hardly overfit during pretraining. They use weight decay and almost no dropout. When you fine-tune them on a small data set, overfitting comes back at once.</p>
+<quick-check><p>When should you <strong>not</strong> flip images left to right as augmentation?</p><ul><li>Photos of cats</li><li right>Traffic signs with arrows, or text</li><li>Landscapes</li></ul><div>A mirrored “turn left” sign means “turn right”. The label would be wrong.</div></quick-check>
+<h2>Sources and further reading</h2>
+<ul class="links"><li><a href="https://jmlr.org/papers/v15/srivastava14a.html">Srivastava and others: Dropout</a></li><li><a href="https://arxiv.org/abs/1611.03530">Zhang and others: Understanding deep learning requires rethinking generalization</a></li><li><a href="https://arxiv.org/abs/1710.09412">Zhang and others: mixup</a></li></ul>

@@ -1,0 +1,75 @@
+<h1>What an agent is</h1>
+<p class="lead">A chatbot answers. An agent gets things done: it looks at the situation, does something, looks at the result, and goes on until the goal is reached.</p>
+<h2>The definition</h2>
+<p><strong>An agent is a language model that uses tools in a loop to reach a goal.</strong> The decisive part: the <em>model</em> chooses the next step, not your code.</p>
+<step-diagram name="agent-loop" heading="Look, decide, act, again"></step-diagram>
+<h2>A question of degree</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Who decides the way?</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>One request</td>
+<td>nobody, there’s only one step</td>
+<td>summarise</td>
+</tr>
+<tr>
+<td><strong>Workflow</strong></td>
+<td>your code, with fixed steps</td>
+<td>translate → check → send</td>
+</tr>
+<tr>
+<td><strong>Router</strong></td>
+<td>the model chooses one of a few paths</td>
+<td>sort support requests</td>
+</tr>
+<tr>
+<td><strong>Agent</strong></td>
+<td>the model, at each step</td>
+<td>“Find the bug and fix it”</td>
+</tr>
+</tbody>
+</table></div>
+<p>More freedom means more possible tasks, and also more cost, waiting time and surprises.</p>
+<h2>Do you need one?</h2>
+<p>Use an agent when</p>
+<ul>
+<li>the number of steps <strong>isn’t known</strong> beforehand,</li>
+<li>the path depends on what turns up,</li>
+<li>you can <strong>check</strong> the result,</li>
+<li>mistakes can be undone.</li>
+</ul>
+<p>If you can draw the process as a flow chart, write it as a flow chart. A <a href="#workflow-patterns">workflow</a> is faster, cheaper and easier to test.</p>
+<h2>Why long tasks are hard</h2>
+<p>If each step succeeds with 95%, how often do 20 in a row succeed?</p>
+<live-chart name="steps-success" heading="Small errors add up"></live-chart>
+<figure class="example"><figcaption><b>Repairing is worth more than perfection</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: Repairing is worth more than perfection"><span class="k">import</span> numpy <span class="k">as</span> np
+rng = np.random.default_rng(<span class="n">0</span>)
+<span class="k">def</span> run(steps, ok, notices, tries=20_000):
+    good = np.ones(tries, bool)
+    <span class="k">for</span> _ <span class="k">in</span> range(steps):
+        fail = rng.random(tries) &#62; ok
+        repaired = fail &#38; (rng.random(tries) &#60; notices) &#38; (rng.random(tries) &#60; ok)
+        good &#38;= ~fail | repaired
+    <span class="k">return</span> good.mean()
+<span class="k">for</span> n <span class="k">in</span> (<span class="n">0</span>, .<span class="n">5</span>, .<span class="n">9</span>): print(<span class="s">f&#34;20 steps at 95%, notices {n:.0%} of its mistakes: {run(20, .95, n):.0%} succeed&#34;</span>)</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: Repairing is worth more than perfection">20 steps at 95%, notices 0% of its mistakes: 36% succeed
+20 steps at 95%, notices 50% of its mistakes: 59% succeed
+20 steps at 95%, notices 90% of its mistakes: 87% succeed</pre></figure>
+<p>So the ability to <strong>check and correct</strong> is more important than a perfect single step. Give an agent tests, error messages and ways to look at its results.</p>
+<h2>The parts</h2>
+<ul>
+<li><strong>Model:</strong> decides.</li>
+<li><strong><a href="#agent-tools">Tools</a>:</strong> act.</li>
+<li><strong><a href="#agent-memory">Context and memory</a>:</strong> what it knows.</li>
+<li><strong><a href="#agent-safety">Limits</a>:</strong> steps, money, rights.</li>
+<li><strong><a href="#agent-observability">Records</a>:</strong> what did it do?</li>
+</ul>
+<p>How different frameworks build this is shown, with a drawing for every step, in our course <a href="https://ai-frameworks.promptuary.in">AI Frameworks</a>.</p>
+<quick-check><p>An online shop wants: “New order → check address → create label → send mail.” What do you build?</p><ul><li>An agent with four tools</li><li right>A fixed workflow, without an agent</li><li>Several agents</li></ul><div>Steps and order are known. A model would only add doubt.</div></quick-check>
+<h2>Sources and further reading</h2>
+<ul class="links"><li><a href="https://huggingface.co/learn/agents-course/unit0/introduction">Hugging Face: AI agents course</a></li><li><a href="https://www.anthropic.com/engineering/building-effective-agents">Anthropic: Building effective agents</a></li><li><a href="https://llmagents-learning.org/">Berkeley: Large language model agents</a></li></ul>

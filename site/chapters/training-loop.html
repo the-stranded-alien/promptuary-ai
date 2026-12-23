@@ -1,0 +1,46 @@
+<h1>The training loop</h1>
+<p class="lead">Every neural network in the world, from ten weights to a trillion, is trained with the same five lines. Learn them once.</p>
+<h2>Five steps</h2>
+<step-diagram name="training-loop" heading="One round of training"></step-diagram>
+<figure class="example"><figcaption><b>Read handwritten digits</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: Read handwritten digits"><span class="k">import</span> torch
+<span class="k">from</span> torch <span class="k">import</span> nn
+<span class="k">from</span> sklearn.datasets <span class="k">import</span> load_digits
+<span class="k">from</span> sklearn.model_selection <span class="k">import</span> train_test_split
+torch.manual_seed(<span class="n">0</span>)
+X, y = load_digits(return_X_y=<span class="k">True</span>)
+a, b, c, d = train_test_split(torch.tensor(X / <span class="n">16</span>, dtype=torch.float32), torch.tensor(y), random_state=<span class="n">0</span>)
+
+model = nn.Sequential(nn.Linear(<span class="n">64</span>, <span class="n">64</span>), nn.ReLU(), nn.Linear(<span class="n">64</span>, <span class="n">10</span>))
+optimiser = torch.optim.AdamW(model.parameters(), lr=3e-<span class="n">3</span>)
+loss_of = nn.CrossEntropyLoss()
+
+<span class="k">for</span> epoch <span class="k">in</span> range(<span class="n">1</span>, <span class="n">31</span>):
+    model.train()
+    <span class="k">for</span> batch <span class="k">in</span> torch.randperm(len(a)).split(<span class="n">64</span>):
+        guess = model(a[batch])                 <span class="m"># 1 forward</span>
+        loss = loss_of(guess, c[batch])         <span class="m"># 2 how wrong?</span>
+        optimiser.zero_grad()                   <span class="m"># 3 forget the old gradients</span>
+        loss.backward()                         <span class="m"># 4 backward</span>
+        optimiser.step()                        <span class="m"># 5 change the weights</span>
+    <span class="k">if</span> epoch <span class="k">in</span> (<span class="n">1</span>, <span class="n">5</span>, <span class="n">30</span>):
+        model.eval()
+        <span class="k">with</span> torch.inference_mode():
+            right = (model(b).argmax(<span class="n">1</span>) == d).float().mean()
+        print(<span class="s">f&#34;epoch {epoch:&#62;2}: loss {loss.item():.3f}, right on new digits {right:.1%}&#34;</span>)</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: Read handwritten digits">epoch  1: loss 1.473, right on new digits 80.2%
+epoch  5: loss 0.883, right on new digits 92.7%
+epoch 30: loss 0.006, right on new digits 96.4%</pre></figure>
+<h2>The step people forget</h2>
+<p>PyTorch <strong>adds</strong> new gradients to the old ones. Without <code>zero_grad()</code>, each step uses the sum of all past gradients, and training goes wild. Sometimes that adding is useful: <strong>gradient accumulation</strong> runs four small batches before one step, and behaves like a batch four times as large.</p>
+<h2>Words</h2>
+<ul>
+<li><strong>Batch:</strong> the examples for one step.</li>
+<li><strong>Step (iteration):</strong> one change of the weights.</li>
+<li><strong>Epoch:</strong> once through all the data. 1,000 examples in batches of 100 make 10 steps an epoch.</li>
+</ul>
+<h2>What to write down</h2>
+<p>For each run: the settings, the seed, the loss for training and validation, the real measure, the time. A tool for <a href="#experiments">tracking experiments</a> does it for you. Save the best version so far, not just the last.</p>
+<h2>Less typing</h2>
+<p><strong>Lightning</strong>, <strong>Accelerate</strong> and the Hugging Face <strong>Trainer</strong> write this loop for you, including several graphics cards. Write it yourself a few times first, so you know what they hide.</p>
+<quick-check><p>What happens if you leave out <code>optimiser.zero_grad()</code>?</p><ul><li>Nothing</li><li right>Gradients of all earlier batches are added up, and the steps become wrong</li><li>An error message</li></ul><div>PyTorch adds to <code>.grad</code> on purpose, so it won’t complain.</div></quick-check>
+<h2>Sources and further reading</h2>
+<ul class="links"><li><a href="https://docs.pytorch.org/tutorials/beginner/basics/optimization_tutorial.html">PyTorch: Optimizing model parameters</a></li><li><a href="https://course.fast.ai/">fast.ai: Practical Deep Learning for Coders</a></li><li><a href="https://introtodeeplearning.com/">MIT: Introduction to Deep Learning</a></li></ul>

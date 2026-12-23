@@ -1,0 +1,69 @@
+<h1>The kinds of machine learning</h1>
+<p class="lead">Which kind you need depends on one question: what do you have to learn from? Answers, no answers, or rewards.</p>
+<h2>Supervised learning: examples with answers</h2>
+<p>You have inputs and the right answer for each. The model learns to go from one to the other.</p>
+<ul>
+<li><strong>Regression:</strong> the answer is a number. <em>What will this flat cost?</em></li>
+<li><strong>Classification:</strong> the answer is a category. <em>Is this mail spam?</em></li>
+</ul>
+<p>Most machine learning in companies is supervised. Its price is the <strong>labels</strong>: somebody has to provide the right answers.</p>
+<h2>Unsupervised learning: examples without answers</h2>
+<p>You only have inputs, and look for structure.</p>
+<ul>
+<li><strong>Clustering:</strong> which customers are alike?</li>
+<li><strong>Dimensionality reduction:</strong> can 200 columns be summed up in 3?</li>
+<li><strong>Anomaly detection:</strong> which of these payments looks like none of the others?</li>
+</ul>
+<p>There is no answer sheet, so judging the result is harder.</p>
+<h2>Self-supervised learning: the data is its own answer</h2>
+<p>Hide a part of the data and let the model guess it. Cover a word in a sentence, or the next word. The answer is already there, so no person has to label anything. This is how large language models learn from trillions of words.</p>
+<h2>Reinforcement learning: rewards</h2>
+<p>An <strong>agent</strong> acts, sees what happens, and receives a reward or a penalty. Nobody tells it the right move. It has to find out by trying. This suits games, robots and, more recently, teaching language models to reason.</p>
+<step-diagram name="kinds-of-learning" heading="What each kind learns from"></step-diagram>
+<h2>In between</h2>
+<ul>
+<li><strong>Semi-supervised:</strong> few labels, many examples without. Common in medicine, where a label costs a doctor’s time.</li>
+<li><strong>Transfer learning:</strong> take a model trained on one task and adapt it to another. This is why you rarely start from zero.</li>
+<li><strong>Online learning:</strong> the model is updated with every new example, instead of once.</li>
+</ul>
+<h2>A quick guide</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>You have</th>
+<th>You want</th>
+<th>Kind</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>5,000 flats with prices</td>
+<td>the price of a new one</td>
+<td>Supervised, regression</td>
+</tr>
+<tr>
+<td>Photos labelled “healthy” or “ill”</td>
+<td>a label for a new photo</td>
+<td>Supervised, classification</td>
+</tr>
+<tr>
+<td>Purchase histories, no labels</td>
+<td>groups of similar customers</td>
+<td>Unsupervised, clustering</td>
+</tr>
+<tr>
+<td>All of Wikipedia</td>
+<td>a model that knows language</td>
+<td>Self-supervised</td>
+</tr>
+<tr>
+<td>A simulator of a warehouse robot</td>
+<td>a robot that finds its way</td>
+<td>Reinforcement</td>
+</tr>
+</tbody>
+</table></div>
+<quick-check><p>A shop has a list of customers who cancelled and customers who stayed. It wants to know who will cancel next. What is this?</p><ul><li right>Classification</li><li>Clustering</li><li>Regression</li></ul><div>There are known answers (cancelled or stayed) and they are categories, so it is supervised classification.</div></quick-check>
+<quick-check><p>A language model learns to guess the next word of a text. Where do the labels come from?</p><ul><li>People write them</li><li>There are none, so it is reinforcement learning</li><li right>From the text itself</li></ul><div>The next word is already in the text. That is why this is called self-supervised, and why it can use so much data.</div></quick-check>
+<h2>Sources and further reading</h2>
+<ul class="links"><li><a href="https://scikit-learn.org/stable/machine_learning_map.html">scikit-learn: Choosing the right estimator</a></li><li><a href="https://cs229.stanford.edu/">Stanford CS229: Machine Learning</a></li><li><a href="https://www.statlearning.com/">An Introduction to Statistical Learning, chapter 2</a></li></ul>

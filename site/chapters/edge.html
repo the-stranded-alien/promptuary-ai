@@ -1,0 +1,83 @@
+<h1>On phones, in browsers, on tiny chips</h1>
+<p class="lead">The best data protection: the data never leaves the device. In addition, there’s no waiting for the network, and no server to pay for.</p>
+<h2>For and against</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>For</th>
+<th>Against</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Private</td>
+<td>little memory and battery</td>
+</tr>
+<tr>
+<td>Works offline</td>
+<td>many different devices</td>
+</tr>
+<tr>
+<td>No server costs</td>
+<td>updates take time</td>
+</tr>
+<tr>
+<td>Immediate</td>
+<td>the model can be copied</td>
+</tr>
+</tbody>
+</table></div>
+<h2>How it gets small</h2>
+<ol>
+<li>Choose a <strong>small architecture</strong>: MobileNet, a small encoder, a language model with 1 to 4 billion weights.</li>
+<li><a href="#distillation">Distil</a>.</li>
+<li><a href="#quantisation">Quantise</a> to 8 or 4 bits.</li>
+<li>Convert it into the format of the device.</li>
+</ol>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Where</th>
+<th>Format</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Browser</td>
+<td>ONNX Runtime Web, Transformers.js (WebGPU)</td>
+</tr>
+<tr>
+<td>Android</td>
+<td>LiteRT (formerly TensorFlow Lite)</td>
+</tr>
+<tr>
+<td>Apple</td>
+<td>Core ML, MLX</td>
+</tr>
+<tr>
+<td>Tiny chips</td>
+<td>LiteRT for Microcontrollers</td>
+</tr>
+<tr>
+<td>Laptops</td>
+<td>llama.cpp, Ollama</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="example"><figcaption><b>A model in the browser with Transformers.js</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: A model in the browser with Transformers.js">import { pipeline } from &quot;@huggingface/transformers&quot;;
+
+const classify = await pipeline(&quot;sentiment-analysis&quot;);
+console.log(await classify(&quot;The new version is wonderful.&quot;));</pre></figure>
+<p>The first call downloads the model. Then it stays in the browser’s cache.</p>
+<figure class="example"><figcaption><b>Will it fit?</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: Will it fit?"><span class="k">def</span> fits(weights_billion, bits, ram_gb, free_share=.<span class="n">5</span>, extra=<span class="n">1.2</span>): need = weights_billion * bits / <span class="n">8</span> * extra; <span class="k">return</span> need, need &#60;= ram_gb * free_share
+<span class="k">for</span> device, ram <span class="k">in</span> ((<span class="s">&#34;phone, 8 GB&#34;</span>, <span class="n">8</span>), (<span class="s">&#34;laptop, 16 GB&#34;</span>, <span class="n">16</span>), (<span class="s">&#34;laptop, 64 GB&#34;</span>, <span class="n">64</span>)):
+    print(<span class="s">f&#34;{device:&#60;14}&#34;</span>, <span class="s">&#34;  &#34;</span>.join(<span class="s">f&#34;{w}B: {&#39;yes&#39; if fits(w, 4, ram)[1] else &#39;no &#39;} ({fits(w, 4, ram)[0]:.1f} GB)&#34;</span> <span class="k">for</span> w <span class="k">in</span> (<span class="n">1</span>, <span class="n">4</span>, <span class="n">8</span>, <span class="n">30</span>)))</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: Will it fit?">phone, 8 GB    1B: yes (0.6 GB)  4B: yes (2.4 GB)  8B: no  (4.8 GB)  30B: no  (18.0 GB)
+laptop, 16 GB  1B: yes (0.6 GB)  4B: yes (2.4 GB)  8B: yes (4.8 GB)  30B: no  (18.0 GB)
+laptop, 64 GB  1B: yes (0.6 GB)  4B: yes (2.4 GB)  8B: yes (4.8 GB)  30B: yes (18.0 GB)</pre></figure>
+<h2>Learn without collecting data</h2>
+<p><strong>Federated learning:</strong> the model comes to the devices, learns a little on each, and only the <em>changes</em> are sent and averaged. That’s how some keyboards learn. The changes can still give something away, so one adds noise. See <a href="#privacy">privacy</a>.</p>
+<h2>Test on real devices</h2>
+<p>And old ones. Measure time, memory, and heat after five minutes. A phone that gets hot slows down.</p>
+<quick-check><p>Why is on-device AI well suited to health data?</p><ul><li>It’s more accurate</li><li right>The data needn’t leave the device</li><li>It needs no testing</li></ul><div>What is never sent can’t be intercepted or sold. Quality still has to be tested.</div></quick-check>
+<h2>Sources and further reading</h2>
+<ul class="links"><li><a href="https://huggingface.co/docs/transformers.js/index">Transformers.js documentation</a></li><li><a href="https://ai.google.dev/edge/litert">Google: LiteRT</a></li><li><a href="https://arxiv.org/abs/1602.05629">McMahan and others: Federated learning</a></li><li><a href="https://mlsysbook.ai/">Harvard: Machine Learning Systems</a></li></ul>

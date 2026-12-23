@@ -1,0 +1,46 @@
+<h1>Write good prompts</h1>
+<p class="lead">Imagine a clever new colleague on their first day. They can do a great deal, but they know nothing about your company. Write for them. That is nearly all of prompting.</p>
+<h2>Six things that work</h2>
+<ol>
+<li><strong>Say what you want, exactly.</strong> Not “make it short” but “at most three sentences”.</li>
+<li><strong>Say why.</strong> “It will be read aloud, so no abbreviations” helps more than “never use abbreviations”.</li>
+<li><strong>Show examples.</strong> Two to five, as different as reality. Examples beat descriptions, also when you don’t want it: the model copies <em>everything</em>, length and tone included.</li>
+<li><strong>Separate instructions from data.</strong> With headings or tags such as <code>&lt;document&gt;…&lt;/document&gt;</code>.</li>
+<li><strong>Describe the way out.</strong> What should it do when information is missing?</li>
+<li><strong>Say what to do</strong> rather than what not to do.</li>
+</ol>
+<figure class="example"><figcaption><b>A solid pattern</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: A solid pattern">You sort mails for the support team of a bicycle shop.
+
+Why: the category decides who answers. A wrong one costs the customer a day.
+
+Categories:
+- repair: something is broken or makes noises
+- order: delivery, return, invoice
+- advice: they want to buy or choose something
+- other: nothing fits, or two fit equally well
+
+Examples:
+&lt;mail&gt;My chain keeps jumping off.&lt;/mail&gt; → repair
+&lt;mail&gt;Which size do I need at 1.80 m?&lt;/mail&gt; → advice
+
+Decide by what the person needs, not by single words.
+Answer with the category only.
+
+&lt;mail&gt;
+{mail}
+&lt;/mail&gt;</pre></figure>
+<h2>Long documents</h2>
+<p>Put the document at the top and the question <strong>at the end</strong>. Have the relevant passages quoted first, and then answered from them.</p>
+<h2>Let it think</h2>
+<p>For tasks with several steps, room for thinking helps: “First check each condition, then decide.” <a href="#reasoning-models">Reasoning models</a> do this by themselves. For them, describe the goal and the criteria, rather than every step.</p>
+<h2>Split it up</h2>
+<p>One prompt that is supposed to extract, judge, translate and format does nothing really well. Several small steps are easier to test. See <a href="#workflow-patterns">workflow patterns</a>.</p>
+<h2>Work like an engineer</h2>
+<step-diagram name="prompt-loop" heading="Change, measure, keep"></step-diagram>
+<p>A prompt is code. Put it under version control. Collect 20 to 50 cases, change <strong>one</strong> thing, and run all of them. Without this, you repair one case and break three others without noticing.</p>
+<p>Tools such as <strong>DSPy</strong> search for good examples and wordings on their own, once you have a measure.</p>
+<h2>Myths</h2>
+<p>“You are a world-class expert”, threats, and promises of a tip: at most small, unreliable effects with today’s models. WRITING IN CAPITALS tends to make models overdo a rule.</p>
+<quick-check><p>The model keeps writing long answers, although your prompt says “be brief”. Your three examples are each half a page long. What do you do?</p><ul><li>Write BE BRIEF in capitals</li><li right>Shorten the examples</li><li>Lower the temperature</li></ul><div>Examples speak louder than instructions.</div></quick-check>
+<h2>Sources and further reading</h2>
+<ul class="links"><li><a href="https://www.promptingguide.ai/">Prompt Engineering Guide</a></li><li><a href="https://arxiv.org/abs/2406.06608">Schulhoff and others: The prompt report</a></li><li><a href="https://dspy.ai/">DSPy</a></li></ul>

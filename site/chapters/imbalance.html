@@ -1,0 +1,36 @@
+<h1>When one class is rare</h1>
+<p class="lead">Fraud, illness, broken machines: the interesting cases are rare. A model that ignores them has high accuracy and no use.</p>
+<h2>First, measure properly</h2>
+<p>Forget accuracy. Use precision, recall, and the average precision. Split with <code>stratify</code>, so that each part has some rare cases.</p>
+<h2>Then try the simple things</h2>
+<ol>
+<li><strong>Move the threshold.</strong> Often this is all you need. With 1% positives, few probabilities are above 0.5, even if the model ranks them perfectly.</li>
+<li><strong>Class weights.</strong> Make a mistake on a rare case cost more: <code>class_weight=&quot;balanced&quot;</code>.</li>
+<li><strong>Collect more rare cases.</strong> Worth more than any trick.</li>
+</ol>
+<figure class="example"><figcaption><b>Threshold or weights?</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: Threshold or weights?"><span class="k">from</span> sklearn.datasets <span class="k">import</span> make_classification
+<span class="k">from</span> sklearn.linear_model <span class="k">import</span> LogisticRegression
+<span class="k">from</span> sklearn.metrics <span class="k">import</span> average_precision_score, precision_score, recall_score
+<span class="k">from</span> sklearn.model_selection <span class="k">import</span> train_test_split
+X, y = make_classification(40_000, <span class="n">12</span>, n_informative=<span class="n">5</span>, weights=[<span class="n">0.98</span>], flip_y=<span class="n">0.002</span>, class_sep=<span class="n">0.9</span>, random_state=<span class="n">2</span>)
+a, b, c, d = train_test_split(X, y, stratify=y, random_state=<span class="n">0</span>)
+plain = LogisticRegression(max_iter=<span class="n">1000</span>).fit(a, c).predict_proba(b)[:, <span class="n">1</span>]
+weighted = LogisticRegression(max_iter=<span class="n">1000</span>, class_weight=<span class="s">&#34;balanced&#34;</span>).fit(a, c).predict_proba(b)[:, <span class="n">1</span>]
+<span class="k">for</span> name, p, limit <span class="k">in</span> ((<span class="s">&#34;plain, limit 0.5&#34;</span>, plain, <span class="n">0.5</span>), (<span class="s">&#34;plain, limit 0.05&#34;</span>, plain, <span class="n">0.05</span>), (<span class="s">&#34;weighted, limit 0.5&#34;</span>, weighted, <span class="n">0.5</span>)):
+    print(<span class="s">f&#34;{name:&#60;21} precision {precision_score(d, p &#62; limit):.2f}  recall {recall_score(d, p &#62; limit):.2f}  average precision {average_precision_score(d, p):.2f}&#34;</span>)</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: Threshold or weights?">plain, limit 0.5      precision 0.89  recall 0.56  average precision 0.77
+plain, limit 0.05     precision 0.30  recall 0.86  average precision 0.77
+weighted, limit 0.5   precision 0.16  recall 0.89  average precision 0.73</pre></figure>
+<p>Look at the last column: the weights did not make the model <strong>rank</strong> any better, here even a little worse. Mostly, they do the same as moving the threshold.</p>
+<h2>Changing the data</h2>
+<ul>
+<li><strong>Undersampling:</strong> throw away some of the common cases. Good when you have millions.</li>
+<li><strong>Oversampling:</strong> repeat rare cases.</li>
+<li><strong>SMOTE:</strong> invent new rare cases between existing ones. Popular in courses. In careful comparisons it rarely beats a strong model with a good threshold.</li>
+</ul>
+<p>Do this only to the <strong>training</strong> part, inside each fold. Never to the test set.</p>
+<p>After any of these, the probabilities no longer match reality: the model believes the rare thing is common. If you need real probabilities, correct them or <a href="#calibration">calibrate</a>.</p>
+<h2>Extremely rare</h2>
+<p>With only a handful of examples, don’t classify. Describe what is normal, and look for what doesn’t fit: <a href="#anomalies">anomaly detection</a>.</p>
+<quick-check><p>A model ranks frauds well, but finds almost none at the threshold 0.5. What do you do first?</p><ul><li>SMOTE</li><li right>Lower the threshold, based on the cost of each mistake</li><li>A larger model</li></ul><div>The ranking is already good. Only the cut is in the wrong place.</div></quick-check>
+<h2>Sources and further reading</h2>
+<ul class="links"><li><a href="https://imbalanced-learn.org/stable/common_pitfalls.html">imbalanced-learn: Common pitfalls</a></li><li><a href="https://arxiv.org/abs/2202.09101">van den Goorbergh and others: The harm of class imbalance corrections</a></li><li><a href="https://developers.google.com/machine-learning/crash-course/overfitting/imbalanced-datasets">Google ML Crash Course: Imbalanced datasets</a></li></ul>

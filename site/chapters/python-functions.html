@@ -1,0 +1,65 @@
+<h1>Functions, classes and files</h1>
+<p class="lead">Functions give a piece of work a name. Classes keep data and the functions that use it together. Every library in this course is made of these two.</p>
+<h2>Functions</h2>
+<figure class="example"><figcaption><b>A function with a default value and type hints</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: A function with a default value and type hints"><span class="k">def</span> discount(price: float, percent: float = <span class="n">10</span>) -&#62; float:
+    <span class="m">&#34;&#34;&#34;Return the price after a discount.&#34;&#34;&#34;</span>
+    <span class="k">if</span> <span class="k">not</span> <span class="n">0</span> &#60;= percent &#60;= <span class="n">100</span>:
+        <span class="k">raise</span> ValueError(<span class="s">f&#34;percent must be between 0 and 100, not {percent}&#34;</span>)
+    <span class="k">return</span> price * (<span class="n">1</span> - percent / <span class="n">100</span>)
+
+print(discount(<span class="n">50</span>), discount(<span class="n">50</span>, percent=<span class="n">20</span>))
+
+<span class="k">try</span>:
+    discount(<span class="n">50</span>, <span class="n">120</span>)
+<span class="k">except</span> ValueError <span class="k">as</span> problem:
+    print(<span class="s">&#34;Error:&#34;</span>, problem)</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: A function with a default value and type hints">45.0 40.0
+Error: percent must be between 0 and 100, not 120</pre></figure>
+<p>The hints (<code>: float</code>) are for people and editors. Python itself doesn’t check them.</p>
+<p>A function can also be a value. A <code>lambda</code> is a tiny function without a name:</p>
+<figure class="example"><figcaption><b>Functions as values</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: Functions as values">books = [(<span class="s">&#34;Dune&#34;</span>, <span class="n">612</span>), (<span class="s">&#34;Emma&#34;</span>, <span class="n">474</span>), (<span class="s">&#34;Ulysses&#34;</span>, <span class="n">730</span>)]
+print(sorted(books, key=<span class="k">lambda</span> book: book[<span class="n">1</span>])[<span class="n">0</span>])
+print(max(books, key=<span class="k">lambda</span> book: book[<span class="n">1</span>]))</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: Functions as values">('Emma', 474)
+('Ulysses', 730)</pre></figure>
+<h2>Classes</h2>
+<p>A class describes a kind of thing. In machine learning, a model is nearly always an object with a <code>fit</code> and a <code>predict</code> method. Here is the smallest one that makes sense:</p>
+<figure class="example"><figcaption><b>A model that always predicts the average</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: A model that always predicts the average"><span class="k">class</span> MeanModel:
+    <span class="k">def</span> fit(self, y):
+        self.mean_ = sum(y) / len(y)   <span class="m"># what it learned</span>
+        <span class="k">return</span> self
+
+    <span class="k">def</span> predict(self, how_many):
+        <span class="k">return</span> [self.mean_] * how_many
+
+model = MeanModel().fit([<span class="n">10</span>, <span class="n">12</span>, <span class="n">17</span>])
+print(model.mean_, model.predict(<span class="n">2</span>))</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: A model that always predicts the average">13.0 [13.0, 13.0]</pre></figure>
+<p><code>self</code> is the object itself. The final underscore in <code>mean_</code> is a habit of scikit-learn: it marks things that were learned from data.</p>
+<p>When a class mostly holds data, a <strong>dataclass</strong> saves typing:</p>
+<figure class="example"><figcaption><b>A dataclass</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: A dataclass"><span class="k">from</span> dataclasses <span class="k">import</span> dataclass
+<span class="d">
+@dataclass</span>
+<span class="k">class</span> Settings:
+    learning_rate: float = <span class="n">0.01</span>
+    epochs: int = <span class="n">10</span>
+
+print(Settings(epochs=<span class="n">3</span>))</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: A dataclass">Settings(learning_rate=0.01, epochs=3)</pre></figure>
+<h2>Files and other formats</h2>
+<figure class="example"><figcaption><b>Write and read JSON</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: Write and read JSON"><span class="k">import</span> json
+<span class="k">from</span> pathlib <span class="k">import</span> Path
+
+Path(<span class="s">&#34;run.json&#34;</span>).write_text(json.dumps({<span class="s">&#34;loss&#34;</span>: <span class="n">0.31</span>, <span class="s">&#34;epochs&#34;</span>: <span class="n">3</span>}))
+saved = json.loads(Path(<span class="s">&#34;run.json&#34;</span>).read_text())
+print(saved[<span class="s">&#34;loss&#34;</span>], type(saved))</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: Write and read JSON">0.31 &lt;class 'dict'&gt;</pre></figure>
+<p>Use <code>with open(...) as file:</code> when you read line by line. It closes the file even if something fails.</p>
+<h2>Generators, for data that doesn’t fit</h2>
+<p>A function with <code>yield</code> hands out one item at a time. Data loaders for training work like this, because a training set can be larger than your memory.</p>
+<figure class="example"><figcaption><b>One batch at a time</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: One batch at a time"><span class="k">def</span> batches(items, size):
+    <span class="k">for</span> start <span class="k">in</span> range(<span class="n">0</span>, len(items), size):
+        <span class="k">yield</span> items[start:start + size]
+
+<span class="k">for</span> batch <span class="k">in</span> batches(list(range(<span class="n">7</span>)), <span class="n">3</span>):
+    print(batch)</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: One batch at a time">[0, 1, 2]
+[3, 4, 5]
+[6]</pre></figure>
+<quick-check><p>In scikit-learn, what does the underscore at the end of <code>coef_</code> tell you?</p><ul><li>The value is private</li><li right>It was learned from data by <code>fit</code></li><li>It is a constant</li></ul><div>Settings you choose have no underscore. Learned values do.</div></quick-check>
+<h2>Sources and further reading</h2>
+<ul class="links"><li><a href="https://docs.python.org/3/tutorial/controlflow.html#defining-functions">Python: Defining functions</a></li><li><a href="https://docs.python.org/3/tutorial/classes.html">Python: Classes</a></li><li><a href="https://scikit-learn.org/stable/developers/develop.html">scikit-learn: Developing estimators</a></li></ul>

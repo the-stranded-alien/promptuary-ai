@@ -1,0 +1,47 @@
+<h1>See what it did</h1>
+<p class="lead">“It did something strange yesterday.” Without records, that’s the end of the investigation. With them, you’ll find the place in two minutes.</p>
+<h2>Traces and spans</h2>
+<p>A <strong>trace</strong> is a whole run. A <strong>span</strong> is one step in it, with a beginning and an end. Spans contain spans.</p>
+<step-diagram name="trace" heading="A run, taken apart"></step-diagram>
+<p>For each step, record:</p>
+<ul>
+<li>The exact input and output, model, version and settings</li>
+<li>Tokens, cost, time</li>
+<li>Tool, arguments, result, error</li>
+<li>IDs of the run, the session and the user (as a pseudonym)</li>
+</ul>
+<figure class="example"><figcaption><b>A small tracer</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: A small tracer"><span class="k">import</span> time
+<span class="k">from</span> contextlib <span class="k">import</span> contextmanager
+spans, depth = [], <span class="n">0</span>
+<span class="d">@contextmanager</span>
+<span class="k">def</span> span(name, **info):
+    global depth
+    entry = dict(name=name, depth=depth, info=info); spans.append(entry); depth += <span class="n">1</span>; start = time.perf_counter()
+    <span class="k">try</span>: <span class="k">yield</span> entry
+    <span class="k">except</span> Exception <span class="k">as</span> e: entry[<span class="s">&#34;error&#34;</span>] = str(e); <span class="k">raise</span>
+    <span class="k">finally</span>: depth -= <span class="n">1</span>; entry[<span class="s">&#34;ms&#34;</span>] = (time.perf_counter() - start) * <span class="n">1000</span>
+<span class="k">with</span> span(<span class="s">&#34;agent&#34;</span>, goal=<span class="s">&#34;refund order 17&#34;</span>):
+    <span class="k">with</span> span(<span class="s">&#34;model&#34;</span>, tokens=<span class="n">812</span>): time.sleep(.<span class="n">3</span>)
+    <span class="k">with</span> span(<span class="s">&#34;tool get_order&#34;</span>, id=<span class="n">17</span>): time.sleep(.<span class="n">05</span>)
+    <span class="k">with</span> span(<span class="s">&#34;model&#34;</span>, tokens=<span class="n">950</span>): time.sleep(.<span class="n">4</span>)
+total = spans[<span class="n">0</span>][<span class="s">&#34;ms&#34;</span>]
+<span class="k">for</span> s <span class="k">in</span> spans: print(<span class="s">f&#34;{&#39;  &#39; * s[&#39;depth&#39;]}{s[&#39;name&#39;]:&#60;{20 - 2 * s[&#39;depth&#39;]}} {&#39;█&#39; * max(1, round(s[&#39;ms&#39;] / total * 10)):&#60;10} {s[&#39;info&#39;]}&#34;</span>)</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: A small tracer">agent                ██████████ {'goal': 'refund order 17'}
+  model              ████       {'tokens': 812}
+  tool get_order     █          {'id': 17}
+  model              █████      {'tokens': 950}</pre></figure>
+<p><strong>OpenTelemetry</strong> is the common standard, also with agreed names for AI. Tools such as <strong>Langfuse</strong>, <strong>Phoenix</strong> and <strong>LangSmith</strong> build on it or accept it.</p>
+<h2>Watch in operation</h2>
+<ul>
+<li>Share of solved tasks, and of cancelled runs</li>
+<li>Cost and time: not only the mean, but the slowest 5% as well</li>
+<li>Steps for each task: does it suddenly rise? Then it’s going in circles</li>
+<li>Errors for each tool</li>
+<li>Quality: have a sample of runs graded</li>
+</ul>
+<h2>Set alarms</h2>
+<p>Cost for an hour, error rate, repeated calls. An agent in a loop can spend a lot of money overnight. That’s why there should be a <strong>hard limit</strong> too, not only an alarm.</p>
+<h2>Privacy</h2>
+<p>Records contain what people wrote. Remove personal data <em>before</em> storing, limit access, and delete after a fixed time. In tools with many logs, passwords tend to pile up as well.</p>
+<quick-check><p>The average time is fine, but users complain that it’s slow. What do you look at?</p><ul><li>The mean of the last month</li><li right>The slowest 5% of the runs (95th percentile)</li><li>The number of users</li></ul><div>A mean hides the few very slow runs, and people remember just those.</div></quick-check>
+<h2>Sources and further reading</h2>
+<ul class="links"><li><a href="https://opentelemetry.io/docs/specs/semconv/gen-ai/">OpenTelemetry: Semantic conventions for generative AI</a></li><li><a href="https://langfuse.com/docs">Langfuse documentation</a></li><li><a href="https://arize.com/docs/phoenix">Arize Phoenix</a></li></ul>

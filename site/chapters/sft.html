@@ -1,0 +1,73 @@
+<h1>Teach it to follow instructions</h1>
+<p class="lead">A base model that is asked “What’s the capital of France?” may go on with “What’s the capital of Germany?”, because lists of questions look like that. Fine-tuning turns the text machine into an assistant.</p>
+<h2>Supervised fine-tuning (SFT)</h2>
+<p>Take thousands of conversations with <strong>good</strong> answers and train with the same loss as before. Only the tokens of the <strong>answer</strong> count. The question is masked.</p>
+<figure class="example"><figcaption><b>A chat template turns a conversation into tokens</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: A chat template turns a conversation into tokens">&lt;|user|&gt;
+What is the capital of France?
+&lt;|end|&gt;
+&lt;|assistant|&gt;
+Paris.
+&lt;|end|&gt;</pre></figure>
+<p>The exact signs differ from model to model. Always use the template that belongs to the model (<code>tokenizer.apply_chat_template</code>).</p>
+<figure class="example"><figcaption><b>Only the answer counts</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: Only the answer counts"><span class="k">import</span> torch, torch.nn.functional <span class="k">as</span> F
+tokens = torch.tensor([<span class="n">1</span>, <span class="n">14</span>, <span class="n">15</span>, <span class="n">16</span>, <span class="n">2</span>, <span class="n">3</span>, <span class="n">21</span>, <span class="n">22</span>, <span class="n">2</span>])          <span class="m"># user turn: first five, answer from position 6</span>
+labels = tokens.clone(); labels[:<span class="n">6</span>] = -<span class="n">100</span>                       <span class="m"># −100 means: ignore</span>
+torch.manual_seed(<span class="n">0</span>); scores = torch.randn(<span class="n">9</span>, <span class="n">50</span>)                <span class="m"># what a model might say</span>
+loss = F.cross_entropy(scores[:-<span class="n">1</span>], labels[<span class="n">1</span>:], ignore_index=-<span class="n">100</span>, reduction=<span class="s">&#34;none&#34;</span>)
+print(<span class="s">&#34;loss for each guess:&#34;</span>, [round(v, <span class="n">1</span>) <span class="k">for</span> v <span class="k">in</span> loss.tolist()])</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: Only the answer counts">loss for each guess: [0.0, 0.0, 0.0, 0.0, 0.0, 2.3, 4.4, 4.5]</pre></figure>
+<h2>Quality beats quantity</h2>
+<p>The <strong>LIMA</strong> study showed that 1,000 carefully chosen examples can be enough for a good conversation style. The model already knows a great deal. It only has to learn the <em>form</em>.</p>
+<p>The other side of this: SFT teaches <strong>behaviour</strong> well and new <strong>facts</strong> poorly. If you train it on answers that it can’t know, it learns to <em>claim</em> things. That encourages <a href="#hallucination">hallucination</a>.</p>
+<h2>When should you fine-tune?</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Your problem</th>
+<th>Do this</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The format is wrong</td>
+<td>A better prompt or <a href="#structured-output">structured output</a> first, fine-tune if that isn’t enough</td>
+</tr>
+<tr>
+<td>It doesn’t know our documents</td>
+<td><a href="#rag">Search</a>, not fine-tuning</td>
+</tr>
+<tr>
+<td>A narrow task, millions of times, with a small, cheap model</td>
+<td>Fine-tune</td>
+</tr>
+<tr>
+<td>A tone that a prompt doesn’t hit</td>
+<td>Fine-tune</td>
+</tr>
+<tr>
+<td>It’s supposed to reason better</td>
+<td><a href="#reasoning-models">Reinforcement</a> with checkable tasks</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Recipe</h2>
+<ol>
+<li>First build a <strong>test set</strong> and measure how far you get with a prompt alone.</li>
+<li>Collect 200 to 5,000 examples that look like the real requests. Read them. All of them, if possible.</li>
+<li>Use <a href="#lora">LoRA</a>, a rate of about 1e-4 to 2e-4, and 1 to 3 passes.</li>
+<li>Test on your task <strong>and</strong> on general ones. Models forget old skills while learning new ones (<strong>catastrophic forgetting</strong>).</li>
+</ol>
+<figure class="example"><figcaption><b>With the TRL library</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: With the TRL library"><span class="k">from</span> datasets <span class="k">import</span> load_dataset
+<span class="k">from</span> peft <span class="k">import</span> LoraConfig
+<span class="k">from</span> trl <span class="k">import</span> SFTConfig, SFTTrainer
+
+data = load_dataset(<span class="s">&#34;json&#34;</span>, data_files=<span class="s">&#34;examples.jsonl&#34;</span>, split=<span class="s">&#34;train&#34;</span>)    <span class="m"># each line: {&#34;messages&#34;: [...]}</span>
+trainer = SFTTrainer(
+    model=<span class="s">&#34;Qwen/Qwen3-0.6B&#34;</span>,
+    train_dataset=data,
+    peft_config=LoraConfig(r=<span class="n">16</span>, lora_alpha=<span class="n">32</span>, target_modules=<span class="s">&#34;all-linear&#34;</span>),
+    args=SFTConfig(output_dir=<span class="s">&#34;out&#34;</span>, num_train_epochs=<span class="n">2</span>, learning_rate=2e-<span class="n">4</span>),
+)
+trainer.train()</pre></figure>
+<quick-check><p>Your assistant should answer questions about your 3,000 internal documents, which change weekly. What do you do?</p><ul><li>Fine-tune every week</li><li right>Search the documents and put the passages into the prompt</li><li>Pretrain a model of your own</li></ul><div>Fine-tuning stores facts unreliably, can’t name sources, and would be out of date each week.</div></quick-check>
+<h2>Sources and further reading</h2>
+<ul class="links"><li><a href="https://arxiv.org/abs/2203.02155">Ouyang and others: InstructGPT</a></li><li><a href="https://arxiv.org/abs/2305.11206">Zhou and others: LIMA</a></li><li><a href="https://huggingface.co/docs/trl/index">Hugging Face: TRL documentation</a></li><li><a href="https://arxiv.org/abs/2405.05904">Gekhman and others: Does fine-tuning LLMs on new knowledge encourage hallucinations?</a></li></ul>

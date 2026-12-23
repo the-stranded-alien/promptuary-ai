@@ -1,0 +1,75 @@
+<h1>How good is a language model?</h1>
+<p class="lead">A new model is “the best in the world” every other week. How are such claims made, and which of them should interest you?</p>
+<h2>Four ways to measure</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Way</th>
+<th>Examples</th>
+<th>Good</th>
+<th>Bad</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Multiple choice</strong></td>
+<td>MMLU-Pro, GPQA</td>
+<td>quick, comparable</td>
+<td>recognising isn’t the same as knowing</td>
+</tr>
+<tr>
+<td><strong>Checkable results</strong></td>
+<td>mathematics, code with tests</td>
+<td>objective</td>
+<td>only for some tasks</td>
+</tr>
+<tr>
+<td><strong>People vote</strong></td>
+<td>Arena</td>
+<td>real questions</td>
+<td>likes a pleasant style and length</td>
+</tr>
+<tr>
+<td><strong>A model judges</strong></td>
+<td>your own criteria</td>
+<td>cheap, flexible</td>
+<td>has preferences of its own</td>
+</tr>
+</tbody>
+</table></div>
+<h2>The problem with public tests</h2>
+<ul>
+<li><strong>Contamination:</strong> the questions are on the web, and so in the training data.</li>
+<li><strong>Saturation:</strong> once everyone scores 90%, a test separates nobody.</li>
+<li><strong>Broken tasks:</strong> in February 2026, OpenAI stopped reporting SWE-bench Verified, a well-known test for programming, because of contamination and faulty tests. Reviewers later found many broken tasks in its successor as well.</li>
+<li><strong>Set-up:</strong> the same model gets clearly different results with another prompt or more thinking time.</li>
+</ul>
+<p>Conclusion: public tests are for a <strong>shortlist</strong>, and your own test for the decision.</p>
+<h2>Your own test in an afternoon</h2>
+<ol>
+<li>Collect 50 to 200 real requests, including nasty ones.</li>
+<li>For each, write down what a good answer needs.</li>
+<li>Check with code whatever code can check.</li>
+<li>Read the rest yourself first. Only then build a judge.</li>
+<li>Compare models on the <strong>same</strong> questions, and give a <a href="#confidence">margin</a>.</li>
+</ol>
+<figure class="example"><figcaption><b>Is B really better than A?</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: Is B really better than A?"><span class="k">import</span> numpy <span class="k">as</span> np
+rng = np.random.default_rng(<span class="n">0</span>)
+a = rng.random(<span class="n">150</span>) &#60; <span class="n">0.72</span>; b = np.where(rng.random(<span class="n">150</span>) &#60; <span class="n">0.85</span>, a, rng.random(<span class="n">150</span>) &#60; <span class="n">0.95</span>)      <span class="m"># same 150 questions</span>
+diff = b.astype(float) - a
+boot = [diff[rng.integers(<span class="n">0</span>, <span class="n">150</span>, <span class="n">150</span>)].mean() <span class="k">for</span> _ <span class="k">in</span> range(10_000)]
+print(<span class="s">f&#34;A {a.mean():.0%}, B {b.mean():.0%}, difference {diff.mean():+.1%}, 95% interval {np.quantile(boot, .025):+.1%} to {np.quantile(boot, .975):+.1%}&#34;</span>)</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: Is B really better than A?">A 65%, B 69%, difference +4.0%, 95% interval +0.0% to +8.0%</pre></figure>
+<live-chart name="eval-margin" heading="How many questions do you need?"></live-chart>
+<h2>A model as judge</h2>
+<p>Practical, but it needs supervision. Known weaknesses: it prefers the first answer, longer ones, and its own style.</p>
+<ul>
+<li>Let it compare in both orders.</li>
+<li>Ask <strong>yes-or-no questions</strong> about single points instead of “score from 1 to 10”.</li>
+<li>Have it give reasons first, then the verdict.</li>
+<li>Check it: does it agree with <em>your</em> verdict on 50 examples? Only then use it for thousands.</li>
+</ul>
+<h2>Not only quality</h2>
+<p>Cost for each solved task, time to the first word, behaviour with nonsense and attacks, and how steady the results are over several runs.</p>
+<quick-check><p>Model A has 81% and model B has 83% on 100 questions. What do you conclude?</p><ul><li>B is better</li><li right>Hardly anything: the uncertainty is far larger than 2 points</li><li>A is better, because it’s cheaper</li></ul><div>With 100 questions, the margin for each is about ±8 points.</div></quick-check>
+<h2>Sources and further reading</h2>
+<ul class="links"><li><a href="https://epoch.ai/benchmarks/swe-bench-pro/review">Epoch AI: SWE-bench Pro review</a></li><li><a href="https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/">OpenAI: Why we no longer evaluate SWE-bench Verified</a></li><li><a href="https://arxiv.org/abs/2306.05685">Zheng and others: Judging LLM-as-a-judge</a></li><li><a href="https://github.com/huggingface/evaluation-guidebook">Hugging Face: LLM evaluation guidebook</a></li></ul>

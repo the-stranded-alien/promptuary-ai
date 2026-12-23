@@ -1,0 +1,37 @@
+<h1>Test and release safely</h1>
+<p class="lead">A new model is better in the test. Now switch everyone over? Better not. Let it show in small steps that it’s better in real life too.</p>
+<h2>Tests before release</h2>
+<ol>
+<li><strong>Code:</strong> ordinary tests for preparation and service.</li>
+<li><strong>Data:</strong> schema, ranges, missing values.</li>
+<li><strong>Model against the old one:</strong> on the same data, overall <strong>and for important groups</strong>.</li>
+<li><strong>Behaviour:</strong> fixed cases that must always be right.</li>
+</ol>
+<figure class="example"><figcaption><b>Tests for behaviour</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: Tests for behaviour"><span class="k">import</span> re
+<span class="k">def</span> sentiment(text):                                                  <span class="m"># a simple model to be tested</span>
+    words = re.findall(<span class="s">r&#34;\w+&#34;</span>, text.lower()); score = sum(w <span class="k">in</span> {<span class="s">&#34;good&#34;</span>, <span class="s">&#34;great&#34;</span>, <span class="s">&#34;love&#34;</span>} <span class="k">for</span> w <span class="k">in</span> words) - sum(w <span class="k">in</span> {<span class="s">&#34;bad&#34;</span>, <span class="s">&#34;awful&#34;</span>, <span class="s">&#34;hate&#34;</span>} <span class="k">for</span> w <span class="k">in</span> words)
+    <span class="k">return</span> <span class="s">&#34;good&#34;</span> <span class="k">if</span> score &#62; <span class="n">0</span> <span class="k">else</span> <span class="s">&#34;bad&#34;</span> <span class="k">if</span> score &#60; <span class="n">0</span> <span class="k">else</span> <span class="s">&#34;neutral&#34;</span>
+checks = {<span class="s">&#34;must be right&#34;</span>: [(<span class="s">&#34;I love it&#34;</span>, <span class="s">&#34;good&#34;</span>), (<span class="s">&#34;Awful service&#34;</span>, <span class="s">&#34;bad&#34;</span>)],
+          <span class="s">&#34;a name changes nothing&#34;</span>: [(<span class="s">&#34;Priya was great&#34;</span>, <span class="s">&#34;good&#34;</span>), (<span class="s">&#34;John was great&#34;</span>, <span class="s">&#34;good&#34;</span>)],
+          <span class="s">&#34;‘not’ turns it round&#34;</span>: [(<span class="s">&#34;This is not good&#34;</span>, <span class="s">&#34;bad&#34;</span>)]}
+<span class="k">for</span> group, cases <span class="k">in</span> checks.items():
+    wrong = [(t, sentiment(t)) <span class="k">for</span> t, want <span class="k">in</span> cases <span class="k">if</span> sentiment(t) != want]
+    print(<span class="s">f&#34;{&#39;✔&#39; if not wrong else &#39;✘&#39;} {group}&#34;</span>, wrong <span class="k">or</span> <span class="s">&#34;&#34;</span>)</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: Tests for behaviour">✔ must be right 
+✔ a name changes nothing 
+✘ ‘not’ turns it round [('This is not good', 'good')]</pre></figure>
+<p>The model may have 90% accuracy, and yet it doesn’t understand “not”. The number alone wouldn’t have told you.</p>
+<h2>Release in steps</h2>
+<step-diagram name="release" heading="From shadow to everyone"></step-diagram>
+<ol>
+<li><strong>Shadow:</strong> the new one gets a copy of all requests, and nobody sees its answers. Does it crash? How do the answers differ?</li>
+<li><strong>Canary:</strong> 1 to 5% of the users get the new one. Watch errors, time and complaints.</li>
+<li><strong><a href="#ab-tests">A/B test</a>:</strong> is it better for what really matters?</li>
+<li><strong>Everyone.</strong> Keep the old one ready.</li>
+</ol>
+<p><strong>Back in one minute:</strong> practise it before you need it.</p>
+<h2>CI/CD</h2>
+<p><strong>Continuous integration</strong> runs all tests at every change. <strong>Continuous delivery</strong> brings what has passed to users in the steps above. For machine learning, there’s <strong>continuous training</strong>: new data starts training, and the model must pass the same gates.</p>
+<div class="remember"><p>No model goes live without having to beat the one that is running.</p></div>
+<quick-check><p>The new model is better overall, but clearly worse for customers over 70. What do you do?</p><ul><li>Release it, since the mean counts</li><li right>Don’t release it yet: find the cause, or keep the old one for this group</li><li>Leave age out of the report</li></ul><div>That’s why one measures groups separately. A mean can hide damage.</div></quick-check>
+<h2>Sources and further reading</h2>
+<ul class="links"><li><a href="https://arxiv.org/abs/2005.04118">Ribeiro and others: Beyond accuracy, behavioral testing (CheckList)</a></li><li><a href="https://docs.cloud.google.com/architecture/mlops-continuous-delivery-and-automation-pipelines-in-machine-learning">Google Cloud: MLOps, continuous delivery and automation pipelines</a></li><li><a href="https://research.google/pubs/the-ml-test-score-a-rubric-for-ml-production-readiness-and-technical-debt-reduction/">Breck and others: The ML test score</a></li></ul>

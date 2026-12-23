@@ -1,0 +1,53 @@
+<h1>Answers that code can read</h1>
+<p class="lead">Your program needs <code>{&quot;amount&quot;: 42.5}</code>, not “Of course! The amount is €42.50.” Structured output makes a language model a reliable part of a program.</p>
+<h2>Three levels</h2>
+<ol>
+<li><strong>Ask for it:</strong> “Answer in JSON.” Works mostly. “Mostly” is not enough for software.</li>
+<li><strong>Give a schema:</strong> describe the fields, with types and explanations.</li>
+<li><strong>Force it:</strong> at each step, the system allows only tokens that fit the schema. An invalid answer is impossible.</li>
+</ol>
+<step-diagram name="constrained" heading="Only what fits may be written"></step-diagram>
+<p>Forcing guarantees the <strong>form</strong>, not the <strong>content</strong>. The amount can still be wrong.</p>
+<figure class="example"><figcaption><b>A schema, a check, and a second attempt</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: A schema, a check, and a second attempt"><span class="k">from</span> datetime <span class="k">import</span> date
+<span class="k">from</span> typing <span class="k">import</span> Literal
+<span class="k">from</span> pydantic <span class="k">import</span> BaseModel, Field, ValidationError, model_validator
+
+<span class="k">class</span> Invoice(BaseModel):
+    number: str = Field(pattern=<span class="s">r&#34;^INV-\d{4}$&#34;</span>)
+    day: date
+    net: float = Field(ge=<span class="n">0</span>)
+    tax: float = Field(ge=<span class="n">0</span>)
+    total: float
+    currency: Literal[<span class="s">&#34;EUR&#34;</span>, <span class="s">&#34;USD&#34;</span>, <span class="s">&#34;INR&#34;</span>]
+<span class="d">    @model_validator</span>(mode=<span class="s">&#34;after&#34;</span>)
+    <span class="k">def</span> adds_up(self):
+        <span class="k">if</span> abs(self.net + self.tax - self.total) &#62; <span class="n">0.01</span>: <span class="k">raise</span> ValueError(<span class="s">f&#34;net + tax is {self.net + self.tax}, not {self.total}&#34;</span>)
+        <span class="k">return</span> self
+
+answers = iter([<span class="s">&#39;{&#34;number&#34;:&#34;INV-2041&#34;,&#34;day&#34;:&#34;2026-03-02&#34;,&#34;net&#34;:100,&#34;tax&#34;:19,&#34;total&#34;:191,&#34;currency&#34;:&#34;EUR&#34;}&#39;</span>,      <span class="m"># digits swapped</span>
+                <span class="s">&#39;{&#34;number&#34;:&#34;INV-2041&#34;,&#34;day&#34;:&#34;2026-03-02&#34;,&#34;net&#34;:100,&#34;tax&#34;:19,&#34;total&#34;:119,&#34;currency&#34;:&#34;EUR&#34;}&#39;</span>])
+<span class="k">def</span> ask(prompt): <span class="k">return</span> next(answers)                                 <span class="m"># a model would answer here</span>
+
+prompt = <span class="s">&#34;Read the invoice: …&#34;</span>
+<span class="k">for</span> attempt <span class="k">in</span> range(<span class="n">3</span>):
+    <span class="k">try</span>:
+        print(<span class="s">&#34;attempt&#34;</span>, attempt + <span class="n">1</span>, <span class="s">&#34;ok:&#34;</span>, Invoice.model_validate_json(ask(prompt))); <span class="k">break</span>
+    <span class="k">except</span> ValidationError <span class="k">as</span> error:
+        reason = error.errors()[<span class="n">0</span>][<span class="s">&#34;msg&#34;</span>]; print(<span class="s">&#34;attempt&#34;</span>, attempt + <span class="n">1</span>, <span class="s">&#34;rejected:&#34;</span>, reason)
+        prompt += <span class="s">f&#34;\nYour last answer was rejected: {reason}. Check the document again.&#34;</span></pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: A schema, a check, and a second attempt">attempt 1 rejected: Value error, net + tax is 119.0, not 191.0
+attempt 2 ok: number='INV-2041' day=datetime.date(2026, 3, 2) net=100.0 tax=19.0 total=119.0 currency='EUR'</pre></figure>
+<p>The error message goes back to the model. That repairs most cases.</p>
+<h2>Design a good schema</h2>
+<ul>
+<li><strong>Clear names</strong> and a description for each field. The model reads them.</li>
+<li><strong>Fixed choices</strong> instead of free text.</li>
+<li><strong>Allow “unknown”.</strong> If a field is required, and the document doesn’t contain it, the model makes something up. Make it optional and say so.</li>
+<li><strong>Reasons before the verdict.</strong> If <code>reason</code> comes before <code>decision</code>, the model can think before it commits.</li>
+<li><strong>Flat rather than deep.</strong></li>
+<li>Ask for the <strong>passage</strong> for important values, and check by code that it occurs.</li>
+</ul>
+<h2>Check what can be checked</h2>
+<p>Sums, dates, order numbers that exist in your database. Ordinary code is faster, cheaper and more reliable than a second model.</p>
+<quick-check><p>A schema demands the field “birthday”, but the document doesn’t mention one. What happens with forced output?</p><ul><li>An error</li><li right>The model invents a date, since it has to write one</li><li>The field stays empty</li></ul><div>Allow null, and explain when to use it.</div></quick-check>
+<h2>Sources and further reading</h2>
+<ul class="links"><li><a href="https://json-schema.org/learn/getting-started-step-by-step">JSON Schema: Getting started</a></li><li><a href="https://arxiv.org/abs/2307.09702">Willard and Louf: Efficient guided generation</a></li><li><a href="https://pydantic.dev/docs/">Pydantic documentation</a></li></ul>

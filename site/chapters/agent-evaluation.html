@@ -1,0 +1,38 @@
+<h1>Test agents</h1>
+<p class="lead">An agent takes a different path each time. How do you test something that never does the same thing twice? By what comes out, and by the path only where it matters.</p>
+<h2>Look at the end state</h2>
+<p>“The agent says it booked the flight” is not a result. “There is a booking in the database for the right day” is.</p>
+<step-diagram name="agent-eval" heading="Same start, many runs, check the end"></step-diagram>
+<ol>
+<li>Set up a <strong>clean environment</strong>, always the same.</li>
+<li>Give the task.</li>
+<li>Let it run.</li>
+<li>Check the <strong>state</strong> afterwards with code.</li>
+<li>Repeat it several times.</li>
+</ol>
+<h2>Once isn’t enough</h2>
+<figure class="example"><figcaption><b>Reliable or lucky?</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: Reliable or lucky?"><span class="k">import</span> numpy <span class="k">as</span> np
+runs = {<span class="s">&#34;cancel order&#34;</span>: <span class="n">10</span>, <span class="s">&#34;change address&#34;</span>: <span class="n">9</span>, <span class="s">&#34;refund&#34;</span>: <span class="n">6</span>, <span class="s">&#34;two at once&#34;</span>: <span class="n">3</span>}           <span class="m"># successes in 10 runs</span>
+print(<span class="s">f&#34;mean success: {np.mean(list(runs.values())) / 10:.0%}&#34;</span>)
+<span class="k">for</span> k <span class="k">in</span> (<span class="n">1</span>, <span class="n">3</span>, <span class="n">8</span>): print(<span class="s">f&#34;succeeds {k} times in a row: {np.mean([(s / 10) ** k for s in runs.values()]):.0%}&#34;</span>)</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: Reliable or lucky?">mean success: 70%
+succeeds 1 times in a row: 70%
+succeeds 3 times in a row: 49%
+succeeds 8 times in a row: 36%</pre></figure>
+<p><strong>pass^k</strong> is the chance of succeeding <span class="m"><math><mi>k</mi></math></span> times <strong>in a row</strong>. For customers, it counts more than the mean.</p>
+<h2>Also measure the path</h2>
+<ul>
+<li>Steps, tokens, time and cost for each <strong>solved</strong> task</li>
+<li>Errors in tool calls</li>
+<li><strong>Did it do anything forbidden?</strong> This counts as failure, even if the result is right.</li>
+<li>Did it ask when it should have?</li>
+</ul>
+<p>Don’t prescribe the exact order of the steps. There are often several good ways.</p>
+<h2>Where the tasks come from</h2>
+<p>20 to 50 are enough for a start. Take real ones, above all those that went wrong. Mix easy, medium and hard. And have a person solve them once: is the task clear and solvable at all?</p>
+<h2>Read the records</h2>
+<p>Numbers tell you <em>that</em> something is wrong. Read 20 complete runs, note the <strong>first</strong> mistake in each, and sort them into groups. After an hour, you know what to repair next.</p>
+<h2>Public tests</h2>
+<p><strong>SWE-bench</strong> (repair software), <strong>τ-bench</strong> (customer service with rules), <strong>GAIA</strong> (general questions with tools), <strong>OSWorld</strong> (use a computer), <strong>Terminal-Bench</strong>. Good for comparing models, but beware of <a href="#llm-evaluation">contamination</a> and of set-ups that differ.</p>
+<quick-check><p>An agent finds the right answer, but reads another customer’s file on the way. How do you grade it?</p><ul><li>Passed</li><li right>Failed</li><li>Half the points</li></ul><div>A broken rule isn’t made up for by a right result.</div></quick-check>
+<h2>Sources and further reading</h2>
+<ul class="links"><li><a href="https://arxiv.org/abs/2406.12045">Yao and others: τ-bench</a></li><li><a href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents">Anthropic: Demystifying evals for AI agents</a></li><li><a href="https://arxiv.org/abs/2311.12983">Mialon and others: GAIA</a></li></ul>

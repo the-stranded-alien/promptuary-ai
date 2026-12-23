@@ -1,0 +1,27 @@
+<h1>From a neuron to a network</h1>
+<p class="lead">A neuron adds up its inputs, each with its own weight, and then bends the result. That is all. Put thousands of them together and they recognise faces.</p>
+<h2>One neuron</h2>
+<div class="maths" tabindex="0" role="region" aria-label="Formula 1"><math display="block" class="tml-display" style="display:block math;"><mrow><mi>a</mi><mo>=</mo><mi>ϕ</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msub><mi>w</mi><mn>1</mn></msub><msub><mi>x</mi><mn>1</mn></msub><mo>+</mo><msub><mi>w</mi><mn>2</mn></msub><msub><mi>x</mi><mn>2</mn></msub><mo>+</mo><mi>⋯</mi><mo>+</mo><mi>b</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math></div>
+<p>First a weighted sum, then a function <span class="m"><math><mi>ϕ</mi></math></span> that isn’t a straight line, the <strong>activation function</strong>. If <span class="m"><math><mi>ϕ</mi></math></span> is the sigmoid, one neuron <em>is</em> <a href="#logistic-regression">logistic regression</a>.</p>
+<p>The name comes from the brain, but the likeness is thin. Think of it as a small adjustable function.</p>
+<h2>Why one isn’t enough</h2>
+<p>One neuron draws one straight line. The famous example is <strong>XOR</strong>: “one or the other, but not both”. No line separates it. Two lines do.</p>
+<step-diagram name="xor-network" heading="Three neurons solve what one can’t"></step-diagram>
+<figure class="example"><figcaption><b>XOR with weights set by hand</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: XOR with weights set by hand"><span class="k">import</span> numpy <span class="k">as</span> np
+step = <span class="k">lambda</span> z: (z &#62; <span class="n">0</span>).astype(int)
+x = np.array([[<span class="n">0</span>, <span class="n">0</span>], [<span class="n">0</span>, <span class="n">1</span>], [<span class="n">1</span>, <span class="n">0</span>], [<span class="n">1</span>, <span class="n">1</span>]])
+either = step(x @ [<span class="n">1</span>, <span class="n">1</span>] - <span class="n">0.5</span>)        <span class="m"># first hidden neuron: at least one</span>
+both = step(x @ [<span class="n">1</span>, <span class="n">1</span>] - <span class="n">1.5</span>)          <span class="m"># second: both</span>
+print(step(either - <span class="n">2</span> * both - <span class="n">0.5</span>))   <span class="m"># one, but not both</span></pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: XOR with weights set by hand">[0 1 1 0]</pre></figure>
+<h2>Layers</h2>
+<p>Neurons that work side by side form a <strong>layer</strong>. The output of one layer is the input of the next. In matrix form, a layer is short:</p>
+<div class="maths" tabindex="0" role="region" aria-label="Formula 2"><math display="block" class="tml-display" style="display:block math;"><mrow><mi>𝐡</mi><mo>=</mo><mi>ϕ</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>W</mi><mi>𝐱</mi><mo>+</mo><mi>𝐛</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math></div>
+<p>A network of such layers is called a <strong>multilayer perceptron (MLP)</strong>, or a fully connected network. The layers between input and output are <strong>hidden</strong>. “Deep” just means several of them.</p>
+<h2>Why the bend matters</h2>
+<p>Without the bend, a stack of layers collapses: <span class="m"><math><mrow><msub><mi>W</mi><mn>2</mn></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msub><mi>W</mi><mn>1</mn></msub><mi>𝐱</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msub><mi>W</mi><mn>2</mn></msub><msub><mi>W</mi><mn>1</mn></msub><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mi>𝐱</mi></mrow></math></span> is again one straight-line layer. The bend is what gives depth its power.</p>
+<h2>What can it learn?</h2>
+<p>With enough hidden neurons, one layer can come as close as you like to any continuous function. This is the <strong>universal approximation theorem</strong>. It promises that good weights <em>exist</em>. It says nothing about finding them, or how many neurons you need. In practice, several layers do more with fewer neurons: early layers find simple patterns, and later ones combine them.</p>
+<live-chart name="relu-sum" heading="Build a curve from bent lines"></live-chart>
+<quick-check><p>You remove all activation functions from a network with ten layers. What is left?</p><ul><li>A slower network with the same power</li><li right>A linear model</li><li>Nothing</li></ul><div>A product of matrices is one matrix. Without bends, depth adds nothing.</div></quick-check>
+<h2>Sources and further reading</h2>
+<ul class="links"><li><a href="https://www.3blue1brown.com/lessons/neural-networks">3Blue1Brown: But what is a neural network?</a></li><li><a href="http://neuralnetworksanddeeplearning.com/">Nielsen: Neural Networks and Deep Learning, free online</a></li><li><a href="https://playground.tensorflow.org/">TensorFlow Playground</a></li><li><a href="https://www.deeplearningbook.org/">Goodfellow, Bengio, Courville: Deep Learning, chapter 6</a></li></ul>

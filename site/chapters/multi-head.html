@@ -1,0 +1,60 @@
+<h1>Multi-head attention</h1>
+<p class="lead">One look at a sentence isn’t enough. One head may follow grammar, another who “it” is, a third the previous word. So let several look at once.</p>
+<h2>Many small heads</h2>
+<p>Split the vector into <span class="m"><math><mi>h</mi></math></span> parts. Each head has its own small query, key and value, and does its own attention. Join the results and mix them with one more matrix.</p>
+<div class="maths" tabindex="0" role="region" aria-label="Formula 1"><math display="block" class="tml-display" style="display:block math;"><mrow><msub><mtext>head</mtext><mi>i</mi></msub><mrow><mspace width="0.2778em"></mspace><mo>=</mo><mspace width="0.2778em"></mspace></mrow><mtext>Attention</mtext><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>X</mi><msubsup><mi>W</mi><mi>Q</mi><mi>i</mi></msubsup><mo separator="true">,</mo><mi>X</mi><msubsup><mi>W</mi><mi>K</mi><mi>i</mi></msubsup><mo separator="true">,</mo><mi>X</mi><msubsup><mi>W</mi><mi>V</mi><mi>i</mi></msubsup><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mspace width="2em"></mspace><mtext>out</mtext><mo>=</mo><mrow><mo fence="true" form="prefix" stretchy="false">[</mo><msub><mtext>head</mtext><mn>1</mn></msub><mo separator="true">;</mo><mi>…</mi><mo separator="true">;</mo><msub><mtext>head</mtext><mi>h</mi></msub><mo fence="true" form="postfix" stretchy="false">]</mo></mrow><msub><mi>W</mi><mi>O</mi></msub></mrow></math></div>
+<p>With 768 numbers and 12 heads, each head works with 64. The work is about the same as for one large head.</p>
+<figure class="example"><figcaption><b>Twelve heads in one tensor operation</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: Twelve heads in one tensor operation"><span class="k">import</span> torch
+<span class="k">from</span> torch <span class="k">import</span> nn
+
+<span class="k">class</span> Attention(nn.Module):
+    <span class="k">def</span> __init__(self, size, heads):
+        super().__init__()
+        self.heads, self.qkv, self.out = heads, nn.Linear(size, <span class="n">3</span> * size, bias=<span class="k">False</span>), nn.Linear(size, size, bias=<span class="k">False</span>)
+    <span class="k">def</span> forward(self, x):
+        b, n, size = x.shape
+        q, k, v = self.qkv(x).view(b, n, <span class="n">3</span>, self.heads, size // self.heads).permute(<span class="n">2</span>, <span class="n">0</span>, <span class="n">3</span>, <span class="n">1</span>, <span class="n">4</span>)
+        y = nn.functional.scaled_dot_product_attention(q, k, v, is_causal=<span class="k">True</span>)
+        <span class="k">return</span> self.out(y.transpose(<span class="n">1</span>, <span class="n">2</span>).reshape(b, n, size))
+
+layer = Attention(<span class="n">768</span>, <span class="n">12</span>)
+print(tuple(layer(torch.randn(<span class="n">2</span>, <span class="n">10</span>, <span class="n">768</span>)).shape), <span class="s">f&#34;{sum(p.numel() for p in layer.parameters()):,} weights&#34;</span>)</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: Twelve heads in one tensor operation">(2, 10, 768) 2,359,296 weights</pre></figure>
+<h2>What do heads learn?</h2>
+<p>People have looked inside. Some heads attend to the previous word, some to the start of the sentence, some connect a verb with its object. Others seem to do nothing, and many can be removed without harm.</p>
+<p>Don’t trust attention maps as explanations. A high share means that information <em>could</em> flow, not that it decided the answer. See <a href="#interpret-networks">looking inside</a>.</p>
+<h2>Self and cross</h2>
+<ul>
+<li><strong>Self-attention:</strong> query, key and value come from the same text.</li>
+<li><strong>Cross-attention:</strong> the query comes from one side, and key and value from the other. That is how a decoder reads the input, and how an image generator listens to your description.</li>
+</ul>
+<h2>Sharing keys and values</h2>
+<p>Writing text needs the keys and values of all earlier words in memory. To save space, several heads can share them:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Variant</th>
+<th>Keys and values</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Multi-head (MHA)</td>
+<td>one set for each head</td>
+</tr>
+<tr>
+<td><strong>Grouped-query (GQA)</strong></td>
+<td>one set for a group of heads. The usual choice today</td>
+</tr>
+<tr>
+<td>Multi-query (MQA)</td>
+<td>one set for all</td>
+</tr>
+<tr>
+<td><strong>Latent (MLA)</strong></td>
+<td>stored compressed, unpacked when needed. DeepSeek</td>
+</tr>
+</tbody>
+</table></div>
+<quick-check><p>A layer has size 1,024 and 16 heads. How large are the vectors in each head?</p><ul><li>1,024</li><li right>64</li><li>16</li></ul><div>1,024 / 16 = 64. The heads share the size between them.</div></quick-check>
+<h2>Sources and further reading</h2>
+<ul class="links"><li><a href="https://arxiv.org/abs/1906.04341">Clark and others: What does BERT look at?</a></li><li><a href="https://arxiv.org/abs/2305.13245">Ainslie and others: GQA</a></li><li><a href="https://nlp.seas.harvard.edu/annotated-transformer/">The annotated transformer</a></li></ul>

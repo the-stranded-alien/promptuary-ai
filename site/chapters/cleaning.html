@@ -1,0 +1,77 @@
+<h1>Clean data</h1>
+<p class="lead">Real data has typing errors, gaps, duplicates and three spellings of the same city. Cleaning is not the boring part before the work. It <em>is</em> much of the work.</p>
+<h2>A messy table</h2>
+<figure class="example"><figcaption><b>Clean it step by step</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: Clean it step by step"><span class="k">import</span> pandas <span class="k">as</span> pd
+
+raw = pd.DataFrame({
+    <span class="s">&#34;City&#34;</span>: [<span class="s">&#34; oslo&#34;</span>, <span class="s">&#34;Oslo &#34;</span>, <span class="s">&#34;OSLO&#34;</span>, <span class="s">&#34;Pune&#34;</span>, <span class="k">None</span>, <span class="s">&#34;Pune&#34;</span>],
+    <span class="s">&#34;Price&#34;</span>: [<span class="s">&#34;12,5&#34;</span>, <span class="s">&#34;8.0&#34;</span>, <span class="s">&#34;8.0&#34;</span>, <span class="s">&#34;-3&#34;</span>, <span class="s">&#34;15&#34;</span>, <span class="s">&#34;15&#34;</span>],
+    <span class="s">&#34;Day&#34;</span>: [<span class="s">&#34;2026-03-01&#34;</span>, <span class="s">&#34;2026-03-02&#34;</span>, <span class="s">&#34;2026-03-02&#34;</span>, <span class="s">&#34;2026-02-30&#34;</span>, <span class="s">&#34;2026-03-05&#34;</span>, <span class="s">&#34;2026-03-06&#34;</span>],
+})
+clean = (raw.rename(columns=str.lower)
+    .assign(city=<span class="k">lambda</span> t: t.city.str.strip().str.title(),
+            price=<span class="k">lambda</span> t: pd.to_numeric(t.price.str.replace(<span class="s">&#34;,&#34;</span>, <span class="s">&#34;.&#34;</span>), errors=<span class="s">&#34;coerce&#34;</span>),
+            day=<span class="k">lambda</span> t: pd.to_datetime(t.day, errors=<span class="s">&#34;coerce&#34;</span>))
+    .drop_duplicates())
+clean.loc[clean.price &#60; <span class="n">0</span>, <span class="s">&#34;price&#34;</span>] = <span class="k">None</span>
+print(clean)
+print(<span class="s">&#34;missing:&#34;</span>, clean.isna().sum().to_dict())</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: Clean it step by step">   city  price        day
+0  Oslo   12.5 2026-03-01
+1  Oslo    8.0 2026-03-02
+3  Pune    NaN        NaT
+4   NaN   15.0 2026-03-05
+5  Pune   15.0 2026-03-06
+missing: {'city': 1, 'price': 1, 'day': 1}</pre></figure>
+<p><code>errors=&quot;coerce&quot;</code> turns what can’t be read into a missing value instead of stopping. Then <strong>count</strong> how many there are. If half a column disappears, your reading rule is wrong, not the data.</p>
+<h2>Why is a value missing?</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Reason</th>
+<th>Example</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pure chance</td>
+<td>A sensor lost a packet</td>
+<td>Dropping or filling is fine</td>
+</tr>
+<tr>
+<td>It depends on something you know</td>
+<td>Young people skip the income question</td>
+<td>Fill it using the other columns</td>
+</tr>
+<tr>
+<td>It depends on the value itself</td>
+<td>People with high incomes skip it</td>
+<td>No easy cure. Add a column “was missing”, and say so</td>
+</tr>
+<tr>
+<td>It doesn’t apply</td>
+<td>“Date of cancellation” for active customers</td>
+<td>Not missing at all: this is information</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Filling gaps</h2>
+<figure class="example"><figcaption><b>Fill, and remember that you filled</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: Fill, and remember that you filled"><span class="k">import</span> numpy <span class="k">as</span> np
+<span class="k">from</span> sklearn.impute <span class="k">import</span> KNNImputer, SimpleImputer
+X = np.array([[<span class="n">1.0</span>, <span class="n">10</span>], [<span class="n">2</span>, <span class="n">20</span>], [<span class="n">3</span>, np.nan], [<span class="n">4</span>, <span class="n">40</span>], [<span class="n">5</span>, <span class="n">50</span>]])
+print(SimpleImputer(strategy=<span class="s">&#34;median&#34;</span>, add_indicator=<span class="k">True</span>).fit_transform(X)[<span class="n">2</span>])
+print(KNNImputer(n_neighbors=<span class="n">2</span>).fit_transform(X)[<span class="n">2</span>])</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: Fill, and remember that you filled">[ 3. 30.  1.]
+[ 3. 30.]</pre></figure>
+<p>The first one fills with the median and adds a column that says “this was missing”. The second looks at the most similar rows. Learn the filling values from the <strong>training data only</strong>, or information leaks from the test set. <a href="#pipelines">Pipelines</a> do that for you.</p>
+<h2>Extreme values</h2>
+<p>An outlier can be a mistake (an age of 999), or the most interesting row in the table (a fraud). Find out before you delete.</p>
+<ul>
+<li>A common rule marks values more than 1.5 interquartile ranges outside the middle half. It’s a reason to look, not a reason to delete.</li>
+<li>Use robust measures: the median instead of the mean.</li>
+<li>A logarithm tames long tails such as prices and incomes.</li>
+</ul>
+<h2>Keep the original</h2>
+<p>Never change the raw file. Write every step as code, so that you can repeat it next month and explain it to others. Then test the result: no negative prices, no duplicate IDs, dates within the right years.</p>
+<quick-check><p>30% of the values in “date of last purchase” are missing. What do you check first?</p><ul><li>Fill in the median date</li><li right>Whether these people have ever bought anything</li><li>Delete those rows</li></ul><div>Here “missing” probably means “never bought”. That is information, and deleting or filling it would destroy it.</div></quick-check>
+<h2>Sources and further reading</h2>
+<ul class="links"><li><a href="https://pandas.pydata.org/docs/user_guide/missing_data.html">pandas: Working with missing data</a></li><li><a href="https://scikit-learn.org/stable/modules/impute.html">scikit-learn: Imputation of missing values</a></li><li><a href="https://www.kaggle.com/learn/data-cleaning">Kaggle Learn: Data Cleaning</a></li></ul>

@@ -1,0 +1,61 @@
+<h1>Smaller numbers: quantisation</h1>
+<p class="lead">A model with 8 billion weights needs 16 GB. With four bits for each weight, 4 to 5 GB are enough, and it runs on a laptop. What do you lose? Less than you’d think.</p>
+<h2>The idea</h2>
+<p>Replace exact numbers with a coarse scale. Four bits give 16 steps. For each small group of weights, store one <strong>scale</strong>, and for each weight the nearest step.</p>
+<div class="maths" tabindex="0" role="region" aria-label="Formula 1"><math display="block" class="tml-display" style="display:block math;"><mrow><mi>q</mi><mo>=</mo><mtext>round</mtext><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>w</mi><mi>/</mi><mi>s</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mspace width="2em"></mspace><mover><mi>w</mi><mo stretchy="false" class="chr-med wbk-med-acc" style="math-depth:0;">ˆ</mo></mover><mo>=</mo><mi>q</mi><mo>⋅</mo><mi>s</mi></mrow></math></div>
+<live-chart name="quantise" heading="How coarse may it be?"></live-chart>
+<figure class="example"><figcaption><b>Outliers are the problem</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: Outliers are the problem"><span class="k">import</span> numpy <span class="k">as</span> np
+rng = np.random.default_rng(<span class="n">0</span>)
+w = rng.normal(<span class="n">0</span>, <span class="n">0.02</span>, <span class="n">4096</span> * <span class="n">32</span>); w[rng.integers(<span class="n">0</span>, w.size, <span class="n">40</span>)] *= <span class="n">25</span>          <span class="m"># a few very large ones</span>
+<span class="k">def</span> error(w, bits, group):
+    g = w.reshape(-<span class="n">1</span>, group); top = <span class="n">2</span> ** (bits - <span class="n">1</span>) - <span class="n">1</span>
+    s = np.abs(g).max(<span class="n">1</span>, keepdims=<span class="k">True</span>) / top
+    <span class="k">return</span> np.sqrt(((np.round(g / s) * s - g) ** <span class="n">2</span>).mean() / (g ** <span class="n">2</span>).mean())
+<span class="k">for</span> bits <span class="k">in</span> (<span class="n">8</span>, <span class="n">4</span>, <span class="n">2</span>):
+    print(<span class="s">f&#34;{bits} bits: one scale for all {error(w, bits, w.size):6.1%} error | one for each group of 32 {error(w, bits, 32):6.1%}&#34;</span>)</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: Outliers are the problem">8 bits: one scale for all  13.6% error | one for each group of 32   0.7%
+4 bits: one scale for all  91.2% error | one for each group of 32  10.7%
+2 bits: one scale for all  95.6% error | one for each group of 32  60.3%</pre></figure>
+<p>One extreme value stretches the scale, and all others fall on the same step. Small groups limit the damage.</p>
+<h2>Methods</h2>
+<ul>
+<li><strong>GPTQ:</strong> rounds weight by weight, and lets the rest make up for the error.</li>
+<li><strong>AWQ:</strong> protects the weights that matter most for typical inputs.</li>
+<li><strong>GGUF</strong> (<code>Q4_K_M</code> and so on): the format of llama.cpp and Ollama, for ordinary computers.</li>
+<li><strong>NF4:</strong> steps placed to fit a bell curve. Used in <a href="#lora">QLoRA</a>.</li>
+<li><strong>Quantisation-aware training:</strong> feel the rounding already in training. The best quality.</li>
+<li><strong>FP8, FP4:</strong> short floating-point numbers that new cards calculate with directly.</li>
+</ul>
+<h2>Rules of thumb</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Bits</th>
+<th>Quality</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>8</td>
+<td>practically the same</td>
+</tr>
+<tr>
+<td>4 to 5</td>
+<td>slightly worse. The usual choice for your own computer</td>
+</tr>
+<tr>
+<td>3</td>
+<td>noticeable</td>
+</tr>
+<tr>
+<td>2</td>
+<td>mostly only with special training</td>
+</tr>
+</tbody>
+</table></div>
+<p>A larger model in 4 bits is usually better than a smaller one in 16 of the same size on disk.</p>
+<p>Test on <strong>your</strong> task. Long reasoning, rare languages and code suffer first, while a short chat seems unchanged.</p>
+<h2>Not only weights</h2>
+<p>The <a href="#efficient-attention">KV cache</a> can be shortened too, which helps with long texts. And less data to move also means faster writing, since <a href="#gpus">memory speed</a> is what limits it.</p>
+<quick-check><p>You have 24 GB. Which is probably better: an 8-billion model in 16 bits (16 GB), or a 27-billion one in 4 bits (about 16 GB)?</p><ul><li>The small one, because it’s exact</li><li right>The large one in 4 bits</li><li>Both the same</li></ul><div>Four bits cost a little quality. Three times as many weights bring much more.</div></quick-check>
+<h2>Sources and further reading</h2>
+<ul class="links"><li><a href="https://arxiv.org/abs/2210.17323">Frantar and others: GPTQ</a></li><li><a href="https://arxiv.org/abs/2306.00978">Lin and others: AWQ</a></li><li><a href="https://newsletter.maartengrootendorst.com/p/a-visual-guide-to-quantization">Maarten Grootendorst: A visual guide to quantization</a></li><li><a href="https://github.com/ggml-org/llama.cpp">llama.cpp</a></li></ul>

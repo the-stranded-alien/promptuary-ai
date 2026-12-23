@@ -1,0 +1,85 @@
+<h1>Encoders, decoders, and both</h1>
+<p class="lead">BERT, GPT and T5 all come from the same block. They differ in what each word may see, and in what they were trained to do. That decides what they’re good at.</p>
+<h2>Three families</h2>
+<step-diagram name="families" heading="Who may look at whom?"></step-diagram>
+<div class="table"><table>
+<thead>
+<tr>
+<td></td>
+<th><strong>Encoder</strong></th>
+<th><strong>Decoder</strong></th>
+<th><strong>Encoder–decoder</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sees</td>
+<td>everything, in both directions</td>
+<td>only what came before</td>
+<td>the input fully, the output so far</td>
+</tr>
+<tr>
+<td>Training</td>
+<td>fill in hidden words</td>
+<td>predict the next word</td>
+<td>restore broken text</td>
+</tr>
+<tr>
+<td>Examples</td>
+<td>BERT, RoBERTa, ModernBERT</td>
+<td>GPT, Claude, Llama, Qwen</td>
+<td>T5, BART, Whisper</td>
+</tr>
+<tr>
+<td>Good for</td>
+<td>classify, search, find names</td>
+<td>write, chat, nearly everything</td>
+<td>translate, speech to text</td>
+</tr>
+<tr>
+<td>Size today</td>
+<td>small and fast</td>
+<td>from tiny to gigantic</td>
+<td>medium</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Encoders</h2>
+<p>BERT hides 15% of the words and guesses them from both sides. That gives very good vectors for understanding, but it can’t write fluently. For fixed tasks with many texts, a small encoder remains the most economical choice.</p>
+<h2>Decoders</h2>
+<p>One simple goal, “what comes next?”, turned out to be enough. A model that can continue <em>any</em> text can answer questions, translate and write code, because all of these are texts that go on in a certain way. That’s why this family won.</p>
+<figure class="example"><figcaption><b>Three masks</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: Three masks"><span class="k">import</span> torch
+n = <span class="n">5</span>
+encoder = torch.ones(n, n).int()
+decoder = torch.ones(n, n).tril().int()
+prefix = decoder.clone(); prefix[:, :<span class="n">2</span>] = <span class="n">1</span>                  <span class="m"># the first two are input that everyone may read</span>
+<span class="k">for</span> name, m <span class="k">in</span> ((<span class="s">&#34;encoder&#34;</span>, encoder), (<span class="s">&#34;decoder&#34;</span>, decoder), (<span class="s">&#34;input + output&#34;</span>, prefix)):
+    print(name); print(<span class="s">&#34;\n&#34;</span>.join(<span class="s">&#34; &#34;</span>.join(<span class="s">&#34;■&#34;</span> <span class="k">if</span> v <span class="k">else</span> <span class="s">&#34;·&#34;</span> <span class="k">for</span> v <span class="k">in</span> row) <span class="k">for</span> row <span class="k">in</span> m))</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: Three masks">encoder
+■ ■ ■ ■ ■
+■ ■ ■ ■ ■
+■ ■ ■ ■ ■
+■ ■ ■ ■ ■
+■ ■ ■ ■ ■
+decoder
+■ · · · ·
+■ ■ · · ·
+■ ■ ■ · ·
+■ ■ ■ ■ ·
+■ ■ ■ ■ ■
+input + output
+■ ■ · · ·
+■ ■ · · ·
+■ ■ ■ · ·
+■ ■ ■ ■ ·
+■ ■ ■ ■ ■</pre></figure>
+<p>Each row shows what one word may see.</p>
+<h2>Which one do I choose?</h2>
+<ul>
+<li><strong>Search by meaning, similarity:</strong> an encoder, trained for <a href="#embeddings-search">embeddings</a>.</li>
+<li><strong>Sort texts into fixed classes, at scale:</strong> a small encoder, fine-tuned.</li>
+<li><strong>Free text, conversation, new tasks without training:</strong> a decoder.</li>
+<li><strong>Speech or image to text:</strong> an encoder for the signal and a decoder for the words.</li>
+</ul>
+<quick-check><p>You need vectors for 50 million documents to search them. Which family fits best?</p><ul><li right>An encoder</li><li>A large decoder that writes summaries</li><li>An encoder–decoder</li></ul><div>It reads each document once, in both directions, and gives one vector. Small, fast and cheap.</div></quick-check>
+<h2>Sources and further reading</h2>
+<ul class="links"><li><a href="https://arxiv.org/abs/1810.04805">Devlin and others: BERT</a></li><li><a href="https://arxiv.org/abs/1910.10683">Raffel and others: T5</a></li><li><a href="https://arxiv.org/abs/2412.13663">Warner and others: ModernBERT</a></li><li><a href="https://huggingface.co/learn/llm-course/chapter1/6">Hugging Face: Transformer architectures</a></li></ul>

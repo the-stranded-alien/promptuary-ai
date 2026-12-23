@@ -1,0 +1,67 @@
+<h1>Search millions of vectors</h1>
+<p class="lead">Comparing a question with ten thousand vectors takes a millisecond. With a hundred million, it takes too long. The trick: almost always finding the nearest is enough.</p>
+<h2>Approximate, but fast</h2>
+<p><strong>ANN</strong> (approximate nearest neighbours) looks at a small part. <strong>Recall@10</strong> says how many of the true ten nearest it finds. 95 to 99% is usual.</p>
+<h2>HNSW: motorways and side streets</h2>
+<p>A graph in several layers. The top one has few points and long connections, the bottom one has all of them. Search from top to bottom, always towards the nearest neighbour.</p>
+<step-diagram name="hnsw" heading="From the motorway to the front door"></step-diagram>
+<p>Very fast and accurate, but it needs a lot of memory. <code>ef_search</code> sets how thoroughly it looks.</p>
+<h2>IVF: districts</h2>
+<p><a href="#kmeans">Cluster</a> the vectors into districts. For a question, look only in the nearest few (<code>nprobe</code>).</p>
+<figure class="example"><figcaption><b>Look in a few districts only</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: Look in a few districts only"><span class="k">import</span> numpy <span class="k">as</span> np
+<span class="k">from</span> sklearn.cluster <span class="k">import</span> KMeans
+rng = np.random.default_rng(<span class="n">0</span>)
+centres = rng.normal(size=(<span class="n">300</span>, <span class="n">32</span>)); X = centres[rng.integers(<span class="n">0</span>, <span class="n">300</span>, 30_000)] + rng.normal(<span class="n">0</span>, .<span class="n">7</span>, (30_000, <span class="n">32</span>))
+X /= np.linalg.norm(X, axis=<span class="n">1</span>, keepdims=<span class="k">True</span>); Q = X[rng.integers(<span class="n">0</span>, 30_000, <span class="n">200</span>)] + rng.normal(<span class="n">0</span>, .<span class="n">05</span>, (<span class="n">200</span>, <span class="n">32</span>))
+km = KMeans(<span class="n">100</span>, n_init=<span class="n">1</span>, max_iter=<span class="n">15</span>, random_state=<span class="n">0</span>).fit(X); district = km.labels_
+truth = np.argsort(-(Q @ X.T), <span class="n">1</span>)[:, :<span class="n">10</span>]
+<span class="k">for</span> probe <span class="k">in</span> (<span class="n">1</span>, <span class="n">3</span>, <span class="n">10</span>, <span class="n">30</span>):
+    hits = looked = <span class="n">0</span>
+    <span class="k">for</span> q, t <span class="k">in</span> zip(Q, truth):
+        near = np.argsort(((km.cluster_centers_ - q) ** <span class="n">2</span>).sum(<span class="n">1</span>))[:probe]
+        idx = np.flatnonzero(np.isin(district, near)); looked += len(idx)
+        hits += len(set(idx[np.argsort(-(X[idx] @ q))[:<span class="n">10</span>]]) &#38; set(t))
+    print(<span class="s">f&#34;{probe:&#62;2} of 100 districts: recall {hits / 2000:.0%}, compared {looked / 200 / 30_000:.0%} of the vectors&#34;</span>)</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: Look in a few districts only"> 1 of 100 districts: recall 91%, compared 1% of the vectors
+ 3 of 100 districts: recall 97%, compared 3% of the vectors
+10 of 100 districts: recall 100%, compared 11% of the vectors
+30 of 100 districts: recall 100%, compared 32% of the vectors</pre></figure>
+<live-chart name="ann" heading="Accuracy against speed"></live-chart>
+<h2>Smaller vectors</h2>
+<ul>
+<li><strong>int8:</strong> a quarter of the memory with almost no loss.</li>
+<li><strong>Product quantisation (PQ):</strong> cut the vector into pieces, and store for each piece only the number of the nearest pattern. 10 to 50 times smaller.</li>
+<li><strong>Binary:</strong> 1 bit for each number. Search roughly with it, then recheck the best 100 exactly.</li>
+</ul>
+<h2>Which database?</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>Choose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Up to some 100,000 vectors</td>
+<td>an array in memory. Really</td>
+</tr>
+<tr>
+<td>You already have Postgres</td>
+<td>the <code>pgvector</code> extension</td>
+</tr>
+<tr>
+<td>Search by words matters as well</td>
+<td>Elasticsearch, OpenSearch</td>
+</tr>
+<tr>
+<td>Very many vectors, many filters</td>
+<td>Qdrant, Milvus, Weaviate, LanceDB, or a service</td>
+</tr>
+</tbody>
+</table></div>
+<p>A database that you already run is usually worth more than a slightly faster new one.</p>
+<h2>Watch out for filters</h2>
+<p>“Only documents that <em>this user</em> may see.” If you filter <strong>after</strong> the search, perhaps nothing remains of the best 10. So filter during the search. And never forget permissions: otherwise the search reveals secrets.</p>
+<quick-check><p>You have 20,000 passages. Which index do you need?</p><ul><li>HNSW with product quantisation</li><li right>None: compare with all of them</li><li>IVF with 1,000 districts</li></ul><div>20,000 comparisons take about a millisecond, and the result is exact.</div></quick-check>
+<h2>Sources and further reading</h2>
+<ul class="links"><li><a href="https://arxiv.org/abs/1603.09320">Malkov and Yashunin: HNSW</a></li><li><a href="https://github.com/facebookresearch/faiss/wiki/Guidelines-to-choose-an-index">Faiss: Guidelines to choose an index</a></li><li><a href="https://github.com/pgvector/pgvector">pgvector</a></li></ul>

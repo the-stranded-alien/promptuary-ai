@@ -1,0 +1,40 @@
+<h1>Several agents</h1>
+<p class="lead">Would five agents do better than one? Sometimes. Often they do the same for five times the money and talk past one another.</p>
+<h2>Good reasons</h2>
+<ol>
+<li><strong>Separate contexts.</strong> Each helper reads 50 pages and reports back half a page. The boss’s head stays clear.</li>
+<li><strong>Parallel work</strong> on independent parts, such as research.</li>
+<li><strong>Different rights.</strong> The one who reads foreign mail can’t send any.</li>
+<li><strong>A fresh pair of eyes.</strong> A checker who hasn’t seen how the text came about finds more.</li>
+</ol>
+<p>“It’s like a company with roles” is not a good reason.</p>
+<h2>Forms</h2>
+<step-diagram name="team-shapes" heading="Who talks to whom?"></step-diagram>
+<ul>
+<li><strong>Boss and helpers:</strong> one splits, others work, the boss joins. The most reliable form.</li>
+<li><strong>Handover:</strong> the conversation goes on to a specialist. Good for support.</li>
+<li><strong>Chain:</strong> each passes its result to the next.</li>
+<li><strong>Group chat:</strong> everyone talks to everyone. Interesting, hard to control.</li>
+</ul>
+<h2>What breaks</h2>
+<p>An analysis of many failed runs found three groups: unclear <strong>tasks</strong>, <strong>misunderstandings</strong> between agents, and missing <strong>checking</strong>. The remedy is the same as with people:</p>
+<ul>
+<li>Give a helper a goal, the needed background, the limits, and the <strong>form of the result</strong>. It doesn’t know your conversation.</li>
+<li><strong>One</strong> writes, many read. Two agents that change the same file at once make a mess.</li>
+<li>Whoever decides must know all the decisions so far.</li>
+</ul>
+<figure class="example"><figcaption><b>Is it worth it?</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: Is it worth it?"><span class="k">def</span> compare(parts, read_each, report, answer=<span class="n">1500</span>):
+    one, context = <span class="n">0</span>, <span class="n">1000</span>
+    <span class="k">for</span> _ <span class="k">in</span> range(parts): context += read_each; one += context                    <span class="m"># it carries everything along at each step</span>
+    team = parts * (<span class="n">1000</span> + read_each) + <span class="n">1000</span> + parts * report
+    <span class="k">return</span> one + answer, team + answer + parts * report
+<span class="k">for</span> parts, read <span class="k">in</span> ((<span class="n">2</span>, 2_000), (<span class="n">8</span>, 15_000)):
+    one, team = compare(parts, read, <span class="n">500</span>)
+    print(<span class="s">f&#34;{parts} parts of {read:,} tokens: one agent {one:&#62;9,} tokens | boss with helpers {team:&#62;9,}&#34;</span>)</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: Is it worth it?">2 parts of 2,000 tokens: one agent     9,500 tokens | boss with helpers    10,500
+8 parts of 15,000 tokens: one agent   549,500 tokens | boss with helpers   138,500</pre></figure>
+<p>In this rough calculation, a team reads less for large jobs, since nobody has to carry everything along. For small ones, there’s hardly any gain. In practice, teams often use <em>more</em>, because helpers search further and do things twice. Measure it.</p>
+<h2>Try this first</h2>
+<p>One agent with better tools and a tidier context. Only when it demonstrably reaches its limits, take out <strong>one</strong> task and give it to a helper.</p>
+<quick-check><p>Three helpers research three markets independently. What must the order for each contain?</p><ul><li>Only the name of the market</li><li right>Goal, background, limits, and the form in which to report</li><li>The full history of the conversation</li></ul><div>They can’t ask what you meant. And a common form makes joining easy.</div></quick-check>
+<h2>Sources and further reading</h2>
+<ul class="links"><li><a href="https://arxiv.org/abs/2503.13657">Cemri and others: Why do multi-agent LLM systems fail?</a></li><li><a href="https://www.anthropic.com/engineering/multi-agent-research-system">Anthropic: How we built our multi-agent research system</a></li><li><a href="https://cognition.com/blog/dont-build-multi-agents">Cognition: Don’t build multi-agents</a></li></ul>

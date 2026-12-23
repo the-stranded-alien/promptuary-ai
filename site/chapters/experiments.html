@@ -1,0 +1,35 @@
+<h1>Track experiments and versions</h1>
+<p class="lead">“Which settings gave the 91%?” If you’ve ever searched for <code>model_final_v3_really.pkl</code>, you know why experiments need a record.</p>
+<h2>What to store for each run</h2>
+<ul>
+<li>Settings and seed</li>
+<li>Version of the <strong>code</strong> (commit)</li>
+<li>Version of the <strong>data</strong></li>
+<li>Measures, curves, examples of mistakes</li>
+<li>The model itself, and its environment</li>
+</ul>
+<figure class="example"><figcaption><b>A logbook in 15 lines</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: A logbook in 15 lines"><span class="k">import</span> hashlib, json, pathlib, tempfile
+log = pathlib.Path(tempfile.mkdtemp()) / <span class="s">&#34;runs.jsonl&#34;</span>
+<span class="k">def</span> fingerprint(data): <span class="k">return</span> hashlib.sha256(json.dumps(data, sort_keys=<span class="k">True</span>).encode()).hexdigest()[:<span class="n">8</span>]
+<span class="k">def</span> track(settings, data, **measures):
+    <span class="k">with</span> log.open(<span class="s">&#34;a&#34;</span>) <span class="k">as</span> f: f.write(json.dumps(dict(settings=settings, data=fingerprint(data), **measures)) + <span class="s">&#34;\n&#34;</span>)
+data = [[<span class="n">1</span>, <span class="n">2</span>], [<span class="n">3</span>, <span class="n">4</span>]]
+track(dict(depth=<span class="n">4</span>, seed=<span class="n">0</span>), data, f1=.<span class="n">81</span>); track(dict(depth=<span class="n">8</span>, seed=<span class="n">0</span>), data, f1=.<span class="n">86</span>)
+data[<span class="n">0</span>][<span class="n">0</span>] = <span class="n">9</span>                                                <span class="m"># somebody changes the data</span>
+track(dict(depth=<span class="n">8</span>, seed=<span class="n">0</span>), data, f1=.<span class="n">79</span>)
+<span class="k">for</span> run <span class="k">in</span> map(json.loads, log.read_text().splitlines()): print(run)</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: A logbook in 15 lines">{'settings': {'depth': 4, 'seed': 0}, 'data': '1e258794', 'f1': 0.81}
+{'settings': {'depth': 8, 'seed': 0}, 'data': '1e258794', 'f1': 0.86}
+{'settings': {'depth': 8, 'seed': 0}, 'data': '4d423122', 'f1': 0.79}</pre></figure>
+<p>The third run has the same settings but a different fingerprint. So it wasn’t the model.</p>
+<p>Tools: <strong>MLflow</strong> (open source, runs on your own computer), <strong>Weights &amp; Biases</strong>, or simply such a file.</p>
+<h2>Versions of data</h2>
+<p>Git isn’t made for gigabytes. <strong>DVC</strong> keeps a small file with a fingerprint in Git, and the data somewhere else. Table formats such as <strong>Iceberg</strong> and <strong>Delta</strong> can “travel back in time”. The simplest form: never overwrite, but write a new folder with a date.</p>
+<h2>Model registry</h2>
+<p>A list of all models with version, origin and status: <em>test → production → retired</em>. The service asks for “the current production version”. To go back, you only change the pointer.</p>
+<h2>Repeat exactly?</h2>
+<p>Fix the seed, the libraries (lock file) and the data. On graphics cards, tiny differences may remain. The aim: <strong>the same conclusion</strong>, not the same last digit.</p>
+<h2>Notebooks</h2>
+<p>Good for looking around, poor for production: cells run in any order, and old values stay in memory. Move finished parts into ordinary files with tests. And run a notebook from top to bottom once before you trust it.</p>
+<quick-check><p>Two runs with the same settings and seed give different results. What do you compare first?</p><ul><li>The names of the runs</li><li right>The version of the data and the libraries</li><li>The time of day</li></ul><div>With a fingerprint of the data, that takes a second.</div></quick-check>
+<h2>Sources and further reading</h2>
+<ul class="links"><li><a href="https://mlflow.org/docs/latest/">MLflow documentation</a></li><li><a href="https://dvc.org/doc">DVC documentation</a></li><li><a href="https://fullstackdeeplearning.com/course/2022/lecture-2-development-infrastructure-and-tooling/">Full Stack Deep Learning: Development infrastructure and tooling</a></li></ul>

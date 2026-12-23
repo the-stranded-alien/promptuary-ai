@@ -1,0 +1,898 @@
+{
+"01b53429d57340b9": {
+"ok": true,
+"out": "[[0 0 0 9 9 9]\n [0 0 0 9 9 9]\n [0 0 0 9 9 9]\n [0 0 0 9 9 9]\n [0 0 0 9 9 9]]\n[[ 0 27 27  0]\n [ 0 27 27  0]\n [ 0 27 27  0]]"
+},
+"04126f69bc9ef7db": {
+"ok": true,
+"out": "(2, 10, 768) 2,359,296 weights"
+},
+"050cb1cc4420f96e": {
+"ok": true,
+"out": "small model  $0.40 a run, 35% succeed → $1.14 for each success, plus 65% failures that someone must notice\nmedium       $1.20 a run, 75% succeed → $1.60 for each success, plus 25% failures that someone must notice\nlarge        $4.00 a run, 92% succeed → $4.35 for each success, plus 8% failures that someone must notice"
+},
+"05a64d9b403eebee": {
+"ok": true,
+"out": "after   1 trees: error 0.641\nafter  10 trees: error 0.308\nafter  30 trees: error 0.120\nafter 100 trees: error 0.076"
+},
+"0622b83e310b75d4": {
+"ok": true,
+"out": "length 15: 100.0% right\nlength 40: 87.2% right"
+},
+"0792bba0e638b7d4": {
+"ok": true,
+"out": "accuracy on new patients: 0.958\nthree probabilities: [0.996 0.    0.   ]"
+},
+"08cd193d2ec8b03f": {
+"ok": true,
+"out": "without baseline  mean 0.244   scatter 5.27\nwith baseline     mean 0.249   scatter 0.50"
+},
+"0ad1ec6989e6a056": {
+"ok": true,
+"out": "20 steps at 95%, notices 0% of its mistakes: 36% succeed\n20 steps at 95%, notices 50% of its mistakes: 59% succeed\n20 steps at 95%, notices 90% of its mistakes: 87% succeed"
+},
+"0b6b28cdb6ce049c": {
+"ok": true,
+"out": " 1 of 100 districts: recall 91%, compared 1% of the vectors\n 3 of 100 districts: recall 97%, compared 3% of the vectors\n10 of 100 districts: recall 100%, compared 11% of the vectors\n30 of 100 districts: recall 100%, compared 32% of the vectors"
+},
+"0c05fc250f0dd7bf": {
+"ok": true,
+"out": "greedy: the cat (0.20) | beam of 2: a dog (0.36)"
+},
+"0e76f5bc81eaaee0": {
+"ok": true,
+"out": "real delay  20 ms, average error: trained at 20 ms 0.0009 | trained on many 0.0050\nreal delay 100 ms, average error: trained at 20 ms 0.6440 | trained on many 0.0062\nreal delay 160 ms, average error: trained at 20 ms 0.8685 | trained on many 0.0083\nreal delay 200 ms, average error: trained at 20 ms 0.9009 | trained on many 0.0180"
+},
+"0fc1bf2062e804aa": {
+"ok": true,
+"out": "140 labels, random   0.906\n140 labels, doubtful 0.938"
+},
+"11b7da7b4eea0a45": {
+"ok": true,
+"out": "student with 60 labels: 84.5% | with a teacher for 1,140 unlabelled ones as well: 96.7%"
+},
+"11be3f4351bf17d1": {
+"ok": true,
+"out": "random:                  26.48\nfollow the pole:         39.12\nfollow it, with foresight: 496.68"
+},
+"121051322f0d5d9c": {
+"ok": true,
+"out": "100 people are ill, 99 of them test positive\n1998 healthy people test positive too\nChance that a positive person is ill: 4.7%"
+},
+"18c93e5496844d74": {
+"ok": true,
+"out": "A 65%, B 69%, difference +4.0%, 95% interval +0.0% to +8.0%"
+},
+"1a80f9fc59258970": {
+"ok": true,
+"out": "right for the other 30 people: 97%"
+},
+"1b8c5ee250aa1f0d": {
+"ok": true,
+"out": "six different splits: [0.97, 0.92, 0.94, 0.83, 0.89, 0.86]\n10 folds: 0.87 ± 0.08"
+},
+"1b966c647bc0991a": {
+"ok": true,
+"out": "one tree: 0.917\nforest:   0.963\nfree estimate from left-out examples: 0.965"
+},
+"1fd89b486b399646": {
+"ok": true,
+"out": "from the raw input, a line gets 51%\nbefore training, from the hidden layer: 97%\nafter training, from the hidden layer:  99%"
+},
+"2044bda49aac3e9b": {
+"ok": true,
+"out": "extra purchases for each letter: at random 0.048, likely buyers 0.044, by uplift 0.150"
+},
+"20c4db93617f4fdf": {
+"ok": true,
+"out": "Settings(learning_rate=0.01, epochs=3)"
+},
+"20ed3e06ec7b96ed": {
+"ok": true,
+"out": "-1.893335713764618 -1.893335713764618"
+},
+"21456507de625598": {
+"ok": true,
+"out": "partners alike:   0.039\npartners random:  6.385"
+},
+"21a01a8da98ffe5e": {
+"ok": true,
+"out": "only A right: 55, only B right: 60 → p = 0.709\nonly A right: 5, only B right: 10 → p = 0.302\nonly A right: 30, only B right: 60 → p = 0.002"
+},
+"22b29ce7e900f917": {
+"ok": true,
+"out": "torch.Size([5, 10])\nweights: 2410 = 2410"
+},
+"22f302fff2165d9d": {
+"ok": true,
+"out": "13.0 [13.0, 13.0]"
+},
+"239241a6e6428ef1": {
+"ok": true,
+"out": "same result: True | comparisons 2,686,700 against 20,100"
+},
+"23dddd0217fda85b": {
+"ok": true,
+"out": "degree  1: bias² 0.177  variance 0.006\ndegree  4: bias² 0.005  variance 0.014\ndegree 12: bias² 0.000  variance 0.039"
+},
+"25b78ac8ee289f9f": {
+"ok": true,
+"out": "[ 0.305 -1.04   0.75 ] [1 5 2 1 4]"
+},
+"2a7080fcb7a031e6": {
+"ok": true,
+"out": "SARSA       while learning  -26.4 | path without random steps: 17 steps\nQ-learning  while learning  -47.5 | path without random steps: 13 steps"
+},
+"2dbf3302c3a744d0": {
+"ok": true,
+"out": "ok\nask the user first\nblocked: unknown recipient"
+},
+"2ec9bba621742e1e": {
+"ok": true,
+"out": "10 minutes on 5 days a week: 40 hours a year\n30 minutes on 5 days a week: 120 hours a year\n60 minutes on 5 days a week: 240 hours a year"
+},
+"2ed288fb71ee8110": {
+"ok": true,
+"out": "2 parts of 2,000 tokens: one agent     9,500 tokens | boss with helpers    10,500\n8 parts of 15,000 tokens: one agent   549,500 tokens | boss with helpers   138,500"
+},
+"2edbfe329bb9cc5c": {
+"ok": true,
+"out": "n=  1  spread of the averages 10.05  expected 10.00  skew 2.02\nn=  5  spread of the averages  4.49  expected  4.47  skew 0.89\nn= 30  spread of the averages  1.81  expected  1.83  skew 0.37\nn=200  spread of the averages  0.71  expected  0.71  skew 0.14"
+},
+"2eea408d95b2b4fb": {
+"ok": true,
+"out": "Chance that B is better: 96.5%\nImprovement, 95% interval: -0.19% to +4.51%\nExpected loss if we choose B and are wrong: 0.0169%"
+},
+"31a27a19f91bb2db": {
+"ok": true,
+"out": "  429: again in 1.3 s\n  503: again in 2.5 s\nSqueaking is often dirt on the disc."
+},
+"3439f6a37607cfd2": {
+"ok": true,
+"out": " 2 components keep 29% of the variance, and give 59% right answers\n10 components keep 74% of the variance, and give 89% right answers\n20 components keep 89% of the variance, and give 90% right answers\n40 components keep 99% of the variance, and give 93% right answers"
+},
+"360657db9061680b": {
+"ok": true,
+"out": "means [158.4 175.1] sd [5.5 6.9] shares [0.25 0.75]"
+},
+"37a7bf6462a8ac0b": {
+"ok": true,
+"out": "Pune: 27 °C now\nUnknown city 'Nagpurr'. Did you mean 'Nagpur'?\nUnknown city 'Oslo'. Known: Pune, Nagpur, Mumbai."
+},
+"385391c22c13c6d5": {
+"ok": true,
+"out": "False alarms: look once 6%, look 20 times 23%"
+},
+"3880fe368db6e706": {
+"ok": true,
+"out": "correct:          0.0509457103908062\nsoftmax twice:    0.5838178396224976\nsmoothed targets: 0.35094574093818665"
+},
+"39526416edeaa471": {
+"ok": true,
+"out": "[612, 474, 730]\n     title  price\n0     Dune   12.5\n2  Ulysses   15.0\n612\n['Dune']"
+},
+"39f01653a4868b28": {
+"ok": true,
+"out": "k=  1  without scaling 0.73   scaled 0.95\nk=  5  without scaling 0.69   scaled 0.95\nk= 15  without scaling 0.71   scaled 0.96\nk= 75  without scaling 0.70   scaled 0.94\nk=125  without scaling 0.65   scaled 0.40"
+},
+"39f9b2853443ea32": {
+"ok": true,
+"out": "step 0: rebuild 11.56, orderly 0.08\nstep 750: rebuild 1.30, orderly 8.32\nstep 1500: rebuild 1.23, orderly 8.49\n      ::@@OO    \n    ::OOOO@@    \n    ::::ooOO    \n    ....@@oo    \n    ::OO@@::    \n  ..OO@@OO..    \n    ::OOoo      \n      oooo::"
+},
+"3c9073df6b428ef4": {
+"ok": true,
+"out": "CSV 4.3 MB, Parquet 1.0 MB\n┌─────────┬────────┬────────┐\n│  shop   │   n    │  mean  │\n│ varchar │ int64  │ double │\n├─────────┼────────┼────────┤\n│ Lima    │ 100004 │   20.1 │\n│ Oslo    │  99614 │   20.0 │\n│ Pune    │ 100382 │   20.0 │\n└─────────┴────────┴────────┘"
+},
+"3daa316a864a81f5": {
+"ok": true,
+"out": "A 0.780  B 0.838\npaired interval:   [0.031 0.086]\nignoring the pairs: [0.024 0.092]"
+},
+"3de12b935fa6b45c": {
+"ok": true,
+"out": "submitted: Two nights in Pune, quiet room\nworking: searching\ninput-required: Which dates?\nworking: 3 to 5 May\ncompleted: offer.pdf\nerror: completed → working isn’t allowed"
+},
+"3e2a4c953a48c728": {
+"ok": true,
+"out": "nothing 0.897 | dropout 0.900 | weight decay 0.896"
+},
+"3f4fdc1e1949666d": {
+"ok": true,
+"out": "|--- petal width (cm) <= 0.80\n|   |--- class: setosa\n|--- petal width (cm) >  0.80\n|   |--- petal width (cm) <= 1.75\n|   |   |--- class: versicolor\n|   |--- petal width (cm) >  1.75\n|   |   |--- class: virginica\n\nright: 0.96"
+},
+"3fe5193576bbb851": {
+"ok": true,
+"out": "same threshold  group A: yes 48% | of the suitable 88% | false yes 11%\nsame threshold  group B: yes 35% | of the suitable 88% | false yes 12%\nsame share      group A: yes 48% | of the suitable 88% | false yes 11%\nsame share      group B: yes 48% | of the suitable 96% | false yes 28%"
+},
+"40a6ebd1a7bb37e1": {
+"ok": true,
+"out": "round 1, at the same time: ['book room', 'invite speakers']\nround 2, at the same time: ['set programme']\nround 3, at the same time: ['website']\nround 4, at the same time: ['sell tickets']"
+},
+"415737c531587bfc": {
+"ok": true,
+"out": "     title  pages  price  cents_per_page    size\n1     Emma    474    8.0            1.69   short\n0     Dune    612   12.5            2.04  medium\n2  Ulysses    730   15.0            2.05    long"
+},
+"41c0ccc51cd019f2": {
+"ok": true,
+"out": "step   0: {'guess at once': 0.84, 'work it out': 0.11, 'work it out and check': 0.04}\nstep 100: {'guess at once': 0.01, 'work it out': 0.07, 'work it out and check': 0.92}\nstep 200: {'guess at once': 0.0, 'work it out': 0.01, 'work it out and check': 0.99}\nstep 300: {'guess at once': 0.0, 'work it out': 0.01, 'work it out and check': 0.99}"
+},
+"42c06867f84c8aa1": {
+"ok": true,
+"out": "Dune is available\nEmma is sold out\nUlysses has one copy left\nReached 1 after 111 steps"
+},
+"467e1566354cfa6c": {
+"ok": true,
+"out": "   city  price        day\n0  Oslo   12.5 2026-03-01\n1  Oslo    8.0 2026-03-02\n3  Pune    NaN        NaT\n4   NaN   15.0 2026-03-05\n5  Pune   15.0 2026-03-06\nmissing: {'city': 1, 'price': 1, 'day': 1}"
+},
+"4711e96e31e64651": {
+"ok": true,
+"out": "promise the 50% time: kept in 50% of cases\npromise the 90% time: kept in 91% of cases"
+},
+"47787e9d8cffe745": {
+"ok": true,
+"out": "Rome is the capital of: ['Italy', 'France'] \nSpain lies in (never said): ['Europe', 'Germany']"
+},
+"478ae371fb1910c3": {
+"ok": true,
+"out": "large model:              $   3,600 a month\nwith 80% cached input:    $   1,656\nsmall model for the same: $     360"
+},
+"496c0e2b00f79f27": {
+"ok": true,
+"out": "59,542 weights\nstep 0: loss 3.30\nstep 100: loss 1.13\nstep 500: loss 0.79\nfirst ones: valentina liv olivia bella alina melina marie valentina paula alina\nnot in the list: allia ina"
+},
+"49bdcd1323566a6e": {
+"ok": true,
+"out": "1. list_files({}) → \"['sales.csv']\"\n2. add_up({\"name\": \"sales.csv\"}) → \"ERROR ValueError: could not convert string to float: 'abc'\"\n3. read_file({\"name\": \"sales.csv\"}) → 'month,amount\\njan,120\\nfeb,abc\\nmar,150'\n4. write_file({\"name\": \"clean.csv\", \"text\": \"month,amount\\njan) → '28 characters written'\n5. add_up({\"name\": \"clean.csv\"}) → '270.0'\n→ The total is 270. The amount for February can’t be read (“abc”), so I left it out. Please check it."
+},
+"4cf4c39e187e31f3": {
+"ok": true,
+"out": "forest   0.863\nsvm      0.870\nknn      0.831\naverage  0.871\nstacking 0.872"
+},
+"4d079c479555a408": {
+"ok": true,
+"out": "0 to 23: 0.26 | 0 to 12: 2.0"
+},
+"4d5afda037d874bc": {
+"ok": true,
+"out": "router → bug\nin parallel → ['security: nothing found', 'data loss: nothing found', 'known bugs: nothing found']\nround 1: 'We are looking into the crash.' → too cold: thank them first\nround 2: 'Hello and thank you! We are looking into the crash.' → ok\nHello and thank you! We are looking into the crash."
+},
+"51551149739fb21b": {
+"ok": true,
+"out": "nodes 34 | edges 78\nmost connections:       [33, 0, 32]\nbridges between others: [0, 33, 32]\nPageRank:               [33, 0, 32]\ngroups found: [17, 9, 8]"
+},
+"523fc1f6f09ae4da": {
+"ok": true,
+"out": "fraud check:     16,000 a year\nnicer colour:   -41,600 a year"
+},
+"5478d74cd7852603": {
+"ok": true,
+"out": "Effect of vitamins, plain:              0.99\nEffect of vitamins, health constant:    0.01\nTalent and looks, plain:                0.01\nTalent and looks, fame constant:        -0.5"
+},
+"5518e9f9d4929700": {
+"ok": true,
+"out": "crash: server restarted | saved: ['login', 'cart']\nnew shift: {'done': ['login', 'cart', 'payment', 'search'], 'todo': []}"
+},
+"5579a7e72dc3b76c": {
+"ok": true,
+"out": "PyTorch: -18.0 -6.0\nBy hand: -18 -6"
+},
+"55b52f7f9ebbc3ea": {
+"ok": true,
+"out": "call:   stock {\"item\": \"pump\"} → 3\ncall:   price {\"item\": \"pump\"} → 18.5\nanswer: Yes, we have 3 pumps in stock, at €18.50 each."
+},
+"57cc8aa6354fa272": {
+"ok": true,
+"out": "     8 cards,  7 days: 2e+21 operations →     4 billion weights,   0.1 trillion tokens\n  1000 cards, 30 days: 1e+24 operations →    93 billion weights,   1.9 trillion tokens\n 20000 cards, 90 days: 6e+25 operations →   720 billion weights,  14.4 trillion tokens"
+},
+"584c451aa77e7d10": {
+"ok": true,
+"out": "a–b: true overlap 0.78, estimated 0.76 | a–c: 0.00, 0.00"
+},
+"599fb07dd825a71f": {
+"ok": true,
+"out": "45.0 40.0\nError: percent must be between 0 and 100, not 120"
+},
+"5c01e2910addedb0": {
+"ok": true,
+"out": "features chosen first:  0.85\nchosen inside each fold: 0.48"
+},
+"5d9df93137b3c31e": {
+"ok": true,
+"out": "encoder\n■ ■ ■ ■ ■\n■ ■ ■ ■ ■\n■ ■ ■ ■ ■\n■ ■ ■ ■ ■\n■ ■ ■ ■ ■\ndecoder\n■ · · · ·\n■ ■ · · ·\n■ ■ ■ · ·\n■ ■ ■ ■ ·\n■ ■ ■ ■ ■\ninput + output\n■ ■ · · ·\n■ ■ · · ·\n■ ■ ■ · ·\n■ ■ ■ ■ ·\n■ ■ ■ ■ ■"
+},
+"5f2a8e069d7750d0": {
+"ok": true,
+"out": "Right for 96% of customers\nFound 0 of 45 customers who cancel"
+},
+"5fd21ec99bd11228": {
+"ok": true,
+"out": "inner 3\nleft 4\nouter 5\n   customer_id  price   city     _merge\n0            1   12.5   Pune       both\n1            2    8.0  Delhi       both\n2            2   11.0  Delhi       both\n3            9    5.0    NaN  left_only"
+},
+"625b7fa5e024a396": {
+"ok": true,
+"out": "attempt 1 rejected: Value error, net + tax is 119.0, not 191.0\nattempt 2 ok: number='INV-2041' day=datetime.date(2026, 3, 2) net=100.0 tax=19.0 total=119.0 currency='EUR'"
+},
+"630b1d5bece1922f": {
+"ok": true,
+"out": "base 38.8 | per square metre, per year: [ 3.19 -0.71]\n80 m², 10 years old: [287.]\nR²: 0.94"
+},
+"6346e19997b5acbc": {
+"ok": true,
+"out": "size   1.769\nrooms  0.118\nnoise  -0.000"
+},
+"64911e5d36ab455f": {
+"ok": true,
+"out": "ordinary              clean 93% | random noise 89% | attack of the same size 9%\ntrained with attacks  clean 93% | random noise 92% | attack of the same size 64%"
+},
+"65bcabfd2afc4053": {
+"ok": true,
+"out": "┌──────────┬────────┬───────────────┐\n│ customer │ orders │     total     │\n│ varchar  │ int64  │ decimal(38,1) │\n├──────────┼────────┼───────────────┤\n│ Ana      │      3 │          36.5 │\n└──────────┴────────┴───────────────┘"
+},
+"65e1b4c7f84ad9e6": {
+"ok": true,
+"out": "now:            [0.   0.92 0.08]\nmean over time: [0.33 0.33 0.34]"
+},
+"66457b5bcb08c870": {
+"ok": true,
+"out": "perfect          NDCG 1.00   1/position of the first good one 1.00\nbest one second  NDCG 0.84   1/position of the first good one 1.00\nbest one last    NDCG 0.48   1/position of the first good one 0.33"
+},
+"671f276d6d6ea475": {
+"ok": true,
+"out": "a first guess (C=1, gamma=1/64): 0.487\nbest found: 0.993 {'C': 91.0, 'gamma': 0.0013}"
+},
+"67dc6b3d00135896": {
+"ok": true,
+"out": "3 copies of Dune cost 37.50 euros. In stock: True"
+},
+"6820588f5daeca6a": {
+"ok": true,
+"out": "singular values: [20.4 10.6  1.9  1.7  1.4  0.6]\nnumbers kept: 30 of 48\naverage error of a rating: 0.36\nsecond direction: [ 0.38  0.38  0.37 -0.44 -0.43 -0.44]"
+},
+"6a51a25aee2723a2": {
+"ok": true,
+"out": "To see 5.0% become 5.5%, you need 31,217 users in each group\nnew 5.59%, old 5.04%, p = 0.0021, difference 0.20% to 0.91%"
+},
+"6b2b44c38f8d9ebb": {
+"ok": true,
+"out": "loss for each guess: [0.0, 0.0, 0.0, 0.0, 0.0, 2.3, 4.4, 4.5]"
+},
+"6b3cccdd060e7874": {
+"ok": true,
+"out": "noise: 0.614\n 1 steps: 0.685\n 5 steps: 0.227\n20 steps: 0.171"
+},
+"6b7b567eaa95457e": {
+"ok": true,
+"out": "cross-validated AUC: 0.703\nchance to stay: 0.9"
+},
+"6bd4d5361cebcff2": {
+"ok": true,
+"out": "greedy    lost   133 wins\nepsilon   lost    44 wins\nUCB       lost    73 wins\nThompson  lost    28 wins"
+},
+"6cc225a12afeddf7": {
+"ok": true,
+"out": "src/cart.py                    ok\ntests/test_cart.py             LOOK: were tests weakened?\nsrc/util/format.py             ok\n.github/workflows/deploy.yml   LOOK: never without a person"
+},
+"6dfc98d04970db6e": {
+"ok": true,
+"out": "┌──────────┬────────────┬─────────┐\n│ customer │    day     │  book   │\n│ varchar  │    date    │ varchar │\n├──────────┼────────────┼─────────┤\n│ Ana      │ 2026-03-09 │ Emma    │\n│ Ben      │ 2026-03-04 │ Ulysses │\n└──────────┴────────────┴─────────┘"
+},
+"6f1788216e3faf96": {
+"ok": true,
+"out": "The cat sleeps on the …\nT = 0.3           sofa 72%  bed 26%  roof 1%\nT = 1             sofa 44%  bed 33%  roof 13%  table 8%  moon 1%\nT = 1, top-p 0.8  sofa 49%  bed 36%  roof 15%\nT = 2             sofa 33%  bed 28%  roof 18%  table 14%  moon 5%  tax 2%"
+},
+"6f78bb88cc42f520": {
+"ok": true,
+"out": "[0, 1, 2]\n[3, 4, 5]\n[6]"
+},
+"6fbd6b481a08ddd6": {
+"ok": true,
+"out": "first loss 1.67, expected about 1.61\nafter 200 steps on one batch: 0.0001"
+},
+"701929f176f75bc9": {
+"ok": true,
+"out": "linear  0.55\nrbf     1.00\ngamma=0.01  training 0.73, cross-validated 0.68, support vectors 400\ngamma=1     training 1.00, cross-validated 1.00, support vectors 46\ngamma=1000  training 1.00, cross-validated 0.86, support vectors 388"
+},
+"705873813d36dd19": {
+"ok": true,
+"out": "known at the time:\n  customer       time  fraud  score\n        1 2026-03-05      0  700.0\n        2 2026-03-10      0    NaN\n        1 2026-03-20      1  700.0\nthe latest value (a leak!): [320, 320, 650]"
+},
+"70f3efc874c0adf9": {
+"ok": true,
+"out": "10 people: 12%\n23 people: 51%\n40 people: 89%"
+},
+"7185da18ba2f5281": {
+"ok": true,
+"out": "┌─────────┬───────┬───────┬────────┬────────┬───────┐\n│  shop   │ month │ sold  │ change │ so_far │ place │\n│ varchar │ int32 │ int32 │ int32  │ int128 │ int64 │\n├─────────┼───────┼───────┼────────┼────────┼───────┤\n│ Oslo    │     1 │    10 │   NULL │     10 │     2 │\n│ Oslo    │     2 │    14 │      4 │     24 │     1 │\n│ Oslo    │     3 │     9 │     -5 │     33 │     3 │\n│ Pune    │     1 │    20 │   NULL │     20 │     2 │\n│ Pune    │     2 │    18 │     -2 │     38 │     3 │\n│ Pune    │     3 │    25 │      7 │     63 │     1 │\n└─────────┴───────┴───────┴────────┴────────┴───────┘"
+},
+"71ca5fc44a98bd95": {
+"ok": true,
+"out": "finds nothing  accuracy 99.0%   Dice 0.00\n3 pixels off   accuracy 99.4%   Dice 0.70"
+},
+"720c9ed633d04ef3": {
+"ok": true,
+"out": "same        PSI 0.005   p-value 0.0755\n0.8 higher  PSI 0.011   p-value 0.0001\n8 higher    PSI 0.610   p-value 0.0000"
+},
+"726c8232778386f4": {
+"ok": true,
+"out": "[[0. 1. 0.]\n [0. 0. 1.]\n [0. 1. 0.]]\n{'Lima': 0.0, 'Oslo': 1.0, 'Pune': 0.5}"
+},
+"75434a3efb96dd82": {
+"ok": true,
+"out": "strongest frequencies: [440.0, 880.0] Hz"
+},
+"759074d894c4901f": {
+"ok": true,
+"out": "points: right 1, wrong  0, don’t know 0 → answer only if you are more than 0% sure\npoints: right 1, wrong -1, don’t know 0 → answer only if you are more than 50% sure\npoints: right 1, wrong -3, don’t know 0 → answer only if you are more than 75% sure"
+},
+"775f86b9f4cc3096": {
+"ok": true,
+"out": "overlap of the first two: 0.85\nkept: [(10, 10, 60, 60, 0.9), (100, 20, 150, 70, 0.75)]"
+},
+"794358caab3fb055": {
+"ok": true,
+"out": "games   0–39  mean    20\ngames  40–79  mean    32\ngames  80–119 mean   140\ngames 120–159 mean   195\ngames 160–199 mean   209\ngames 200–204 mean   253"
+},
+"79496d6e0a67b514": {
+"ok": true,
+"out": "king–queen 1.00 | dog–cat 0.92 | king–cat 0.08"
+},
+"7a0df4ef0af56f0a": {
+"ok": true,
+"out": "plain maximum: action 18, tried 2 times, expected 1.45, really 0\nwith caution:  action 3, tried 400 times, expected 0.06, really 0"
+},
+"7a392896904fed39": {
+"ok": true,
+"out": "before: 1574 tokens\nafter:  354 tokens | [Summary of 16 earlier messages. Decided: Budget is 900 euros.]"
+},
+"7ce61db172bf1d1a": {
+"ok": true,
+"out": "home: Pune\nhome: Pune → Delhi\ntravel: prefers trains\nthis week: is ill\n['home: Delhi (noted 2026-11-21)', 'travel: prefers trains (noted 2026-09-02)']"
+},
+"7d4ad5a5a3969208": {
+"ok": true,
+"out": "accused 64, of whom 19 innocent (30%)"
+},
+"7d8cc24e4d38f2dd": {
+"ok": true,
+"out": "result 2.5 | gradients: w 1.5  b 0.5  v 5.0\nPyTorch agrees: 1.5 0.5 5.0"
+},
+"7ef8f7fa871bd4d6": {
+"ok": true,
+"out": "          count   sum   mean\ncustomer                    \nAna           2  27.5  13.75\nBen           2  19.0   9.50\nCleo          1  12.5  12.50\n     genre  orders  income\n0  classic       2    23.0\n1    scifi       3    36.0"
+},
+"7f98213e0b79bccd": {
+"ok": true,
+"out": "wrong shape: (3, 3) error: 1.3333333333333333\nright shape: (3,) error: 0.0"
+},
+"80f5040bf91f51bc": {
+"ok": true,
+"out": "[0 1 1 0]"
+},
+"815d2598a6ac4ff3": {
+"ok": true,
+"out": "free money → spam\nmeeting at lunch → good"
+},
+"82cb848aab319931": {
+"ok": true,
+"out": "after  1,024 steps: the pole stands for 28\nafter 10,240 steps: the pole stands for 100\nafter 20,480 steps: the pole stands for 238\nafter 40,960 steps: the pole stands for 245"
+},
+"84f0df86e3b6f768": {
+"ok": true,
+"out": "k-means  groups 2, noise 0, agreement with the truth 0.25\nDBSCAN   groups 2, noise 2, agreement with the truth 1.00\nHDBSCAN  groups 2, noise 2, agreement with the truth 1.00"
+},
+"88852286632c0077": {
+"ok": true,
+"out": "learned: 171.2 9.0 | new people: [182. 174. 173. 174. 159.]"
+},
+"89ad177988860a5a": {
+"ok": true,
+"out": "Return period?     fine\nFreight time?      SEARCH failed\nInspection price?  WRITING failed\nDo you sell cars?  fine"
+},
+"8c3faf2c6c4961cf": {
+"ok": true,
+"out": "0.31 <class 'dict'>"
+},
+"8d67527566712ff8": {
+"ok": true,
+"out": "CV ranking    probably HIGH RISK: talk to a lawyer before building\nshop chatbot  TRANSPARENCY: say that it’s AI, and mark the content\nspam filter   probably minimal: keep a short record of why"
+},
+"9085337c00df36d6": {
+"ok": true,
+"out": "steady  MAE 10   RMSE 10.0\nwild    MAE 10   RMSE 22.4"
+},
+"9123aba8f3d6284b": {
+"ok": true,
+"out": "plain, limit 0.5      precision 0.89  recall 0.56  average precision 0.77\nplain, limit 0.05     precision 0.30  recall 0.86  average precision 0.77\nweighted, limit 0.5   precision 0.16  recall 0.89  average precision 0.73"
+},
+"9318e736967fc4b2": {
+"ok": true,
+"out": "Python 3.14.0\nnumpy 2.5.5\npandas 3.1.2\nsklearn 1.10.0"
+},
+"958449d750caa641": {
+"ok": true,
+"out": "ε = 0.1  typical answers [133 124 105  96], average error 10.0\nε = 1.0  typical answers [130 133 131 131], average error 1.0\nε = 5.0  typical answers [130 130 130 130], average error 0.2"
+},
+"95948e6a4a6e9fce": {
+"ok": true,
+"out": "  I  mean 7.50  spread 2.03  correlation 0.82\n II  mean 7.50  spread 2.03  correlation 0.82\nIII  mean 7.50  spread 2.03  correlation 0.82\n IV  mean 7.50  spread 2.03  correlation 0.82"
+},
+"95ad707df514cb62": {
+"ok": true,
+"out": "┌─────────┬────────┬───────────────┐\n│  name   │ orders │     total     │\n│ varchar │ int64  │ decimal(38,1) │\n├─────────┼────────┼───────────────┤\n│ Ana     │      2 │          27.5 │\n│ Ben     │      1 │           8.0 │\n│ Cleo    │      0 │           0.0 │\n└─────────┴────────┴───────────────┘"
+},
+"9685f3ee807a9d4f": {
+"ok": true,
+"out": "[320. 250. 440.]"
+},
+"993a98e364679d89": {
+"ok": true,
+"out": "epoch  1: loss 1.473, right on new digits 80.2%\nepoch  5: loss 0.883, right on new digits 92.7%\nepoch 30: loss 0.006, right on new digits 96.4%"
+},
+"9c2153fa134cdb72": {
+"ok": true,
+"out": "before: 35714.0 35000.0\nafter:  656250.0 36500.0"
+},
+"9dc0dfdf3b95d248": {
+"ok": true,
+"out": "same day last week: 16.1\nboosted trees:      9.7"
+},
+"9dd3ed7bd332dc04": {
+"ok": true,
+"out": "{'X': 37, 'draw': 3, 'O': 0} (X thinks, O plays at random)"
+},
+"9e11353d2d1b8447": {
+"ok": true,
+"out": "icon                              64 tokens\nphoto                          1,036 tokens\nscanned page                   5,040 tokens\n10 s of video, 1 frame per s   2,560 tokens"
+},
+"a317f185d9c11a92": {
+"ok": true,
+"out": "LogisticRegression              0.670\nRandomForestClassifier          0.857\nHistGradientBoostingClassifier  0.867\nstopped after 300 trees"
+},
+"a44a8bee20ed35c9": {
+"ok": true,
+"out": "near −2: 0.5 | near +2: 0.5 | spread of the right hill: 0.98"
+},
+"a6defcb233f108b0": {
+"ok": true,
+"out": "k=2: inertia   7270, silhouette 0.54\nk=3: inertia   2239, silhouette 0.65\nk=4: inertia   1352, silhouette 0.59\nk=5: inertia   1202, silhouette 0.55\nk=6: inertia   1080, silhouette 0.46\nk=7: inertia    973, silhouette 0.42"
+},
+"a817b8788cd52673": {
+"ok": true,
+"out": "(178, 14) | classes: [59, 71, 48]\n     alcohol  color_intensity  proline\nmin     11.0              1.3    278.0\n50%     13.0              4.7    673.5\nmax     14.8             13.0   1680.0\nflavanoids                     -0.85\nod280/od315_of_diluted_wines   -0.79\ntotal_phenols                  -0.72\nName: target, dtype: float64\n          mean    std\ntarget               \n0       1116.0  222.0\n1        520.0  157.0\n2        630.0  115.0"
+},
+"a8c344edba157acd": {
+"ok": true,
+"out": "(1, 196, 768) → batch, patches, size of a vector"
+},
+"a9495bb6dbf3de2c": {
+"ok": true,
+"out": "after 'the': {'cat': 3, 'mat': 2, 'dog': 3, 'rug': 1}\nthe cat sat on the cat saw the dog saw the mat ."
+},
+"abb93c93589f3e84": {
+"ok": true,
+"out": "load ✔  rates ✔ (attempt 2)\nclean ✔\nreport ✔\nreport: 8.8\nsecond run: nothing left to do"
+},
+"abfd911d28ed553b": {
+"ok": true,
+"out": "   200 samples from the SAME distribution: 11.29\n  1000 samples from the SAME distribution: 2.21\n 10000 samples from the SAME distribution: 0.21"
+},
+"acbe43248605d2a4": {
+"ok": true,
+"out": "spend [60.2 39.8] income 197.6 | half and half: 196.6"
+},
+"adeca0e847acf737": {
+"ok": true,
+"out": "difference 1.26 minutes, p = 0.0135"
+},
+"ae2a2dd4b2dfc755": {
+"ok": true,
+"out": "    2 dimensions: nearest / farthest = 0.03\n   10 dimensions: nearest / farthest = 0.30\n  100 dimensions: nearest / farthest = 0.71\n 1000 dimensions: nearest / farthest = 0.90"
+},
+"af49cd7096ba4d5c": {
+"ok": true,
+"out": "LinearRegression  test R² 0.38, weights that are not zero: 100\nRidgeCV           test R² 0.88, weights that are not zero: 100\nLassoCV           test R² 0.97, weights that are not zero: 19"
+},
+"af69de32b40cb80e": {
+"ok": true,
+"out": "z-scores of the stranger: [-1.5  2. ]\nits rank by Mahalanobis distance: 1\nits rank by isolation forest:     16\nits rank by local outlier factor: 1"
+},
+"afc7f70b5763bfc6": {
+"ok": true,
+"out": "('Emma', 474)\n('Ulysses', 730)"
+},
+"b0807dc53e4a129e": {
+"ok": true,
+"out": "last value:    12.5\nlast week:     4.3\nsmoothing:     3.7"
+},
+"b13eccd1379abd59": {
+"ok": true,
+"out": "probability 5% becomes 9%\nprobability 50% becomes 67%\nprobability 95% becomes 98%\nodds are multiplied by 2.01"
+},
+"b26492a1eda52f7a": {
+"ok": true,
+"out": "[ 3. 30.  1.]\n[ 3. 30.]"
+},
+"b30f64b17196d609": {
+"ok": true,
+"out": "<source name=\"delivery.md\">Delivery takes 2 to 4 working days. Bicycles come by freight and take 5 to 8 working days.</source>\n\nAnswer only from the sources, and name the source after each statement.\nIf they don’t contain the answer, say so.\n\nQuestion: How long does delivery of bicycles take?"
+},
+"b434f8424d38310b": {
+"ok": true,
+"out": "careless   straight to the goal 2.66 | back and forth forever 4.60\npotential  straight to the goal 1.65 | back and forth forever 0.01"
+},
+"b578830ce0b27f00": {
+"ok": true,
+"out": "tensor([[1.0000, 0.0000, 0.0000, 0.0000],\n        [0.0400, 0.9600, 0.0000, 0.0000],\n        [0.0300, 0.9700, 0.0000, 0.0000],\n        [0.0000, 0.0000, 1.0000, 0.0000]])\nsame as PyTorch: True"
+},
+"b5de6b70c6dc8c5d": {
+"ok": true,
+"out": "too small  size of the signal after 50 layers: 4.7e-06\nHe         size of the signal after 50 layers: 4.5e-01\ntoo large  size of the signal after 50 layers: 1.0e+10"
+},
+"b647b46ae1a2a2db": {
+"ok": true,
+"out": "w+e 14 | we+r 11 | n+e 10 | l+o 8 | ne+wer 6 | lo+wer 5 | \n [('lower',), ('lo', 'we', 's', 't'), ('newer',), ('w', 'i', 'd', 'e', 'r'), ('ne', 'w')]"
+},
+"b656fdbd982b5739": {
+"ok": true,
+"out": "124,439,808 weights, 46% of them in the feed-forward parts"
+},
+"b7009b505482322f": {
+"ok": true,
+"out": "read_order   {'key': 'r1'}                  → yes\nrefund       {'key': 'f1', 'amount': 40}    → yes\nrefund       {'key': 'f1', 'amount': 40}    → no: already done\nrefund       {'key': 'f2', 'amount': 80}    → ask: more than 50\nrefund       {'key': 'f3', 'amount': 45}    → yes\nrefund       {'key': 'f4', 'amount': 30}    → no: the budget is used up\ndelete_user  {}                             → no: this tool isn’t allowed"
+},
+"b8f3fbe8074bcb0d": {
+"ok": true,
+"out": "largest difference: 2.7e-15"
+},
+"bbfb3c33c798e760": {
+"ok": true,
+"out": "mine  [ 0.0193 -0.0084] \ntorch [ 0.0193 -0.0084]"
+},
+"bed8428c7e7c10da": {
+"ok": true,
+"out": "[146.72044242   9.0177845 ]\n[146.72044242   9.0177845 ]"
+},
+"bee91ce52f5d2cf5": {
+"ok": true,
+"out": "average flat 348.0 | this flat 448.0\n{'size': 140.0, 'rooms': -40.0} | sum 100.0"
+},
+"bfe7574a0410a146": {
+"ok": true,
+"out": "phone, 8 GB    1B: yes (0.6 GB)  4B: yes (2.4 GB)  8B: no  (4.8 GB)  30B: no  (18.0 GB)\nlaptop, 16 GB  1B: yes (0.6 GB)  4B: yes (2.4 GB)  8B: yes (4.8 GB)  30B: no  (18.0 GB)\nlaptop, 64 GB  1B: yes (0.6 GB)  4B: yes (2.4 GB)  8B: yes (4.8 GB)  30B: yes (18.0 GB)"
+},
+"c03bdf88732ab50d": {
+"ok": true,
+"out": "β = 0.1: {'helpful': 0.997, 'helpful but long': 0.003, 'evasive': 0.0, 'rude': 0.0}\nβ = 1.0: {'helpful': 0.959, 'helpful but long': 0.039, 'evasive': 0.003, 'rude': 0.0}\nbefore:  {'helpful': 0.235, 'helpful but long': 0.235, 'evasive': 0.387, 'rude': 0.143}"
+},
+"c0437e44b34ad0cb": {
+"ok": true,
+"out": "15 examples of new digits: from zero 73%, with the body from other digits 65%"
+},
+"c175e5bbfb725454": {
+"ok": true,
+"out": "laptop, 120 GB/s              8 billion in 4 bits: at most   30 tokens/s | 70 billion:   3\ngraphics card, 1,000 GB/s     8 billion in 4 bits: at most  250 tokens/s | 70 billion:  29\ndata centre card, 3,350 GB/s  8 billion in 4 bits: at most  838 tokens/s | 70 billion:  96"
+},
+"c28f495a459e76b6": {
+"ok": true,
+"out": "weights in total 265,216, used for each token 66,688\ntokens for each expert: [248, 251, 240, 235, 228, 281, 252, 265]"
+},
+"c4c3f7fc7d88c78c": {
+"ok": true,
+"out": "[[0.245 0.665 0.09 ]\n [0.333 0.333 0.333]]"
+},
+"c61b7e97c0de6e1f": {
+"ok": true,
+"out": "[[  -2. -200.]\n [   0.    0.]\n [   2.  200.]]\n[[0 0 0 0]\n [0 1 2 3]\n [0 2 4 6]]"
+},
+"c7e420f96a3dfa0f": {
+"ok": true,
+"out": "logistic                  gap 0.010  Brier 0.199  AUC 0.762\nnaive Bayes               gap 0.150  Brier 0.162  AUC 0.910\nnaive Bayes, calibrated   gap 0.011  Brier 0.121  AUC 0.910"
+},
+"c978b35a34104bc2": {
+"ok": true,
+"out": "  shop month  sales\n0    A   jan     10\n1    B   jan      7\n2    A   feb     12\n3    B   feb      9\nmonth  feb  jan\nshop           \nA       12   10\nB        9    7"
+},
+"cdd5a54bda99b8e3": {
+"ok": true,
+"out": "hit rate 50%: {2: 1.59, 4: 1.61, 8: 1.43}\nhit rate 80%: {2: 2.22, 4: 2.8, 8: 3.09}\nhit rate 95%: {2: 2.59, 4: 3.77, 8: 5.28}"
+},
+"ce8e1353a4392217": {
+"ok": true,
+"out": " 1 services, each slow in 1% of cases: the page is slow in 1%\n10 services, each slow in 1% of cases: the page is slow in 10%\n50 services, each slow in 1% of cases: the page is slow in 39%"
+},
+"ceccfab8e4b9f48a": {
+"ok": true,
+"out": "mean 4,630 requests a second, at peak about 13,889\nvectors for 100 million videos (256 numbers, 1 byte): 26 GB\nranking: 14 million videos scored a second at peak"
+},
+"d02299d5f40c392b": {
+"ok": true,
+"out": "agree on 90 of 100, kappa -0.05"
+},
+"d1ae865b62bffbae": {
+"ok": true,
+"out": "{'settings': {'depth': 4, 'seed': 0}, 'data': '1e258794', 'f1': 0.81}\n{'settings': {'depth': 8, 'seed': 0}, 'data': '1e258794', 'f1': 0.86}\n{'settings': {'depth': 8, 'seed': 0}, 'data': '4d423122', 'f1': 0.79}"
+},
+"d45c333d80e702c6": {
+"ok": true,
+"out": "20 words, about 5 seconds of reading: good"
+},
+"d480bc3083ea36ff": {
+"ok": true,
+"out": "2 passed"
+},
+"d4d7ec808b62dc95": {
+"ok": true,
+"out": "step  0: w=0.00 b=0.00 loss=8.5090\nstep 10: w=2.96 b=2.00 loss=0.0097\nstep 20: w=2.99 b=1.99 loss=0.0094\nstep 30: w=2.99 b=1.99 loss=0.0094\nstep 40: w=2.99 b=1.99 loss=0.0094"
+},
+"d505333f5d0d218b": {
+"ok": true,
+"out": "  customer  price  above_usual\n0      Ana   12.5        -1.25\n1      Ben    8.0        -1.50\n2      Ana   15.0         1.25\n3      Ben   11.0         1.50"
+},
+"d71a4198fc348f15": {
+"ok": true,
+"out": "(1, 64, 112, 112) weights: 9472 = 3·7·7·64 + 64"
+},
+"d7230a5c6e42d30d": {
+"ok": true,
+"out": "difference +0.40 points, 95% interval -0.18 to +0.98"
+},
+"d8fab9086753e743": {
+"ok": true,
+"out": "['error-codes', 'manual-p7', 'brakes-guide', 'faq', 'returns', 'tubes']"
+},
+"da88ca282652e7b9": {
+"ok": true,
+"out": "waiting at step 2\n('finished', ['done: write draft', 'left out: send to 1,200 customers (no, only to the test group)', 'done: file it'])"
+},
+"dad90b90600908bd": {
+"ok": true,
+"out": "['MODEL', 'GRADIENT']\n{'model': 5, 'data': 4, 'loss': 4, 'gradient': 8}\n21"
+},
+"db597c6b9cf804c4": {
+"ok": true,
+"out": "  customer     book  price        day\n0      Ana     Dune   12.5 2026-03-02\n1      Ben     Emma    8.0 2026-03-02\n2      Ana  Ulysses   15.0 2026-03-05\ncustomer               str\nbook                   str\nprice              float64\nday         datetime64[us]\ndtype: object\nmissing prices: 1"
+},
+"dbb5f36c484118d4": {
+"ok": true,
+"out": "before: distance from the centre 1.28 ± 0.65\nafter:  distance from the centre 2.02 ± 0.11  (the ring is at 2)"
+},
+"dcfd47dbaea1659c": {
+"ok": true,
+"out": "step 0: mean 0.03, spread 0.20\nstep 1000: mean 2.93, spread 0.45\nstep 2000: mean 2.99, spread 0.32\nstep 3000: mean 3.00, spread 0.49"
+},
+"de2fbb580e57a920": {
+"ok": true,
+"out": "✔ must be right \n✔ a name changes nothing \n✘ ‘not’ turns it round [('This is not good', 'good')]"
+},
+"dfa4db19f54d7160": {
+"ok": true,
+"out": "mean: 90.0% → 86.8%\nBLOCKED: says ‘don’t know’: 80% → 62%"
+},
+"e1ff0e6ae5df362d": {
+"ok": true,
+"out": "x=0.5: formula +0.454898, small step +0.454898\nx=2.0: formula +0.000000, small step +0.000000\nx=3.0: formula -0.149361, small step -0.149361"
+},
+"e2248d6aaa3edb45": {
+"ok": true,
+"out": "+0.78 →  +0.84 →  +0.91 →  +1.00 G\n+0.72 ↑    ###    +0.64 ↑  -1.00 X\n+0.65 ↑  +0.59 ←  +0.56 ↑  +0.34 ←"
+},
+"e30f1950aa1790f5": {
+"ok": true,
+"out": "12.5 9.5 [8.0, 15.0]\nDune unknown\n7 True"
+},
+"e3cc33ca1fcc008d": {
+"ok": true,
+"out": "max_depth=1:  2 leaves, training 0.92, test 0.90\nmax_depth=3:  7 leaves, training 0.97, test 0.94\nmax_depth=None: 16 leaves, training 1.00, test 0.94"
+},
+"e5d3431cced8bcc7": {
+"ok": true,
+"out": "error on hidden ratings: always the mean 0.8 | factorisation 0.24"
+},
+"e5d89c024e292bf6": {
+"ok": true,
+"out": "likelihood only: 1.0\nwith the prior:  0.6153846153846154\nwith much data:  0.998"
+},
+"e5e451002df46f8d": {
+"ok": true,
+"out": "treatment     A     B\nstones               \nlarge      0.73  0.69\nsmall      0.93  0.87\ntreatment\nA    0.78\nB    0.83\ndtype: float64"
+},
+"e89fd4f1bb3e71c9": {
+"ok": true,
+"out": "Dune        distance  0.00   cosine 1.00\nEmma        distance 12.88   cosine 0.30\nFoundation  distance  5.74   cosine 1.00"
+},
+"e94c5924043627fc": {
+"ok": true,
+"out": "['delivery' 'payment' 'delivery']"
+},
+"e957a806ceecfc57": {
+"ok": true,
+"out": "['AB-1234', 'XY-9876']"
+},
+"eb33e632207d136e": {
+"ok": true,
+"out": "8 bits: one scale for all  13.6% error | one for each group of 32   0.7%\n4 bits: one scale for all  91.2% error | one for each group of 32  10.7%\n2 bits: one scale for all  95.6% error | one for each group of 32  60.3%"
+},
+"ee051d8213e3464b": {
+"ok": true,
+"out": "sigmoid  gradient in the first layer / in the last: 3.0e-08\ntanh     gradient in the first layer / in the last: 2.2e-01\nReLU     gradient in the first layer / in the last: 1.7e-01"
+},
+"ee43e9c542014636": {
+"ok": true,
+"out": "mean success: 70%\nsucceeds 1 times in a row: 70%\nsucceeds 3 times in a row: 49%\nsucceeds 8 times in a row: 36%"
+},
+"eecda6f18268018b": {
+"ok": true,
+"out": "71.5 71.5\n[13.375  8.56  16.05  10.165]\n[12.5 15.   9.5]"
+},
+"ef76e49034ce3bb1": {
+"ok": true,
+"out": "PCA    neighbours kept 0.801, digit guessed from its place on the map 57%\nt-SNE  neighbours kept 0.996, digit guessed from its place on the map 95%"
+},
+"f0adeff1b0c45d18": {
+"ok": true,
+"out": "(2, 64, 16, 16)"
+},
+"f10c4696f6547164": {
+"ok": true,
+"out": "unchanged at the start: True\ntrainable: 131,072 of 16,908,288 = 0.78%\nmerged gives the same: True"
+},
+"f2294ebcb7948fb6": {
+"ok": true,
+"out": "(2, 3) int64\n[[0. 0.]\n [0. 0.]]\n[0.   0.25 0.5  0.75] [0.  0.5 1. ]"
+},
+"f271d5c72a9b961b": {
+"ok": true,
+"out": "normal: 0.0% to 0.0%\nwilson: 0.0% to 11.4%"
+},
+"f2f25d740ae70061": {
+"ok": true,
+"out": "100 questions a day for a year: 11 kWh (a fridge uses about 150)\n1 billion a day: 300 MWh a day = 12.5 MW without a break"
+},
+"f38ebf4e5a963236": {
+"ok": true,
+"out": "agent                ██████████ {'goal': 'refund order 17'}\n  model              ████       {'tokens': 812}\n  tool get_order     █          {'id': 17}\n  model              █████      {'tokens': 950}"
+},
+"f450e0c92bff1b0f": {
+"ok": true,
+"out": "gives the right class 99%: loss 0.01\ngives the right class 70%: loss 0.36\ngives the right class 50%: loss 0.69\ngives the right class 10%: loss 2.30\ngives the right class 1%: loss 4.61"
+},
+"f4f4fe96627abeeb": {
+"ok": true,
+"out": "raw:    16632 steps\nscaled: 4 steps"
+},
+"f580ca258a033936": {
+"ok": true,
+"out": "['3.0e-06', '1.5e-04', '3.0e-04', '2.3e-04', '9.8e-05', '3.0e-05']"
+},
+"f6207e55ae0b71a2": {
+"ok": true,
+"out": "The interval contained the true mean in 95.0% of studies"
+},
+"f64ca3dfed0fb6d2": {
+"ok": true,
+"out": "per day  [7 5 3]\nper shop [6 9]\nall      15"
+},
+"f6b7d83df6405101": {
+"ok": true,
+"out": "positions 3 and 1: -1.7631\npositions 103 and 101: -1.7631\npositions 3 and 2: -1.6954"
+},
+"fa21322e66ccba80": {
+"ok": true,
+"out": "(32, 3) (32,)  (32, 3) (32,)  (32, 3) (32,)  (4, 3) (4,)"
+},
+"fab7812e2de3b214": {
+"ok": true,
+"out": "heights: mean       170  median       170  share of the top 1%: 1.2%\nincomes: mean    36,410  median    22,117  share of the top 1%: 9.2%"
+},
+"fb74267ee7283762": {
+"ok": true,
+"out": "torch.Size([2, 2]) torch.float32 cpu\ntensor([[ 5., 11.],\n        [11., 25.]])\ntensor([1., 2., 3., 4.]) torch.Size([1, 2, 2]) tensor([2., 3.])\ntensor([48., 68.])"
+},
+"fda38f30aa5d5c8f": {
+"ok": true,
+"out": "median 20.3, 95% interval 17.0 to 22.8"
+},
+"fdb27d215f932e1a": {
+"ok": true,
+"out": "accuracy          0.97\nprecision         0.19\nrecall            0.56\nROC AUC           0.94\naverage precision 0.34"
+}
+}

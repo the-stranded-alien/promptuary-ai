@@ -1,0 +1,43 @@
+<h1>Self-attention</h1>
+<p class="lead">“The animal didn’t cross the street because it was too tired.” What is “it”? To understand a word, you look at the others. Self-attention lets every word do that.</p>
+<h2>Query, key, value</h2>
+<p>Think of a library. You come with a question (<strong>query</strong>). Each book has a label on its back (<strong>key</strong>) and a content (<strong>value</strong>). You compare your question with all labels and take a mixture of contents, mostly from the books that fit best.</p>
+<p>Each word makes all three from its vector, with three learned matrices:</p>
+<div class="maths" tabindex="0" role="region" aria-label="Formula 1"><math display="block" class="tml-display" style="display:block math;"><mrow><mi>Q</mi><mo>=</mo><mi>X</mi><msub><mi>W</mi><mi>Q</mi></msub><mspace width="2em"></mspace><mi>K</mi><mo>=</mo><mi>X</mi><msub><mi>W</mi><mi>K</mi></msub><mspace width="2em"></mspace><mi>V</mi><mo>=</mo><mi>X</mi><msub><mi>W</mi><mi>V</mi></msub></mrow></math></div>
+<div class="maths" tabindex="0" role="region" aria-label="Formula 2"><math display="block" class="tml-display" style="display:block math;"><mrow><mtext>Attention</mtext><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>Q</mi><mo separator="true">,</mo><mi>K</mi><mo separator="true">,</mo><mi>V</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><mtext>softmax</mtext><mrow><mo fence="true" form="prefix" stretchy="true">(</mo><mfrac><mrow><mi>Q</mi><msup><mi>K</mi><mi class="tml-sml-pad">⊤</mi></msup></mrow><msqrt><msub><mi>d</mi><mi>k</mi></msub></msqrt></mfrac><mo fence="true" form="postfix" stretchy="true">)</mo></mrow><mi>V</mi></mrow></math></div>
+<step-diagram name="self-attention" heading="How “it” finds out what it means"></step-diagram>
+<ol>
+<li><strong>Compare:</strong> the dot product of my query with every key.</li>
+<li><strong>Scale:</strong> divide by <span class="m"><math><msqrt><msub><mi>d</mi><mi>k</mi></msub></msqrt></math></span>. With many dimensions, dot products grow large, the softmax becomes nearly 0 or 1, and hardly any gradient is left.</li>
+<li><strong>Softmax:</strong> shares that add up to 1.</li>
+<li><strong>Mix:</strong> the weighted average of the values is my new vector.</li>
+</ol>
+<figure class="example"><figcaption><b>From scratch, and by PyTorch</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: From scratch, and by PyTorch"><span class="k">import</span> torch, torch.nn.functional <span class="k">as</span> F
+torch.manual_seed(<span class="n">0</span>)
+x = torch.randn(<span class="n">4</span>, <span class="n">8</span>)                                        <span class="m"># 4 words, 8 numbers each</span>
+Wq, Wk, Wv = (torch.randn(<span class="n">8</span>, <span class="n">8</span>) <span class="k">for</span> _ <span class="k">in</span> range(<span class="n">3</span>))
+q, k, v = x @ Wq, x @ Wk, x @ Wv
+scores = q @ k.T / <span class="n">8</span> ** <span class="n">0.5</span>
+scores = scores.masked_fill(torch.ones(<span class="n">4</span>, <span class="n">4</span>).triu(<span class="n">1</span>).bool(), -torch.inf)   <span class="m"># don’t look at later words</span>
+share = scores.softmax(-<span class="n">1</span>)
+print(share.round(decimals=<span class="n">2</span>))
+same = F.scaled_dot_product_attention(q[<span class="k">None</span>], k[<span class="k">None</span>], v[<span class="k">None</span>], is_causal=<span class="k">True</span>)[<span class="n">0</span>]
+print(<span class="s">&#34;same as PyTorch:&#34;</span>, torch.allclose(share @ v, same, atol=1e-<span class="n">5</span>))</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: From scratch, and by PyTorch">tensor([[1.0000, 0.0000, 0.0000, 0.0000],
+        [0.0400, 0.9600, 0.0000, 0.0000],
+        [0.0300, 0.9700, 0.0000, 0.0000],
+        [0.0000, 0.0000, 1.0000, 0.0000]])
+same as PyTorch: True</pre></figure>
+<h2>The mask</h2>
+<p>A model that writes text mustn’t look at words that come later. The mask sets their scores to minus infinity, so their share is 0. This is <strong>causal</strong> attention. That is why the table above is empty in the upper right corner.</p>
+<h2>Why is it so good?</h2>
+<ul>
+<li><strong>Any distance in one step.</strong> Word 1 and word 1,000 are directly connected. A recurrent network needs 999 steps.</li>
+<li><strong>All at once.</strong> No waiting for the previous word, so graphics cards run at full speed.</li>
+<li><strong>Flexible.</strong> The connections depend on the content and aren’t fixed, as in a convolution.</li>
+</ul>
+<h2>The price</h2>
+<p>Every word looks at every other: <span class="m"><math><msup><mi>n</mi><mn>2</mn></msup></math></span> comparisons. Ten times the text is a hundred times the work. <a href="#efficient-attention">Efficient attention</a> deals with that.</p>
+<p>And attention by itself knows no order. Shuffle the words, and the results are just shuffled too. That’s why we need <a href="#positions">positions</a>.</p>
+<quick-check><p>Why divide by the square root of the dimension?</p><ul><li>To save memory</li><li right>So the scores don’t get so large that the softmax puts everything on one word</li><li>To hide later words</li></ul><div>With large scores, the softmax saturates and its gradient nearly vanishes.</div></quick-check>
+<h2>Sources and further reading</h2>
+<ul class="links"><li><a href="https://arxiv.org/abs/1706.03762">Vaswani and others: Attention is all you need</a></li><li><a href="https://jalammar.github.io/illustrated-transformer/">Jay Alammar: The illustrated transformer</a></li><li><a href="https://www.3blue1brown.com/lessons/attention">3Blue1Brown: Attention in transformers</a></li></ul>

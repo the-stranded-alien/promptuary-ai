@@ -1,0 +1,46 @@
+<h1>Recommendations</h1>
+<p class="lead">“People who bought this also bought …” Recommendations decide much of what we watch, read and buy. The data is odd: nearly every cell of the table is empty.</p>
+<h2>Two basic ideas</h2>
+<ul>
+<li><strong>Content-based:</strong> recommend things similar to those you liked. Works for new items. It never surprises you.</li>
+<li><strong>Collaborative filtering:</strong> people who agreed with you before will agree again. It needs no knowledge about the items, only who liked what.</li>
+</ul>
+<h2>Matrix factorisation</h2>
+<p>Give each user and each item a short vector of numbers. Their dot product should predict the rating:</p>
+<div class="maths" tabindex="0" role="region" aria-label="Formula 1"><math display="block" class="tml-display" style="display:block math;"><mrow><msub><mover><mi>r</mi><mo stretchy="false" class="chr-sml wbk-sml-acc" style="math-depth:0;">ˆ</mo></mover><mrow><mi>u</mi><mi>i</mi></mrow></msub><mo>=</mo><mi>μ</mi><mo>+</mo><msub><mi>b</mi><mi>u</mi></msub><mo>+</mo><msub><mi>b</mi><mi>i</mi></msub><mo>+</mo><msubsup><mi>𝐩</mi><mi>u</mi><mi>⊤</mi></msubsup><msub><mi>𝐪</mi><mi>i</mi></msub></mrow></math></div>
+<p><span class="m"><math><msub><mi>b</mi><mi>u</mi></msub></math></span> and <span class="m"><math><msub><mi>b</mi><mi>i</mi></msub></math></span> catch that some people rate everything high, and that some films please everyone. The vectors are learned from the few cells that are filled.</p>
+<step-diagram name="factorisation" heading="Two thin tables fill the large one"></step-diagram>
+<figure class="example"><figcaption><b>Learn tastes from a third of the ratings</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: Learn tastes from a third of the ratings"><span class="k">import</span> numpy <span class="k">as</span> np
+rng = np.random.default_rng(<span class="n">0</span>)
+users, items, k = <span class="n">200</span>, <span class="n">100</span>, <span class="n">3</span>
+truth = <span class="n">3.5</span> + rng.normal(size=(users, k)) @ rng.normal(size=(items, k)).T * <span class="n">0.5</span>
+ratings = truth + rng.normal(<span class="n">0</span>, <span class="n">0.5</span>, truth.shape)          <span class="m"># moods and slips</span>
+seen = rng.random(truth.shape) &#60; <span class="n">0.35</span>
+P, Q, bu, bi = rng.normal(<span class="n">0</span>, .<span class="n">1</span>, (users, k)), rng.normal(<span class="n">0</span>, .<span class="n">1</span>, (items, k)), np.zeros(users), np.zeros(items)
+mu = ratings[seen].mean()
+<span class="k">for</span> epoch <span class="k">in</span> range(<span class="n">300</span>):
+    error = np.where(seen, ratings - (mu + bu[:, <span class="k">None</span>] + bi + P @ Q.T), <span class="n">0</span>)
+    P, Q = P + .<span class="n">01</span> * (error @ Q - .<span class="n">1</span> * P), Q + .<span class="n">01</span> * (error.T @ P - .<span class="n">1</span> * Q)
+    bu, bi = bu + .<span class="n">01</span> * error.sum(<span class="n">1</span>), bi + .<span class="n">01</span> * error.sum(<span class="n">0</span>)
+guess = mu + bu[:, <span class="k">None</span>] + bi + P @ Q.T
+rmse = <span class="k">lambda</span> g: np.sqrt(((g - truth)[~seen] ** <span class="n">2</span>).mean()).round(<span class="n">2</span>)
+print(<span class="s">&#34;error on hidden ratings: always the mean&#34;</span>, rmse(np.full_like(truth, mu)), <span class="s">&#34;| factorisation&#34;</span>, rmse(guess))</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: Learn tastes from a third of the ratings">error on hidden ratings: always the mean 0.8 | factorisation 0.24</pre></figure>
+<h2>Clicks aren’t ratings</h2>
+<p>Most systems have only clicks and purchases. A click means <em>some</em> interest. No click means… nothing: perhaps the person never saw it. One treats seen items as likely good, and samples others as probably less good (<strong>negative sampling</strong>).</p>
+<h2>How large systems do it</h2>
+<step-diagram name="recommender-stages" heading="From millions to ten"></step-diagram>
+<ol>
+<li><strong>Retrieve:</strong> from millions to a few hundred, fast. Often a <strong>two-tower</strong> network turns users and items into vectors, then <a href="#vector-search">searches for the nearest</a>.</li>
+<li><strong>Rank:</strong> a heavier model scores these few hundred with many features.</li>
+<li><strong>Re-rank:</strong> rules for variety, freshness, and what is in stock.</li>
+</ol>
+<h2>Hard parts</h2>
+<ul>
+<li><strong>Cold start:</strong> new users and items have no history. Use content and popularity, and explore.</li>
+<li><strong>Feedback loop:</strong> people can only click what they are shown, so popular things become more popular.</li>
+<li><strong>What do you optimise?</strong> Clicks reward loud headlines. Watch time rewards endless scrolling. Choose what you’d be proud of.</li>
+</ul>
+<p>Measure offline with recall@10 or NDCG (<a href="#ranking">next lesson</a>), but trust only an <a href="#ab-tests">A/B test</a>.</p>
+<quick-check><p>A new film has no ratings. Which method can still recommend it?</p><ul><li>Collaborative filtering</li><li right>Content-based, from its genre, actors and description</li><li>Neither</li></ul><div>Collaborative filtering needs somebody who has rated it. This is the cold start problem.</div></quick-check>
+<h2>Sources and further reading</h2>
+<ul class="links"><li><a href="https://developers.google.com/machine-learning/recommendation">Google: Recommendation systems course</a></li><li><a href="https://doi.org/10.1109/MC.2009.263">Koren, Bell and Volinsky: Matrix factorization techniques</a></li><li><a href="https://doi.org/10.1145/2959100.2959190">Covington and others: Deep Neural Networks for YouTube Recommendations</a></li></ul>

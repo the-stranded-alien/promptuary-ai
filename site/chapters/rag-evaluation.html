@@ -1,0 +1,67 @@
+<h1>Test a RAG system</h1>
+<p class="lead">“The answers seem good.” Until a customer finds the one that isn’t. Measure searching and writing <strong>separately</strong>, or you won’t know where to repair.</p>
+<h2>Four questions</h2>
+<step-diagram name="rag-checks" heading="Where did it go wrong?"></step-diagram>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Measure</th>
+<th>About</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Was the right passage found?</td>
+<td><strong>recall@k</strong></td>
+<td>search</td>
+</tr>
+<tr>
+<td>How much rubbish came with it?</td>
+<td><strong>precision</strong></td>
+<td>search</td>
+</tr>
+<tr>
+<td>Does every statement follow from the passages?</td>
+<td><strong>faithfulness</strong></td>
+<td>writing</td>
+</tr>
+<tr>
+<td>Does it answer the question?</td>
+<td><strong>relevance</strong></td>
+<td>writing</td>
+</tr>
+</tbody>
+</table></div>
+<p>And for the whole: is it <strong>correct</strong>?</p>
+<h2>Build the test set</h2>
+<ol>
+<li>50 to 100 real questions. If there are none yet, have a model write questions from random passages, then sort out the unnatural ones.</li>
+<li>For each, the right passage and a model answer.</li>
+<li><strong>At least 20% that can’t be answered.</strong> Does it admit that?</li>
+<li>The nasty ones: ambiguous, outdated, two documents that contradict each other.</li>
+</ol>
+<figure class="example"><figcaption><b>Sort the mistakes</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: Sort the mistakes">cases = [dict(q=<span class="s">&#34;Return period?&#34;</span>, want=<span class="s">&#34;returns&#34;</span>, found=[<span class="s">&#34;returns&#34;</span>, <span class="s">&#34;faq&#34;</span>], says=<span class="s">&#34;30 days&#34;</span>, truth=<span class="s">&#34;30 days&#34;</span>),
+         dict(q=<span class="s">&#34;Freight time?&#34;</span>, want=<span class="s">&#34;delivery&#34;</span>, found=[<span class="s">&#34;hours&#34;</span>, <span class="s">&#34;faq&#34;</span>], says=<span class="s">&#34;2 to 4 days&#34;</span>, truth=<span class="s">&#34;5 to 8 days&#34;</span>),
+         dict(q=<span class="s">&#34;Inspection price?&#34;</span>, want=<span class="s">&#34;repair&#34;</span>, found=[<span class="s">&#34;repair&#34;</span>], says=<span class="s">&#34;79 euros&#34;</span>, truth=<span class="s">&#34;69 euros&#34;</span>),
+         dict(q=<span class="s">&#34;Do you sell cars?&#34;</span>, want=<span class="k">None</span>, found=[<span class="s">&#34;faq&#34;</span>], says=<span class="s">&#34;don’t know&#34;</span>, truth=<span class="s">&#34;don’t know&#34;</span>)]
+<span class="k">def</span> verdict(c):
+    right = c[<span class="s">&#34;says&#34;</span>] == c[<span class="s">&#34;truth&#34;</span>]; found = c[<span class="s">&#34;want&#34;</span>] <span class="k">is</span> <span class="k">None</span> <span class="k">or</span> c[<span class="s">&#34;want&#34;</span>] <span class="k">in</span> c[<span class="s">&#34;found&#34;</span>]
+    <span class="k">return</span> <span class="s">&#34;fine&#34;</span> <span class="k">if</span> right <span class="k">and</span> found <span class="k">else</span> <span class="s">&#34;lucky&#34;</span> <span class="k">if</span> right <span class="k">else</span> <span class="s">&#34;SEARCH failed&#34;</span> <span class="k">if</span> <span class="k">not</span> found <span class="k">else</span> <span class="s">&#34;WRITING failed&#34;</span>
+<span class="k">for</span> c <span class="k">in</span> cases: print(<span class="s">f&#34;{c[&#39;q&#39;]:&#60;18} {verdict(c)}&#34;</span>)</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: Sort the mistakes">Return period?     fine
+Freight time?      SEARCH failed
+Inspection price?  WRITING failed
+Do you sell cars?  fine</pre></figure>
+<p>“Lucky” matters: right without the passage means that the model answered from memory. Next time, it may be wrong.</p>
+<h2>Faithfulness by machine</h2>
+<p>Split the answer into single statements. Ask for each: <em>does it follow from the passages, yes or no?</em> The share of yes is the measure. Check the <a href="#llm-evaluation">judge</a> against your own verdicts first. <strong>Ragas</strong> and similar libraries have this ready.</p>
+<h2>In operation</h2>
+<ul>
+<li>Store the question, the found passages, the answer, and the versions of everything.</li>
+<li>Thumbs up and down, and more honestly: does the person ask the same again? Do they write to support?</li>
+<li>Each real mistake becomes a new test case.</li>
+<li>A list of questions <strong>without good hits</strong> shows which documents are missing.</li>
+</ul>
+<quick-check><p>The faithfulness is 98%, but only 70% of the answers are right. Where is the problem?</p><ul><li>In the writing</li><li right>In the search, or in the documents themselves</li><li>In the test</li></ul><div>The model faithfully repeats what it was given. It was given the wrong thing.</div></quick-check>
+<h2>Sources and further reading</h2>
+<ul class="links"><li><a href="https://arxiv.org/abs/2309.15217">Es and others: Ragas</a></li><li><a href="https://docs.ragas.io/">Ragas documentation</a></li><li><a href="https://hamel.dev/blog/posts/evals/">Hamel Husain: Your AI product needs evals</a></li></ul>

@@ -1,0 +1,62 @@
+<h1>SQL</h1>
+<p class="lead">Most of the world’s business data sits in databases, and SQL is how you ask for it. You describe the result you want, and the database works out how to get it.</p>
+<h2>One question, in the order the database reads it</h2>
+<figure class="example"><figcaption><b>A complete question</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: A complete question"><span class="k">import</span> duckdb
+db = duckdb.connect()
+db.sql(<span class="m">&#34;&#34;&#34;CREATE TABLE orders AS SELECT * FROM (VALUES
+  (1, &#39;Ana&#39;, &#39;scifi&#39;, 12.5), (2, &#39;Ben&#39;, &#39;classic&#39;, 8.0), (3, &#39;Ana&#39;, &#39;classic&#39;, 15.0),
+  (4, &#39;Cleo&#39;, &#39;scifi&#39;, 12.5), (5, &#39;Ben&#39;, &#39;scifi&#39;, 11.0), (6, &#39;Ana&#39;, &#39;scifi&#39;, 9.0)
+) t(id, customer, genre, price)&#34;&#34;&#34;</span>)
+
+print(db.sql(<span class="m">&#34;&#34;&#34;
+  SELECT customer, COUNT(*) AS orders, SUM(price) AS total
+  FROM orders
+  WHERE price &#62; 8.5
+  GROUP BY customer
+  HAVING COUNT(*) &#62;= 2
+  ORDER BY total DESC
+  LIMIT 10
+&#34;&#34;&#34;</span>))</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: A complete question">┌──────────┬────────┬───────────────┐
+│ customer │ orders │     total     │
+│ varchar  │ int64  │ decimal(38,1) │
+├──────────┼────────┼───────────────┤
+│ Ana      │      3 │          36.5 │
+└──────────┴────────┴───────────────┘</pre></figure>
+<p>You write <code>SELECT</code> first, but it is worked out late:</p>
+<p><code>FROM</code> → <code>WHERE</code> → <code>GROUP BY</code> → <code>HAVING</code> → <code>SELECT</code> → <code>ORDER BY</code> → <code>LIMIT</code></p>
+<p>That explains two common errors. <code>WHERE</code> can’t use a sum, because groups don’t exist yet: use <code>HAVING</code>. And in many databases, <code>WHERE</code> can’t use a name you gave in <code>SELECT</code>.</p>
+<p>The examples use <a href="https://duckdb.org/">DuckDB</a>, a database that runs inside Python with no server. It can also read files directly: <code>SELECT * FROM 'orders.parquet'</code>.</p>
+<h2>Joins</h2>
+<figure class="example"><figcaption><b>Who has never ordered?</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: Who has never ordered?"><span class="k">import</span> duckdb
+db = duckdb.connect()
+db.sql(<span class="s">&#34;CREATE TABLE people AS SELECT * FROM (VALUES (1, &#39;Ana&#39;), (2, &#39;Ben&#39;), (3, &#39;Cleo&#39;)) t(id, name)&#34;</span>)
+db.sql(<span class="s">&#34;CREATE TABLE orders AS SELECT * FROM (VALUES (1, 12.5), (1, 15.0), (2, 8.0)) t(person_id, price)&#34;</span>)
+print(db.sql(<span class="m">&#34;&#34;&#34;
+  SELECT p.name, COUNT(o.price) AS orders, COALESCE(SUM(o.price), 0) AS total
+  FROM people p LEFT JOIN orders o ON o.person_id = p.id
+  GROUP BY p.name ORDER BY p.name
+&#34;&#34;&#34;</span>))</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: Who has never ordered?">┌─────────┬────────┬───────────────┐
+│  name   │ orders │     total     │
+│ varchar │ int64  │ decimal(38,1) │
+├─────────┼────────┼───────────────┤
+│ Ana     │      2 │          27.5 │
+│ Ben     │      1 │           8.0 │
+│ Cleo    │      0 │           0.0 │
+└─────────┴────────┴───────────────┘</pre></figure>
+<p><code>COUNT(o.price)</code> counts only real values. <code>COUNT(*)</code> would say 1 for Cleo, because the left join keeps an empty row for them.</p>
+<h2>NULL</h2>
+<p><code>NULL</code> means “unknown”. Comparing anything with it gives “unknown” too, which counts as not true. Write <code>IS NULL</code>, never <code>= NULL</code>. And beware: <code>WHERE city &lt;&gt; 'Oslo'</code> silently drops everybody without a city.</p>
+<h2>Build it in steps</h2>
+<figure class="example"><figcaption><b>Name each step with WITH</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: Name each step with WITH">WITH monthly AS (
+  SELECT customer, DATE_TRUNC('month', day) AS month, SUM(price) AS total
+  FROM orders
+  GROUP BY customer, month
+)
+SELECT month, AVG(total) AS average_per_customer
+FROM monthly
+GROUP BY month
+ORDER BY month;</pre></figure>
+<div class="remember"><p>Never glue user input into SQL text. Pass it as a parameter: <code>db.execute(&quot;SELECT * FROM orders WHERE customer = ?&quot;, [name])</code>. Otherwise someone can type a command that deletes your table.</p></div>
+<quick-check><p>You want only customers with more than 5 orders. Where does the condition go?</p><ul><li><code>WHERE COUNT(*) &gt; 5</code></li><li right><code>HAVING COUNT(*) &gt; 5</code></li><li><code>ORDER BY COUNT(*) &gt; 5</code></li></ul><div><code>WHERE</code> looks at single rows before they are grouped. <code>HAVING</code> looks at groups.</div></quick-check>
+<h2>Sources and further reading</h2>
+<ul class="links"><li><a href="https://sqlbolt.com/">SQLBolt: interactive lessons</a></li><li><a href="https://mode.com/sql-tutorial">Mode: SQL tutorial</a></li><li><a href="https://duckdb.org/docs/stable/">DuckDB documentation</a></li></ul>

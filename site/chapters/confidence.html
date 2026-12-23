@@ -1,0 +1,31 @@
+<h1>Confidence intervals</h1>
+<p class="lead">“Conversion rose by 2%” is half a sentence. The other half is how sure you are: “between 0.5% and 3.5%”.</p>
+<h2>What it is</h2>
+<p>A 95% confidence interval for a mean is roughly</p>
+<div class="maths" tabindex="0" role="region" aria-label="Formula 1"><math display="block" class="tml-display" style="display:block math;"><mrow><mover><mi>x</mi><mo stretchy="false" class="chr-sml wbk-sml-acc" style="math-depth:0;">‾</mo></mover><mo>±</mo><mn>1.96</mn><mo>⋅</mo><mfrac><mi>s</mi><msqrt><mrow><mi>n</mi><mspace width="0pt" height="0.5em"></mspace></mrow></msqrt></mfrac></mrow></math></div>
+<p>For small samples, a slightly wider number from the <span class="m"><math><mi>t</mi></math></span> distribution replaces 1.96.</p>
+<h2>What it means, exactly</h2>
+<p>If you repeated the whole study many times and made an interval each time, about 95% of the intervals would contain the true value.</p>
+<live-chart name="intervals" heading="Fifty studies, fifty intervals"></live-chart>
+<p>It does <strong>not</strong> say “there is a 95% chance that the true value is in <em>this</em> interval”. The true value is fixed, and your interval either has it or not. If you want to say the other sentence, you need <a href="#bayesian">Bayesian statistics</a>.</p>
+<figure class="example"><figcaption><b>Check the promise</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: Check the promise"><span class="k">import</span> numpy <span class="k">as</span> np
+<span class="k">from</span> scipy <span class="k">import</span> stats
+rng = np.random.default_rng(<span class="n">0</span>)
+hit = <span class="n">0</span>
+<span class="k">for</span> _ <span class="k">in</span> range(10_000):
+    sample = rng.normal(<span class="n">50</span>, <span class="n">12</span>, size=<span class="n">25</span>)
+    low, high = stats.t.interval(<span class="n">0.95</span>, df=<span class="n">24</span>, loc=sample.mean(), scale=stats.sem(sample))
+    hit += low &#60; <span class="n">50</span> &#60; high
+print(<span class="s">f&#34;The interval contained the true mean in {hit / 10_000:.1%} of studies&#34;</span>)</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: Check the promise">The interval contained the true mean in 95.0% of studies</pre></figure>
+<h2>For a share</h2>
+<p>For a share <span class="m"><math><mover><mi>p</mi><mo stretchy="false" class="chr-med wbk-med-acc" style="math-depth:0;">ˆ</mo></mover></math></span> (clicks, defects, right answers), the simple formula <span class="m"><math><mrow><mover><mi>p</mi><mo stretchy="false" class="chr-med wbk-med-acc" style="math-depth:0;">ˆ</mo></mover><mo>±</mo><mn>1.96</mn><msqrt><mrow><mover><mi>p</mi><mo stretchy="false" class="chr-med wbk-med-acc" style="math-depth:0;">ˆ</mo></mover><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>1</mn><mo>−</mo><mover><mi>p</mi><mo stretchy="false" class="chr-med wbk-med-acc" style="math-depth:0;">ˆ</mo></mover><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mi>/</mi><mi>n</mi></mrow></msqrt></mrow></math></span> fails when <span class="m"><math><mi>n</mi></math></span> is small or <span class="m"><math><mover><mi>p</mi><mo stretchy="false" class="chr-med wbk-med-acc" style="math-depth:0;">ˆ</mo></mover></math></span> is near 0 or 1. Use the <strong>Wilson</strong> interval.</p>
+<figure class="example"><figcaption><b>Zero mistakes in 30 tests</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: Zero mistakes in 30 tests"><span class="k">from</span> statsmodels.stats.proportion <span class="k">import</span> proportion_confint
+<span class="k">for</span> method <span class="k">in</span> (<span class="s">&#34;normal&#34;</span>, <span class="s">&#34;wilson&#34;</span>):
+    low, high = proportion_confint(<span class="n">0</span>, <span class="n">30</span>, method=method)
+    print(<span class="s">f&#34;{method:&#62;6}: {low:.1%} to {high:.1%}&#34;</span>)</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: Zero mistakes in 30 tests">normal: 0.0% to 0.0%
+wilson: 0.0% to 11.4%</pre></figure>
+<p>The simple formula claims that an error rate of zero is certain. Wilson says it could well be over 10%. Remember this when somebody shows you a perfect score on 30 examples.</p>
+<div class="remember"><p>Put an interval on every number you report, including the accuracy of a model.</p></div>
+<quick-check><p>Model A is right in 82 of 100 cases and model B in 85 of 100. What can you say?</p><ul><li>B is better</li><li>A and B are equally good</li><li right>The difference is too small for this amount of data</li></ul><div>With 100 cases, each accuracy is uncertain by about 7 points in both directions. You need more cases, or a <a href="#compare-models">paired test</a>.</div></quick-check>
+<h2>Sources and further reading</h2>
+<ul class="links"><li><a href="https://www.statisticsdonewrong.com/">Statistics Done Wrong, free online</a></li><li><a href="https://www.statsmodels.org/stable/stats.html">statsmodels: Proportions</a></li><li><a href="https://www.openintro.org/book/os/">OpenIntro Statistics, chapter 5</a></li></ul>

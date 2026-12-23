@@ -1,0 +1,75 @@
+<h1>Laws and standards</h1>
+<p class="lead">You don’t have to be a lawyer. But you should know <em>when</em> to ask one. The most important questions are the same almost everywhere.</p>
+<p><em>An overview as of December 2026, not legal advice. Dates change, so check the official pages.</em></p>
+<h2>The EU AI Act</h2>
+<p>It applies to everyone who offers or uses AI in the EU, wherever the company is based. The higher the <strong>risk</strong>, the stricter the duties.</p>
+<step-diagram name="eu-risk" heading="Four levels of risk"></step-diagram>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Examples</th>
+<th>Duty</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Forbidden</strong></td>
+<td>social scoring, manipulation that causes harm</td>
+<td>since February 2025</td>
+</tr>
+<tr>
+<td><strong>High risk</strong></td>
+<td>hiring, credit, education, medical devices</td>
+<td>risk management, good data, records, human oversight</td>
+</tr>
+<tr>
+<td><strong>Transparency</strong></td>
+<td>chatbots, generated images and texts</td>
+<td>people must be able to tell</td>
+</tr>
+<tr>
+<td><strong>Minimal</strong></td>
+<td>spam filters, games</td>
+<td>none</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Dates:</strong></p>
+<ul>
+<li>Rules for general-purpose models have applied since <strong>August 2025</strong>.</li>
+<li>Transparency duties have applied since <strong>2 August 2026</strong>. For the technical marking of content, systems that were already on the market got extra time.</li>
+<li>In 2026, the duties for high-risk systems were postponed: to <strong>2 December 2027</strong> for the areas named in the law, such as hiring, and to <strong>2 August 2028</strong> for AI inside regulated products.</li>
+</ul>
+<h2>Elsewhere</h2>
+<ul>
+<li><strong>India:</strong> the Digital Personal Data Protection Act for personal data. For AI, so far mostly guidelines.</li>
+<li><strong>USA:</strong> no single federal law. Rules for each sector, and laws of individual states.</li>
+<li><strong>China:</strong> rules for recommendation systems, deepfakes and generative services, with labelling duties.</li>
+<li><strong>Everywhere:</strong> existing laws also apply to AI: data protection, consumer protection, equal treatment, copyright, liability.</li>
+</ul>
+<h2>Voluntary standards</h2>
+<ul>
+<li><strong>NIST AI RMF:</strong> govern, map, measure, manage. A good framework for thinking, free of charge.</li>
+<li><strong>ISO/IEC 42001:</strong> a management system for AI that can be certified.</li>
+</ul>
+<figure class="example"><figcaption><b>A first sorting of your project</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: A first sorting of your project"><span class="k">def</span> triage(p):
+    <span class="k">if</span> p.get(<span class="s">&#34;social_scoring&#34;</span>): <span class="k">return</span> <span class="s">&#34;FORBIDDEN in the EU: stop&#34;</span>
+    <span class="k">if</span> p[<span class="s">&#34;area&#34;</span>] <span class="k">in</span> {<span class="s">&#34;hiring&#34;</span>, <span class="s">&#34;credit&#34;</span>, <span class="s">&#34;education&#34;</span>, <span class="s">&#34;medicine&#34;</span>, <span class="s">&#34;police&#34;</span>, <span class="s">&#34;critical infrastructure&#34;</span>}: <span class="k">return</span> <span class="s">&#34;probably HIGH RISK: talk to a lawyer before building&#34;</span>
+    <span class="k">if</span> p.get(<span class="s">&#34;talks_to_people&#34;</span>) <span class="k">or</span> p.get(<span class="s">&#34;generates_media&#34;</span>): <span class="k">return</span> <span class="s">&#34;TRANSPARENCY: say that it’s AI, and mark the content&#34;</span>
+    <span class="k">return</span> <span class="s">&#34;probably minimal: keep a short record of why&#34;</span>
+<span class="k">for</span> p <span class="k">in</span> (dict(name=<span class="s">&#34;CV ranking&#34;</span>, area=<span class="s">&#34;hiring&#34;</span>), dict(name=<span class="s">&#34;shop chatbot&#34;</span>, area=<span class="s">&#34;retail&#34;</span>, talks_to_people=<span class="k">True</span>), dict(name=<span class="s">&#34;spam filter&#34;</span>, area=<span class="s">&#34;mail&#34;</span>)): print(<span class="s">f&#34;{p[&#39;name&#39;]:&#60;13} {triage(p)}&#34;</span>)</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: A first sorting of your project">CV ranking    probably HIGH RISK: talk to a lawyer before building
+shop chatbot  TRANSPARENCY: say that it’s AI, and mark the content
+spam filter   probably minimal: keep a short record of why</pre></figure>
+<h2>What’s useful in any case</h2>
+<ol>
+<li>A <strong>list</strong> of all AI systems: purpose, data, owner, who is affected.</li>
+<li>A <strong>model card</strong> and a description of the data.</li>
+<li>An assessment: who could be harmed?</li>
+<li>Someone who is <strong>responsible</strong>, by name.</li>
+<li>A way for people to <strong>object</strong>.</li>
+</ol>
+<p>If you have that, you’re well prepared for almost any law.</p>
+<quick-check><p>A company in India offers software that ranks job applicants to firms in Germany. Does the EU AI Act concern it?</p><ul><li>No, its seat is outside the EU</li><li right>Yes, since the system is used in the EU, and hiring counts as high risk</li><li>Only with more than 1,000 employees</li></ul><div>What counts is where the system is offered and used.</div></quick-check>
+<h2>Sources and further reading</h2>
+<ul class="links"><li><a href="https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai">EU: AI Act, official page</a></li><li><a href="https://www.gibsondunn.com/eu-ai-act-omnibus-agreement">Gibson Dunn: EU AI Act omnibus agreement</a></li><li><a href="https://www.goodwinlaw.com/en/insights/publications/2026/08/alerts-technology-dpc-eu-ai-act-transparency-obligations-now-in-force">Goodwin: EU AI Act transparency obligations now in force</a></li><li><a href="https://www.nist.gov/itl/ai-risk-management-framework">NIST: AI risk management framework</a></li></ul>

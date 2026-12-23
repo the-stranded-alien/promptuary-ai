@@ -1,0 +1,37 @@
+<h1>Find the right passage</h1>
+<p class="lead">The gap between a demo and a product is almost always the search. These steps bring the most, in this order.</p>
+<h2>1. Two searches together</h2>
+<p>Words find codes and names (<strong>BM25</strong>), vectors find meaning. <strong>Reciprocal rank fusion</strong> joins the two lists, using only the ranks:</p>
+<div class="maths" tabindex="0" role="region" aria-label="Formula 1"><math display="block" class="tml-display" style="display:block math;"><mrow><mtext>score</mtext><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>d</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><mrow><munder><mo movablelimits="false">∑</mo><mtext>lists</mtext></munder></mrow><mfrac><mn>1</mn><mrow><mn>60</mn><mo>+</mo><mtext>rank</mtext><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>d</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></mfrac></mrow></math></div>
+<figure class="example"><figcaption><b>Join two lists</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: Join two lists"><span class="k">def</span> fuse(*lists, k=<span class="n">60</span>):
+    score = {}
+    <span class="k">for</span> ranking <span class="k">in</span> lists:
+        <span class="k">for</span> rank, d <span class="k">in</span> enumerate(ranking, <span class="n">1</span>): score[d] = score.get(d, <span class="n">0</span>) + <span class="n">1</span> / (k + rank)
+    <span class="k">return</span> sorted(score, key=score.get, reverse=<span class="k">True</span>)
+words = [<span class="s">&#34;error-codes&#34;</span>, <span class="s">&#34;manual-p7&#34;</span>, <span class="s">&#34;faq&#34;</span>, <span class="s">&#34;returns&#34;</span>]
+meaning = [<span class="s">&#34;brakes-guide&#34;</span>, <span class="s">&#34;manual-p7&#34;</span>, <span class="s">&#34;error-codes&#34;</span>, <span class="s">&#34;tubes&#34;</span>]
+print(fuse(words, meaning))</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: Join two lists">['error-codes', 'manual-p7', 'brakes-guide', 'faq', 'returns', 'tubes']</pre></figure>
+<p>What both find rises to the top.</p>
+<h2>2. Rank again</h2>
+<p>The first search is quick and coarse, since question and passage are turned into vectors separately. A <strong>reranker</strong> (cross-encoder) reads both <strong>together</strong> and judges more exactly. It’s too slow for a million passages, but fine for the best 50 to 100.</p>
+<step-diagram name="rerank" heading="Coarse net, fine sieve"></step-diagram>
+<h2>3. Give passages their context</h2>
+<p>“It rose by 3% in the last quarter.” Whose? When? Before computing vectors, have a small model write one sentence in front of each passage: <em>“From the annual report 2025 of Acme, chapter on sales in India.”</em> This prevents many misses.</p>
+<p>Or search in <strong>small</strong> pieces and give the model the <strong>larger</strong> section around the hit.</p>
+<h2>4. Improve the question</h2>
+<ul>
+<li><strong>Rewrite:</strong> in a chat, “And how much does that cost?” becomes “How much does an inspection cost?”.</li>
+<li><strong>Split:</strong> “Who earns more, A or B?” needs two searches.</li>
+<li><strong>Several wordings,</strong> joined with fusion.</li>
+<li><strong>HyDE:</strong> write an <em>invented</em> answer and search with it. It looks more like the passages than the question does.</li>
+</ul>
+<h2>5. Filter</h2>
+<p>Year, product, language, permission. A filter is exact, where a vector is only similar.</p>
+<h2>How many passages?</h2>
+<live-chart name="retrieved" heading="More isn’t always better"></live-chart>
+<p>Too few: the right one is missing. Too many: distraction, cost, and things <a href="#context-engineering">in the middle get overlooked</a>. 5 to 20 after reranking is a good start. Put the best at the beginning or the end.</p>
+<h2>Measure each step</h2>
+<p>50 questions with the right passage noted: <strong>recall@k</strong> for the first search, <strong>NDCG or MRR</strong> after reranking. Add a step only when the number improves. Otherwise you collect complexity.</p>
+<quick-check><p>Your search finds the right passage among the first 50 in 95% of cases, but among the first 5 in only 60%. What helps most?</p><ul><li>A new embedding model</li><li right>A reranker</li><li>Larger passages</li></ul><div>The passage is in the net already. It only has to be moved up.</div></quick-check>
+<h2>Sources and further reading</h2>
+<ul class="links"><li><a href="https://www.staff.city.ac.uk/~sbrp622/papers/foundations_bm25_review.pdf">Robertson and Zaragoza: BM25 and beyond</a></li><li><a href="https://cormack.uwaterloo.ca/cormacksigir09-rrf.pdf">Cormack and others: Reciprocal rank fusion</a></li><li><a href="https://arxiv.org/abs/2212.10496">Gao and others: HyDE</a></li><li><a href="https://sbert.net/examples/sentence_transformer/applications/retrieve_rerank/README.html">Sentence Transformers: Retrieve and re-rank</a></li></ul>

@@ -1,0 +1,39 @@
+<h1>Maps of data: t-SNE and UMAP</h1>
+<p class="lead">How do you look at 10,000 pictures with 784 dimensions each? You draw a map in which similar things lie close together. These two methods draw the maps you see in so many articles.</p>
+<h2>How they work</h2>
+<p>Both follow the same plan:</p>
+<ol>
+<li>In the original space, work out who is a neighbour of whom.</li>
+<li>Scatter the points over a flat map.</li>
+<li>Pull neighbours together and push the others apart until the map fits.</li>
+</ol>
+<p><strong>t-SNE</strong> is older and gives beautiful, separate islands. <strong>UMAP</strong> is faster, can place new points, and keeps a little more of the large picture.</p>
+<figure class="example"><figcaption><b>Do neighbours stay neighbours?</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: Do neighbours stay neighbours?"><span class="k">from</span> sklearn.datasets <span class="k">import</span> load_digits
+<span class="k">from</span> sklearn.decomposition <span class="k">import</span> PCA
+<span class="k">from</span> sklearn.manifold <span class="k">import</span> TSNE, trustworthiness
+<span class="k">from</span> sklearn.neighbors <span class="k">import</span> KNeighborsClassifier
+<span class="k">from</span> sklearn.model_selection <span class="k">import</span> cross_val_score
+X, y = load_digits(return_X_y=<span class="k">True</span>)
+X, y = X[:<span class="n">900</span>], y[:<span class="n">900</span>]
+<span class="k">for</span> name, flat <span class="k">in</span> ((<span class="s">&#34;PCA&#34;</span>, PCA(<span class="n">2</span>).fit_transform(X)), (<span class="s">&#34;t-SNE&#34;</span>, TSNE(random_state=<span class="n">0</span>, init=<span class="s">&#34;pca&#34;</span>).fit_transform(X))):
+    digit = cross_val_score(KNeighborsClassifier(<span class="n">5</span>), flat, y).mean()
+    print(<span class="s">f&#34;{name:&#60;6} neighbours kept {trustworthiness(X, flat):.3f}, digit guessed from its place on the map {digit:.0%}&#34;</span>)</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: Do neighbours stay neighbours?">PCA    neighbours kept 0.801, digit guessed from its place on the map 57%
+t-SNE  neighbours kept 0.996, digit guessed from its place on the map 95%</pre></figure>
+<h2>How to read such a map</h2>
+<p>This is where people go wrong.</p>
+<ul>
+<li><strong>Sizes mean nothing.</strong> Dense groups are stretched and thin ones pressed together.</li>
+<li><strong>Distances between groups mean little.</strong> Two islands far apart aren’t more different than two close ones.</li>
+<li><strong>Groups may not be real.</strong> With a small <code>perplexity</code>, even noise forms clumps.</li>
+<li><strong>Axes mean nothing.</strong> Turn the map as you like.</li>
+</ul>
+<p>Try several values for <code>perplexity</code> (5 to 50) or <code>n_neighbors</code>. Believe only what stays.</p>
+<h2>Rules</h2>
+<ul>
+<li>Use the maps for <strong>looking</strong>, not as features for a model, and don’t run clustering on them. Cluster in the original space, or after PCA, and colour the map.</li>
+<li>With many dimensions, reduce to about 50 with PCA first.</li>
+<li>Always say which settings you used.</li>
+</ul>
+<quick-check><p>In a t-SNE map, group A is twice as wide as group B. What follows?</p><ul><li>A is more varied than B</li><li>A has more points</li><li right>Nothing. The method doesn’t keep sizes</li></ul><div>t-SNE evens out densities. The width of a group on the map tells you nothing about its real spread.</div></quick-check>
+<h2>Sources and further reading</h2>
+<ul class="links"><li><a href="https://distill.pub/2016/misread-tsne/">How to use t-SNE effectively</a></li><li><a href="https://pair-code.github.io/understanding-umap/">Understanding UMAP</a></li><li><a href="https://umap-learn.readthedocs.io/">UMAP documentation</a></li></ul>

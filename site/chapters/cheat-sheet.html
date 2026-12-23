@@ -1,0 +1,261 @@
+<h1>Cheat sheet</h1>
+<p class="lead">The tables you’ll look for again and again, on one page. Print it if you like.</p>
+<h2>Which method?</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>You want to</th>
+<th>Begin with</th>
+<th>Then</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Predict a number from a table</td>
+<td><a href="#linear-regression">linear regression</a></td>
+<td><a href="#boosting">boosting</a></td>
+</tr>
+<tr>
+<td>Predict a class from a table</td>
+<td><a href="#logistic-regression">logistic regression</a></td>
+<td><a href="#boosting">boosting</a></td>
+</tr>
+<tr>
+<td>Recognise images</td>
+<td><a href="#transfer-learning">transfer learning</a></td>
+<td>a larger pretrained model</td>
+</tr>
+<tr>
+<td>Sort texts</td>
+<td><a href="#text-as-numbers">TF-IDF</a></td>
+<td>a small encoder, then an LLM</td>
+</tr>
+<tr>
+<td>Find groups</td>
+<td><a href="#kmeans">k-means</a></td>
+<td><a href="#clustering-more">HDBSCAN</a>, <a href="#gmm">GMM</a></td>
+</tr>
+<tr>
+<td>Reduce columns</td>
+<td><a href="#pca">PCA</a></td>
+<td><a href="#tsne-umap">UMAP</a>, only to look</td>
+</tr>
+<tr>
+<td>Predict the future</td>
+<td>“same as last week”</td>
+<td><a href="#time-series">ETS, ARIMA</a>, <a href="#forecasting-ml">boosting</a></td>
+</tr>
+<tr>
+<td>Recommend</td>
+<td>the most popular</td>
+<td><a href="#recommenders">factorisation</a>, two towers</td>
+</tr>
+<tr>
+<td>Search in documents</td>
+<td><a href="#rag-retrieval">BM25</a></td>
+<td>plus vectors and a reranker</td>
+</tr>
+<tr>
+<td>Answer from documents</td>
+<td>everything in the prompt</td>
+<td><a href="#rag">RAG</a></td>
+</tr>
+<tr>
+<td>Automate a process</td>
+<td>fixed code</td>
+<td><a href="#workflow-patterns">workflow</a>, then <a href="#what-is-an-agent">agent</a></td>
+</tr>
+<tr>
+<td>Know whether something works</td>
+<td><a href="#ab-tests">A/B test</a></td>
+<td><a href="#causality">causal methods</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2>Which measure?</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Task</th>
+<th>Measure</th>
+<th>Beware</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Classes, balanced</td>
+<td>accuracy</td>
+<td>useless with rare classes</td>
+</tr>
+<tr>
+<td>Rare class</td>
+<td>precision, recall, PR curve</td>
+<td>choose the threshold by cost</td>
+</tr>
+<tr>
+<td>Probabilities</td>
+<td>log loss, Brier</td>
+<td>check <a href="#calibration">calibration</a></td>
+</tr>
+<tr>
+<td>Numbers</td>
+<td>MAE, RMSE</td>
+<td>compare with a baseline</td>
+</tr>
+<tr>
+<td>Ranking</td>
+<td>NDCG, recall@k</td>
+<td>position bias</td>
+</tr>
+<tr>
+<td>Detection</td>
+<td>mAP</td>
+<td>which IoU?</td>
+</tr>
+<tr>
+<td>Segmentation</td>
+<td>Dice, IoU</td>
+<td>not accuracy</td>
+</tr>
+<tr>
+<td>Language models</td>
+<td>your own test</td>
+<td>contamination, judge’s taste</td>
+</tr>
+<tr>
+<td>Agents</td>
+<td>solved tasks, pass^k</td>
+<td>several runs</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Last layer and loss</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Output</th>
+<th>Last layer</th>
+<th>Loss</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Number</td>
+<td>none</td>
+<td>MSE, Huber</td>
+</tr>
+<tr>
+<td>Yes or no</td>
+<td>sigmoid</td>
+<td>binary cross-entropy</td>
+</tr>
+<tr>
+<td>One of many</td>
+<td>softmax</td>
+<td>cross-entropy</td>
+</tr>
+<tr>
+<td>Several labels</td>
+<td>a sigmoid for each</td>
+<td>binary cross-entropy for each</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Starting values for deep learning</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Try</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Optimiser</td>
+<td>AdamW</td>
+</tr>
+<tr>
+<td>Learning rate</td>
+<td>1e-3 small nets, 3e-4 transformers, 1e-5 to 5e-5 fine-tuning, 1e-4 to 2e-4 LoRA</td>
+</tr>
+<tr>
+<td>Schedule</td>
+<td>warm-up over 1 to 5%, then cosine</td>
+</tr>
+<tr>
+<td>Weight decay</td>
+<td>0.01 to 0.1</td>
+</tr>
+<tr>
+<td>Dropout</td>
+<td>0.1 to 0.5 with little data, 0 for large pretraining</td>
+</tr>
+<tr>
+<td>Gradient clipping</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>Batch</td>
+<td>as large as fits</td>
+</tr>
+<tr>
+<td>Precision</td>
+<td>bfloat16</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Formulas</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Formula</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bayes</td>
+<td><span class="m"><math><mrow><mi>P</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>A</mi><mo lspace="0.22em" rspace="0.22em" stretchy="false">|</mo><mi>B</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><mfrac><mrow><mi>P</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>B</mi><mo lspace="0.22em" rspace="0.22em" stretchy="false">|</mo><mi>A</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mspace width="0.1667em"></mspace><mi>P</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>A</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow><mrow><mi>P</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>B</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></mfrac></mrow></math></span></td>
+</tr>
+<tr>
+<td>Standard error of a mean</td>
+<td><span class="m"><math><mrow><mi>s</mi><mi>/</mi><msqrt><mrow><mi>n</mi><mspace width="0pt" height="0.5em"></mspace></mrow></msqrt></mrow></math></span></td>
+</tr>
+<tr>
+<td>Gradient step</td>
+<td><span class="m"><math><mrow><mi>𝐰</mi><mo stretchy="false">←</mo><mi>𝐰</mi><mo>−</mo><mi>η</mi><mo form="prefix" stretchy="false">∇</mo><mi>L</mi></mrow></math></span></td>
+</tr>
+<tr>
+<td>Softmax</td>
+<td><span class="m"><math><mrow><msup><mi>e</mi><msub class="tml-sml-pad"><mi>z</mi><mi>i</mi></msub></msup><mi>/</mi><msub><mo movablelimits="false">∑</mo><mi>j</mi></msub><msup><mi>e</mi><msub class="tml-sml-pad"><mi>z</mi><mi>j</mi></msub></msup></mrow></math></span></td>
+</tr>
+<tr>
+<td>Cross-entropy</td>
+<td><span class="m"><math><mrow><mo form="prefix" stretchy="false">−</mo><msub><mo movablelimits="false">∑</mo><mi>i</mi></msub><msub><mi>y</mi><mi>i</mi></msub><mrow><mspace width="0.1667em"></mspace><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><msub><mi>p</mi><mi>i</mi></msub></mrow></math></span></td>
+</tr>
+<tr>
+<td>Attention</td>
+<td><span class="m"><math><mrow><mtext>softmax</mtext><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>Q</mi><msup><mi>K</mi><mi class="tml-sml-pad">⊤</mi></msup><mi>/</mi><msqrt><msub><mi>d</mi><mi>k</mi></msub></msqrt><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mspace width="0.1667em"></mspace><mi>V</mi></mrow></math></span></td>
+</tr>
+<tr>
+<td>F1</td>
+<td><span class="m"><math><mrow><mn>2</mn><mi>P</mi><mi>R</mi><mi>/</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>P</mi><mo>+</mo><mi>R</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math></span></td>
+</tr>
+<tr>
+<td>Bellman</td>
+<td><span class="m"><math><mrow><mi>Q</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>s</mi><mo separator="true">,</mo><mi>a</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><mi>r</mi><mo>+</mo><mi>γ</mi><mspace width="0.1667em"></mspace><msub><mi>max</mi><msup><mi>a</mi><mo lspace="0em" rspace="0em" class="tml-prime">′</mo></msup></msub><mo>⁡</mo><mspace width="0.1667em"></mspace><mi>Q</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msup><mi>s</mi><mo lspace="0em" rspace="0em" class="tml-prime tml-sml-pad">′</mo></msup><mo separator="true">,</mo><msup><mi>a</mi><mo lspace="0em" rspace="0em" class="tml-prime">′</mo></msup><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math></span></td>
+</tr>
+<tr>
+<td>LoRA</td>
+<td><span class="m"><math><mrow><mi>W</mi><mo>+</mo><mfrac><mi>α</mi><mi>r</mi></mfrac><mi>B</mi><mi>A</mi></mrow></math></span></td>
+</tr>
+</tbody>
+</table></div>
+<h2>Rules of thumb</h2>
+<ul>
+<li>100 tokens ≈ 75 English words.</li>
+<li>Memory to run a model: weights × bytes, plus about 20%.</li>
+<li>First loss with <span class="m"><math><mi>k</mi></math></span> classes: about <span class="m"><math><mrow><mrow><mi>ln</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mi>k</mi></mrow></math></span>. For 10 classes, 2.3.</li>
+<li>Margin for a share measured with <span class="m"><math><mi>n</mi></math></span> cases: about <span class="m"><math><mrow><mo form="prefix" stretchy="false">±</mo><mn>1</mn><mi>/</mi><msqrt><mrow><mi>n</mi><mspace width="0pt" height="0.5em"></mspace></mrow></msqrt></mrow></math></span>. For 100 cases, ±10 points.</li>
+<li>If it’s too good to be true, it’s a leak.</li>
+</ul>

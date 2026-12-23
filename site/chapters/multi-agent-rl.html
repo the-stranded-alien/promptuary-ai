@@ -1,0 +1,51 @@
+<h1>Several learners</h1>
+<p class="lead">As soon as others learn as well, the world stops holding still. What was right yesterday is wrong today, because the others have adapted.</p>
+<h2>Three settings</h2>
+<ul>
+<li><strong>Cooperative:</strong> all share one reward. Robots in a warehouse.</li>
+<li><strong>Competitive:</strong> my win is your loss. Chess, poker.</li>
+<li><strong>Mixed:</strong> traffic, markets, negotiations.</li>
+</ul>
+<h2>A little game theory</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<td></td>
+<th>You cooperate</th>
+<th>You betray</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>I cooperate</strong></td>
+<td>3, 3</td>
+<td>0, 5</td>
+</tr>
+<tr>
+<td><strong>I betray</strong></td>
+<td>5, 0</td>
+<td>1, 1</td>
+</tr>
+</tbody>
+</table></div>
+<p>In the <strong>prisoner’s dilemma</strong>, betraying is better for each, whatever the other does. So both get 1, though both could have 3. A <strong>Nash equilibrium</strong> is a state in which nobody gains by changing only their own behaviour. It needn’t be good for anyone.</p>
+<p>In rock, paper, scissors, the equilibrium is random: a third each.</p>
+<figure class="example"><figcaption><b>Learning against yourself goes in circles</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: Learning against yourself goes in circles"><span class="k">import</span> numpy <span class="k">as</span> np
+win = np.array([[<span class="n">0</span>, -<span class="n">1</span>, <span class="n">1</span>], [<span class="n">1</span>, <span class="n">0</span>, -<span class="n">1</span>], [-<span class="n">1</span>, <span class="n">1</span>, <span class="n">0</span>]])          <span class="m"># rock, paper, scissors</span>
+softmax = <span class="k">lambda</span> z: np.exp(z - z.max()) / np.exp(z - z.max()).sum()
+a, b = np.array([<span class="n">1.0</span>, <span class="n">0</span>, <span class="n">0</span>]), np.array([<span class="n">0.0</span>, <span class="n">0.5</span>, <span class="n">0</span>]); past = []
+<span class="k">for</span> _ <span class="k">in</span> range(<span class="n">5000</span>):
+    p, q = softmax(a), softmax(b); past.append(p)
+    a, b = a + <span class="n">0.1</span> * win @ q, b + <span class="n">0.1</span> * win @ p
+print(<span class="s">&#34;now:           &#34;</span>, past[-<span class="n">1</span>].round(<span class="n">2</span>)); print(<span class="s">&#34;mean over time:&#34;</span>, np.mean(past, <span class="n">0</span>).round(<span class="n">2</span>))</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: Learning against yourself goes in circles">now:            [0.   0.92 0.08]
+mean over time: [0.33 0.33 0.34]</pre></figure>
+<p>The current behaviour runs in circles, but the <strong>average</strong> comes close to the equilibrium. That’s why successful systems play not only against their latest self but also against older versions: <strong>self-play with a league</strong>, as in AlphaStar for StarCraft.</p>
+<h2>Learn together, act alone</h2>
+<p>With shared rewards, one asks: who contributed what? The usual pattern is <strong>centralised training, decentralised execution</strong>: during training, the critic sees everything. Later, each agent acts with what it sees itself. Methods: MAPPO, QMIX.</p>
+<h2>Poker</h2>
+<p>In chess, everything is on the table. In poker, cards are hidden, and you must bluff, so the best strategy is random on purpose. <strong>Counterfactual regret minimisation</strong> solved two-player poker with limits, and <strong>Pluribus</strong> beat professionals at a table of six.</p>
+<h2>Is that the same as “multi-agent” with language models?</h2>
+<p>Only the name is. There, usually nobody is learning: several language models share the work. See <a href="#multi-agent-systems">several agents</a>.</p>
+<quick-check><p>Why is learning with several learners so hard?</p><ul><li>The rewards are always negative</li><li right>From each agent’s view, the environment keeps changing</li><li>There’s no simulator</li></ul><div>The others are part of the environment, and they adapt.</div></quick-check>
+<h2>Sources and further reading</h2>
+<ul class="links"><li><a href="https://www.marl-book.com/">Albrecht, Christianos and Schäfer: Multi-Agent Reinforcement Learning, free online</a></li><li><a href="https://arxiv.org/abs/2103.01955">Yu and others: The surprising effectiveness of PPO in cooperative multi-agent games</a></li><li><a href="https://doi.org/10.1126/science.aay2400">Brown and Sandholm: Superhuman AI for multiplayer poker</a></li></ul>

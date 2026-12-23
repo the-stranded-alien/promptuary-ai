@@ -1,0 +1,68 @@
+<h1>Memory</h1>
+<p class="lead">A model forgets everything after each request. Whatever an agent is to “remember”, someone must write down, and later find again at the right moment.</p>
+<h2>Kinds of memory</h2>
+<step-diagram name="memory" heading="From the desk to the archive"></step-diagram>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Kind</th>
+<th>Holds</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Working memory</strong></td>
+<td>the current task</td>
+<td>the context</td>
+</tr>
+<tr>
+<td><strong>Events</strong></td>
+<td>what happened in earlier sessions</td>
+<td>a store with search</td>
+</tr>
+<tr>
+<td><strong>Facts</strong></td>
+<td>“She prefers trains to planes”</td>
+<td>a table or a file</td>
+</tr>
+<tr>
+<td><strong>Procedures</strong></td>
+<td>“This is how we do releases”</td>
+<td>instructions, skills</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Three hard questions</h2>
+<ol>
+<li><strong>What</strong> is worth remembering? Decisions, preferences, corrections. Not every sentence.</li>
+<li><strong>When</strong> is it needed? Search at the beginning, or give the agent a tool to look things up.</li>
+<li><strong>What happens to old things?</strong> “I live in Pune” → “I’ve moved to Delhi”. Replace, don’t add.</li>
+</ol>
+<figure class="example"><figcaption><b>Remember, replace, forget</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: Remember, replace, forget"><span class="k">from</span> datetime <span class="k">import</span> date, timedelta
+today = date(<span class="n">2026</span>, <span class="n">12</span>, <span class="n">1</span>); memory = {}
+<span class="k">def</span> remember(key, value, days_ago=<span class="n">0</span>, keep_days=<span class="n">365</span>):
+    old = memory.get(key); memory[key] = dict(value=value, day=today - timedelta(days=days_ago), until=today + timedelta(days=keep_days - days_ago))
+    <span class="k">return</span> <span class="s">f&#34;{key}: {old[&#39;value&#39;]} → {value}&#34;</span> <span class="k">if</span> old <span class="k">else</span> <span class="s">f&#34;{key}: {value}&#34;</span>
+<span class="k">def</span> recall(words):
+    hits = [(k, m) <span class="k">for</span> k, m <span class="k">in</span> memory.items() <span class="k">if</span> m[<span class="s">&#34;until&#34;</span>] &#62; today <span class="k">and</span> any(w <span class="k">in</span> k + m[<span class="s">&#34;value&#34;</span>] <span class="k">for</span> w <span class="k">in</span> words)]
+    <span class="k">return</span> [<span class="s">f&#34;{k}: {m[&#39;value&#39;]} (noted {m[&#39;day&#39;]})&#34;</span> <span class="k">for</span> k, m <span class="k">in</span> sorted(hits, key=<span class="k">lambda</span> h: h[<span class="n">1</span>][<span class="s">&#34;day&#34;</span>], reverse=<span class="k">True</span>)]
+print(remember(<span class="s">&#34;home&#34;</span>, <span class="s">&#34;Pune&#34;</span>, <span class="n">300</span>)); print(remember(<span class="s">&#34;home&#34;</span>, <span class="s">&#34;Delhi&#34;</span>, <span class="n">10</span>))
+print(remember(<span class="s">&#34;travel&#34;</span>, <span class="s">&#34;prefers trains&#34;</span>, <span class="n">90</span>)); print(remember(<span class="s">&#34;this week&#34;</span>, <span class="s">&#34;is ill&#34;</span>, <span class="n">30</span>, keep_days=<span class="n">7</span>))
+print(recall([<span class="s">&#34;home&#34;</span>, <span class="s">&#34;travel&#34;</span>, <span class="s">&#34;week&#34;</span>]))</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: Remember, replace, forget">home: Pune
+home: Pune → Delhi
+travel: prefers trains
+this week: is ill
+['home: Delhi (noted 2026-11-21)', 'travel: prefers trains (noted 2026-09-02)']</pre></figure>
+<h2>Simple beats clever</h2>
+<p>A plain text file that the agent reads at the start and maintains itself goes a long way: <code>NOTES.md</code> with status, decisions and next steps. It’s readable, correctable and works with version control. Reach for vectors and graphs only when the file gets too large.</p>
+<h2>Dangers</h2>
+<ul>
+<li><strong>Poisoned memory:</strong> one injected instruction in the memory works again in <em>every</em> future session. Only store from trustworthy sources, and note where it came from.</li>
+<li><strong>Privacy:</strong> people must be able to see, correct and delete what is stored about them. No health data on the side.</li>
+<li><strong>Mixed up:</strong> memory of customer A must never appear at customer B. Separate them in the store, not in the prompt.</li>
+<li><strong>Cemented errors:</strong> a false “fact” is confirmed again and again.</li>
+</ul>
+<quick-check><p>A user says, “I’ve moved from Pune to Delhi.” What should the memory do?</p><ul><li>Store both places next to each other</li><li right>Replace the old place, perhaps with the date of the change</li><li>Store nothing</li></ul><div>Otherwise it depends on chance which one is found later.</div></quick-check>
+<h2>Sources and further reading</h2>
+<ul class="links"><li><a href="https://arxiv.org/abs/2310.08560">Packer and others: MemGPT</a></li><li><a href="https://arxiv.org/abs/2304.03442">Park and others: Generative agents</a></li><li><a href="https://arxiv.org/abs/2309.02427">Sumers and others: Cognitive architectures for language agents</a></li></ul>

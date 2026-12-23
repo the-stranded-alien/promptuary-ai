@@ -1,0 +1,40 @@
+<h1>Flow matching</h1>
+<p class="lead">Diffusion takes a winding path from noise to picture. Why not go straight? That question led to the method behind many of the newest generators.</p>
+<h2>The idea</h2>
+<p>Take a random noise point <span class="m"><math><msub><mi>𝐱</mi><mn>0</mn></msub></math></span> and a data point <span class="m"><math><msub><mi>𝐱</mi><mn>1</mn></msub></math></span>. Connect them with a straight line:</p>
+<div class="maths" tabindex="0" role="region" aria-label="Formula 1"><math display="block" class="tml-display" style="display:block math;"><mrow><msub><mi>𝐱</mi><mi>t</mi></msub><mo>=</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>t</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mspace width="0.1667em"></mspace><msub><mi>𝐱</mi><mn>0</mn></msub><mo>+</mo><mi>t</mi><mspace width="0.1667em"></mspace><msub><mi>𝐱</mi><mn>1</mn></msub></mrow></math></div>
+<p>(Careful: here <span class="m"><math><mrow><mi>t</mi><mo>=</mo><mn>0</mn></mrow></math></span> is noise and <span class="m"><math><mrow><mi>t</mi><mo>=</mo><mn>1</mn></mrow></math></span> is data, the other way round from before.) The speed along this line is constant: <span class="m"><math><mrow><msub><mi>𝐱</mi><mn>1</mn></msub><mo>−</mo><msub><mi>𝐱</mi><mn>0</mn></msub></mrow></math></span>. Train a network to predict it:</p>
+<div class="maths" tabindex="0" role="region" aria-label="Formula 2"><math display="block" class="tml-display" style="display:block math;"><mrow><mi>L</mi><mo>=</mo><mi>‖</mi><msub><mi>𝐯</mi><mi>θ</mi></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msub><mi>𝐱</mi><mi>t</mi></msub><mo separator="true">,</mo><mi>t</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>−</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msub><mi>𝐱</mi><mn>1</mn></msub><mo>−</mo><msub><mi>𝐱</mi><mn>0</mn></msub><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><msup><mi>‖</mi><mn>2</mn></msup></mrow></math></div>
+<p>At one place, many lines cross. The network learns their <strong>average</strong> direction, and this is exactly what carries the noise distribution into the data distribution.</p>
+<figure class="example"><figcaption><b>Swim with the current, in 20 steps</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: Swim with the current, in 20 steps"><span class="k">import</span> torch
+<span class="k">from</span> torch <span class="k">import</span> nn
+torch.manual_seed(<span class="n">0</span>)
+<span class="k">def</span> moons(n): a = torch.rand(n) * torch.pi; up = torch.rand(n) &#60; .<span class="n">5</span>; <span class="k">return</span> torch.stack([torch.where(up, a.cos(), <span class="n">1</span> - a.cos()), torch.where(up, a.sin(), .<span class="n">5</span> - a.sin())], <span class="n">1</span>) * <span class="n">2</span>
+net = nn.Sequential(nn.Linear(<span class="n">3</span>, <span class="n">128</span>), nn.SiLU(), nn.Linear(<span class="n">128</span>, <span class="n">128</span>), nn.SiLU(), nn.Linear(<span class="n">128</span>, <span class="n">2</span>))
+opt = torch.optim.Adam(net.parameters(), 2e-<span class="n">3</span>)
+<span class="k">for</span> _ <span class="k">in</span> range(<span class="n">3000</span>):
+    data, noise, t = moons(<span class="n">256</span>), torch.randn(<span class="n">256</span>, <span class="n">2</span>), torch.rand(<span class="n">256</span>, <span class="n">1</span>)
+    x = (<span class="n">1</span> - t) * noise + t * data
+    loss = ((net(torch.cat([x, t], <span class="n">1</span>)) - (data - noise)) ** <span class="n">2</span>).mean()
+    opt.zero_grad(); loss.backward(); opt.step()
+target = moons(<span class="n">4000</span>)
+<span class="k">def</span> far(x): <span class="k">return</span> torch.cdist(x, target).min(<span class="n">1</span>).values.mean().item()     <span class="m"># how far from the nearest real point?</span>
+start = torch.randn(<span class="n">1000</span>, <span class="n">2</span>); print(<span class="s">f&#34;noise: {far(start):.3f}&#34;</span>)
+<span class="k">with</span> torch.inference_mode():
+    <span class="k">for</span> steps <span class="k">in</span> (<span class="n">1</span>, <span class="n">5</span>, <span class="n">20</span>):
+        x = start.clone()
+        <span class="k">for</span> i <span class="k">in</span> range(steps): x = x + net(torch.cat([x, torch.full((<span class="n">1000</span>, <span class="n">1</span>), i / steps)], <span class="n">1</span>)) / steps
+        print(<span class="s">f&#34;{steps:&#62;2} steps: {far(x):.3f}&#34;</span>)</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: Swim with the current, in 20 steps">noise: 0.614
+ 1 steps: 0.685
+ 5 steps: 0.227
+20 steps: 0.171</pre></figure>
+<p>One step is poor, because the average paths are bent. A few are enough.</p>
+<h2>Straighter still</h2>
+<p><strong>Rectified flow</strong> trains a second time, with pairs that the first model has connected. The paths cross less, get straighter, and need fewer steps. <strong>Consistency models</strong> and <strong>MeanFlow</strong> go for one step directly.</p>
+<h2>How it relates to diffusion</h2>
+<p>With bell-shaped noise, both are the same family with a different timetable and another quantity to predict. Flow matching is easier to write down and to train. Stable Diffusion 3, FLUX and many video, sound and robot models use it.</p>
+<h2>Not only pictures</h2>
+<p>Robots learn movements this way, biologists the shapes of proteins, and meteorologists possible weather for the coming days.</p>
+<quick-check><p>Why can flow matching manage with fewer steps?</p><ul><li right>Its paths are straighter, so large steps make a smaller error</li><li>Its network is smaller</li><li>It uses no noise</li></ul><div>On a straight path, one large step would land in the right place. The less bent the path, the fewer steps are needed.</div></quick-check>
+<h2>Sources and further reading</h2>
+<ul class="links"><li><a href="https://arxiv.org/abs/2210.02747">Lipman and others: Flow matching for generative modeling</a></li><li><a href="https://arxiv.org/abs/2412.06264">Lipman and others: Flow matching guide and code</a></li><li><a href="https://diffusion.csail.mit.edu/">MIT 6.S184: Flow matching and diffusion models</a></li><li><a href="https://arxiv.org/abs/2209.03003">Liu and others: Rectified flow</a></li></ul>

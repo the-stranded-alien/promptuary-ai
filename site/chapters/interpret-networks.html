@@ -1,0 +1,43 @@
+<h1>Look inside a network</h1>
+<p class="lead">We can print every weight of a network and still not know how it decides. Interpretability tries to change that: partly to find mistakes, partly to know what we’re trusting.</p>
+<h2>Which part of the input mattered?</h2>
+<ul>
+<li><strong>Saliency:</strong> the gradient of the output with respect to the input. Which pixels would change the answer?</li>
+<li><strong>Integrated gradients:</strong> add up the gradients on the way from an empty image to the real one. The parts sum up to the output.</li>
+<li><strong>Grad-CAM:</strong> a heat map of the regions that a CNN used.</li>
+<li><strong>Occlusion:</strong> cover a part and see what happens. Slow, simple, and honest.</li>
+</ul>
+<p>Such maps can mislead. Some look convincing even when the network has random weights. Test them: change what the map calls important, and check that the answer changes.</p>
+<h2>What is stored where? Probing</h2>
+<p>Freeze the network, take the values of one layer, and train a small linear model to predict something, such as the part of speech. If it works, the information is <strong>there</strong>. That doesn’t prove that the network <strong>uses</strong> it.</p>
+<figure class="example"><figcaption><b>What does the hidden layer know?</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: What does the hidden layer know?"><span class="k">import</span> torch
+<span class="k">from</span> torch <span class="k">import</span> nn
+<span class="k">from</span> sklearn.linear_model <span class="k">import</span> LogisticRegression
+torch.manual_seed(<span class="n">0</span>)
+x = torch.rand(<span class="n">3000</span>, <span class="n">2</span>) * <span class="n">2</span> - <span class="n">1</span>
+inside = ((x ** <span class="n">2</span>).sum(<span class="n">1</span>) &#60; <span class="n">0.6</span>).float()                     <span class="m"># the task: inside the circle?</span>
+net = nn.Sequential(nn.Linear(<span class="n">2</span>, <span class="n">32</span>), nn.ReLU(), nn.Linear(<span class="n">32</span>, <span class="n">1</span>))
+opt = torch.optim.Adam(net.parameters(), 1e-<span class="n">2</span>)
+probe = <span class="k">lambda</span> h: LogisticRegression(max_iter=<span class="n">2000</span>).fit(h[:<span class="n">2000</span>], inside[:<span class="n">2000</span>]).score(h[<span class="n">2000</span>:], inside[<span class="n">2000</span>:])
+print(<span class="s">f&#34;from the raw input, a line gets {probe(x.numpy()):.0%}&#34;</span>)
+print(<span class="s">f&#34;before training, from the hidden layer: {probe(torch.relu(net[0](x)).detach().numpy()):.0%}&#34;</span>)
+<span class="k">for</span> _ <span class="k">in</span> range(<span class="n">600</span>):
+    opt.zero_grad(); nn.functional.binary_cross_entropy_with_logits(net(x)[:, <span class="n">0</span>], inside).backward(); opt.step()
+print(<span class="s">f&#34;after training, from the hidden layer:  {probe(torch.relu(net[0](x)).detach().numpy()):.0%}&#34;</span>)</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: What does the hidden layer know?">from the raw input, a line gets 51%
+before training, from the hidden layer: 97%
+after training, from the hidden layer:  99%</pre></figure>
+<p>Look at the middle line. Even a layer with <strong>random</strong> weights makes the task much easier for the probe. So always compare with a random layer before you claim that training put something there.</p>
+<h2>How does it work? Mechanistic interpretability</h2>
+<p>The most ambitious branch wants to read the network like a program.</p>
+<ul>
+<li><strong>Features</strong> are directions in the space of activations: “this is about the Golden Gate Bridge”.</li>
+<li><strong>Superposition:</strong> a network stores far more features than it has neurons, by letting them overlap. So a single neuron often reacts to several unrelated things.</li>
+<li><strong>Sparse autoencoders</strong> pull the features apart again. In large language models, they have found millions of understandable ones.</li>
+<li><strong>Circuits:</strong> small groups of parts that do one job. A well-known one is the <strong>induction head</strong>: “the last time A came, B followed. Now A is here again, so B.”</li>
+<li><strong>Activation patching:</strong> copy a value from one run to another and see whether the answer follows. This tests <em>causes</em>.</li>
+</ul>
+<h2>How far are we?</h2>
+<p>We can explain some behaviours in detail, and most of what a large model does not at all. Treat every neat story about a network as a hypothesis, and test it.</p>
+<quick-check><p>A probe finds the grammar of a sentence in layer 5. What does this prove?</p><ul><li>The network uses grammar to answer</li><li right>The information is there, but not that it is used</li><li>Layer 5 is the grammar layer</li></ul><div>To show use, change the information and see whether the output changes.</div></quick-check>
+<h2>Sources and further reading</h2>
+<ul class="links"><li><a href="https://distill.pub/2020/circuits/zoom-in/">Distill: Zoom in, an introduction to circuits</a></li><li><a href="https://transformer-circuits.pub/">Transformer Circuits Thread</a></li><li><a href="https://arxiv.org/abs/1810.03292">Adebayo and others: Sanity checks for saliency maps</a></li><li><a href="https://www.arena.education/">ARENA: Alignment Research Engineer Accelerator</a></li></ul>

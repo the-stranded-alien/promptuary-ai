@@ -1,0 +1,58 @@
+<h1>Mixture of experts</h1>
+<p class="lead">A larger model knows more, but every token has to go through all of it. What if only the part that is needed woke up?</p>
+<h2>The idea</h2>
+<p>Replace the feed-forward part with many of them, the <strong>experts</strong>, and a small <strong>router</strong>. For each token, the router picks the best two or so. Only those compute.</p>
+<step-diagram name="moe" heading="The router sends each token to two experts"></step-diagram>
+<p>A model can then have a trillion weights, of which each token uses only some thirty billion. So there are two sizes: <strong>total</strong> and <strong>active</strong> weights. Knowledge grows with the first, and computing time with the second. Memory grows with the first too, since any expert may be needed at any moment.</p>
+<figure class="example"><figcaption><b>Route tokens to experts</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: Route tokens to experts"><span class="k">import</span> torch
+<span class="k">from</span> torch <span class="k">import</span> nn
+torch.manual_seed(<span class="n">0</span>)
+<span class="k">class</span> MoE(nn.Module):
+    <span class="k">def</span> __init__(self, size, experts, active):
+        super().__init__()
+        self.active, self.router = active, nn.Linear(size, experts, bias=<span class="k">False</span>)
+        self.experts = nn.ModuleList(nn.Sequential(nn.Linear(size, <span class="n">4</span> * size), nn.GELU(), nn.Linear(<span class="n">4</span> * size, size)) <span class="k">for</span> _ <span class="k">in</span> range(experts))
+    <span class="k">def</span> forward(self, x):
+        share, chosen = self.router(x).topk(self.active, dim=-<span class="n">1</span>)
+        share, out = share.softmax(-<span class="n">1</span>), torch.zeros_like(x)
+        <span class="k">for</span> i, expert <span class="k">in</span> enumerate(self.experts):
+            token, slot = (chosen == i).nonzero(as_tuple=<span class="k">True</span>)
+            out[token] += share[token, slot, <span class="k">None</span>] * expert(x[token])
+        self.load = torch.bincount(chosen.flatten(), minlength=len(self.experts))
+        <span class="k">return</span> out
+layer = MoE(<span class="n">64</span>, experts=<span class="n">8</span>, active=<span class="n">2</span>); layer(torch.randn(<span class="n">1000</span>, <span class="n">64</span>))
+count = <span class="k">lambda</span> m: sum(p.numel() <span class="k">for</span> p <span class="k">in</span> m.parameters())
+print(<span class="s">f&#34;weights in total {count(layer):,}, used for each token {count(layer.router) + 2 * count(layer.experts[0]):,}&#34;</span>)
+print(<span class="s">&#34;tokens for each expert:&#34;</span>, layer.load.tolist())</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: Route tokens to experts">weights in total 265,216, used for each token 66,688
+tokens for each expert: [248, 251, 240, 235, 228, 281, 252, 265]</pre></figure>
+<h2>Keep all experts busy</h2>
+<p>Left alone, the router soon prefers a few experts. They get better, so it prefers them more, and the rest never learn. Remedies: a small extra loss for uneven load, or a bias for each expert that is raised when it gets too little work.</p>
+<h2>What do experts learn?</h2>
+<p>Not “chemistry” and “history”, as the name suggests. When people look, they mostly find patterns of words and symbols. The division of labour is real, but not a human one.</p>
+<h2>For and against</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>For</th>
+<th>Against</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Much more knowledge at the same computing time</td>
+<td>All weights must be in memory</td>
+</tr>
+<tr>
+<td>Cheaper training for the same quality</td>
+<td>Harder to train and to run</td>
+</tr>
+<tr>
+<td></td>
+<td>Less useful on a single graphics card, unless parts stay in ordinary memory</td>
+</tr>
+</tbody>
+</table></div>
+<p>Many of the strongest open models since 2024 are built this way: DeepSeek, Mixtral, Qwen, Kimi and Llama 4 among them.</p>
+<quick-check><p>A model has 400 billion weights in total and 17 billion active ones. What does that say about running it?</p><ul><li>It fits where a 17-billion model fits</li><li right>It computes about as fast as a 17-billion model, but needs the memory of a 400-billion one</li><li>It is slower than any dense model</li></ul><div>Only a few experts compute, yet all must be ready.</div></quick-check>
+<h2>Sources and further reading</h2>
+<ul class="links"><li><a href="https://arxiv.org/abs/1701.06538">Shazeer and others: Outrageously large neural networks</a></li><li><a href="https://arxiv.org/abs/2401.04088">Jiang and others: Mixtral of experts</a></li><li><a href="https://arxiv.org/abs/2412.19437">DeepSeek-V3 technical report</a></li><li><a href="https://huggingface.co/blog/moe">Hugging Face: Mixture of experts explained</a></li></ul>

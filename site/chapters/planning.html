@@ -1,0 +1,57 @@
+<h1>Plan, check, improve</h1>
+<p class="lead">“Organise a conference” isn’t a step but a hundred. Good agents break down large goals, and check themselves on the way.</p>
+<h2>Plan first</h2>
+<step-diagram name="plan-execute" heading="Plan, carry out, plan again"></step-diagram>
+<p><strong>Plan and execute:</strong> one strong model writes a list of steps, cheaper ones carry them out. Easy to check, and a person can approve the plan.</p>
+<p>Plans rarely survive reality. So after each important step: is the plan still right?</p>
+<p>A <strong>task list</strong> the agent keeps up to date helps with long jobs. It stands at the end of the context and reminds the agent what is still open.</p>
+<figure class="example"><figcaption><b>Do what is ready, in the right order</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: Do what is ready, in the right order">tasks = {<span class="s">&#34;book room&#34;</span>: [], <span class="s">&#34;invite speakers&#34;</span>: [], <span class="s">&#34;set programme&#34;</span>: [<span class="s">&#34;invite speakers&#34;</span>], <span class="s">&#34;website&#34;</span>: [<span class="s">&#34;book room&#34;</span>, <span class="s">&#34;set programme&#34;</span>], <span class="s">&#34;sell tickets&#34;</span>: [<span class="s">&#34;website&#34;</span>]}
+done, wave = set(), <span class="n">1</span>
+<span class="k">while</span> len(done) &#60; len(tasks):
+    ready = [t <span class="k">for</span> t, needs <span class="k">in</span> tasks.items() <span class="k">if</span> t <span class="k">not</span> <span class="k">in</span> done <span class="k">and</span> set(needs) &#60;= done]
+    assert ready, <span class="s">&#34;circle in the plan&#34;</span>
+    print(<span class="s">f&#34;round {wave}, at the same time:&#34;</span>, ready); done |= set(ready); wave += <span class="n">1</span></pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: Do what is ready, in the right order">round 1, at the same time: ['book room', 'invite speakers']
+round 2, at the same time: ['set programme']
+round 3, at the same time: ['website']
+round 4, at the same time: ['sell tickets']</pre></figure>
+<h2>Look again: reflection</h2>
+<p>Have the result criticised, then improved. That works well when there’s something <strong>outside</strong> to hold on to:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Feedback</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tests, compiler, calculator</td>
+<td>strong</td>
+</tr>
+<tr>
+<td>Search results, a checklist</td>
+<td>good</td>
+</tr>
+<tr>
+<td>A second model with clear criteria</td>
+<td>medium</td>
+</tr>
+<tr>
+<td>“Are you sure?”</td>
+<td>weak: models sometimes change right answers into wrong ones</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Reflexion</strong> stores the lesson from a failure (“The file uses semicolons, not commas”) for the next attempt.</p>
+<live-chart name="reflection-rounds" heading="The first round brings the most"></live-chart>
+<h2>Several ways at once</h2>
+<ul>
+<li><strong>Tree of thoughts:</strong> follow several beginnings, judge them, and continue the best.</li>
+<li><strong>Several attempts, one judge:</strong> simple and strong for code. Three solutions, and the one that passes the tests wins.</li>
+</ul>
+<p>It costs as many times more as there are ways. Use it for hard, valuable tasks.</p>
+<h2>How much planning?</h2>
+<p>For small tasks, none: planning costs more than the work. For large ones, have the plan written into a <strong>file</strong>. Then it survives a full context, and other agents and people can read it.</p>
+<quick-check><p>Which feedback improves the work of an agent the most?</p><ul><li>“Try harder”</li><li right>The error messages of a test</li><li>The opinion of the same model in the same conversation</li></ul><div>Tests bring new, true information. Mere reconsidering does not.</div></quick-check>
+<h2>Sources and further reading</h2>
+<ul class="links"><li><a href="https://arxiv.org/abs/2305.04091">Wang and others: Plan-and-solve prompting</a></li><li><a href="https://arxiv.org/abs/2303.11366">Shinn and others: Reflexion</a></li><li><a href="https://arxiv.org/abs/2310.01798">Huang and others: Large language models cannot self-correct reasoning yet</a></li><li><a href="https://arxiv.org/abs/2305.10601">Yao and others: Tree of thoughts</a></li></ul>

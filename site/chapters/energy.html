@@ -1,0 +1,58 @@
+<h1>Energy and water</h1>
+<p class="lead">One question to a chatbot hardly matters. Billions of them, and data centres the size of small towns, do. What do the numbers really say?</p>
+<h2>Orders of magnitude</h2>
+<ul>
+<li><strong>One text question:</strong> published figures in 2025 were around 0.2 to 0.4 watt-hours for typical ones. That is a few seconds of a microwave. Long reasoning, large documents and video need many times more.</li>
+<li><strong>Training a large model:</strong> from hundreds of megawatt-hours to many gigawatt-hours, once.</li>
+<li><strong>All data centres:</strong> about 415 terawatt-hours in 2024, some 1.5% of the world’s electricity, according to the International Energy Agency. It expects this to roughly double by 2030, with AI as the main driver.</li>
+</ul>
+<live-chart name="energy" heading="Compare yourself"></live-chart>
+<figure class="example"><figcaption><b>From a question to a power plant</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: From a question to a power plant">wh = <span class="n">0.3</span>
+print(<span class="s">f&#34;100 questions a day for a year: {wh * 100 * 365 / 1000:.0f} kWh (a fridge uses about 150)&#34;</span>)
+print(<span class="s">f&#34;1 billion a day: {wh * 1e9 / 1e6:,.0f} MWh a day = {wh * 1e9 / 24 / 1e6:.1f} MW without a break&#34;</span>)</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: From a question to a power plant">100 questions a day for a year: 11 kWh (a fridge uses about 150)
+1 billion a day: 300 MWh a day = 12.5 MW without a break</pre></figure>
+<p>Figures from companies are hard to compare. Some leave out training, idle machines, or cooling. Always ask: <em>what was counted?</em></p>
+<h2>More than electricity</h2>
+<ul>
+<li><strong>Water</strong> for cooling. How bad that is depends on the place: rainy or dry?</li>
+<li><strong>Making the chips.</strong></li>
+<li><strong>The local grid:</strong> the load is concentrated in few regions.</li>
+<li><strong>Rebound:</strong> what gets cheaper is used more. Efficiency alone doesn’t lower the total.</li>
+</ul>
+<h2>What you can do</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Measure</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The smallest model that does the job</td>
+<td>often 10 times and more</td>
+</tr>
+<tr>
+<td>Not training at all, but adapting an existing one</td>
+<td>very large</td>
+</tr>
+<tr>
+<td>Shorter answers, no unnecessary reasoning</td>
+<td>large</td>
+</tr>
+<tr>
+<td><a href="#inference">Caching, batches, quantising</a></td>
+<td>2 to 10 times</td>
+</tr>
+<tr>
+<td>Compute where and when the electricity is clean</td>
+<td>several times less CO₂</td>
+</tr>
+</tbody>
+</table></div>
+<p>What’s good for the climate is, in this case, almost always good for your bill as well.</p>
+<h2>The other side</h2>
+<p>AI also saves energy: better forecasts for wind and sun, cooling, new materials. How much of that arrives in the end is open. Be careful with claims in both directions.</p>
+<quick-check><p>What saves the most energy when sorting short texts?</p><ul><li>Writing the prompt politely</li><li right>A small specialised model instead of a large one</li><li>Running it at night</li></ul><div>The size of the model decides, often by a factor of 10 to 100.</div></quick-check>
+<h2>Sources and further reading</h2>
+<ul class="links"><li><a href="https://www.iea.org/reports/energy-and-ai">International Energy Agency: Energy and AI</a></li><li><a href="https://epoch.ai/gradient-updates/how-much-energy-does-chatgpt-use">Epoch AI: How much energy does ChatGPT use?</a></li><li><a href="https://codecarbon.io/">CodeCarbon</a></li></ul>

@@ -1,0 +1,98 @@
+<h1>Split your data, avoid leaks</h1>
+<p class="lead">The score you get while building a model is worth nothing if the model has already seen the answers. This lesson is about being honest with yourself. Nothing else saves so many projects.</p>
+<h2>Three parts</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Usual share</th>
+<th>What for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Training</strong></td>
+<td>60 to 80%</td>
+<td>Learn the weights</td>
+</tr>
+<tr>
+<td><strong>Validation</strong></td>
+<td>10 to 20%</td>
+<td>Compare models and settings</td>
+</tr>
+<tr>
+<td><strong>Test</strong></td>
+<td>10 to 20%</td>
+<td>One honest final check</td>
+</tr>
+</tbody>
+</table></div>
+<p>If you look at the test score and then change something, the test set has become a validation set. Every look uses it up a little.</p>
+<h2>Cross-validation</h2>
+<p>With little data, one split is a matter of luck. <strong>k-fold cross-validation</strong> cuts the data into <span class="m"><math><mi>k</mi></math></span> parts. Each part is the validation set once, and you average the results.</p>
+<step-diagram name="cross-validation" heading="Five folds, five scores"></step-diagram>
+<figure class="example"><figcaption><b>One split can mislead</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: One split can mislead"><span class="k">from</span> sklearn.datasets <span class="k">import</span> load_wine
+<span class="k">from</span> sklearn.model_selection <span class="k">import</span> cross_val_score, train_test_split
+<span class="k">from</span> sklearn.tree <span class="k">import</span> DecisionTreeClassifier
+
+X, y = load_wine(return_X_y=<span class="k">True</span>)
+single = []
+<span class="k">for</span> seed <span class="k">in</span> range(<span class="n">6</span>):
+    a, b, c, d = train_test_split(X, y, random_state=seed, test_size=<span class="n">0.2</span>)
+    single.append(round(DecisionTreeClassifier(random_state=<span class="n">0</span>).fit(a, c).score(b, d), <span class="n">2</span>))
+print(<span class="s">&#34;six different splits:&#34;</span>, single)
+scores = cross_val_score(DecisionTreeClassifier(random_state=<span class="n">0</span>), X, y, cv=<span class="n">10</span>)
+print(<span class="s">f&#34;10 folds: {scores.mean():.2f} ± {scores.std():.2f}&#34;</span>)</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: One split can mislead">six different splits: [0.97, 0.92, 0.94, 0.83, 0.89, 0.86]
+10 folds: 0.87 ± 0.08</pre></figure>
+<h2>Split the way you will use it</h2>
+<ul>
+<li><strong>Rare classes:</strong> keep the shares equal in all parts (<code>stratify</code>).</li>
+<li><strong>Several rows for one person:</strong> all of them go into the same part (<code>GroupKFold</code>). Otherwise the model recognises the person instead of the illness.</li>
+<li><strong>Time:</strong> train on the past, test on the future (<code>TimeSeriesSplit</code>). Never shuffle.</li>
+</ul>
+<h2>Leakage</h2>
+<p><strong>Data leakage</strong> means that the training data contains something you won’t have when it counts. The scores look wonderful, and the model fails in real life.</p>
+<figure class="example"><figcaption><b>Good results from pure noise</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: Good results from pure noise"><span class="k">import</span> numpy <span class="k">as</span> np
+<span class="k">from</span> sklearn.feature_selection <span class="k">import</span> SelectKBest, f_classif
+<span class="k">from</span> sklearn.linear_model <span class="k">import</span> LogisticRegression
+<span class="k">from</span> sklearn.model_selection <span class="k">import</span> cross_val_score
+<span class="k">from</span> sklearn.pipeline <span class="k">import</span> make_pipeline
+rng = np.random.default_rng(<span class="n">0</span>)
+X, y = rng.normal(size=(<span class="n">100</span>, <span class="n">5000</span>)), rng.integers(<span class="n">0</span>, <span class="n">2</span>, <span class="n">100</span>)       <span class="m"># nothing to learn here</span>
+
+chosen = SelectKBest(f_classif, k=<span class="n">20</span>).fit_transform(X, y)          <span class="m"># looks at all answers: a leak</span>
+print(<span class="s">&#34;features chosen first: &#34;</span>, cross_val_score(LogisticRegression(), chosen, y).mean().round(<span class="n">2</span>))
+honest = make_pipeline(SelectKBest(f_classif, k=<span class="n">20</span>), LogisticRegression())
+print(<span class="s">&#34;chosen inside each fold:&#34;</span>, cross_val_score(honest, X, y).mean().round(<span class="n">2</span>))</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: Good results from pure noise">features chosen first:  0.85
+chosen inside each fold: 0.48</pre></figure>
+<p>Over 80% right on coin flips. Leaks like this one have ended up in published papers.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Leak</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>From the future</td>
+<td>“Number of reminders” predicts who won’t pay</td>
+</tr>
+<tr>
+<td>From the test set</td>
+<td>Scaling or choosing features before the split</td>
+</tr>
+<tr>
+<td>Copies</td>
+<td>The same photo in training and test</td>
+</tr>
+<tr>
+<td>Groups</td>
+<td>The same patient on both sides</td>
+</tr>
+</tbody>
+</table></div>
+<div class="remember"><p>Split first. Then do everything else, and learn every step from the training part only. If a result looks too good, look for the leak.</p></div>
+<quick-check><p>You scale all the data, then split it. Is that a problem?</p><ul><li right>Yes. The scaler has seen the test data</li><li>No. Scaling doesn’t use the labels</li><li>Only with decision trees</li></ul><div>The mean and spread now contain information from the test set. The effect is often small, but with other steps it can be huge. Use a pipeline.</div></quick-check>
+<h2>Sources and further reading</h2>
+<ul class="links"><li><a href="https://scikit-learn.org/stable/modules/cross_validation.html">scikit-learn: Cross-validation</a></li><li><a href="https://scikit-learn.org/stable/common_pitfalls.html">scikit-learn: Common pitfalls</a></li><li><a href="https://reproducible.cs.princeton.edu/">Kapoor and Narayanan: Leakage and the reproducibility crisis</a></li></ul>

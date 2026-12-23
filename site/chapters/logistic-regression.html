@@ -1,0 +1,43 @@
+<h1>Logistic regression</h1>
+<p class="lead">Will this customer cancel? The answer is yes or no, but a useful model says <em>how likely</em>. Logistic regression turns a straight line into a probability. In spite of its name, it is for classification.</p>
+<h2>From a score to a probability</h2>
+<p>First a linear score, just as before: <span class="m"><math><mrow><mi>z</mi><mo>=</mo><msup><mi>𝐰</mi><mi>⊤</mi></msup><mi>𝐱</mi><mo>+</mo><mi>b</mi></mrow></math></span>. It can be any number. The <strong>sigmoid</strong> squeezes it between 0 and 1:</p>
+<div class="maths" tabindex="0" role="region" aria-label="Formula 1"><math display="block" class="tml-display" style="display:block math;"><mrow><mi>σ</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>z</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><mfrac><mn>1</mn><mrow><mn>1</mn><mo>+</mo><msup><mi>e</mi><mrow class="tml-sml-pad"><mo form="prefix" stretchy="false" lspace="0em" rspace="0em">−</mo><mi>z</mi></mrow></msup></mrow></mfrac></mrow></math></div>
+<live-chart name="sigmoid" heading="Weight and bias change the curve"></live-chart>
+<p>A score of 0 means 50%. The line where the score is 0 is the <strong>decision boundary</strong>, and it is straight.</p>
+<h2>Reading the weights</h2>
+<p>The score is the logarithm of the <strong>odds</strong>, <span class="m"><math><mrow><mrow><mi>ln</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mfrac><mi>p</mi><mrow><mn>1</mn><mo>−</mo><mi>p</mi></mrow></mfrac></mrow></math></span>. One more unit of a feature multiplies the odds by <span class="m"><math><msup><mi>e</mi><mi class="tml-sml-pad">w</mi></msup></math></span>. With <span class="m"><math><mrow><mi>w</mi><mo>=</mo><mn>0.7</mn></mrow></math></span>, the odds double.</p>
+<figure class="example"><figcaption><b>What a weight of 0.7 does</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: What a weight of 0.7 does"><span class="k">import</span> numpy <span class="k">as</span> np
+sigmoid = <span class="k">lambda</span> z: <span class="n">1</span> / (<span class="n">1</span> + np.exp(-z))
+<span class="k">for</span> z <span class="k">in</span> (-<span class="n">3</span>, <span class="n">0</span>, <span class="n">3</span>):
+    print(<span class="s">f&#34;probability {sigmoid(z):.0%} becomes {sigmoid(z + 0.7):.0%}&#34;</span>)
+print(<span class="s">&#34;odds are multiplied by&#34;</span>, np.exp(<span class="n">0.7</span>).round(<span class="n">2</span>))</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: What a weight of 0.7 does">probability 5% becomes 9%
+probability 50% becomes 67%
+probability 95% becomes 98%
+odds are multiplied by 2.01</pre></figure>
+<p>The same weight has a large effect in the middle and a small one at the ends.</p>
+<h2>The loss</h2>
+<p>Squared error works badly here. We use the <strong>log loss</strong>, the same as <a href="#information">cross-entropy</a>:</p>
+<div class="maths" tabindex="0" role="region" aria-label="Formula 2"><math display="block" class="tml-display" style="display:block math;"><mrow><mi>L</mi><mo>=</mo><mo form="prefix" stretchy="false">−</mo><mfrac><mn>1</mn><mi>n</mi></mfrac><mrow><munder><mo movablelimits="false">∑</mo><mi>i</mi></munder></mrow><mrow><mo fence="true" form="prefix" symmetric="true" minsize="1.2em" maxsize="1.2em">[</mo><msub><mi>y</mi><mi>i</mi></msub><mrow><mspace width="0.1667em"></mspace><mi>ln</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><msub><mover><mi>p</mi><mo stretchy="false" class="chr-med wbk-med-acc" style="math-depth:0;">ˆ</mo></mover><mi>i</mi></msub><mo>+</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>1</mn><mo>−</mo><msub><mi>y</mi><mi>i</mi></msub><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mrow><mspace width="0.1667em"></mspace><mi>ln</mi><mo>⁡</mo></mrow><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>1</mn><mo>−</mo><msub><mover><mi>p</mi><mo stretchy="false" class="chr-med wbk-med-acc" style="math-depth:0;">ˆ</mo></mover><mi>i</mi></msub><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo fence="true" form="postfix" symmetric="true" minsize="1.2em" maxsize="1.2em">]</mo></mrow></mrow></math></div>
+<p>Its gradient is beautifully simple, <span class="m"><math><mrow><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mover><mi>p</mi><mo stretchy="false" class="chr-med wbk-med-acc" style="math-depth:0;">ˆ</mo></mover><mo>−</mo><mi>y</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mspace width="0.1667em"></mspace><mi>𝐱</mi></mrow></math></span>: the error times the input. The loss is convex, so there is one best answer.</p>
+<figure class="example"><figcaption><b>Predict breast cancer from cell measurements</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: Predict breast cancer from cell measurements"><span class="k">from</span> sklearn.datasets <span class="k">import</span> load_breast_cancer
+<span class="k">from</span> sklearn.linear_model <span class="k">import</span> LogisticRegression
+<span class="k">from</span> sklearn.model_selection <span class="k">import</span> train_test_split
+<span class="k">from</span> sklearn.pipeline <span class="k">import</span> make_pipeline
+<span class="k">from</span> sklearn.preprocessing <span class="k">import</span> StandardScaler
+
+X, y = load_breast_cancer(return_X_y=<span class="k">True</span>)
+X_train, X_test, y_train, y_test = train_test_split(X, y, random_state=<span class="n">0</span>, stratify=y)
+model = make_pipeline(StandardScaler(), LogisticRegression()).fit(X_train, y_train)
+print(<span class="s">&#34;accuracy on new patients:&#34;</span>, round(model.score(X_test, y_test), <span class="n">3</span>))
+print(<span class="s">&#34;three probabilities:&#34;</span>, model.predict_proba(X_test[:<span class="n">3</span>])[:, <span class="n">1</span>].round(<span class="n">3</span>))</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: Predict breast cancer from cell measurements">accuracy on new patients: 0.958
+three probabilities: [0.996 0.    0.   ]</pre></figure>
+<h2>More than two classes</h2>
+<p>Give each class its own score and turn the scores into probabilities with <strong>softmax</strong>:</p>
+<div class="maths" tabindex="0" role="region" aria-label="Formula 3"><math display="block" class="tml-display" style="display:block math;"><mrow><mi>P</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>k</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><mfrac><msup><mi>e</mi><msub class="tml-sml-pad"><mi>z</mi><mi>k</mi></msub></msup><mrow><msub><mo movablelimits="false">∑</mo><mi>j</mi></msub><msup><mi>e</mi><msub class="tml-sml-pad"><mi>z</mi><mi>j</mi></msub></msup></mrow></mfrac></mrow></math></div>
+<p>This is the last layer of almost every neural network that classifies, and of every language model: there the classes are the words.</p>
+<h2>Where to draw the line</h2>
+<p>The model gives a probability, and you choose the <strong>threshold</strong>. For cancer, 10% may be enough to look again. For blocking a bank account, 99% may be too little. More in <a href="#classification-metrics">the lesson on metrics</a>.</p>
+<quick-check><p>A logistic regression gives a score of z = 0. What is the probability?</p><ul><li>0%</li><li right>50%</li><li>It depends on the weights</li></ul><div><span class="m"><math><mrow><mi>σ</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>0</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><mn>1</mn><mi>/</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>1</mn><mo>+</mo><mn>1</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><mn>0.5</mn></mrow></math></span>. That’s where the decision boundary runs.</div></quick-check>
+<h2>Sources and further reading</h2>
+<ul class="links"><li><a href="https://cs229.stanford.edu/main_notes.pdf">Stanford CS229: main notes, chapter 2</a></li><li><a href="https://developers.google.com/machine-learning/crash-course/logistic-regression">Google ML Crash Course: Logistic regression</a></li><li><a href="https://mlu-explain.github.io/logistic-regression/">MLU-Explain: Logistic regression</a></li></ul>

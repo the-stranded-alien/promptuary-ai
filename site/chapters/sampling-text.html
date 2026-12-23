@@ -1,0 +1,64 @@
+<h1>Temperature and sampling</h1>
+<p class="lead">The model gives probabilities. <em>Drawing</em> one of the tokens is a separate step, and you can set how bold it should be.</p>
+<h2>Temperature</h2>
+<p>Divide the scores by <span class="m"><math><mi>T</mi></math></span> before the softmax:</p>
+<div class="maths" tabindex="0" role="region" aria-label="Formula 1"><math display="block" class="tml-display" style="display:block math;"><mrow><msub><mi>p</mi><mi>i</mi></msub><mo>=</mo><mfrac><msup><mi>e</mi><mrow class="tml-sml-pad"><msub><mi>z</mi><mi>i</mi></msub><mi>/</mi><mi>T</mi></mrow></msup><mrow><msub><mo movablelimits="false">∑</mo><mi>j</mi></msub><msup><mi>e</mi><mrow class="tml-sml-pad"><msub><mi>z</mi><mi>j</mi></msub><mi>/</mi><mi>T</mi></mrow></msup></mrow></mfrac></mrow></math></div>
+<live-chart name="temperature" heading="From strict to wild"></live-chart>
+<ul>
+<li><span class="m"><math><mrow><mi>T</mi><mo>→</mo><mn>0</mn></mrow></math></span>: always the most likely token.</li>
+<li><span class="m"><math><mrow><mi>T</mi><mo>=</mo><mn>1</mn></mrow></math></span>: as learned.</li>
+<li><span class="m"><math><mrow><mi>T</mi><mo>&gt;</mo><mn>1</mn></mrow></math></span>: rare ones get a chance, up to nonsense.</li>
+</ul>
+<h2>Cut off the tail</h2>
+<p>The vocabulary has 100,000 tokens. Even if each absurd one is very unlikely, together they are not.</p>
+<ul>
+<li><strong>top-k:</strong> only the <span class="m"><math><mi>k</mi></math></span> most likely.</li>
+<li><strong>top-p (nucleus):</strong> the smallest group that together has probability <span class="m"><math><mi>p</mi></math></span>. It adapts: few when things are clear, many when they’re open.</li>
+<li><strong>min-p:</strong> everything that has at least, say, 5% of the probability of the best.</li>
+</ul>
+<figure class="example"><figcaption><b>The same scores, three settings</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: The same scores, three settings"><span class="k">import</span> numpy <span class="k">as</span> np
+words = [<span class="s">&#34;sofa&#34;</span>, <span class="s">&#34;bed&#34;</span>, <span class="s">&#34;roof&#34;</span>, <span class="s">&#34;table&#34;</span>, <span class="s">&#34;moon&#34;</span>, <span class="s">&#34;tax&#34;</span>]
+z = np.array([<span class="n">3.2</span>, <span class="n">2.9</span>, <span class="n">2.0</span>, <span class="n">1.5</span>, -<span class="n">0.5</span>, -<span class="n">2.0</span>])
+<span class="k">def</span> chances(z, T=<span class="n">1.0</span>, top_p=<span class="n">1.0</span>):
+    p = np.exp(z / T) / np.exp(z / T).sum(); order = np.argsort(-p)
+    keep = order[: np.searchsorted(np.cumsum(p[order]), top_p) + <span class="n">1</span>]
+    q = np.zeros_like(p); q[keep] = p[keep]; <span class="k">return</span> q / q.sum()
+print(<span class="s">&#34;The cat sleeps on the …&#34;</span>)
+<span class="k">for</span> name, kw <span class="k">in</span> ((<span class="s">&#34;T = 0.3&#34;</span>, dict(T=.<span class="n">3</span>)), (<span class="s">&#34;T = 1&#34;</span>, {}), (<span class="s">&#34;T = 1, top-p 0.8&#34;</span>, dict(top_p=.<span class="n">8</span>)), (<span class="s">&#34;T = 2&#34;</span>, dict(T=<span class="n">2</span>))):
+    print(<span class="s">f&#34;{name:&#60;17}&#34;</span>, <span class="s">&#34;  &#34;</span>.join(<span class="s">f&#34;{w} {c:.0%}&#34;</span> <span class="k">for</span> w, c <span class="k">in</span> zip(words, chances(z, **kw)) <span class="k">if</span> c &#62; .<span class="n">005</span>))</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: The same scores, three settings">The cat sleeps on the …
+T = 0.3           sofa 72%  bed 26%  roof 1%
+T = 1             sofa 44%  bed 33%  roof 13%  table 8%  moon 1%
+T = 1, top-p 0.8  sofa 49%  bed 36%  roof 15%
+T = 2             sofa 33%  bed 28%  roof 18%  table 14%  moon 5%  tax 2%</pre></figure>
+<h2>What to choose?</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Task</th>
+<th>Setting</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Extract, classify, code</td>
+<td>0 to 0.3</td>
+</tr>
+<tr>
+<td>Conversation</td>
+<td>0.7 to 1</td>
+</tr>
+<tr>
+<td>Ideas, stories</td>
+<td>1, and several attempts</td>
+</tr>
+</tbody>
+</table></div>
+<p>Change temperature <strong>or</strong> top-p, not both. Some reasoning models don’t let you set these at all. Then you steer with words and effort.</p>
+<h2>Is 0 always the same?</h2>
+<p>Not quite. Requests are processed in changing groups, and computers add numbers in a different order, with tiny differences in rounding. If two tokens are nearly equal, that can tip the balance. Don’t build tests that demand identical texts.</p>
+<p>And 0 doesn’t make anything <em>truer</em>. The most likely answer can be wrong, every time.</p>
+<h2>Several attempts</h2>
+<p>Let it answer five times and take the majority, or have the best one chosen. It costs five times as much and helps with tasks that have one short, checkable answer.</p>
+<quick-check><p>What does a top-p of 0.9 do?</p><ul><li>It takes the 90 most likely tokens</li><li right>It keeps the smallest group of tokens that together have at least 90%</li><li>It makes the answer 90% certain</li></ul><div>With a clear continuation, that may be a single token. With an open one, hundreds.</div></quick-check>
+<h2>Sources and further reading</h2>
+<ul class="links"><li><a href="https://arxiv.org/abs/1904.09751">Holtzman and others: The curious case of neural text degeneration</a></li><li><a href="https://huggingface.co/docs/transformers/generation_strategies">Hugging Face: Generation strategies</a></li><li><a href="https://thinkingmachines.ai/blog/defeating-nondeterminism-in-llm-inference/">Thinking Machines: Defeating nondeterminism in LLM inference</a></li></ul>

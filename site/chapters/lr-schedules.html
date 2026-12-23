@@ -1,0 +1,29 @@
+<h1>Learning rate schedules</h1>
+<p class="lead">If you can tune only one thing, tune the learning rate. And it shouldn’t stay the same from start to end.</p>
+<h2>Large steps first, small steps later</h2>
+<p>Early on, you want to cross the landscape quickly. At the end, you want to settle at the bottom, and large steps would bounce around it.</p>
+<live-chart name="schedules" heading="Warm-up and decay"></live-chart>
+<ul>
+<li><strong>Step decay:</strong> divide by 10 at certain epochs. The classic for image models.</li>
+<li><strong>Cosine decay:</strong> falls gently to nearly zero. The usual choice today.</li>
+<li><strong>Linear decay:</strong> much the same, and just as good for fine-tuning.</li>
+<li><strong>One cycle:</strong> up, then down. Fast training for small models.</li>
+</ul>
+<h2>Warm-up</h2>
+<p>Start with a tiny rate and raise it over the first few hundred or thousand steps. At the beginning, the weights are random, gradients are large, and Adam’s averages know nothing yet. One huge early step can ruin the run. Transformers nearly always need it.</p>
+<figure class="example"><figcaption><b>Warm-up, then cosine</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: Warm-up, then cosine"><span class="k">import</span> math
+<span class="k">def</span> rate(step, total=<span class="n">1000</span>, warmup=<span class="n">100</span>, top=3e-<span class="n">4</span>, lowest=3e-<span class="n">5</span>):
+    <span class="k">if</span> step &#60; warmup:
+        <span class="k">return</span> top * (step + <span class="n">1</span>) / warmup
+    done = (step - warmup) / (total - warmup)
+    <span class="k">return</span> lowest + (top - lowest) * (<span class="n">1</span> + math.cos(math.pi * done)) / <span class="n">2</span>
+print([<span class="s">f&#34;{rate(s):.1e}&#34;</span> <span class="k">for</span> s <span class="k">in</span> (<span class="n">0</span>, <span class="n">50</span>, <span class="n">100</span>, <span class="n">400</span>, <span class="n">700</span>, <span class="n">999</span>)])</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: Warm-up, then cosine">['3.0e-06', '1.5e-04', '3.0e-04', '2.3e-04', '9.8e-05', '3.0e-05']</pre></figure>
+<h2>Find a good rate in two minutes</h2>
+<p>The <strong>range test</strong>: begin with 1e-7, multiply a little after each batch, and draw the loss. It is flat, then falls, then explodes. Choose about a tenth of the value where it explodes.</p>
+<h2>Batch size and learning rate belong together</h2>
+<p>A larger batch gives a more exact gradient, so you may take larger steps. Rules of thumb: twice the batch, twice the rate with SGD, and about 1.4 times (<span class="m"><math><msqrt><mn>2</mn></msqrt></math></span>) with Adam. They hold only up to a point.</p>
+<h2>Averages at the end</h2>
+<p>The path near the end still trembles. An average of the last weights often lies closer to the middle of the valley. An <strong>exponential moving average (EMA)</strong> of the weights is standard for image generators.</p>
+<quick-check><p>Training a transformer, the loss jumps to <code>nan</code> within the first 50 steps. What do you try?</p><ul><li>Longer training</li><li right>A warm-up and gradient clipping, or a lower top rate</li><li>A larger batch only</li></ul><div>The first steps are the most fragile. A gentle start and a limit on the gradient usually fix it.</div></quick-check>
+<h2>Sources and further reading</h2>
+<ul class="links"><li><a href="https://arxiv.org/abs/1506.01186">Smith: Cyclical learning rates and the range test</a></li><li><a href="https://arxiv.org/abs/1706.02677">Goyal and others: Accurate, large minibatch SGD</a></li><li><a href="https://docs.pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate">PyTorch: How to adjust the learning rate</a></li></ul>

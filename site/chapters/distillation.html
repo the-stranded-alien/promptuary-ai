@@ -1,0 +1,43 @@
+<h1>Distillation and pruning</h1>
+<p class="lead">A large model knows a great deal and is slow. A small one is quick. Can the large one teach the small one? Yes, and better than the original data could.</p>
+<h2>Learn from doubt</h2>
+<p>The answer “cat” is one word. The teacher says more: “cat 80%, lynx 15%, dog 4%, car 0.001%”. That a cat resembles a lynx and not a car is knowledge. Hinton called it <strong>dark knowledge</strong>.</p>
+<div class="maths" tabindex="0" role="region" aria-label="Formula 1"><math display="block" class="tml-display" style="display:block math;"><mrow><mi>L</mi><mo>=</mo><mi>α</mi><mspace width="0.1667em"></mspace><msub><mi>L</mi><mtext>hard</mtext></msub><mo>+</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>α</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mspace width="0.1667em"></mspace><msup><mi>T</mi><mn class="tml-med-pad">2</mn></msup><mspace width="0.1667em"></mspace><msub><mi>D</mi><mrow><mi>K</mi><mi>L</mi></mrow></msub><mrow><mo fence="true" form="prefix" stretchy="true">(</mo><msubsup><mi>p</mi><mtext>teacher</mtext><mi class="tml-med-pad">T</mi></msubsup><mspace width="0.1667em"></mspace><mi>‖</mi><mspace width="0.1667em"></mspace><msubsup><mi>p</mi><mtext>student</mtext><mi class="tml-med-pad">T</mi></msubsup><mo fence="true" form="postfix" stretchy="true">)</mo></mrow></mrow></math></div>
+<p>The temperature <span class="m"><math><mi>T</mi></math></span> makes the distribution flatter, so that small numbers become visible.</p>
+<live-chart name="distil-temperature" heading="Make the small numbers speak"></live-chart>
+<figure class="example"><figcaption><b>A small student with little data of its own</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: A small student with little data of its own"><span class="k">import</span> torch
+<span class="k">from</span> torch <span class="k">import</span> nn
+<span class="k">import</span> torch.nn.functional <span class="k">as</span> F
+<span class="k">from</span> sklearn.datasets <span class="k">import</span> load_digits
+X, y = load_digits(return_X_y=<span class="k">True</span>); X, y = torch.tensor(X / <span class="n">16</span>, dtype=torch.float32), torch.tensor(y)
+<span class="k">def</span> fit(net, loss, steps, lr=3e-<span class="n">3</span>):
+    opt = torch.optim.Adam(net.parameters(), lr)
+    <span class="k">for</span> _ <span class="k">in</span> range(steps): opt.zero_grad(); loss(net).backward(); opt.step()
+    <span class="k">return</span> net.eval()
+alone, taught = [], []
+<span class="k">for</span> seed <span class="k">in</span> range(<span class="n">5</span>):
+    torch.manual_seed(seed); p = torch.randperm(len(X)); few, unlabelled, test = p[:<span class="n">60</span>], p[<span class="n">60</span>:<span class="n">1200</span>], p[<span class="n">1200</span>:]
+    big = <span class="k">lambda</span>: nn.Sequential(nn.Linear(<span class="n">64</span>, <span class="n">256</span>), nn.ReLU(), nn.Linear(<span class="n">256</span>, <span class="n">10</span>)); small = <span class="k">lambda</span>: nn.Sequential(nn.Linear(<span class="n">64</span>, <span class="n">16</span>), nn.ReLU(), nn.Linear(<span class="n">16</span>, <span class="n">10</span>))
+    teacher = fit(big(), <span class="k">lambda</span> n: F.cross_entropy(n(X[p[:<span class="n">1200</span>]]), y[p[:<span class="n">1200</span>]]), <span class="n">200</span>)
+    soft = (teacher(X[unlabelled]) / <span class="n">3</span>).softmax(<span class="n">1</span>).detach()
+    a = fit(small(), <span class="k">lambda</span> n: F.cross_entropy(n(X[few]), y[few]), <span class="n">600</span>)
+    b = fit(small(), <span class="k">lambda</span> n: F.cross_entropy(n(X[few]), y[few]) + <span class="n">9</span> * F.kl_div((n(X[unlabelled]) / <span class="n">3</span>).log_softmax(<span class="n">1</span>), soft, reduction=<span class="s">&#34;batchmean&#34;</span>), <span class="n">600</span>)
+    <span class="k">for</span> net, out <span class="k">in</span> ((a, alone), (b, taught)): out.append((net(X[test]).argmax(<span class="n">1</span>) == y[test]).float().mean().item())
+print(<span class="s">f&#34;student with 60 labels: {sum(alone) / 5:.1%} | with a teacher for 1,140 unlabelled ones as well: {sum(taught) / 5:.1%}&#34;</span>)</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: A small student with little data of its own">student with 60 labels: 84.5% | with a teacher for 1,140 unlabelled ones as well: 96.7%</pre></figure>
+<p>Fair is fair: the student with a teacher has also <em>seen</em> more pictures. That is the point: the teacher labels what nobody has labelled.</p>
+<h2>With language models</h2>
+<ul>
+<li><strong>From text:</strong> the large model writes answers, and the small one is <a href="#sft">fine-tuned</a> on them. Simple, works with any model, and is the most common.</li>
+<li><strong>From probabilities:</strong> the student matches the teacher’s whole distribution. More information, but needs access to it.</li>
+<li><strong>On-policy:</strong> the <em>student</em> writes, and the teacher corrects each token. So it learns from its own mistakes, not only from perfect texts.</li>
+</ul>
+<p>Small models that reason surprisingly well mostly learned from the reasoning of large ones.</p>
+<p><strong>Check the terms of use:</strong> many providers forbid using their answers to train competing models.</p>
+<h2>Pruning: cut away</h2>
+<p>Many weights hardly matter. Remove the smallest ones, train a little more, and repeat. Removing scattered weights saves space but rarely time. Removing whole neurons, heads or layers does both.</p>
+<p>The <strong>lottery ticket hypothesis</strong>: inside a large network, there is a small one that could have learned just as well alone, if only you’d known which. You usually find it only after training the large one.</p>
+<h2>In which order?</h2>
+<p>Distil or prune → quantise last. Measure after each step.</p>
+<quick-check><p>Why does a student learn more from the teacher’s probabilities than from the right answers?</p><ul><li>They are always right</li><li right>They also show which wrong answers are nearly right</li><li>They are shorter</li></ul><div>The relations between the classes carry information that a single label lacks.</div></quick-check>
+<h2>Sources and further reading</h2>
+<ul class="links"><li><a href="https://arxiv.org/abs/1503.02531">Hinton and others: Distilling the knowledge in a neural network</a></li><li><a href="https://arxiv.org/abs/1803.03635">Frankle and Carbin: The lottery ticket hypothesis</a></li><li><a href="https://arxiv.org/abs/2306.13649">Agarwal and others: On-policy distillation of language models</a></li></ul>

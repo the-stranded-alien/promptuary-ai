@@ -1,0 +1,54 @@
+<h1>Faster attention</h1>
+<p class="lead">Attention compares everything with everything. For a hundred thousand tokens, that is ten billion comparisons in every layer. Four ideas make it bearable.</p>
+<h2>1. Don’t compute twice: the KV cache</h2>
+<p>To write a new token, the model needs the keys and values of all earlier ones. They never change, so keep them. Each new token then costs one row instead of the whole table.</p>
+<step-diagram name="kv-cache" heading="What is kept, and what is new"></step-diagram>
+<figure class="example"><figcaption><b>The same answer with less work</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: The same answer with less work"><span class="k">import</span> torch, torch.nn.functional <span class="k">as</span> F
+torch.manual_seed(<span class="n">0</span>)
+W = torch.randn(<span class="n">3</span>, <span class="n">16</span>, <span class="n">16</span>); x = torch.randn(<span class="n">200</span>, <span class="n">16</span>)
+work_full = work_cache = <span class="n">0</span>; K = V = torch.empty(<span class="n">0</span>, <span class="n">16</span>)
+<span class="k">for</span> n <span class="k">in</span> range(<span class="n">1</span>, <span class="n">201</span>):
+    q, k, v = (x[:n] @ w <span class="k">for</span> w <span class="k">in</span> W); work_full += n * n
+    full = F.softmax(q @ k.T / <span class="n">4</span> + torch.full((n, n), -torch.inf).triu(<span class="n">1</span>), -<span class="n">1</span>) @ v
+    q1, K, V = x[n - <span class="n">1</span>:n] @ W[<span class="n">0</span>], torch.cat([K, x[n - <span class="n">1</span>:n] @ W[<span class="n">1</span>]]), torch.cat([V, x[n - <span class="n">1</span>:n] @ W[<span class="n">2</span>]]); work_cache += n
+    cached = F.softmax(q1 @ K.T / <span class="n">4</span>, -<span class="n">1</span>) @ V
+print(<span class="s">&#34;same result:&#34;</span>, torch.allclose(full[-<span class="n">1</span>:], cached, atol=1e-<span class="n">4</span>), <span class="s">f&#34;| comparisons {work_full:,} against {work_cache:,}&#34;</span>)</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: The same answer with less work">same result: True | comparisons 2,686,700 against 20,100</pre></figure>
+<p>The price is memory. For each token: 2 × layers × heads for keys × size of a head × bytes.</p>
+<live-chart name="kv-memory" heading="How large does the cache get?"></live-chart>
+<h2>2. Smaller keys and values</h2>
+<p><a href="#multi-head">Grouped-query and latent attention</a> shrink the cache four to eight times or more, with little loss.</p>
+<h2>3. Use the hardware well: FlashAttention</h2>
+<p>The table of scores is large, and moving it to memory and back takes longer than the calculation. <strong>FlashAttention</strong> works in small blocks that fit into the fastest memory, and never writes the whole table down. The result is exactly the same, several times faster. PyTorch uses it by itself in <code>scaled_dot_product_attention</code>.</p>
+<h2>4. Look at less</h2>
+<ul>
+<li><strong>Sliding window:</strong> only the last few thousand tokens. Over several layers, information still travels further.</li>
+<li><strong>Local and global in turns:</strong> most layers look nearby, and every few layers one sees all.</li>
+<li><strong>Sparse, learned:</strong> the model picks the blocks that matter.</li>
+<li><strong>Linear attention:</strong> leave out the softmax, so the order of multiplication can change, and the cost grows with <span class="m"><math><mi>n</mi></math></span> rather than <span class="m"><math><msup><mi>n</mi><mn>2</mn></msup></math></span>. It’s cheaper, but less precise at finding exact details. See <a href="#state-space">state space models</a>.</li>
+</ul>
+<h2>Which one helps when?</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Problem</th>
+<th>Helps most</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Writing is slow</td>
+<td>KV cache, smaller keys and values, <a href="#inference">speculative decoding</a></td>
+</tr>
+<tr>
+<td>Reading long inputs is slow</td>
+<td>FlashAttention, sparse attention, <a href="#inference">caching the prefix</a></td>
+</tr>
+<tr>
+<td>Memory is full</td>
+<td>smaller or quantised cache, sliding window</td>
+</tr>
+</tbody>
+</table></div>
+<quick-check><p>What does FlashAttention change in the result?</p><ul><li>It is slightly less exact</li><li right>Nothing. It is only computed in a cleverer order</li><li>It leaves out distant words</li></ul><div>It’s an exact method. Sliding windows and linear attention are approximations.</div></quick-check>
+<h2>Sources and further reading</h2>
+<ul class="links"><li><a href="https://arxiv.org/abs/2205.14135">Dao and others: FlashAttention</a></li><li><a href="https://magazine.sebastianraschka.com/p/coding-the-kv-cache-in-llms">Sebastian Raschka: Coding the KV cache</a></li><li><a href="https://docs.pytorch.org/docs/stable/generated/torch.nn.functional.scaled_dot_product_attention.html">PyTorch: scaled_dot_product_attention</a></li><li><a href="https://arxiv.org/abs/2004.05150">Beltagy and others: Longformer</a></li></ul>

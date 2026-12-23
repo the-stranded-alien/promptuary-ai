@@ -1,0 +1,83 @@
+<h1>Build a small GPT</h1>
+<p class="lead">Now put the pieces together. In about 40 lines, you get a real transformer that learns to write from nothing. It’s small, but it’s the same machine as the large ones.</p>
+<h2>The plan</h2>
+<ol>
+<li>Text → numbers. We use single letters.</li>
+<li>Embedding + position → blocks → scores for the next letter.</li>
+<li>Training: cut out pieces of text. The answer to each letter is the letter after it.</li>
+<li>Writing: predict, draw one, add it, repeat.</li>
+</ol>
+<figure class="example"><figcaption><b>A complete GPT</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: A complete GPT"><span class="k">import</span> torch
+<span class="k">from</span> torch <span class="k">import</span> nn
+<span class="k">from</span> torch.nn <span class="k">import</span> functional <span class="k">as</span> F
+torch.manual_seed(<span class="n">1</span>)
+torch.set_num_threads(<span class="n">1</span>)
+
+names = <span class="m">&#34;&#34;&#34;anna emma olivia mia sofia lena marie laura julia clara nina sara lea maria elena luisa paula ida
+frida greta martha rosa helena johanna amalia theresa isabella valentina carlotta aurora stella luna bella
+nora hanna liv ella elsa ada alma lisa eva vera irina marina katarina alina carina sabrina melina selina&#34;&#34;&#34;</span>.split()
+letters = <span class="s">&#34;.&#34;</span> + <span class="s">&#34;&#34;</span>.join(sorted(set(<span class="s">&#34;&#34;</span>.join(names))))
+to_number = {c: i <span class="k">for</span> i, c <span class="k">in</span> enumerate(letters)}
+mixed = [names[i] <span class="k">for</span> i <span class="k">in</span> torch.randint(<span class="n">0</span>, len(names), (<span class="n">3000</span>,))]        <span class="m"># random order, so it can’t learn the list</span>
+data = torch.tensor([to_number[c] <span class="k">for</span> c <span class="k">in</span> <span class="s">&#34;.&#34;</span> + <span class="s">&#34;.&#34;</span>.join(mixed) + <span class="s">&#34;.&#34;</span>])
+
+SIZE, HEADS, LAYERS, PLACES = <span class="n">48</span>, <span class="n">4</span>, <span class="n">2</span>, <span class="n">16</span>
+
+<span class="k">class</span> Block(nn.Module):
+    <span class="k">def</span> __init__(self):
+        super().__init__()
+        self.norm1, self.norm2 = nn.LayerNorm(SIZE), nn.LayerNorm(SIZE)
+        self.qkv, self.join = nn.Linear(SIZE, <span class="n">3</span> * SIZE), nn.Linear(SIZE, SIZE)
+        self.think = nn.Sequential(nn.Linear(SIZE, <span class="n">4</span> * SIZE), nn.GELU(), nn.Linear(<span class="n">4</span> * SIZE, SIZE))
+    <span class="k">def</span> forward(self, x):
+        b, n, _ = x.shape
+        q, k, v = self.qkv(self.norm1(x)).view(b, n, <span class="n">3</span>, HEADS, -<span class="n">1</span>).permute(<span class="n">2</span>, <span class="n">0</span>, <span class="n">3</span>, <span class="n">1</span>, <span class="n">4</span>)
+        x = x + self.join(F.scaled_dot_product_attention(q, k, v, is_causal=<span class="k">True</span>).transpose(<span class="n">1</span>, <span class="n">2</span>).reshape(b, n, SIZE))
+        <span class="k">return</span> x + self.think(self.norm2(x))
+
+<span class="k">class</span> GPT(nn.Module):
+    <span class="k">def</span> __init__(self):
+        super().__init__()
+        self.token, self.place = nn.Embedding(len(letters), SIZE), nn.Embedding(PLACES, SIZE)
+        self.blocks = nn.Sequential(*[Block() <span class="k">for</span> _ <span class="k">in</span> range(LAYERS)])
+        self.norm, self.head = nn.LayerNorm(SIZE), nn.Linear(SIZE, len(letters))
+    <span class="k">def</span> forward(self, t):
+        <span class="k">return</span> self.head(self.norm(self.blocks(self.token(t) + self.place(torch.arange(t.shape[<span class="n">1</span>])))))
+
+model = GPT()
+print(<span class="s">f&#34;{sum(p.numel() for p in model.parameters()):,} weights&#34;</span>)
+optimiser = torch.optim.AdamW(model.parameters(), lr=3e-<span class="n">3</span>)
+<span class="k">for</span> step <span class="k">in</span> range(<span class="n">501</span>):
+    start = torch.randint(<span class="n">0</span>, len(data) - PLACES - <span class="n">1</span>, (<span class="n">32</span>,))
+    x = torch.stack([data[s:s + PLACES] <span class="k">for</span> s <span class="k">in</span> start]); y = torch.stack([data[s + <span class="n">1</span>:s + PLACES + <span class="n">1</span>] <span class="k">for</span> s <span class="k">in</span> start])
+    loss = F.cross_entropy(model(x).flatten(<span class="n">0</span>, <span class="n">1</span>), y.flatten())
+    optimiser.zero_grad(); loss.backward(); optimiser.step()
+    <span class="k">if</span> step <span class="k">in</span> (<span class="n">0</span>, <span class="n">100</span>, <span class="n">500</span>): print(<span class="s">f&#34;step {step}: loss {loss.item():.2f}&#34;</span>)
+
+model.eval(); t = torch.zeros(<span class="n">1</span>, <span class="n">1</span>, dtype=torch.long)
+<span class="k">with</span> torch.inference_mode():
+    <span class="k">for</span> _ <span class="k">in</span> range(<span class="n">400</span>):
+        p = F.softmax(model(t[:, -PLACES:])[<span class="n">0</span>, -<span class="n">1</span>] / <span class="n">0.9</span>, dim=-<span class="n">1</span>)
+        t = torch.cat([t, torch.multinomial(p, <span class="n">1</span>)[<span class="k">None</span>]], dim=<span class="n">1</span>)
+written = <span class="s">&#34;&#34;</span>.join(letters[i] <span class="k">for</span> i <span class="k">in</span> t[<span class="n">0</span>]).strip(<span class="s">&#34;.&#34;</span>).split(<span class="s">&#34;.&#34;</span>)[:-<span class="n">1</span>]
+print(<span class="s">&#34;first ones:&#34;</span>, *written[:<span class="n">10</span>])
+print(<span class="s">&#34;not in the list:&#34;</span>, *sorted(set(written) - set(names)))</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: A complete GPT">59,542 weights
+step 0: loss 3.30
+step 100: loss 1.13
+step 500: loss 0.79
+first ones: valentina liv olivia bella alina melina marie valentina paula alina
+not in the list: allia ina</pre></figure>
+<p>At the start, the loss is about <span class="m"><math><mrow><mrow><mi>ln</mi><mo>⁡</mo></mrow><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mtext>letters</mtext><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math></span>: pure guessing. In the end, it writes names. Most are from the list. A few are new, made of the same sounds.</p>
+<h2>Honest remarks</h2>
+<p>With 50 names and 60,000 weights, this model mostly learns by heart. There’s also no validation set, which would be the next thing to add. What you should take away is the <strong>structure</strong>.</p>
+<h2>Grow it</h2>
+<p>Give it a book instead of names, more layers, a graphics card, and an hour. It writes text in the style of the book. Then replace the letters with <a href="#tokenisation">tokens</a>, train on a part of the web, and you have a GPT-2. After that come <a href="#pretraining">much more data</a> and <a href="#sft">teaching it to be helpful</a>.</p>
+<h2>Try this</h2>
+<ol>
+<li>Remove the positions. What happens to the names?</li>
+<li>Set <code>is_causal=False</code>. The loss falls to almost zero, and the model writes nonsense. Why?</li>
+<li>Change the 0.9 to 0.1 and to 2.0.</li>
+</ol>
+<quick-check><p>You forget the causal mask during training. The loss is wonderfully low. Why is the model useless?</p><ul><li>It is overfitted</li><li right>It could see the next letter and just copied it. When writing, there’s nothing to copy</li><li>The learning rate is wrong</li></ul><div>This is a leak from the future, built into the network.</div></quick-check>
+<h2>Sources and further reading</h2>
+<ul class="links"><li><a href="https://karpathy.ai/zero-to-hero.html">Karpathy: Let’s build GPT, from Zero to Hero</a></li><li><a href="https://github.com/karpathy/nanochat">Karpathy: nanochat</a></li><li><a href="https://github.com/rasbt/LLMs-from-scratch">Raschka: Build a large language model from scratch</a></li></ul>

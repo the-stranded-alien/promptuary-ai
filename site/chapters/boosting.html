@@ -1,0 +1,77 @@
+<h1>Gradient boosting</h1>
+<p class="lead">In a forest, all trees work side by side. In boosting they work one after another, and each corrects the mistakes of those before it. For tables, this is still the method to beat.</p>
+<h2>The recipe</h2>
+<ol>
+<li>Start with a simple guess, such as the mean.</li>
+<li>Look at the mistakes that are left.</li>
+<li>Train a <strong>small</strong> tree to predict these mistakes.</li>
+<li>Add a small part of its answer to the model.</li>
+<li>Go back to 2, a few hundred times.</li>
+</ol>
+<live-chart name="boosting-steps" heading="Small steps add up"></live-chart>
+<p>Formally it is <a href="#gradient-descent">gradient descent</a>, not on weights, but on the predictions. Each tree points in the direction of the negative gradient of the loss. That is why it works with any loss: squared error, log loss, quantiles, ranking.</p>
+<div class="maths" tabindex="0" role="region" aria-label="Formula 1"><math display="block" class="tml-display" style="display:block math;"><mrow><msub><mi>F</mi><mi>m</mi></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><msub><mi>F</mi><mrow><mi>m</mi><mo>−</mo><mn>1</mn></mrow></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>+</mo><mi>η</mi><mspace width="0.1667em"></mspace><msub><mi>h</mi><mi>m</mi></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math></div>
+<figure class="example"><figcaption><b>From scratch</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: From scratch"><span class="k">import</span> numpy <span class="k">as</span> np
+<span class="k">from</span> sklearn.tree <span class="k">import</span> DecisionTreeRegressor
+rng = np.random.default_rng(<span class="n">0</span>)
+x = np.sort(rng.uniform(<span class="n">0</span>, <span class="n">6</span>, <span class="n">200</span>))[:, <span class="k">None</span>]
+y = np.sin(x[:, <span class="n">0</span>]) + rng.normal(<span class="n">0</span>, <span class="n">0.1</span>, <span class="n">200</span>)
+
+prediction, rate = np.full(<span class="n">200</span>, y.mean()), <span class="n">0.1</span>
+<span class="k">for</span> step <span class="k">in</span> range(<span class="n">1</span>, <span class="n">101</span>):
+    mistakes = y - prediction
+    prediction += rate * DecisionTreeRegressor(max_depth=<span class="n">2</span>).fit(x, mistakes).predict(x)
+    <span class="k">if</span> step <span class="k">in</span> (<span class="n">1</span>, <span class="n">10</span>, <span class="n">30</span>, <span class="n">100</span>):
+        print(<span class="s">f&#34;after {step:&#62;3} trees: error {np.sqrt(np.mean((y - prediction) ** 2)):.3f}&#34;</span>)</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: From scratch">after   1 trees: error 0.641
+after  10 trees: error 0.308
+after  30 trees: error 0.120
+after 100 trees: error 0.076</pre></figure>
+<h2>Three famous libraries</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Library</th>
+<th>Known for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>XGBoost</strong></td>
+<td>Uses second derivatives and a penalty on the trees. Made boosting popular</td>
+</tr>
+<tr>
+<td><strong>LightGBM</strong></td>
+<td>Very fast. Grows the leaf that helps most, and groups values into bins</td>
+</tr>
+<tr>
+<td><strong>CatBoost</strong></td>
+<td>Handles categories well, with good defaults</td>
+</tr>
+</tbody>
+</table></div>
+<p>scikit-learn has <code>HistGradientBoosting…</code>, which works like LightGBM and handles missing values without filling.</p>
+<h2>Settings that matter</h2>
+<ul>
+<li><strong>Learning rate</strong> (0.01 to 0.1) and <strong>number of trees</strong> belong together: half the rate needs about twice the trees.</li>
+<li><strong>Stop early:</strong> watch the validation error and stop when it hasn’t improved for 50 rounds. Unlike a forest, boosting <strong>does</strong> overfit with too many trees.</li>
+<li><strong>Small trees:</strong> depth 3 to 8.</li>
+<li><strong>Chance:</strong> use 80% of the rows and columns for each tree.</li>
+</ul>
+<figure class="example"><figcaption><b>Early stopping finds the number of trees</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: Early stopping finds the number of trees"><span class="k">from</span> sklearn.datasets <span class="k">import</span> make_classification
+<span class="k">from</span> sklearn.ensemble <span class="k">import</span> HistGradientBoostingClassifier, RandomForestClassifier
+<span class="k">from</span> sklearn.linear_model <span class="k">import</span> LogisticRegression
+<span class="k">from</span> sklearn.model_selection <span class="k">import</span> train_test_split
+X, y = make_classification(<span class="n">6000</span>, <span class="n">20</span>, n_informative=<span class="n">10</span>, n_clusters_per_class=<span class="n">4</span>, flip_y=<span class="n">0.03</span>, random_state=<span class="n">0</span>)
+a, b, c, d = train_test_split(X, y, random_state=<span class="n">0</span>)
+boost = HistGradientBoostingClassifier(learning_rate=<span class="n">0.05</span>, max_iter=<span class="n">2000</span>, early_stopping=<span class="k">True</span>, random_state=<span class="n">0</span>)
+<span class="k">for</span> model <span class="k">in</span> (LogisticRegression(), RandomForestClassifier(<span class="n">200</span>, random_state=<span class="n">0</span>), boost):
+    print(<span class="s">f&#34;{type(model).__name__:&#60;32}{model.fit(a, c).score(b, d):.3f}&#34;</span>)
+print(<span class="s">&#34;stopped after&#34;</span>, boost.n_iter_, <span class="s">&#34;trees&#34;</span>)</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: Early stopping finds the number of trees">LogisticRegression              0.670
+RandomForestClassifier          0.857
+HistGradientBoostingClassifier  0.867
+stopped after 300 trees</pre></figure>
+<h2>Trees or neural networks for tables?</h2>
+<p>In many comparisons, boosted trees win on tables of ordinary size, with less work. Neural networks catch up with very large tables, or when text and images are part of the row. Newer <strong>foundation models for tables</strong>, such as TabPFN, do well on small ones without any training. See <a href="#tabular">tables today</a>.</p>
+<quick-check><p>Why does boosting use small trees, when a random forest uses deep ones?</p><ul><li>Small trees are more exact</li><li right>Each tree only corrects a little, and the bias falls step by step</li><li>Deep trees don’t fit into memory</li></ul><div>A forest needs trees with low bias and averages away the variance. Boosting starts with high bias and removes it step by step.</div></quick-check>
+<h2>Sources and further reading</h2>
+<ul class="links"><li><a href="https://arxiv.org/abs/1603.02754">Chen and Guestrin: XGBoost</a></li><li><a href="https://explained.ai/gradient-boosting/">How to explain gradient boosting</a></li><li><a href="https://lightgbm.readthedocs.io/en/latest/Parameters-Tuning.html">LightGBM: Parameters tuning</a></li><li><a href="https://arxiv.org/abs/2207.08815">Grinsztajn and others: Why do tree-based models still outperform deep learning on tabular data?</a></li></ul>

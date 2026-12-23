@@ -1,0 +1,55 @@
+<h1>Video and 3D</h1>
+<p class="lead">A video adds time. A 3D scene adds depth. Both add a great deal of data, and both need new ideas.</p>
+<h2>Video</h2>
+<p>One minute has 1,800 frames. Neighbouring frames are nearly the same, and the meaning often lies in the motion.</p>
+<ul>
+<li><strong>Frame by frame:</strong> use an image network, then average. A surprisingly strong baseline for “what’s going on here?”.</li>
+<li><strong>Two streams:</strong> one for the pictures, one for <strong>optical flow</strong>, the movement of each pixel.</li>
+<li><strong>3D convolution:</strong> the kernel also covers time.</li>
+<li><strong>Video transformers:</strong> cut the video into small blocks of space and time. To save work, attend first in space, then in time.</li>
+</ul>
+<p>Order matters more than you’d think: “opening a door” and “closing a door” have the same frames, reversed.</p>
+<p><strong>Tracking</strong> follows objects through time: detect in each frame, then match by position and looks.</p>
+<h2>Depth from flat pictures</h2>
+<ul>
+<li><strong>Two cameras (stereo):</strong> near things shift more between the two pictures.</li>
+<li><strong>Many photos (structure from motion):</strong> find the same points in many photos, and compute the camera positions and the points together. COLMAP is the classic tool.</li>
+<li><strong>One photo:</strong> a network can guess the depth from experience, as you do with one eye closed.</li>
+</ul>
+<h2>Ways to store a scene</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Form</th>
+<th>Idea</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Point cloud</strong></td>
+<td>a list of points, as from a laser scanner</td>
+</tr>
+<tr>
+<td><strong>Mesh</strong></td>
+<td>triangles, as in games</td>
+</tr>
+<tr>
+<td><strong>Voxels</strong></td>
+<td>3D pixels. Simple and hungry for memory</td>
+</tr>
+<tr>
+<td><strong>Neural field (NeRF)</strong></td>
+<td>a small network answers: which colour and density at this place, seen from this direction?</td>
+</tr>
+<tr>
+<td><strong>Gaussian splatting</strong></td>
+<td>millions of small, soft, coloured blobs. Fast enough for real time</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>NeRF</strong> (2020) learned a scene from a few dozen photos and showed it from new positions with stunning realism, but slowly. <strong>Gaussian splatting</strong> (2023) reaches similar quality and draws over 100 pictures a second.</p>
+<h2>Worlds</h2>
+<p>Predict how a scene goes on, and you have learned something about how the world works. <strong>World models</strong> are trained on video, and can be used to train robots in imagination. This is a young and fast-moving field, with ties to <a href="#model-based-rl">model-based reinforcement learning</a>.</p>
+<quick-check><p>Why isn’t frame-by-frame classification enough to tell “sitting down” from “standing up”?</p><ul><li>The frames are too small</li><li right>The same frames appear in both, only in another order</li><li>It would be too slow</li></ul><div>The difference is in the direction of time, which an average over frames throws away.</div></quick-check>
+<h2>Sources and further reading</h2>
+<ul class="links"><li><a href="https://arxiv.org/abs/2003.08934">Mildenhall and others: NeRF</a></li><li><a href="https://arxiv.org/abs/2308.04079">Kerbl and others: 3D Gaussian splatting</a></li><li><a href="https://arxiv.org/abs/2102.05095">Bertasius and others: Is space-time attention all you need for video understanding?</a></li></ul>

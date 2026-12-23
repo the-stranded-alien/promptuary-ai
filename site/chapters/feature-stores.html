@@ -1,0 +1,36 @@
+<h1>Features without surprises</h1>
+<p class="lead">In training, “purchases in the last 30 days” was computed by a nice SQL query. In the live service, someone wrote it again in another language. The two differ slightly, and the model quietly fails.</p>
+<h2>Training–serving skew</h2>
+<p>This is one of the most common silent errors: the same feature, computed differently. Remedies:</p>
+<ol>
+<li><strong>One</strong> piece of code for both.</li>
+<li>Store the features that the live service used, and train with <strong>those</strong>.</li>
+<li>Compare the distributions regularly.</li>
+</ol>
+<h2>Right at the time</h2>
+<p>For each training example, you may use only what was known <strong>at that moment</strong>.</p>
+<step-diagram name="point-in-time" heading="What was known at that moment?"></step-diagram>
+<figure class="example"><figcaption><b>Join tables without looking into the future</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: Join tables without looking into the future"><span class="k">import</span> pandas <span class="k">as</span> pd
+orders = pd.DataFrame({<span class="s">&#34;customer&#34;</span>: [<span class="n">1</span>, <span class="n">1</span>, <span class="n">2</span>], <span class="s">&#34;time&#34;</span>: pd.to_datetime([<span class="s">&#34;2026-03-05&#34;</span>, <span class="s">&#34;2026-03-20&#34;</span>, <span class="s">&#34;2026-03-10&#34;</span>]), <span class="s">&#34;fraud&#34;</span>: [<span class="n">0</span>, <span class="n">1</span>, <span class="n">0</span>]})
+score = pd.DataFrame({<span class="s">&#34;customer&#34;</span>: [<span class="n">1</span>, <span class="n">1</span>, <span class="n">2</span>], <span class="s">&#34;time&#34;</span>: pd.to_datetime([<span class="s">&#34;2026-03-01&#34;</span>, <span class="s">&#34;2026-03-21&#34;</span>, <span class="s">&#34;2026-03-12&#34;</span>]), <span class="s">&#34;score&#34;</span>: [<span class="n">700</span>, <span class="n">320</span>, <span class="n">650</span>]})
+right = pd.merge_asof(orders.sort_values(<span class="s">&#34;time&#34;</span>), score.sort_values(<span class="s">&#34;time&#34;</span>), on=<span class="s">&#34;time&#34;</span>, by=<span class="s">&#34;customer&#34;</span>)
+wrong = orders.merge(score.groupby(<span class="s">&#34;customer&#34;</span>).score.last().reset_index(), on=<span class="s">&#34;customer&#34;</span>)
+print(<span class="s">&#34;known at the time:\n&#34;</span>, right.to_string(index=<span class="k">False</span>)); print(<span class="s">&#34;the latest value (a leak!):&#34;</span>, wrong.score.tolist())</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: Join tables without looking into the future">known at the time:
+  customer       time  fraud  score
+        1 2026-03-05      0  700.0
+        2 2026-03-10      0    NaN
+        1 2026-03-20      1  700.0
+the latest value (a leak!): [320, 320, 650]</pre></figure>
+<p>The score fell to 320 <em>because</em> of the fraud, one day later. A model that sees it looks brilliant in the test and is useless in real life.</p>
+<h2>What a feature store does</h2>
+<ul>
+<li><strong>Offline:</strong> the history, for training, joined correctly in time.</li>
+<li><strong>Online:</strong> the current values, within milliseconds.</li>
+<li><strong>One definition</strong> for both, with a description and an owner.</li>
+</ul>
+<p><strong>Feast</strong> is an open-source example. It pays off with several teams and live predictions. For one model and a nightly job, a well-maintained table does it.</p>
+<h2>Check data automatically</h2>
+<p>Before each training and each prediction: are all columns there? Are the values in the allowed range? How many are missing? Are there suddenly new categories? <strong>Pandera</strong> and <strong>Great Expectations</strong> help with this. Stop the pipeline rather than training on rubbish.</p>
+<quick-check><p>Your model has 98% in the test and 70% in operation. What’s the most likely cause?</p><ul><li>The model is too small</li><li right>A leak from the future in training, or features computed differently</li><li>Bad luck</li></ul><div>Such a large gap almost always comes from the data, not from the method.</div></quick-check>
+<h2>Sources and further reading</h2>
+<ul class="links"><li><a href="https://docs.feast.dev/">Feast documentation</a></li><li><a href="https://developers.google.com/machine-learning/guides/rules-of-ml#training-serving_skew">Google: Rules of machine learning, training-serving skew</a></li><li><a href="https://pandera.readthedocs.io/">Pandera documentation</a></li></ul>

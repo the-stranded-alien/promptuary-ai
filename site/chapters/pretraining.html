@@ -1,0 +1,45 @@
+<h1>Pretraining and its data</h1>
+<p class="lead">Over 90% of the computing goes into one phase: guessing the next token, trillions of times. The code for it is short. The data decides.</p>
+<h2>Where the text comes from</h2>
+<ul>
+<li><strong>The web:</strong> Common Crawl has collected billions of pages. Most of it is junk.</li>
+<li><strong>Code:</strong> public repositories.</li>
+<li><strong>Books, papers, encyclopaedias, forums.</strong></li>
+<li><strong>Written by models:</strong> more and more, made for a purpose. See below.</li>
+</ul>
+<h2>From crawl to training set</h2>
+<step-diagram name="data-funnel" heading="Most of the web is thrown away"></step-diagram>
+<ol>
+<li><strong>Extract:</strong> take the text out of the page and leave menus and ads behind.</li>
+<li><strong>Language:</strong> what is it written in?</li>
+<li><strong>Rules:</strong> too short, too many symbols, repeated lines? Out.</li>
+<li><strong>Remove duplicates:</strong> the same article on 300 pages. <strong>MinHash</strong> finds near-copies.</li>
+<li><strong>Quality:</strong> a small classifier judges, for example, “is this educational?”.</li>
+<li><strong>Safety and privacy:</strong> remove personal data and abuse.</li>
+<li><strong>Take out the tests:</strong> if benchmark questions are in the training data, results are worthless.</li>
+<li><strong>Mix:</strong> how much code, mathematics, and which languages?</li>
+</ol>
+<p>Such a pipeline is a large part of the difference between a good and a mediocre model. <strong>FineWeb</strong> is a public example with every step documented.</p>
+<figure class="example"><figcaption><b>Find near-copies without comparing everything</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: Find near-copies without comparing everything"><span class="k">import</span> hashlib
+<span class="k">def</span> shingles(text, n=<span class="n">3</span>): w = text.lower().split(); <span class="k">return</span> {<span class="s">&#34; &#34;</span>.join(w[i:i + n]) <span class="k">for</span> i <span class="k">in</span> range(len(w) - n + <span class="n">1</span>)}
+<span class="k">def</span> signature(text, k=<span class="n">128</span>):                                    <span class="m"># the smallest hash value, for 128 different hash functions</span>
+    <span class="k">return</span> [min(int(hashlib.md5(<span class="s">f&#34;{i}{s}&#34;</span>.encode()).hexdigest()[:<span class="n">8</span>], <span class="n">16</span>) <span class="k">for</span> s <span class="k">in</span> shingles(text)) <span class="k">for</span> i <span class="k">in</span> range(k)]
+a = <span class="s">&#34;the quick brown fox jumps over the lazy dog near the old river bank on a sunny day&#34;</span>
+b = <span class="s">&#34;the quick brown fox jumps over the lazy dog near the old river bank on a rainy day&#34;</span>
+c = <span class="s">&#34;transformers read text in small pieces and predict the piece that will come next&#34;</span>
+real = <span class="k">lambda</span> x, y: len(shingles(x) &#38; shingles(y)) / len(shingles(x) | shingles(y))
+same = <span class="k">lambda</span> x, y: sum(p == q <span class="k">for</span> p, q <span class="k">in</span> zip(signature(x), signature(y))) / <span class="n">128</span>
+print(<span class="s">f&#34;a–b: true overlap {real(a, b):.2f}, estimated {same(a, b):.2f} | a–c: {real(a, c):.2f}, {same(a, c):.2f}&#34;</span>)</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: Find near-copies without comparing everything">a–b: true overlap 0.78, estimated 0.76 | a–c: 0.00, 0.00</pre></figure>
+<h2>Text written by models</h2>
+<p>It can be more orderly than the web: textbooks, step-by-step solutions, conversations. But if models learn only from models, rare things fade from generation to generation (<strong>model collapse</strong>). It works well as an addition, with real data in the mix, and with strict checking.</p>
+<h2>The measure: perplexity</h2>
+<p><span class="m"><math><mrow><mtext>perplexity</mtext><mo>=</mo><msup><mi>e</mi><mtext class="tml-sml-pad">loss</mtext></msup></mrow></math></span>. A perplexity of 10 means that the model hesitates, on average, as if between 10 equally likely tokens. It’s good for comparing models with the same tokeniser and the same text, and for nothing else.</p>
+<h2>Practical matters</h2>
+<ul>
+<li>Documents are glued together to fill the context, with an end sign between them.</li>
+<li>Towards the end, one trains on longer texts so that the window grows.</li>
+<li><strong>Continued pretraining</strong> on your own texts (law, medicine) helps when you have very much of it. Usually, <a href="#rag">searching in your documents</a> is the better way.</li>
+</ul>
+<quick-check><p>Why are near-copies removed from the training data?</p><ul><li>To save disk space</li><li right>The model would learn those texts by heart, and computing time would be wasted on them</li><li>Copies are always wrong</li></ul><div>Repeated texts are what models recite word for word most often, which is also a privacy problem.</div></quick-check>
+<h2>Sources and further reading</h2>
+<ul class="links"><li><a href="https://arxiv.org/abs/2406.17557">Penedo and others: The FineWeb datasets</a></li><li><a href="https://arxiv.org/abs/2107.06499">Lee and others: Deduplicating training data makes language models better</a></li><li><a href="https://cs336.stanford.edu/">Stanford CS336: Language modeling from scratch</a></li><li><a href="https://www.nature.com/articles/s41586-024-07566-y">Shumailov and others: AI models collapse when trained on recursively generated data</a></li></ul>

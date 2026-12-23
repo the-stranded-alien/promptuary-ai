@@ -1,0 +1,79 @@
+<h1>MCP: one plug for tools</h1>
+<p class="lead">Ten assistants and a hundred services would mean a thousand connections. With a common plug, a hundred and ten are enough. That is the idea of the Model Context Protocol.</p>
+<h2>Who is who?</h2>
+<step-diagram name="mcp" heading="One protocol, many services"></step-diagram>
+<ul>
+<li><strong>Host:</strong> the application with the model, such as a chat app or an editor.</li>
+<li><strong>Client:</strong> the part of the host that keeps the connection to one server.</li>
+<li><strong>Server:</strong> offers something, such as files, a calendar or a database.</li>
+</ul>
+<p>A server can offer three things:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<td></td>
+<th>Who decides about its use?</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Tools</strong></td>
+<td>the model</td>
+<td><code>create_event</code></td>
+</tr>
+<tr>
+<td><strong>Resources</strong></td>
+<td>the application</td>
+<td>the content of a file</td>
+</tr>
+<tr>
+<td><strong>Prompts</strong></td>
+<td>the user</td>
+<td>a ready-made “Review this”</td>
+</tr>
+</tbody>
+</table></div>
+<p>It speaks JSON-RPC, locally through standard input and output (<strong>stdio</strong>), or over the network (<strong>Streamable HTTP</strong>).</p>
+<figure class="example"><figcaption><b>A call and its answer, shortened</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: A call and its answer, shortened">{&quot;jsonrpc&quot;: &quot;2.0&quot;, &quot;id&quot;: 7, &quot;method&quot;: &quot;tools/call&quot;,
+ &quot;params&quot;: {&quot;name&quot;: &quot;weather&quot;, &quot;arguments&quot;: {&quot;city&quot;: &quot;Pune&quot;},
+            &quot;_meta&quot;: {&quot;io.modelcontextprotocol/protocolVersion&quot;: &quot;2026-07-28&quot;}}}
+
+{&quot;jsonrpc&quot;: &quot;2.0&quot;, &quot;id&quot;: 7,
+ &quot;result&quot;: {&quot;resultType&quot;: &quot;complete&quot;, &quot;content&quot;: [{&quot;type&quot;: &quot;text&quot;, &quot;text&quot;: &quot;27 °C, clear&quot;}]}}</pre></figure>
+<h2>A server of your own</h2>
+<figure class="example"><figcaption><b>With the official Python SDK</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: With the official Python SDK"><span class="k">from</span> mcp.server.fastmcp <span class="k">import</span> FastMCP
+
+mcp = FastMCP(<span class="s">&#34;Weather&#34;</span>)
+<span class="d">
+@mcp.tool</span>()
+<span class="k">def</span> weather(city: str) -&#62; str:
+    <span class="m">&#34;&#34;&#34;Current temperature in a city. Not for forecasts.&#34;&#34;&#34;</span>
+    <span class="k">return</span> <span class="s">f&#34;{city}: 27 °C&#34;</span>
+
+<span class="k">if</span> __name__ == <span class="s">&#34;__main__&#34;</span>:
+    mcp.run()</pre></figure>
+<p>SDKs change with the protocol. Check the current instructions of the one you use.</p>
+<h2>What changed in July 2026</h2>
+<p>The version of 28 July 2026 made the protocol <strong>stateless</strong>:</p>
+<ul>
+<li>No greeting and no session any more. Each request carries its version and capabilities.</li>
+<li><code>server/discover</code> tells what a server can do.</li>
+<li>A server that must remember something returns a <strong>handle</strong>, which the model passes along like any other argument.</li>
+<li>If a server needs an answer from the user in the middle, it returns <code>input_required</code>, and the client repeats the request with the answer.</li>
+<li>Long jobs (<strong>tasks</strong>) are an extension of their own.</li>
+</ul>
+<p>This makes servers easier to run behind ordinary web infrastructure. Older versions are still around, so good clients speak both.</p>
+<h2>Safety</h2>
+<p>A server you install can see what the model sends it, and its <strong>descriptions</strong> enter your context, where they can contain hidden instructions (<strong>tool poisoning</strong>).</p>
+<ul>
+<li>Install only servers whose origin you trust. Fix the version.</li>
+<li>Local servers run with <em>your</em> rights.</li>
+<li>Give each only the access it needs.</li>
+<li>The <a href="#prompt-injection">lethal trio</a> quickly comes together when you combine several servers.</li>
+</ul>
+<h2>MCP or a plain function?</h2>
+<p>If only your own program uses the tool, a function is enough. MCP pays off when several applications share it, or others are to use it.</p>
+<quick-check><p>Who decides whether an MCP <strong>tool</strong> is called?</p><ul><li>The server</li><li right>The model, within what the application and the user allow</li><li>The protocol</li></ul><div>Resources are chosen by the application, and prompts by the user.</div></quick-check>
+<h2>Sources and further reading</h2>
+<ul class="links"><li><a href="https://modelcontextprotocol.io/specification/2026-07-28">MCP: Specification of 28 July 2026</a></li><li><a href="https://modelcontextprotocol.io/specification/2026-07-28/changelog">MCP: What changed</a></li><li><a href="https://huggingface.co/learn/mcp-course/unit0/introduction">Hugging Face: MCP course</a></li></ul>

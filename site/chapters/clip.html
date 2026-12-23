@@ -1,0 +1,30 @@
+<h1>CLIP: images and words together</h1>
+<p class="lead">What if a network learned from 400 million images and the text next to them? It would know what things look like <em>and</em> what they are called. That is CLIP, and it changed computer vision.</p>
+<h2>The training</h2>
+<p>Two networks: one turns an image into a vector, the other turns text into a vector <strong>in the same space</strong>. In a batch of image–text pairs, each image must find its own text among all the others, and each text its image.</p>
+<step-diagram name="clip" heading="Match each picture with its sentence"></step-diagram>
+<h2>A classifier without training</h2>
+<p>You want to tell cats from dogs. Write “a photo of a cat” and “a photo of a dog”, and compute their vectors. Whichever is closer to the image wins. This is <strong>zero-shot</strong> classification: not a single training example.</p>
+<figure class="example"><figcaption><b>Zero-shot classification with Hugging Face</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: Zero-shot classification with Hugging Face"><span class="k">from</span> transformers <span class="k">import</span> pipeline
+
+classify = pipeline(<span class="s">&#34;zero-shot-image-classification&#34;</span>, model=<span class="s">&#34;openai/clip-vit-base-patch32&#34;</span>)
+print(classify(<span class="s">&#34;leaf.jpg&#34;</span>, candidate_labels=[<span class="s">&#34;a healthy leaf&#34;</span>, <span class="s">&#34;a leaf with brown spots&#34;</span>]))</pre></figure>
+<p>The wording matters: “a photo of a crane, a type of bird” works better than “crane”. The average over several phrasings is better still.</p>
+<h2>What else it can do</h2>
+<ul>
+<li><strong>Search images with words,</strong> with <a href="#vector-search">vector search</a>.</li>
+<li><strong>Filter data:</strong> keep only images whose text fits.</li>
+<li><strong>Steer image generators:</strong> the text encoder of many of them comes from CLIP.</li>
+<li><strong>Give language models eyes:</strong> see <a href="#multimodal">multimodal models</a>.</li>
+</ul>
+<h2>Weak points</h2>
+<ul>
+<li>It sees words more than structure. “A horse on a man” and “a man on a horse” look almost the same to it.</li>
+<li>Counting, exact positions and small text are hard.</li>
+<li>It learned the prejudices of the web along with its images.</li>
+<li><strong>It can be fooled with text:</strong> a paper with “iPod” on an apple made the first CLIP see an iPod.</li>
+</ul>
+<p><strong>SigLIP</strong> replaces the softmax over the batch with a simple yes or no for each pair. That works better with small batches, and it’s a common choice today.</p>
+<quick-check><p>How does CLIP recognise a class it was never trained on as a class?</p><ul><li>It searches the web</li><li right>It compares the image’s vector with the vectors of the class names written as text</li><li>It fine-tunes itself</li></ul><div>Images and words live in the same space, so any text can be a class.</div></quick-check>
+<h2>Sources and further reading</h2>
+<ul class="links"><li><a href="https://arxiv.org/abs/2103.00020">Radford and others: CLIP</a></li><li><a href="https://arxiv.org/abs/2303.15343">Zhai and others: SigLIP</a></li><li><a href="https://distill.pub/2021/multimodal-neurons/">OpenAI: Multimodal neurons</a></li></ul>

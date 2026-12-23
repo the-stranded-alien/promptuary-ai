@@ -1,0 +1,35 @@
+<h1>Copyright, fakes and labels</h1>
+<p class="lead">Who owns a picture that a machine made after learning from a billion others? The honest answer: courts are still deciding, and they decide differently in different countries.</p>
+<h2>Three separate questions</h2>
+<step-diagram name="copyright" heading="Input, model, output"></step-diagram>
+<ol>
+<li><strong>Training:</strong> was it allowed to learn from protected works? The USA argues about <em>fair use</em>. The EU allows text and data mining unless the owner has objected in a machine-readable way.</li>
+<li><strong>Output:</strong> does the result resemble a protected work too closely? Then it can be an infringement, no matter how it came about.</li>
+<li><strong>Ownership:</strong> does the result belong to you? In many countries, protection requires a <strong>human</strong> contribution. A bare prompt is often not enough.</li>
+</ol>
+<h2>Practical rules</h2>
+<ul>
+<li>Read the <strong>licence</strong> of models and data. “Open” doesn’t mean “everything allowed”: some exclude commercial use or certain purposes.</li>
+<li>Respect <code>robots.txt</code> and objections when collecting.</li>
+<li>Don’t imitate living artists or real people by name.</li>
+<li>Search for close matches before publishing something important.</li>
+<li>Keep a record of how it was made.</li>
+</ul>
+<h2>Deepfakes</h2>
+<p>A voice can be copied from seconds of audio. The most common harms are fraud (“Mum, I need money”) and sexual images without consent, which is a crime in many countries.</p>
+<p>What helps you: <strong>agree on a password in the family</strong>, call back on a known number, and be suspicious of pressure.</p>
+<h2>Can you recognise AI?</h2>
+<ul>
+<li><strong>Text detectors</strong> are unreliable, and wrongly accuse people who write in a foreign language especially often. Never punish anyone based on them alone.</li>
+<li><strong>Watermarks</strong> help if everyone takes part and nobody removes them.</li>
+<li><strong>Proof of origin</strong> (C2PA) turns it round: genuine pictures carry a signature.</li>
+</ul>
+<figure class="example"><figcaption><b>Why a “99%” detector isn’t proof</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: Why a “99%” detector isn’t proof">pupils, cheats = <span class="n">1000</span>, .<span class="n">05</span>; found, false_alarm = .<span class="n">90</span>, .<span class="n">02</span>
+right, wrong = pupils * cheats * found, pupils * (<span class="n">1</span> - cheats) * false_alarm
+print(<span class="s">f&#34;accused {right + wrong:.0f}, of whom {wrong:.0f} innocent ({wrong / (right + wrong):.0%})&#34;</span>)</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: Why a “99%” detector isn’t proof">accused 64, of whom 19 innocent (30%)</pre></figure>
+<p>It’s <a href="#probability">Bayes</a> again: even with few false alarms, many of the accused are innocent.</p>
+<h2>Be open</h2>
+<p>Say when AI took a substantial part. Not out of shame, but because people want to know what they’re relying on.</p>
+<quick-check><p>A detector says that an essay was “98% written by AI”. What may a teacher conclude?</p><ul><li>That the pupil cheated</li><li right>At most, a reason to talk. It isn’t proof</li><li>Nothing at all is ever possible</li></ul><div>Detectors make mistakes, and the number says nothing about how likely cheating was in the first place.</div></quick-check>
+<h2>Sources and further reading</h2>
+<ul class="links"><li><a href="https://www.copyright.gov/ai/">US Copyright Office: Copyright and artificial intelligence</a></li><li><a href="https://c2pa.org/">C2PA: Content credentials</a></li><li><a href="https://arxiv.org/abs/2304.02819">Liang and others: GPT detectors are biased against non-native English writers</a></li></ul>

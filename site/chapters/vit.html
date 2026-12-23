@@ -1,0 +1,65 @@
+<h1>Vision transformers</h1>
+<p class="lead">Cut a photo into squares, treat each as a word, and give them to a transformer. It sounds too simple. With enough data, it beats convolutions.</p>
+<h2>How it works</h2>
+<step-diagram name="vit" heading="A photo becomes a sentence"></step-diagram>
+<ol>
+<li>Cut the image into patches, say 16 × 16 pixels. 224 × 224 gives 196 patches.</li>
+<li>Flatten each patch and multiply it with a matrix. Now it is a vector, a “visual word”.</li>
+<li>Add a position, or the transformer won’t know where each patch was.</li>
+<li>Run an ordinary <a href="#transformer-block">transformer</a>.</li>
+<li>Take the average, or a special extra token, and classify.</li>
+</ol>
+<figure class="example"><figcaption><b>Patches in three lines</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: Patches in three lines"><span class="k">import</span> torch
+<span class="k">from</span> torch <span class="k">import</span> nn
+image = torch.randn(<span class="n">1</span>, <span class="n">3</span>, <span class="n">224</span>, <span class="n">224</span>)
+to_patches = nn.Conv2d(<span class="n">3</span>, <span class="n">768</span>, kernel_size=<span class="n">16</span>, stride=<span class="n">16</span>)       <span class="m"># cut and multiply in one step</span>
+words = to_patches(image).flatten(<span class="n">2</span>).transpose(<span class="n">1</span>, <span class="n">2</span>)
+print(tuple(words.shape), <span class="s">&#34;→ batch, patches, size of a vector&#34;</span>)</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: Patches in three lines">(1, 196, 768) → batch, patches, size of a vector</pre></figure>
+<h2>Convolution or attention?</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<td></td>
+<th>CNN</th>
+<th>Vision transformer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Built-in knowledge</td>
+<td>neighbours matter, position doesn’t</td>
+<td>almost none</td>
+</tr>
+<tr>
+<td>Little data</td>
+<td>better</td>
+<td>worse, unless pretrained</td>
+</tr>
+<tr>
+<td>Very much data</td>
+<td>good</td>
+<td>better</td>
+</tr>
+<tr>
+<td>Looks at the whole image</td>
+<td>only in deep layers</td>
+<td>from the first layer</td>
+</tr>
+<tr>
+<td>Cost of larger images</td>
+<td>grows with the pixels</td>
+<td>grows with the square of the patches</td>
+</tr>
+</tbody>
+</table></div>
+<p>A CNN knows from birth how images work. A transformer has to learn it, but isn’t limited by it either.</p>
+<h2>Better versions</h2>
+<ul>
+<li><strong>DeiT:</strong> trains with ImageNet alone, thanks to strong augmentation and a teacher.</li>
+<li><strong>Swin:</strong> attention only inside small windows that shift from layer to layer. Good for large images and detection.</li>
+<li><strong>Hybrids:</strong> convolution at the start, attention later.</li>
+</ul>
+<p>Since transformers now read images, text and sound in the same way, they can be mixed in one model. That is the way to <a href="#multimodal">multimodal models</a>.</p>
+<quick-check><p>An image of 384 × 384 is cut into 16 × 16 patches. How many are there?</p><ul><li>196</li><li right>576</li><li>1,024</li></ul><div>384 / 16 = 24, and 24 × 24 = 576. Attention then compares 576 × 576 pairs.</div></quick-check>
+<h2>Sources and further reading</h2>
+<ul class="links"><li><a href="https://arxiv.org/abs/2010.11929">Dosovitskiy and others: An image is worth 16x16 words</a></li><li><a href="https://arxiv.org/abs/2103.14030">Liu and others: Swin transformer</a></li><li><a href="https://huggingface.co/learn/computer-vision-course">Hugging Face: Community computer vision course</a></li></ul>

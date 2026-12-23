@@ -1,0 +1,96 @@
+<h1>Cause and effect</h1>
+<p class="lead">“People who take vitamins live longer.” Because of the vitamins? Or because people who care about their health do both? A model that predicts well can’t tell you. For decisions, you need causes.</p>
+<h2>Seeing and doing</h2>
+<p><span class="m"><math><mrow><mi>P</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>Y</mi><mo lspace="0.22em" rspace="0.22em" stretchy="false">|</mo><mi>X</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math></span> is what you expect when you <em>see</em> <span class="m"><math><mi>X</mi></math></span>. <span class="m"><math><mrow><mi>P</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>Y</mi><mo lspace="0.22em" rspace="0.22em" stretchy="false">|</mo><mi>d</mi><mi>o</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>X</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math></span> is what you expect when you <em>make</em> <span class="m"><math><mi>X</mi></math></span> happen. Umbrellas predict rain perfectly. Handing out umbrellas doesn’t make it rain.</p>
+<h2>Draw your assumptions</h2>
+<p>A <strong>causal graph</strong> has an arrow from each cause to its effect. Three shapes explain most puzzles:</p>
+<step-diagram name="causal-shapes" heading="Fork, chain and collider"></step-diagram>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Shape</th>
+<th>Example</th>
+<th>Hold the middle constant?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Fork</strong> <span class="m"><math><mrow><mi>X</mi><mo stretchy="false">←</mo><mi>Z</mi><mo stretchy="false">→</mo><mi>Y</mi></mrow></math></span></td>
+<td>Heat causes ice cream sales and drownings</td>
+<td><strong>Yes.</strong> <span class="m"><math><mi>Z</mi></math></span> is a confounder</td>
+</tr>
+<tr>
+<td><strong>Chain</strong> <span class="m"><math><mrow><mi>X</mi><mo stretchy="false">→</mo><mi>Z</mi><mo stretchy="false">→</mo><mi>Y</mi></mrow></math></span></td>
+<td>Training → fitness → health</td>
+<td><strong>No</strong>, or you remove the effect you want to measure</td>
+</tr>
+<tr>
+<td><strong>Collider</strong> <span class="m"><math><mrow><mi>X</mi><mo stretchy="false">→</mo><mi>Z</mi><mo stretchy="false">←</mo><mi>Y</mi></mrow></math></span></td>
+<td>Talent → fame ← looks</td>
+<td><strong>No.</strong> It creates a relation that isn’t there</td>
+</tr>
+</tbody>
+</table></div>
+<p>“Control for everything you have” is therefore wrong advice.</p>
+<figure class="example"><figcaption><b>Controlling can help or harm</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: Controlling can help or harm"><span class="k">import</span> numpy <span class="k">as</span> np
+<span class="k">import</span> statsmodels.api <span class="k">as</span> sm
+rng = np.random.default_rng(<span class="n">0</span>)
+n = 20_000
+fit = <span class="k">lambda</span> y, *x: sm.OLS(y, sm.add_constant(np.column_stack(x))).fit().params[<span class="n">1</span>].round(<span class="n">2</span>)
+
+health = rng.normal(size=n)                                   <span class="m"># a fork</span>
+vitamins = health + rng.normal(size=n)
+life = <span class="n">2</span> * health + <span class="n">0</span> * vitamins + rng.normal(size=n)         <span class="m"># vitamins do nothing</span>
+print(<span class="s">&#34;Effect of vitamins, plain:             &#34;</span>, fit(life, vitamins))
+print(<span class="s">&#34;Effect of vitamins, health constant:   &#34;</span>, fit(life, vitamins, health))
+
+talent, looks = rng.normal(size=(<span class="n">2</span>, n))                       <span class="m"># a collider</span>
+fame = talent + looks + rng.normal(size=n)
+print(<span class="s">&#34;Talent and looks, plain:               &#34;</span>, fit(looks, talent))
+print(<span class="s">&#34;Talent and looks, fame constant:       &#34;</span>, fit(looks, talent, fame))</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: Controlling can help or harm">Effect of vitamins, plain:              0.99
+Effect of vitamins, health constant:    0.01
+Talent and looks, plain:                0.01
+Talent and looks, fame constant:        -0.5</pre></figure>
+<h2>When you can’t run an experiment</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Idea</th>
+<th>You must believe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Adjusting, matching</strong></td>
+<td>Compare people who are alike in <span class="m"><math><mi>Z</mi></math></span></td>
+<td>You measured all confounders</td>
+</tr>
+<tr>
+<td><strong>Propensity scores</strong></td>
+<td>Compare people who were equally likely to be treated</td>
+<td>The same</td>
+</tr>
+<tr>
+<td><strong>Difference in differences</strong></td>
+<td>Compare the <em>change</em> in two regions</td>
+<td>Both would have moved in parallel</td>
+</tr>
+<tr>
+<td><strong>Regression discontinuity</strong></td>
+<td>Compare those just above and just below a limit</td>
+<td>Nobody can steer exactly around the limit</td>
+</tr>
+<tr>
+<td><strong>Instrumental variables</strong></td>
+<td>Use something that moves <span class="m"><math><mi>X</mi></math></span> but not <span class="m"><math><mi>Y</mi></math></span> directly</td>
+<td>That “not directly”</td>
+</tr>
+</tbody>
+</table></div>
+<p>Each rests on an assumption that the data can’t prove. Say it openly, and test how much would have to be wrong to change your result.</p>
+<h2>Causes and machine learning</h2>
+<p>Often you want to know <em>for whom</em> something works: a coupon is wasted on people who would have bought anyway. <strong>Uplift models</strong> estimate the effect for each person. Libraries such as DoWhy and EconML help. More in <a href="#uplift">the lesson on uplift</a>.</p>
+<quick-check><p>You study whether a course raises salaries. People with the course also have more ambition. What is ambition?</p><ul><li right>A confounder</li><li>A collider</li><li>An effect of the course</li></ul><div>Ambition leads to both taking the course and earning more. If you ignore it, the course gets credit for it.</div></quick-check>
+<h2>Sources and further reading</h2>
+<ul class="links"><li><a href="https://matheusfacure.github.io/python-causality-handbook/landing-page.html">Causal Inference for the Brave and True, free online</a></li><li><a href="https://www.hsph.harvard.edu/miguel-hernan/causal-inference-book/">Hernán and Robins: Causal Inference: What If, free online</a></li><li><a href="https://theeffectbook.net/">The Effect, free online</a></li></ul>
