@@ -61,5 +61,7 @@ print(duckdb.sql(<span class="s">&#34;SELECT shop, COUNT(*) AS n, ROUND(AVG(pric
 <h2>Counting without storing</h2>
 <p>Clever algorithms answer roughly with very little memory. <strong>HyperLogLog</strong> counts different visitors within about 2% using a few kilobytes. A <strong>Bloom filter</strong> says “definitely not seen” or “probably seen”. <strong>Reservoir sampling</strong> keeps a fair sample of a stream whose length you don’t know.</p>
 <quick-check><p>A 40 GB CSV is too large for pandas. You need the average price for each country. What do you try first?</p><ul><li>A Spark cluster</li><li right>DuckDB or Polars on your laptop, with only the two columns</li><li>A computer with 128 GB of memory</li></ul><div>The result is tiny and only two columns are needed. A streaming tool handles that in seconds to minutes.</div></quick-check>
+<h2>Go deeper</h2>
+<ul class="links deeper"><li><a href="https://learn.promptuary.in/olap-and-columns/">Analytics and column stores</a> <small>Learn course</small></li></ul>
 <h2>Sources and further reading</h2>
 <ul class="links"><li><a href="http://www.mmds.org/">Mining of Massive Datasets, free online</a></li><li><a href="https://spark.apache.org/docs/latest/quick-start.html">Apache Spark: Quick start</a></li><li><a href="https://duckdb.org/why_duckdb">DuckDB: Why DuckDB</a></li><li><a href="https://github.com/DataTalksClub/data-engineering-zoomcamp">Data Engineering Zoomcamp</a></li></ul>

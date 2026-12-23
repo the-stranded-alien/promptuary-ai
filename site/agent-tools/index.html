@@ -108,6 +108,8 @@ Unknown city 'Oslo'. Known: Pune, Nagpur, Mumbai.</pre></figure>
 <h2 id="test-the-tools">Test the tools</h2>
 <p>Let the agent do 20 real tasks and read the records. Where does it take the wrong tool? Where does it need three attempts? Change the <em>description</em> first, and the code after that.</p>
 <quick-check><p>A tool returns 50,000 rows. What’s the best solution?</p><ul><li>A model with a larger window</li><li right>Filters and pages in the tool, or let code evaluate the data and return only the result</li><li>Send the rows in several messages</li></ul><div>What isn’t needed for the next step doesn’t belong in the context.</div></quick-check>
+<h2 id="go-deeper">Go deeper</h2>
+<ul class="links deeper"><li><a href="https://ai-frameworks.promptuary.in/langchain-agents/">Models, tools and create_agent</a> <small>AI Frameworks course</small></li></ul>
 <h2 id="sources-and-further-reading">Sources and further reading</h2>
 <ul class="links"><li><a href="https://www.anthropic.com/engineering/writing-tools-for-agents">Anthropic: Writing effective tools for agents</a></li><li><a href="https://arxiv.org/abs/2402.01030">Wang and others: Executable code actions elicit better LLM agents (CodeAct)</a></li><li><a href="https://agentskills.io/">Agent Skills</a></li></ul>
 <nav class="next" aria-label="Previous and next lesson" data-still><a class="next-link back" href="../react-loop/"><small>Back</small>The loop: think, act, look</a><a class="next-link on" href="../agent-memory/"><small>Next</small>Memory</a></nav>

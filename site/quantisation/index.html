@@ -112,6 +112,8 @@ w = rng.normal(<span class="n">0</span>, <span class="n">0.02</span>, <span clas
 <h2 id="not-only-weights">Not only weights</h2>
 <p>The <a href="../efficient-attention/">KV cache</a> can be shortened too, which helps with long texts. And less data to move also means faster writing, since <a href="../gpus/">memory speed</a> is what limits it.</p>
 <quick-check><p>You have 24 GB. Which is probably better: an 8-billion model in 16 bits (16 GB), or a 27-billion one in 4 bits (about 16 GB)?</p><ul><li>The small one, because it’s exact</li><li right>The large one in 4 bits</li><li>Both the same</li></ul><div>Four bits cost a little quality. Three times as many weights bring much more.</div></quick-check>
+<h2 id="go-deeper">Go deeper</h2>
+<ul class="links deeper"><li><a href="https://learn.promptuary.in/numbers-in-memory/">Numbers in a computer</a> <small>Learn course</small></li></ul>
 <h2 id="sources-and-further-reading">Sources and further reading</h2>
 <ul class="links"><li><a href="https://arxiv.org/abs/2210.17323">Frantar and others: GPTQ</a></li><li><a href="https://arxiv.org/abs/2306.00978">Lin and others: AWQ</a></li><li><a href="https://newsletter.maartengrootendorst.com/p/a-visual-guide-to-quantization">Maarten Grootendorst: A visual guide to quantization</a></li><li><a href="https://github.com/ggml-org/llama.cpp">llama.cpp</a></li></ul>
 <nav class="next" aria-label="Previous and next lesson" data-still><a class="next-link back" href="../reasoning-models/"><small>Back</small>Reasoning models</a><a class="next-link on" href="../distillation/"><small>Next</small>Distillation and pruning</a></nav>

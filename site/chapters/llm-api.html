@@ -65,5 +65,7 @@ Squeaking is often dirt on the disc.</pre></figure>
 <p>Keep the name of the model in the settings, not all over the code. Fix the version in production, since a new one can behave differently.</p>
 <p><strong>Keys</strong> belong in environment variables, never in code, and never in a web page or app that others can open.</p>
 <quick-check><p>Your chat gets more expensive with each turn, though the questions stay short. Why?</p><ul><li>The model charges for memory</li><li right>The entire conversation is sent again with each request</li><li>Output tokens get more expensive</li></ul><div>Shorten or summarise old turns, and use prompt caching.</div></quick-check>
+<h2>Go deeper</h2>
+<ul class="links deeper"><li><a href="https://learn.promptuary.in/rest-apis/">Designing a REST API</a> <small>Learn course</small></li></ul>
 <h2>Sources and further reading</h2>
 <ul class="links"><li><a href="https://huggingface.co/docs/transformers/conversations">Hugging Face: Inference with chat models</a></li><li><a href="https://docs.cloud.google.com/iam/docs/retry-strategy">Google: Exponential backoff</a></li><li><a href="https://github.com/DataTalksClub/llm-zoomcamp">DataTalks.Club: LLM Zoomcamp</a></li></ul>

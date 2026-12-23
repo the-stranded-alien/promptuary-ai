@@ -58,5 +58,7 @@ GROUP BY month
 ORDER BY month;</pre></figure>
 <div class="remember"><p>Never glue user input into SQL text. Pass it as a parameter: <code>db.execute(&quot;SELECT * FROM orders WHERE customer = ?&quot;, [name])</code>. Otherwise someone can type a command that deletes your table.</p></div>
 <quick-check><p>You want only customers with more than 5 orders. Where does the condition go?</p><ul><li><code>WHERE COUNT(*) &gt; 5</code></li><li right><code>HAVING COUNT(*) &gt; 5</code></li><li><code>ORDER BY COUNT(*) &gt; 5</code></li></ul><div><code>WHERE</code> looks at single rows before they are grouped. <code>HAVING</code> looks at groups.</div></quick-check>
+<h2>Go deeper</h2>
+<ul class="links deeper"><li><a href="https://learn.promptuary.in/sql-basics/">SQL: asking questions</a> <small>Learn course</small></li></ul>
 <h2>Sources and further reading</h2>
 <ul class="links"><li><a href="https://sqlbolt.com/">SQLBolt: interactive lessons</a></li><li><a href="https://mode.com/sql-tutorial">Mode: SQL tutorial</a></li><li><a href="https://duckdb.org/docs/stable/">DuckDB documentation</a></li></ul>

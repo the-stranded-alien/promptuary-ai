@@ -132,6 +132,8 @@ CMD [&#34;uvicorn&#34;, &#34;service:app&#34;, &#34;--host&#34;, &#34;0.0.0.0&#3
 <h2 id="plan-for-failure">Plan for failure</h2>
 <p>What happens if the model doesn’t answer within 200 ms? Have a plain substitute ready: the most popular items, yesterday’s value, a fixed rule. The page must not break because a recommendation is missing.</p>
 <quick-check><p>Why should the service return the version of the model as well?</p><ul><li>For advertising</li><li right>So that you can later trace every answer to the model that made it</li><li>Because the law always demands it</li></ul><div>When something goes wrong, it’s the first question: which version was that?</div></quick-check>
+<h2 id="go-deeper">Go deeper</h2>
+<ul class="links deeper"><li><a href="https://learn.promptuary.in/containers/">Containers</a> <small>Learn course</small></li></ul>
 <h2 id="sources-and-further-reading">Sources and further reading</h2>
 <ul class="links"><li><a href="https://fastapi.tiangolo.com/">FastAPI documentation</a></li><li><a href="https://onnxruntime.ai/docs/">ONNX Runtime</a></li><li><a href="https://github.com/DataTalksClub/mlops-zoomcamp/tree/main/04-deployment">DataTalks.Club: MLOps Zoomcamp, deployment</a></li></ul>
 <nav class="next" aria-label="Previous and next lesson" data-still><a class="next-link back" href="../feature-stores/"><small>Back</small>Features without surprises</a><a class="next-link on" href="../release-models/"><small>Next</small>Test and release safely</a></nav>

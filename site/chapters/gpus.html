@@ -58,5 +58,7 @@
 <h2>Other chips</h2>
 <p><strong>TPUs</strong> (Google) are built for large matrices. <strong>NPUs</strong> in phones and laptops save energy. Apple’s M chips share memory between processor and graphics, so they can run surprisingly large models, slowly.</p>
 <quick-check><p>A model has 3 billion weights. How much memory do the weights need in bfloat16?</p><ul><li>3 GB</li><li right>6 GB</li><li>12 GB</li></ul><div>3 billion × 2 bytes. Add room for the inputs and the values in between.</div></quick-check>
+<h2>Go deeper</h2>
+<ul class="links deeper"><li><a href="https://learn.promptuary.in/modern-processors/">Pipelines, prediction and many cores</a> <small>Learn course</small></li></ul>
 <h2>Sources and further reading</h2>
 <ul class="links"><li><a href="https://horace.io/brrr_intro.html">Horace He: Making deep learning go brrrr from first principles</a></li><li><a href="https://docs.pytorch.org/docs/stable/amp.html">PyTorch: Automatic mixed precision</a></li><li><a href="https://huggingface.co/docs/transformers/model_memory_anatomy">Hugging Face: Model training anatomy</a></li></ul>

@@ -70,5 +70,7 @@ print(db.sql(<span class="m">&#34;&#34;&#34;
 <h2>Why a query is slow</h2>
 <p>Put <code>EXPLAIN</code> before it and look for the step that touches the most rows. The usual cures: read fewer columns, filter early, and add an index on the columns you search by.</p>
 <quick-check><p>Two shops sold the same amount and share second place. The next one should be third, not fourth. Which function?</p><ul><li><code>RANK()</code></li><li right><code>DENSE_RANK()</code></li><li><code>ROW_NUMBER()</code></li></ul><div><code>DENSE_RANK</code> leaves no gap after a tie.</div></quick-check>
+<h2>Go deeper</h2>
+<ul class="links deeper"><li><a href="https://learn.promptuary.in/sql-advanced/">Windows, CTEs and recursion</a> <small>Learn course</small></li></ul>
 <h2>Sources and further reading</h2>
 <ul class="links"><li><a href="https://duckdb.org/docs/stable/sql/functions/window_functions">DuckDB: Window functions</a></li><li><a href="https://www.postgresql.org/docs/current/tutorial-window.html">PostgreSQL: Window functions tutorial</a></li><li><a href="https://use-the-index-luke.com/">Use The Index, Luke</a></li></ul>

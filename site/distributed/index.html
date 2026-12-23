@@ -106,6 +106,8 @@ var r=JSON.parse(localStorage.getItem('ai-reading')||'{}');for(var k in r)if(/^(
 <h2 id="scaling-honestly">Scaling honestly</h2>
 <p>Double the cards, and you never get double the speed. <strong>Efficiency</strong> is the real speed-up divided by the number of cards. Below about 70%, look at the communication first.</p>
 <quick-check><p>Your model fits on one card, and you have four cards in one computer. What do you use?</p><ul><li>Tensor parallel</li><li right>Data parallel</li><li>Pipeline parallel</li></ul><div>It is the simplest and most efficient as long as the model fits.</div></quick-check>
+<h2 id="go-deeper">Go deeper</h2>
+<ul class="links deeper"><li><a href="https://learn.promptuary.in/why-distributed/">Why it’s so hard</a> <small>Learn course</small></li></ul>
 <h2 id="sources-and-further-reading">Sources and further reading</h2>
 <ul class="links"><li><a href="https://huggingface.co/spaces/nanotron/ultrascale-playbook">Hugging Face: The Ultra-Scale Playbook</a></li><li><a href="https://docs.pytorch.org/tutorials/beginner/dist_overview.html">PyTorch: Distributed overview</a></li><li><a href="https://arxiv.org/abs/1910.02054">Rajbhandari and others: ZeRO</a></li><li><a href="https://jax-ml.github.io/scaling-book/">How to scale your model</a></li></ul>
 <nav class="next" aria-label="Previous and next lesson" data-still><a class="next-link back" href="../gpus/"><small>Back</small>GPUs and mixed precision</a><a class="next-link on" href="../interpret-networks/"><small>Next</small>Look inside a network</a></nav>
