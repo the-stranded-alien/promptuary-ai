@@ -1,6 +1,6 @@
 New to all this
 You have never written code. Go from zero to your first models, slowly and without gaps.
-welcome how-to-learn what-is-ai kinds-of-learning set-up python-basics python-functions numpy pandas plotting vectors derivatives probability describe-data eda linear-regression gradient-descent logistic-regression validation classification-metrics decision-trees random-forests kmeans neurons training-loop what-is-an-llm prompting projects-first
+what-is-ai kinds-of-learning set-up python-basics python-functions numpy pandas plotting vectors derivatives probability describe-data eda linear-regression gradient-descent logistic-regression validation classification-metrics decision-trees random-forests kmeans neurons training-loop what-is-an-llm prompting projects-first
 
 Data scientist
 Answer questions with data, test ideas, and predict what happens next.
@@ -12,11 +12,11 @@ good-code vectors matrices gradients linear-regression gradient-descent logistic
 
 AI engineer
 Build products with language models and agents. You need little mathematics for this one.
-python-basics python-functions good-code what-is-an-llm tokenisation llm-api sampling-text prompting structured-output tool-calling embeddings-search vector-search rag rag-retrieval rag-evaluation context-engineering prompt-injection what-is-an-agent react-loop workflow-patterns agent-tools agent-memory planning mcp multi-agent-systems human-in-the-loop agent-evaluation agent-observability agent-safety llm-evaluation llmops inference
+python-basics python-functions good-code tokenisation what-is-an-llm llm-api sampling-text prompting structured-output tool-calling embeddings-search vector-search rag rag-retrieval llm-evaluation rag-evaluation context-engineering prompt-injection what-is-an-agent react-loop workflow-patterns agent-tools agent-memory planning mcp multi-agent-systems human-in-the-loop agent-evaluation agent-observability agent-safety llmops inference
 
 Deep learning and research
 From the chain rule to training language models and reading papers.
-vectors matrices eigen-svd gradients optimisation probability information neurons activations loss-functions backprop pytorch training-loop optimisers lr-schedules init-norm dl-regularisation debug-training convolution cnn-architectures vit self-supervised-vision clip self-attention multi-head positions transformer-block build-a-gpt efficient-attention moe state-space pretraining scaling-laws sft lora rlhf reasoning-models vae diffusion flow-matching read-a-paper capstones
+vectors matrices eigen-svd gradients optimisation probability information neurons activations loss-functions backprop pytorch training-loop optimisers lr-schedules init-norm dl-regularisation debug-training convolution cnn-architectures self-attention vit self-supervised-vision clip multi-head positions transformer-block build-a-gpt efficient-attention moe state-space pretraining scaling-laws sft lora rlhf reasoning-models vae diffusion flow-matching read-a-paper capstones
 
 Reinforcement learning
 Learn by trial and reward, from slot machines to robots and reasoning models.
