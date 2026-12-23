@@ -1,0 +1,53 @@
+{
+ "note": "Written by version 0.1.1. Never change it: it stands for what people have in their browsers.",
+ "keys": {
+  "read": "ai-read",
+  "theme": "ai-theme",
+  "contrast": "ai-contrast",
+  "backup": "ai-last-backup",
+  "reading": "ai-reading"
+ },
+ "lessons": [
+  "welcome",
+  "numpy",
+  "seq2seq",
+  "a2a"
+ ],
+ "reading": {
+  "text": "lora",
+  "code": "fira",
+  "size": "large",
+  "spacing": "loose"
+ },
+ "browser": {
+  "ai-read": "[\"welcome\",\"numpy\",\"seq2seq\",\"a2a\"]",
+  "ai-theme": "dark",
+  "ai-contrast": "high",
+  "ai-reading": "{\"text\":\"lora\",\"code\":\"fira\",\"size\":\"large\",\"spacing\":\"loose\"}"
+ },
+ "backup": {
+  "app": "promptuary-ai",
+  "version": 1,
+  "appVersion": "0.1.1",
+  "createdAt": "2026-12-23T15:58:41.004Z",
+  "counts": {
+   "lessons": 4
+  },
+  "lessons": [
+   "welcome",
+   "numpy",
+   "seq2seq",
+   "a2a"
+  ],
+  "settings": {
+   "theme": "dark",
+   "contrast": "high",
+   "reading": {
+    "text": "lora",
+    "code": "fira",
+    "size": "large",
+    "spacing": "loose"
+   }
+  }
+ }
+}

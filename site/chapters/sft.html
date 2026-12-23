@@ -2,12 +2,12 @@
 <p class="lead">A base model that is asked “What’s the capital of France?” may go on with “What’s the capital of Germany?”, because lists of questions look like that. Fine-tuning turns the text machine into an assistant.</p>
 <h2>Supervised fine-tuning (SFT)</h2>
 <p>Take thousands of conversations with <strong>good</strong> answers and train with the same loss as before. Only the tokens of the <strong>answer</strong> count. The question is masked.</p>
-<figure class="example"><figcaption><b>A chat template turns a conversation into tokens</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: A chat template turns a conversation into tokens">&lt;|user|&gt;
+<figure class="example"><figcaption><b>A chat template turns a conversation into tokens</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: A chat template turns a conversation into tokens">&#60;|user|&#62;
 What is the capital of France?
-&lt;|end|&gt;
-&lt;|assistant|&gt;
+&#60;|end|&#62;
+&#60;|assistant|&#62;
 Paris.
-&lt;|end|&gt;</pre></figure>
+&#60;|end|&#62;</pre></figure>
 <p>The exact signs differ from model to model. Always use the template that belongs to the model (<code>tokenizer.apply_chat_template</code>).</p>
 <figure class="example"><figcaption><b>Only the answer counts</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: Only the answer counts"><span class="k">import</span> torch, torch.nn.functional <span class="k">as</span> F
 tokens = torch.tensor([<span class="n">1</span>, <span class="n">14</span>, <span class="n">15</span>, <span class="n">16</span>, <span class="n">2</span>, <span class="n">3</span>, <span class="n">21</span>, <span class="n">22</span>, <span class="n">2</span>])          <span class="m"># user turn: first five, answer from position 6</span>

@@ -66,7 +66,7 @@ COPY requirements.lock .
 RUN pip install --no-cache-dir -r requirements.lock
 COPY . .
 USER nobody
-CMD [&quot;uvicorn&quot;, &quot;service:app&quot;, &quot;--host&quot;, &quot;0.0.0.0&quot;, &quot;--port&quot;, &quot;8000&quot;]</pre></figure>
+CMD [&#34;uvicorn&#34;, &#34;service:app&#34;, &#34;--host&#34;, &#34;0.0.0.0&#34;, &#34;--port&#34;, &#34;8000&#34;]</pre></figure>
 <p>First the libraries, then the code: that way, a change in the code doesn’t install everything again.</p>
 <h2>Fast enough?</h2>
 <p>Look at the <strong>slowest 1%</strong> (p99), not only the mean. If a page asks ten services, one of them is often slow.</p>

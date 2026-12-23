@@ -35,12 +35,12 @@
 </tbody>
 </table></div>
 <p>It speaks JSON-RPC, locally through standard input and output (<strong>stdio</strong>), or over the network (<strong>Streamable HTTP</strong>).</p>
-<figure class="example"><figcaption><b>A call and its answer, shortened</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: A call and its answer, shortened">{&quot;jsonrpc&quot;: &quot;2.0&quot;, &quot;id&quot;: 7, &quot;method&quot;: &quot;tools/call&quot;,
- &quot;params&quot;: {&quot;name&quot;: &quot;weather&quot;, &quot;arguments&quot;: {&quot;city&quot;: &quot;Pune&quot;},
-            &quot;_meta&quot;: {&quot;io.modelcontextprotocol/protocolVersion&quot;: &quot;2026-07-28&quot;}}}
+<figure class="example"><figcaption><b>A call and its answer, shortened</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: A call and its answer, shortened">{&#34;jsonrpc&#34;: &#34;2.0&#34;, &#34;id&#34;: 7, &#34;method&#34;: &#34;tools/call&#34;,
+ &#34;params&#34;: {&#34;name&#34;: &#34;weather&#34;, &#34;arguments&#34;: {&#34;city&#34;: &#34;Pune&#34;},
+            &#34;_meta&#34;: {&#34;io.modelcontextprotocol/protocolVersion&#34;: &#34;2026-07-28&#34;}}}
 
-{&quot;jsonrpc&quot;: &quot;2.0&quot;, &quot;id&quot;: 7,
- &quot;result&quot;: {&quot;resultType&quot;: &quot;complete&quot;, &quot;content&quot;: [{&quot;type&quot;: &quot;text&quot;, &quot;text&quot;: &quot;27 °C, clear&quot;}]}}</pre></figure>
+{&#34;jsonrpc&#34;: &#34;2.0&#34;, &#34;id&#34;: 7,
+ &#34;result&#34;: {&#34;resultType&#34;: &#34;complete&#34;, &#34;content&#34;: [{&#34;type&#34;: &#34;text&#34;, &#34;text&#34;: &#34;27 °C, clear&#34;}]}}</pre></figure>
 <h2>A server of your own</h2>
 <figure class="example"><figcaption><b>With the official Python SDK</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: With the official Python SDK"><span class="k">from</span> mcp.server.fastmcp <span class="k">import</span> FastMCP
 

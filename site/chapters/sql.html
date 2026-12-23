@@ -48,7 +48,7 @@ print(db.sql(<span class="m">&#34;&#34;&#34;
 <p><code>NULL</code> means “unknown”. Comparing anything with it gives “unknown” too, which counts as not true. Write <code>IS NULL</code>, never <code>= NULL</code>. And beware: <code>WHERE city &lt;&gt; 'Oslo'</code> silently drops everybody without a city.</p>
 <h2>Build it in steps</h2>
 <figure class="example"><figcaption><b>Name each step with WITH</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: Name each step with WITH">WITH monthly AS (
-  SELECT customer, DATE_TRUNC('month', day) AS month, SUM(price) AS total
+  SELECT customer, DATE_TRUNC(&#39;month&#39;, day) AS month, SUM(price) AS total
   FROM orders
   GROUP BY customer, month
 )

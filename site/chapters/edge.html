@@ -64,10 +64,10 @@
 </tr>
 </tbody>
 </table></div>
-<figure class="example"><figcaption><b>A model in the browser with Transformers.js</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: A model in the browser with Transformers.js">import { pipeline } from &quot;@huggingface/transformers&quot;;
+<figure class="example"><figcaption><b>A model in the browser with Transformers.js</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: A model in the browser with Transformers.js">import { pipeline } from &#34;@huggingface/transformers&#34;;
 
-const classify = await pipeline(&quot;sentiment-analysis&quot;);
-console.log(await classify(&quot;The new version is wonderful.&quot;));</pre></figure>
+const classify = await pipeline(&#34;sentiment-analysis&#34;);
+console.log(await classify(&#34;The new version is wonderful.&#34;));</pre></figure>
 <p>The first call downloads the model. Then it stays in the browser’s cache.</p>
 <figure class="example"><figcaption><b>Will it fit?</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: Will it fit?"><span class="k">def</span> fits(weights_billion, bits, ram_gb, free_share=.<span class="n">5</span>, extra=<span class="n">1.2</span>): need = weights_billion * bits / <span class="n">8</span> * extra; <span class="k">return</span> need, need &#60;= ram_gb * free_share
 <span class="k">for</span> device, ram <span class="k">in</span> ((<span class="s">&#34;phone, 8 GB&#34;</span>, <span class="n">8</span>), (<span class="s">&#34;laptop, 16 GB&#34;</span>, <span class="n">16</span>), (<span class="s">&#34;laptop, 64 GB&#34;</span>, <span class="n">64</span>)):

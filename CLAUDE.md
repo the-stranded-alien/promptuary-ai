@@ -7,11 +7,13 @@ The course on AI and data science at `ai.promptuary.in`. Kind `course`, violet, 
 ```bash
 npm start                      # the page at http://localhost:8600, built again when content/ changes
 uv run tools/run.py            # new or changed examples → content/outputs.json (--all, or --check to compare)
-node tools/build.mjs           # content/ → site/ (--check changes nothing and fails if site/ is old)
-node tools/check.mjs           # every lesson in real Chrome (--only look1,sizes,use; --shots <folder>)
-node tools/links.mjs           # every outside link
+node tools/kit/build.mjs       # content/ → site/ (--check changes nothing and fails if site/ is old)
+node tools/kit/check.mjs       # every lesson in real Chrome (--only look1,sizes,use; --shots <folder>)
+node tools/kit/links.mjs       # every outside link
 npm run assets                 # icons and libraries, after changing the lists. Needs ../brand
 ```
+
+`site/kit/`, `tools/kit/` and `tests/kit/` are copies of `../learn-kit`, shared by the three courses. Never edit them here: change `../learn-kit`, then run `../scripts/sync-learn-kit.sh --write`. `site/config.js` has the name, the words, the version (same as in `package.json`), the release notes and the storage names. `site/style.css` has only what this course needs beyond `kit/kit.css`. `tools/course.mjs` says what the tools need to know. `npm test` reads what earlier versions stored (`tests/saved-data.json`: never change it).
 
 After changing a lesson: run, build, check. Commit `content/outputs.json` and `site/` with it: CI does not run Python.
 
@@ -41,4 +43,4 @@ Plain words, short sentences, British spelling. Say what a method is for before 
 
 ## Don't change
 
-The storage names in `site/saved.js` (`ai-read`, `ai-theme`, …): they hold people's progress.
+The storage names in `site/config.js` (`ai-read`, `ai-theme`, …): they hold people's progress.
