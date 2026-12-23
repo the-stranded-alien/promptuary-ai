@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en" data-facet="amber">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notebooks, Git and code that lasts · AI</title>
+<meta name="description" content="A notebook is perfect for trying things. It is a poor home for code that others depend on. This lesson is about moving from one to the other.">
+<meta name="application-name" content="AI">
+<meta name="apple-mobile-web-app-title" content="AI">
+<meta property="og:site_name" content="Promptuary AI">
+<meta property="og:title" content="Notebooks, Git and code that lasts · Promptuary AI">
+<meta property="og:description" content="A notebook is perfect for trying things. It is a poor home for code that others depend on. This lesson is about moving from one to the other.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ai.promptuary.in/good-code/">
+<meta property="og:image" content="https://ai.promptuary.in/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Promptuary AI: logo and address">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ai.promptuary.in/good-code/">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<script>try{var t=localStorage.getItem('ai-theme')||'system',c=localStorage.getItem('ai-contrast'),e=document.documentElement,d=e.classList;d.add('js');
+if(t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches))d.add('dark');
+if(t==='sepia')d.add('theme-sepia');
+if(localStorage.getItem('ai-look')==='bold')e.dataset.look='bold';
+if(c?c==='high':matchMedia('(prefers-contrast: more)').matches)d.add('high-contrast');
+var r=JSON.parse(localStorage.getItem('ai-reading')||'{}');for(var k in r)if(/^(text|code|size|spacing|width|justify)$/.test(k))e.dataset[k]=r[k]}catch(e){}</script>
+<link rel="stylesheet" href="../promptuary.css">
+<link rel="stylesheet" href="../kit/kit.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../kit/calm.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Notebooks, Git and code that lasts","description":"A notebook is perfect for trying things. It is a poor home for code that others depend on. This lesson is about moving from one to the other.","url":"https://ai.promptuary.in/good-code/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Lesson","educationalLevel":"Intermediate","timeRequired":"PT9M","dateModified":"2026-12-23","isPartOf":{"@type":"Course","@id":"https://ai.promptuary.in/#course","name":"Promptuary AI","url":"https://ai.promptuary.in/","description":"A free course on AI and data science, from the first line of Python to agents. Lessons with drawings, charts you can move, code that was really run, and quizzes.","provider":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}},"publisher":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}}</script>
+</head>
+<body>
+<a class="skip" href="#page">Skip to content</a>
+<header class="top">
+  <div class="top-start">
+    <button id="menu-button" class="pr-icon-btn" aria-label="Lessons" data-tooltip="Lessons" aria-expanded="false" aria-controls="menu"></button>
+    <a class="lockup" href="../"><img src="../favicon.svg" alt="" width="28" height="28"><b>Promptuary</b><span>AI</span></a>
+  </div>
+  <div class="top-middle"><button id="search-button" class="search-button" aria-haspopup="dialog"></button></div>
+  <div class="top-end">
+    <button id="search-icon" class="pr-icon-btn" aria-label="Search" data-tooltip="Search" aria-haspopup="dialog"></button>
+    <button id="theme-button" class="pr-icon-btn"></button>
+    <button id="settings-button" class="pr-icon-btn" aria-label="Settings" data-tooltip="Settings" aria-haspopup="dialog"></button>
+    <button id="help-button" class="pr-icon-btn" aria-label="Help" data-tooltip="Help" aria-haspopup="dialog"></button>
+  </div>
+</header>
+<div class="frame">
+  <nav id="menu" aria-label="Lessons"></nav>
+  <main id="page" tabindex="-1" class="guide" data-at="good-code">
+<p class="facts" data-still><span>Python for data</span><span>Intermediate</span><span>9 min</span></p>
+<h1>Notebooks, Git and code that lasts</h1>
+<p class="lead">A notebook is perfect for trying things. It is a poor home for code that others depend on. This lesson is about moving from one to the other.</p>
+<h2 id="notebooks-good-servants">Notebooks: good servants</h2>
+<p>They mix code, charts and notes, and keep results in memory while you explore. Their weak spot is <strong>hidden state</strong>: cells can be run in any order, so what you see may not be what the code does.</p>
+<ul>
+<li><em>Restart and run all</em> before you share, or trust, a notebook.</li>
+<li>Move functions you use twice into a <code>.py</code> file and import them.</li>
+<li>One notebook, one question. Start it with a sentence that says which.</li>
+</ul>
+<h2 id="a-project-folder">A project folder</h2>
+<figure class="example"><figcaption><b>A simple, common layout</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: A simple, common layout">my-project/
+├── README.md          what it is, how to run it
+├── pyproject.toml     the libraries and their versions
+├── data/              never in Git; say in the README where it comes from
+├── notebooks/         experiments
+├── src/my_project/    code that is imported
+└── tests/</pre></figure>
+<p><strong>Write down your versions.</strong> With uv, <code>uv add pandas</code> records it and <code>uv.lock</code> pins every library exactly. A colleague runs <code>uv sync</code> and gets the same environment. “It worked on my computer” is nearly always a version problem.</p>
+<h2 id="git-in-six-commands">Git in six commands</h2>
+<figure class="example"><figcaption><b>The daily routine</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: The daily routine">git switch -c try-new-features     # a branch for your experiment
+git status                         # what has changed?
+git diff                           # what exactly?
+git add src/features.py
+git commit -m &#34;Add the number of days since the last order&#34;
+git push -u origin try-new-features</pre></figure>
+<p>Don’t commit data, passwords or API keys. Put them in <code>.gitignore</code> <strong>before</strong> the first commit. A key that was committed once is in the history forever: replace it.</p>
+<h2 id="tests-for-data-code">Tests for data code</h2>
+<p>You can’t test that a model is right. You can test the code around it.</p>
+<figure class="example"><figcaption><b>Small tests catch big mistakes</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: Small tests catch big mistakes"><span class="k">import</span> pandas <span class="k">as</span> pd
+
+<span class="k">def</span> days_since_last_order(orders: pd.DataFrame, today: str) -&#62; pd.Series:
+    last = orders.groupby(<span class="s">&#34;customer&#34;</span>)[<span class="s">&#34;day&#34;</span>].max()
+    <span class="k">return</span> (pd.Timestamp(today) - last).dt.days
+
+<span class="k">def</span> test_uses_the_latest_order():
+    orders = pd.DataFrame({<span class="s">&#34;customer&#34;</span>: [<span class="s">&#34;Ana&#34;</span>, <span class="s">&#34;Ana&#34;</span>], <span class="s">&#34;day&#34;</span>: pd.to_datetime([<span class="s">&#34;2026-03-01&#34;</span>, <span class="s">&#34;2026-03-09&#34;</span>])})
+    assert days_since_last_order(orders, <span class="s">&#34;2026-03-10&#34;</span>)[<span class="s">&#34;Ana&#34;</span>] == <span class="n">1</span>
+
+<span class="k">def</span> test_empty_table_gives_empty_result():
+    empty = pd.DataFrame({<span class="s">&#34;customer&#34;</span>: pd.Series(dtype=str), <span class="s">&#34;day&#34;</span>: pd.Series(dtype=<span class="s">&#34;datetime64[ns]&#34;</span>)})
+    assert len(days_since_last_order(empty, <span class="s">&#34;2026-03-10&#34;</span>)) == <span class="n">0</span>
+
+test_uses_the_latest_order(); test_empty_table_gives_empty_result()
+print(<span class="s">&#34;2 passed&#34;</span>)</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: Small tests catch big mistakes">2 passed</pre></figure>
+<p>In a project, <code>pytest</code> finds and runs all functions called <code>test_…</code>. Also test your data: no negative prices, no unknown countries, no dates in the future.</p>
+<h2 id="make-results-repeatable">Make results repeatable</h2>
+<ol>
+<li>Set the seed of every random generator.</li>
+<li>Save the settings and the version of the data with each result.</li>
+<li>Keep the steps in code, never in “then I changed the file by hand”.</li>
+</ol>
+<quick-check><p>A colleague’s notebook shows a great result, but you get an error when you run it from top to bottom. What probably happened?</p><ul><li>Your Python is broken</li><li right>Cells were run in another order, or one was deleted after it ran</li><li>The data is too large</li></ul><div>The notebook showed a state that the code no longer produces. <em>Restart and run all</em> finds this in a minute.</div></quick-check>
+<h2 id="sources-and-further-reading">Sources and further reading</h2>
+<ul class="links"><li><a href="https://goodresearch.dev/">The Good Research Code Handbook</a></li><li><a href="https://git-scm.com/book/en/v2">Pro Git, free online</a></li><li><a href="https://book.the-turing-way.org/">The Turing Way: reproducible research</a></li><li><a href="https://docs.astral.sh/uv/">uv documentation</a></li></ul>
+<nav class="next" aria-label="Previous and next lesson" data-still><a class="next-link back" href="../plotting/"><small>Back</small>Charts with Python</a><a class="next-link on" href="../vectors/"><small>Next</small>Vectors</a></nav>
+</main>
+</div>
+<dialog id="search-dialog" class="palette" aria-label="Search"></dialog>
+<dialog id="settings-dialog" class="settings" aria-labelledby="settings-title"></dialog>
+<dialog id="help-dialog" aria-labelledby="help-title"></dialog>
+<div id="toast" class="toast-area" role="status"></div>
+<noscript><style>.top-middle,.top-end,#menu{display:none}step-diagram,live-chart,try-code{display:block;padding:4px 20px}.frame{display:block}</style></noscript>
+<script type="module" src="../app.js"></script>
+</body>
+</html>

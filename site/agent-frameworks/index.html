@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en" data-facet="amber">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Frameworks · AI</title>
+<meta name="description" content="You can build an agent with 30 lines of Python. So what are frameworks for? For everything that comes after: saving, resuming, watching, approving, streaming.">
+<meta name="application-name" content="AI">
+<meta name="apple-mobile-web-app-title" content="AI">
+<meta property="og:site_name" content="Promptuary AI">
+<meta property="og:title" content="Frameworks · Promptuary AI">
+<meta property="og:description" content="You can build an agent with 30 lines of Python. So what are frameworks for? For everything that comes after: saving, resuming, watching, approving, streaming.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ai.promptuary.in/agent-frameworks/">
+<meta property="og:image" content="https://ai.promptuary.in/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Promptuary AI: logo and address">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ai.promptuary.in/agent-frameworks/">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<script>try{var t=localStorage.getItem('ai-theme')||'system',c=localStorage.getItem('ai-contrast'),e=document.documentElement,d=e.classList;d.add('js');
+if(t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches))d.add('dark');
+if(t==='sepia')d.add('theme-sepia');
+if(localStorage.getItem('ai-look')==='bold')e.dataset.look='bold';
+if(c?c==='high':matchMedia('(prefers-contrast: more)').matches)d.add('high-contrast');
+var r=JSON.parse(localStorage.getItem('ai-reading')||'{}');for(var k in r)if(/^(text|code|size|spacing|width|justify)$/.test(k))e.dataset[k]=r[k]}catch(e){}</script>
+<link rel="stylesheet" href="../promptuary.css">
+<link rel="stylesheet" href="../kit/kit.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../kit/calm.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Frameworks","description":"You can build an agent with 30 lines of Python. So what are frameworks for? For everything that comes after: saving, resuming, watching, approving, streaming.","url":"https://ai.promptuary.in/agent-frameworks/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Lesson","educationalLevel":"Beginner","timeRequired":"PT3M","dateModified":"2026-12-23","isPartOf":{"@type":"Course","@id":"https://ai.promptuary.in/#course","name":"Promptuary AI","url":"https://ai.promptuary.in/","description":"A free course on AI and data science, from the first line of Python to agents. Lessons with drawings, charts you can move, code that was really run, and quizzes.","provider":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}},"publisher":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}}</script>
+</head>
+<body>
+<a class="skip" href="#page">Skip to content</a>
+<header class="top">
+  <div class="top-start">
+    <button id="menu-button" class="pr-icon-btn" aria-label="Lessons" data-tooltip="Lessons" aria-expanded="false" aria-controls="menu"></button>
+    <a class="lockup" href="../"><img src="../favicon.svg" alt="" width="28" height="28"><b>Promptuary</b><span>AI</span></a>
+  </div>
+  <div class="top-middle"><button id="search-button" class="search-button" aria-haspopup="dialog"></button></div>
+  <div class="top-end">
+    <button id="search-icon" class="pr-icon-btn" aria-label="Search" data-tooltip="Search" aria-haspopup="dialog"></button>
+    <button id="theme-button" class="pr-icon-btn"></button>
+    <button id="settings-button" class="pr-icon-btn" aria-label="Settings" data-tooltip="Settings" aria-haspopup="dialog"></button>
+    <button id="help-button" class="pr-icon-btn" aria-label="Help" data-tooltip="Help" aria-haspopup="dialog"></button>
+  </div>
+</header>
+<div class="frame">
+  <nav id="menu" aria-label="Lessons"></nav>
+  <main id="page" tabindex="-1" class="guide" data-at="agent-frameworks">
+<p class="facts" data-still><span>Agentic AI</span><span>Beginner</span><span>3 min</span></p>
+<h1>Frameworks</h1>
+<p class="lead">You can build an agent with 30 lines of Python. So what are frameworks for? For everything that comes after: saving, resuming, watching, approving, streaming.</p>
+<h2 id="what-they-take-off-your-hands">What they take off your hands</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Task</th>
+<th>By yourself</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The loop and tool calls</td>
+<td>easy</td>
+</tr>
+<tr>
+<td>Different model providers</td>
+<td>tedious</td>
+</tr>
+<tr>
+<td>Save the state and resume after a crash</td>
+<td>hard</td>
+</tr>
+<tr>
+<td>Wait for a person, for days if needed</td>
+<td>hard</td>
+</tr>
+<tr>
+<td>Records and test tools</td>
+<td>much work</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="a-rough-map">A rough map</h2>
+<ul>
+<li><strong>Graphs with a memory:</strong> LangGraph. You draw nodes and edges, and the state is saved after each step.</li>
+<li><strong>Lean kits from model makers:</strong> OpenAI Agents SDK, Google ADK, Claude Agent SDK, Microsoft Agent Framework.</li>
+<li><strong>Typed Python:</strong> Pydantic AI.</li>
+<li><strong>Teams and roles:</strong> CrewAI.</li>
+<li><strong>Documents and search:</strong> LlamaIndex, Haystack.</li>
+<li><strong>In TypeScript:</strong> Mastra, Vercel AI SDK.</li>
+<li><strong>Reliable processes in general:</strong> Temporal and others. Not made for AI, but strong when things take long.</li>
+</ul>
+<p>All of them, with drawings, code and a comparison, are in our course <strong><a href="https://ai-frameworks.promptuary.in">AI Frameworks</a></strong>.</p>
+<h2 id="how-to-choose">How to choose</h2>
+<ol>
+<li>First write the loop <strong>yourself</strong>. One afternoon. Then you know what you’re buying.</li>
+<li>Name what you need: resuming? Approval? Many providers?</li>
+<li>Try two with the <em>same</em> small task.</li>
+<li>Look: can I see the exact prompt that is sent? How do I get out again?</li>
+</ol>
+<h2 id="warning-signs">Warning signs</h2>
+<ul>
+<li>You can’t find out what is sent to the model.</li>
+<li>You’re fighting against the framework more than against the problem.</li>
+<li>Everything is an “agent”, even a fixed sequence.</li>
+</ul>
+<div class="remember"><p>The framework is replaceable. Your prompts, tools and test cases are what’s valuable. Keep them independent of it.</p></div>
+<quick-check><p>When is a framework really worth it?</p><ul><li>Always, since it is more professional</li><li right>When you need things like resuming, approval and records</li><li>Only for beginners</li></ul><div>The loop alone is quickly written. A reliable operation isn’t.</div></quick-check>
+<h2 id="sources-and-further-reading">Sources and further reading</h2>
+<ul class="links"><li><a href="https://ai-frameworks.promptuary.in">AI Frameworks: our course</a></li><li><a href="https://docs.langchain.com/oss/python/langgraph/overview">LangGraph documentation</a></li><li><a href="https://pydantic.dev/docs/ai/overview/">Pydantic AI documentation</a></li></ul>
+<nav class="next" aria-label="Previous and next lesson" data-still><a class="next-link back" href="../a2a/"><small>Back</small>A2A: agents talk to agents</a><a class="next-link on" href="../coding-agents/"><small>Next</small>Agents that write code and use computers</a></nav>
+</main>
+</div>
+<dialog id="search-dialog" class="palette" aria-label="Search"></dialog>
+<dialog id="settings-dialog" class="settings" aria-labelledby="settings-title"></dialog>
+<dialog id="help-dialog" aria-labelledby="help-title"></dialog>
+<div id="toast" class="toast-area" role="status"></div>
+<noscript><style>.top-middle,.top-end,#menu{display:none}step-diagram,live-chart,try-code{display:block;padding:4px 20px}.frame{display:block}</style></noscript>
+<script type="module" src="../app.js"></script>
+</body>
+</html>

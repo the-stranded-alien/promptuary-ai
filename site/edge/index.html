@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en" data-facet="amber">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>On phones, in browsers, on tiny chips · AI</title>
+<meta name="description" content="The best data protection: the data never leaves the device. In addition, there’s no waiting for the network, and no server to pay for.">
+<meta name="application-name" content="AI">
+<meta name="apple-mobile-web-app-title" content="AI">
+<meta property="og:site_name" content="Promptuary AI">
+<meta property="og:title" content="On phones, in browsers, on tiny chips · Promptuary AI">
+<meta property="og:description" content="The best data protection: the data never leaves the device. In addition, there’s no waiting for the network, and no server to pay for.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ai.promptuary.in/edge/">
+<meta property="og:image" content="https://ai.promptuary.in/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Promptuary AI: logo and address">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ai.promptuary.in/edge/">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<script>try{var t=localStorage.getItem('ai-theme')||'system',c=localStorage.getItem('ai-contrast'),e=document.documentElement,d=e.classList;d.add('js');
+if(t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches))d.add('dark');
+if(t==='sepia')d.add('theme-sepia');
+if(localStorage.getItem('ai-look')==='bold')e.dataset.look='bold';
+if(c?c==='high':matchMedia('(prefers-contrast: more)').matches)d.add('high-contrast');
+var r=JSON.parse(localStorage.getItem('ai-reading')||'{}');for(var k in r)if(/^(text|code|size|spacing|width|justify)$/.test(k))e.dataset[k]=r[k]}catch(e){}</script>
+<link rel="stylesheet" href="../promptuary.css">
+<link rel="stylesheet" href="../kit/kit.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../kit/calm.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"On phones, in browsers, on tiny chips","description":"The best data protection: the data never leaves the device. In addition, there’s no waiting for the network, and no server to pay for.","url":"https://ai.promptuary.in/edge/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Lesson","educationalLevel":"Intermediate","timeRequired":"PT7M","dateModified":"2026-12-23","isPartOf":{"@type":"Course","@id":"https://ai.promptuary.in/#course","name":"Promptuary AI","url":"https://ai.promptuary.in/","description":"A free course on AI and data science, from the first line of Python to agents. Lessons with drawings, charts you can move, code that was really run, and quizzes.","provider":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}},"publisher":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}}</script>
+</head>
+<body>
+<a class="skip" href="#page">Skip to content</a>
+<header class="top">
+  <div class="top-start">
+    <button id="menu-button" class="pr-icon-btn" aria-label="Lessons" data-tooltip="Lessons" aria-expanded="false" aria-controls="menu"></button>
+    <a class="lockup" href="../"><img src="../favicon.svg" alt="" width="28" height="28"><b>Promptuary</b><span>AI</span></a>
+  </div>
+  <div class="top-middle"><button id="search-button" class="search-button" aria-haspopup="dialog"></button></div>
+  <div class="top-end">
+    <button id="search-icon" class="pr-icon-btn" aria-label="Search" data-tooltip="Search" aria-haspopup="dialog"></button>
+    <button id="theme-button" class="pr-icon-btn"></button>
+    <button id="settings-button" class="pr-icon-btn" aria-label="Settings" data-tooltip="Settings" aria-haspopup="dialog"></button>
+    <button id="help-button" class="pr-icon-btn" aria-label="Help" data-tooltip="Help" aria-haspopup="dialog"></button>
+  </div>
+</header>
+<div class="frame">
+  <nav id="menu" aria-label="Lessons"></nav>
+  <main id="page" tabindex="-1" class="guide" data-at="edge">
+<p class="facts" data-still><span>Running models in the real world</span><span>Intermediate</span><span>7 min</span></p>
+<h1>On phones, in browsers, on tiny chips</h1>
+<p class="lead">The best data protection: the data never leaves the device. In addition, there’s no waiting for the network, and no server to pay for.</p>
+<h2 id="for-and-against">For and against</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>For</th>
+<th>Against</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Private</td>
+<td>little memory and battery</td>
+</tr>
+<tr>
+<td>Works offline</td>
+<td>many different devices</td>
+</tr>
+<tr>
+<td>No server costs</td>
+<td>updates take time</td>
+</tr>
+<tr>
+<td>Immediate</td>
+<td>the model can be copied</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="how-it-gets-small">How it gets small</h2>
+<ol>
+<li>Choose a <strong>small architecture</strong>: MobileNet, a small encoder, a language model with 1 to 4 billion weights.</li>
+<li><a href="../distillation/">Distil</a>.</li>
+<li><a href="../quantisation/">Quantise</a> to 8 or 4 bits.</li>
+<li>Convert it into the format of the device.</li>
+</ol>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Where</th>
+<th>Format</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Browser</td>
+<td>ONNX Runtime Web, Transformers.js (WebGPU)</td>
+</tr>
+<tr>
+<td>Android</td>
+<td>LiteRT (formerly TensorFlow Lite)</td>
+</tr>
+<tr>
+<td>Apple</td>
+<td>Core ML, MLX</td>
+</tr>
+<tr>
+<td>Tiny chips</td>
+<td>LiteRT for Microcontrollers</td>
+</tr>
+<tr>
+<td>Laptops</td>
+<td>llama.cpp, Ollama</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="example"><figcaption><b>A model in the browser with Transformers.js</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: A model in the browser with Transformers.js">import { pipeline } from &#34;@huggingface/transformers&#34;;
+
+const classify = await pipeline(&#34;sentiment-analysis&#34;);
+console.log(await classify(&#34;The new version is wonderful.&#34;));</pre></figure>
+<p>The first call downloads the model. Then it stays in the browser’s cache.</p>
+<figure class="example"><figcaption><b>Will it fit?</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: Will it fit?"><span class="k">def</span> fits(weights_billion, bits, ram_gb, free_share=.<span class="n">5</span>, extra=<span class="n">1.2</span>): need = weights_billion * bits / <span class="n">8</span> * extra; <span class="k">return</span> need, need &#60;= ram_gb * free_share
+<span class="k">for</span> device, ram <span class="k">in</span> ((<span class="s">&#34;phone, 8 GB&#34;</span>, <span class="n">8</span>), (<span class="s">&#34;laptop, 16 GB&#34;</span>, <span class="n">16</span>), (<span class="s">&#34;laptop, 64 GB&#34;</span>, <span class="n">64</span>)):
+    print(<span class="s">f&#34;{device:&#60;14}&#34;</span>, <span class="s">&#34;  &#34;</span>.join(<span class="s">f&#34;{w}B: {&#39;yes&#39; if fits(w, 4, ram)[1] else &#39;no &#39;} ({fits(w, 4, ram)[0]:.1f} GB)&#34;</span> <span class="k">for</span> w <span class="k">in</span> (<span class="n">1</span>, <span class="n">4</span>, <span class="n">8</span>, <span class="n">30</span>)))</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: Will it fit?">phone, 8 GB    1B: yes (0.6 GB)  4B: yes (2.4 GB)  8B: no  (4.8 GB)  30B: no  (18.0 GB)
+laptop, 16 GB  1B: yes (0.6 GB)  4B: yes (2.4 GB)  8B: yes (4.8 GB)  30B: no  (18.0 GB)
+laptop, 64 GB  1B: yes (0.6 GB)  4B: yes (2.4 GB)  8B: yes (4.8 GB)  30B: yes (18.0 GB)</pre></figure>
+<h2 id="learn-without-collecting-data">Learn without collecting data</h2>
+<p><strong>Federated learning:</strong> the model comes to the devices, learns a little on each, and only the <em>changes</em> are sent and averaged. That’s how some keyboards learn. The changes can still give something away, so one adds noise. See <a href="../privacy/">privacy</a>.</p>
+<h2 id="test-on-real-devices">Test on real devices</h2>
+<p>And old ones. Measure time, memory, and heat after five minutes. A phone that gets hot slows down.</p>
+<quick-check><p>Why is on-device AI well suited to health data?</p><ul><li>It’s more accurate</li><li right>The data needn’t leave the device</li><li>It needs no testing</li></ul><div>What is never sent can’t be intercepted or sold. Quality still has to be tested.</div></quick-check>
+<h2 id="sources-and-further-reading">Sources and further reading</h2>
+<ul class="links"><li><a href="https://huggingface.co/docs/transformers.js/index">Transformers.js documentation</a></li><li><a href="https://ai.google.dev/edge/litert">Google: LiteRT</a></li><li><a href="https://arxiv.org/abs/1602.05629">McMahan and others: Federated learning</a></li><li><a href="https://mlsysbook.ai/">Harvard: Machine Learning Systems</a></li></ul>
+<nav class="next" aria-label="Previous and next lesson" data-still><a class="next-link back" href="../llmops/"><small>Back</small>Operate language model systems</a><a class="next-link on" href="../fairness/"><small>Next</small>Fairness</a></nav>
+</main>
+</div>
+<dialog id="search-dialog" class="palette" aria-label="Search"></dialog>
+<dialog id="settings-dialog" class="settings" aria-labelledby="settings-title"></dialog>
+<dialog id="help-dialog" aria-labelledby="help-title"></dialog>
+<div id="toast" class="toast-area" role="status"></div>
+<noscript><style>.top-middle,.top-end,#menu{display:none}step-diagram,live-chart,try-code{display:block;padding:4px 20px}.frame{display:block}</style></noscript>
+<script type="module" src="../app.js"></script>
+</body>
+</html>

@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en" data-facet="amber">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Test and release safely · AI</title>
+<meta name="description" content="A new model is better in the test. Now switch everyone over? Better not. Let it show in small steps that it’s better in real life too.">
+<meta name="application-name" content="AI">
+<meta name="apple-mobile-web-app-title" content="AI">
+<meta property="og:site_name" content="Promptuary AI">
+<meta property="og:title" content="Test and release safely · Promptuary AI">
+<meta property="og:description" content="A new model is better in the test. Now switch everyone over? Better not. Let it show in small steps that it’s better in real life too.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ai.promptuary.in/release-models/">
+<meta property="og:image" content="https://ai.promptuary.in/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Promptuary AI: logo and address">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ai.promptuary.in/release-models/">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<script>try{var t=localStorage.getItem('ai-theme')||'system',c=localStorage.getItem('ai-contrast'),e=document.documentElement,d=e.classList;d.add('js');
+if(t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches))d.add('dark');
+if(t==='sepia')d.add('theme-sepia');
+if(localStorage.getItem('ai-look')==='bold')e.dataset.look='bold';
+if(c?c==='high':matchMedia('(prefers-contrast: more)').matches)d.add('high-contrast');
+var r=JSON.parse(localStorage.getItem('ai-reading')||'{}');for(var k in r)if(/^(text|code|size|spacing|width|justify)$/.test(k))e.dataset[k]=r[k]}catch(e){}</script>
+<link rel="stylesheet" href="../promptuary.css">
+<link rel="stylesheet" href="../kit/kit.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../kit/calm.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Test and release safely","description":"A new model is better in the test. Now switch everyone over? Better not. Let it show in small steps that it’s better in real life too.","url":"https://ai.promptuary.in/release-models/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Lesson","educationalLevel":"Intermediate","timeRequired":"PT7M","dateModified":"2026-12-23","isPartOf":{"@type":"Course","@id":"https://ai.promptuary.in/#course","name":"Promptuary AI","url":"https://ai.promptuary.in/","description":"A free course on AI and data science, from the first line of Python to agents. Lessons with drawings, charts you can move, code that was really run, and quizzes.","provider":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}},"publisher":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}}</script>
+</head>
+<body>
+<a class="skip" href="#page">Skip to content</a>
+<header class="top">
+  <div class="top-start">
+    <button id="menu-button" class="pr-icon-btn" aria-label="Lessons" data-tooltip="Lessons" aria-expanded="false" aria-controls="menu"></button>
+    <a class="lockup" href="../"><img src="../favicon.svg" alt="" width="28" height="28"><b>Promptuary</b><span>AI</span></a>
+  </div>
+  <div class="top-middle"><button id="search-button" class="search-button" aria-haspopup="dialog"></button></div>
+  <div class="top-end">
+    <button id="search-icon" class="pr-icon-btn" aria-label="Search" data-tooltip="Search" aria-haspopup="dialog"></button>
+    <button id="theme-button" class="pr-icon-btn"></button>
+    <button id="settings-button" class="pr-icon-btn" aria-label="Settings" data-tooltip="Settings" aria-haspopup="dialog"></button>
+    <button id="help-button" class="pr-icon-btn" aria-label="Help" data-tooltip="Help" aria-haspopup="dialog"></button>
+  </div>
+</header>
+<div class="frame">
+  <nav id="menu" aria-label="Lessons"></nav>
+  <main id="page" tabindex="-1" class="guide" data-at="release-models">
+<p class="facts" data-still><span>Running models in the real world</span><span>Intermediate</span><span>7 min</span></p>
+<h1>Test and release safely</h1>
+<p class="lead">A new model is better in the test. Now switch everyone over? Better not. Let it show in small steps that it’s better in real life too.</p>
+<h2 id="tests-before-release">Tests before release</h2>
+<ol>
+<li><strong>Code:</strong> ordinary tests for preparation and service.</li>
+<li><strong>Data:</strong> schema, ranges, missing values.</li>
+<li><strong>Model against the old one:</strong> on the same data, overall <strong>and for important groups</strong>.</li>
+<li><strong>Behaviour:</strong> fixed cases that must always be right.</li>
+</ol>
+<figure class="example"><figcaption><b>Tests for behaviour</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: Tests for behaviour"><span class="k">import</span> re
+<span class="k">def</span> sentiment(text):                                                  <span class="m"># a simple model to be tested</span>
+    words = re.findall(<span class="s">r&#34;\w+&#34;</span>, text.lower()); score = sum(w <span class="k">in</span> {<span class="s">&#34;good&#34;</span>, <span class="s">&#34;great&#34;</span>, <span class="s">&#34;love&#34;</span>} <span class="k">for</span> w <span class="k">in</span> words) - sum(w <span class="k">in</span> {<span class="s">&#34;bad&#34;</span>, <span class="s">&#34;awful&#34;</span>, <span class="s">&#34;hate&#34;</span>} <span class="k">for</span> w <span class="k">in</span> words)
+    <span class="k">return</span> <span class="s">&#34;good&#34;</span> <span class="k">if</span> score &#62; <span class="n">0</span> <span class="k">else</span> <span class="s">&#34;bad&#34;</span> <span class="k">if</span> score &#60; <span class="n">0</span> <span class="k">else</span> <span class="s">&#34;neutral&#34;</span>
+checks = {<span class="s">&#34;must be right&#34;</span>: [(<span class="s">&#34;I love it&#34;</span>, <span class="s">&#34;good&#34;</span>), (<span class="s">&#34;Awful service&#34;</span>, <span class="s">&#34;bad&#34;</span>)],
+          <span class="s">&#34;a name changes nothing&#34;</span>: [(<span class="s">&#34;Priya was great&#34;</span>, <span class="s">&#34;good&#34;</span>), (<span class="s">&#34;John was great&#34;</span>, <span class="s">&#34;good&#34;</span>)],
+          <span class="s">&#34;‘not’ turns it round&#34;</span>: [(<span class="s">&#34;This is not good&#34;</span>, <span class="s">&#34;bad&#34;</span>)]}
+<span class="k">for</span> group, cases <span class="k">in</span> checks.items():
+    wrong = [(t, sentiment(t)) <span class="k">for</span> t, want <span class="k">in</span> cases <span class="k">if</span> sentiment(t) != want]
+    print(<span class="s">f&#34;{&#39;✔&#39; if not wrong else &#39;✘&#39;} {group}&#34;</span>, wrong <span class="k">or</span> <span class="s">&#34;&#34;</span>)</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: Tests for behaviour">✔ must be right 
+✔ a name changes nothing 
+✘ ‘not’ turns it round [('This is not good', 'good')]</pre></figure>
+<p>The model may have 90% accuracy, and yet it doesn’t understand “not”. The number alone wouldn’t have told you.</p>
+<h2 id="release-in-steps">Release in steps</h2>
+<step-diagram name="release" heading="From shadow to everyone"><noscript><p><b>From shadow to everyone</b></p><ol><li><b>Shadow:</b> the new model gets copies of real requests. Its answers are only recorded.</li><li><b>Canary:</b> a few real users. If something breaks, few are affected.</li><li>Errors go up? Back to the old one within a minute.</li><li>All calm? Now measure whether it’s <b>better</b>.</li><li>Only then does everyone get it. The old one stays ready for a while.</li></ol></noscript></step-diagram>
+<ol>
+<li><strong>Shadow:</strong> the new one gets a copy of all requests, and nobody sees its answers. Does it crash? How do the answers differ?</li>
+<li><strong>Canary:</strong> 1 to 5% of the users get the new one. Watch errors, time and complaints.</li>
+<li><strong><a href="../ab-tests/">A/B test</a>:</strong> is it better for what really matters?</li>
+<li><strong>Everyone.</strong> Keep the old one ready.</li>
+</ol>
+<p><strong>Back in one minute:</strong> practise it before you need it.</p>
+<h2 id="ci-cd">CI/CD</h2>
+<p><strong>Continuous integration</strong> runs all tests at every change. <strong>Continuous delivery</strong> brings what has passed to users in the steps above. For machine learning, there’s <strong>continuous training</strong>: new data starts training, and the model must pass the same gates.</p>
+<div class="remember"><p>No model goes live without having to beat the one that is running.</p></div>
+<quick-check><p>The new model is better overall, but clearly worse for customers over 70. What do you do?</p><ul><li>Release it, since the mean counts</li><li right>Don’t release it yet: find the cause, or keep the old one for this group</li><li>Leave age out of the report</li></ul><div>That’s why one measures groups separately. A mean can hide damage.</div></quick-check>
+<h2 id="sources-and-further-reading">Sources and further reading</h2>
+<ul class="links"><li><a href="https://arxiv.org/abs/2005.04118">Ribeiro and others: Beyond accuracy, behavioral testing (CheckList)</a></li><li><a href="https://docs.cloud.google.com/architecture/mlops-continuous-delivery-and-automation-pipelines-in-machine-learning">Google Cloud: MLOps, continuous delivery and automation pipelines</a></li><li><a href="https://research.google/pubs/the-ml-test-score-a-rubric-for-ml-production-readiness-and-technical-debt-reduction/">Breck and others: The ML test score</a></li></ul>
+<nav class="next" aria-label="Previous and next lesson" data-still><a class="next-link back" href="../serving-models/"><small>Back</small>Put a model into service</a><a class="next-link on" href="../monitoring/"><small>Next</small>Watch for change: drift</a></nav>
+</main>
+</div>
+<dialog id="search-dialog" class="palette" aria-label="Search"></dialog>
+<dialog id="settings-dialog" class="settings" aria-labelledby="settings-title"></dialog>
+<dialog id="help-dialog" aria-labelledby="help-title"></dialog>
+<div id="toast" class="toast-area" role="status"></div>
+<noscript><style>.top-middle,.top-end,#menu{display:none}step-diagram,live-chart,try-code{display:block;padding:4px 20px}.frame{display:block}</style></noscript>
+<script type="module" src="../app.js"></script>
+</body>
+</html>

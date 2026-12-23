@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en" data-facet="amber">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NumPy: fast numbers · AI</title>
+<meta name="description" content="NumPy stores numbers in tight blocks of memory and works on whole blocks at once. Almost everything else in this course, including PyTorch, copies its way of…">
+<meta name="application-name" content="AI">
+<meta name="apple-mobile-web-app-title" content="AI">
+<meta property="og:site_name" content="Promptuary AI">
+<meta property="og:title" content="NumPy: fast numbers · Promptuary AI">
+<meta property="og:description" content="NumPy stores numbers in tight blocks of memory and works on whole blocks at once. Almost everything else in this course, including PyTorch, copies its way of…">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ai.promptuary.in/numpy/">
+<meta property="og:image" content="https://ai.promptuary.in/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Promptuary AI: logo and address">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ai.promptuary.in/numpy/">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<script>try{var t=localStorage.getItem('ai-theme')||'system',c=localStorage.getItem('ai-contrast'),e=document.documentElement,d=e.classList;d.add('js');
+if(t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches))d.add('dark');
+if(t==='sepia')d.add('theme-sepia');
+if(localStorage.getItem('ai-look')==='bold')e.dataset.look='bold';
+if(c?c==='high':matchMedia('(prefers-contrast: more)').matches)d.add('high-contrast');
+var r=JSON.parse(localStorage.getItem('ai-reading')||'{}');for(var k in r)if(/^(text|code|size|spacing|width|justify)$/.test(k))e.dataset[k]=r[k]}catch(e){}</script>
+<link rel="stylesheet" href="../promptuary.css">
+<link rel="stylesheet" href="../kit/kit.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../kit/calm.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"NumPy: fast numbers","description":"NumPy stores numbers in tight blocks of memory and works on whole blocks at once. Almost everything else in this course, including PyTorch, copies its way of thinking.","url":"https://ai.promptuary.in/numpy/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Lesson","educationalLevel":"Beginner","timeRequired":"PT17M","dateModified":"2026-12-23","isPartOf":{"@type":"Course","@id":"https://ai.promptuary.in/#course","name":"Promptuary AI","url":"https://ai.promptuary.in/","description":"A free course on AI and data science, from the first line of Python to agents. Lessons with drawings, charts you can move, code that was really run, and quizzes.","provider":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}},"publisher":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}}</script>
+</head>
+<body>
+<a class="skip" href="#page">Skip to content</a>
+<header class="top">
+  <div class="top-start">
+    <button id="menu-button" class="pr-icon-btn" aria-label="Lessons" data-tooltip="Lessons" aria-expanded="false" aria-controls="menu"></button>
+    <a class="lockup" href="../"><img src="../favicon.svg" alt="" width="28" height="28"><b>Promptuary</b><span>AI</span></a>
+  </div>
+  <div class="top-middle"><button id="search-button" class="search-button" aria-haspopup="dialog"></button></div>
+  <div class="top-end">
+    <button id="search-icon" class="pr-icon-btn" aria-label="Search" data-tooltip="Search" aria-haspopup="dialog"></button>
+    <button id="theme-button" class="pr-icon-btn"></button>
+    <button id="settings-button" class="pr-icon-btn" aria-label="Settings" data-tooltip="Settings" aria-haspopup="dialog"></button>
+    <button id="help-button" class="pr-icon-btn" aria-label="Help" data-tooltip="Help" aria-haspopup="dialog"></button>
+  </div>
+</header>
+<div class="frame">
+  <nav id="menu" aria-label="Lessons"></nav>
+  <main id="page" tabindex="-1" class="guide" data-at="numpy">
+<p class="facts" data-still><span>Python for data</span><span>Beginner</span><span>17 min</span></p>
+<h1>NumPy: fast numbers</h1>
+<p class="lead">NumPy stores numbers in tight blocks of memory and works on whole blocks at once. Almost everything else in this course, including PyTorch, copies its way of thinking.</p>
+<h2 id="arrays">Arrays</h2>
+<figure class="example"><figcaption><b>Making arrays</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: Making arrays"><span class="k">import</span> numpy <span class="k">as</span> np
+
+a = np.array([[<span class="n">1</span>, <span class="n">2</span>, <span class="n">3</span>], [<span class="n">4</span>, <span class="n">5</span>, <span class="n">6</span>]])
+print(a.shape, a.dtype)          <span class="m"># 2 rows, 3 columns</span>
+print(np.zeros((<span class="n">2</span>, <span class="n">2</span>)))
+print(np.arange(<span class="n">0</span>, <span class="n">1</span>, <span class="n">0.25</span>), np.linspace(<span class="n">0</span>, <span class="n">1</span>, <span class="n">3</span>))</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: Making arrays">(2, 3) int64
+[[0. 0.]
+ [0. 0.]]
+[0.   0.25 0.5  0.75] [0.  0.5 1. ]</pre></figure>
+<p>The <strong>shape</strong> is the first thing to look at when something goes wrong. Many bugs in deep learning are shape bugs.</p>
+<h2 id="no-loops">No loops</h2>
+<p>Work on the whole array at once. This is shorter, and usually many times faster, because the loop runs in compiled code.</p>
+<figure class="example"><figcaption><b>A loop and an array say the same thing</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: A loop and an array say the same thing"><span class="k">import</span> numpy <span class="k">as</span> np
+
+prices = np.array([<span class="n">12.5</span>, <span class="n">8.0</span>, <span class="n">15.0</span>, <span class="n">9.5</span>])
+copies = np.array([<span class="n">3</span>, <span class="n">0</span>, <span class="n">1</span>, <span class="n">2</span>])
+
+slow = sum(p * c <span class="k">for</span> p, c <span class="k">in</span> zip(prices, copies))
+fast = prices @ copies            <span class="m"># @ multiplies and adds up</span>
+print(slow, fast)
+print(prices * <span class="n">1.07</span>)              <span class="m"># every price plus 7%</span>
+print(prices[copies &#62; <span class="n">0</span>])         <span class="m"># only what is in stock</span></pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: A loop and an array say the same thing">71.5 71.5
+[13.375  8.56  16.05  10.165]
+[12.5 15.   9.5]</pre></figure>
+<p><code>copies &gt; 0</code> makes an array of true and false. Used as an index, it keeps the true ones.</p>
+<h2 id="axis">Axis</h2>
+<p><code>axis</code> says which direction disappears. <code>axis=0</code> goes down the rows and leaves one result per column.</p>
+<figure class="example"><figcaption><b>Which way to add</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: Which way to add"><span class="k">import</span> numpy <span class="k">as</span> np
+
+sales = np.array([[<span class="n">5</span>, <span class="n">1</span>, <span class="n">0</span>],
+                  [<span class="n">2</span>, <span class="n">4</span>, <span class="n">3</span>]])      <span class="m"># 2 shops, 3 days</span>
+print(<span class="s">&#34;per day &#34;</span>, sales.sum(axis=<span class="n">0</span>))
+print(<span class="s">&#34;per shop&#34;</span>, sales.sum(axis=<span class="n">1</span>))
+print(<span class="s">&#34;all     &#34;</span>, sales.sum())</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: Which way to add">per day  [7 5 3]
+per shop [6 9]
+all      15</pre></figure>
+<h2 id="broadcasting">Broadcasting</h2>
+<p>When shapes differ, NumPy stretches dimensions of size 1 to fit. It compares shapes from the <strong>right</strong>: each pair must be equal, or one of them 1.</p>
+<step-diagram name="broadcasting" heading="How (3, 1) and (4,) become (3, 4)"><noscript><p><b>How (3, 1) and (4,) become (3, 4)</b></p><ol><li>Two arrays with different shapes. Can they be added?</li><li>Fewer dimensions? NumPy adds a 1 on the <b>left</b>.</li><li>Compare from the right: 1 against 4. The 1 is stretched to 4.</li><li>Next pair: 3 against 1. Again the 1 is stretched.</li><li>Now both are (3, 4) and can be added.</li><li>Nothing was really copied. NumPy only reads the same numbers again.</li></ol></noscript></step-diagram>
+<figure class="example"><figcaption><b>Take the average away from each column</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: Take the average away from each column"><span class="k">import</span> numpy <span class="k">as</span> np
+
+x = np.array([[<span class="n">1.0</span>, <span class="n">200.0</span>], [<span class="n">3.0</span>, <span class="n">400.0</span>], [<span class="n">5.0</span>, <span class="n">600.0</span>]])   <span class="m"># shape (3, 2)</span>
+centred = x - x.mean(axis=<span class="n">0</span>)                               <span class="m"># minus shape (2,)</span>
+print(centred)
+print((np.arange(<span class="n">3</span>).reshape(<span class="n">3</span>, <span class="n">1</span>) * np.arange(<span class="n">4</span>)))         <span class="m"># (3, 1) and (4,)</span></pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: Take the average away from each column">[[  -2. -200.]
+ [   0.    0.]
+ [   2.  200.]]
+[[0 0 0 0]
+ [0 1 2 3]
+ [0 2 4 6]]</pre></figure>
+<p>It is powerful, and it hides mistakes. If <code>y</code> has shape <code>(100,)</code> and <code>prediction</code> has shape <code>(100, 1)</code>, their difference has shape <code>(100, 100)</code> and no error appears.</p>
+<figure class="example"><figcaption><b>The classic silent mistake</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: The classic silent mistake"><span class="k">import</span> numpy <span class="k">as</span> np
+
+y = np.array([<span class="n">1.0</span>, <span class="n">2.0</span>, <span class="n">3.0</span>])
+prediction = np.array([[<span class="n">1.0</span>], [<span class="n">2.0</span>], [<span class="n">3.0</span>]])
+print(<span class="s">&#34;wrong shape:&#34;</span>, (y - prediction).shape, <span class="s">&#34;error:&#34;</span>, ((y - prediction) ** <span class="n">2</span>).mean())
+print(<span class="s">&#34;right shape:&#34;</span>, (y - prediction[:, <span class="n">0</span>]).shape, <span class="s">&#34;error:&#34;</span>, ((y - prediction[:, <span class="n">0</span>]) ** <span class="n">2</span>).mean())</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: The classic silent mistake">wrong shape: (3, 3) error: 1.3333333333333333
+right shape: (3,) error: 0.0</pre></figure>
+<h2 id="random-numbers-you-can-repeat">Random numbers you can repeat</h2>
+<p>Always make a generator with a <strong>seed</strong>. The same seed gives the same numbers, so others can repeat your work.</p>
+<figure class="example"><figcaption><b>A seed</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: A seed"><span class="k">import</span> numpy <span class="k">as</span> np
+rng = np.random.default_rng(seed=<span class="n">42</span>)
+print(rng.normal(size=<span class="n">3</span>).round(<span class="n">3</span>), rng.integers(<span class="n">1</span>, <span class="n">7</span>, size=<span class="n">5</span>))</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: A seed">[ 0.305 -1.04   0.75 ] [1 5 2 1 4]</pre></figure>
+<div class="remember"><p>Check <code>.shape</code> first. If two arrays don’t have the shape you expect, nothing after that line can be trusted.</p></div>
+<quick-check><p>Shapes <code>(5, 1)</code> and <code>(3,)</code> are added. What is the shape of the result?</p><ul><li>An error</li><li><code>(5,)</code></li><li right><code>(5, 3)</code></li></ul><div>From the right: 1 and 3 give 3, then 5 and nothing gives 5. Both arrays are stretched.</div></quick-check>
+<quick-check><p><code>x</code> has the shape (100, 4): 100 flowers, 4 measurements. Which gives the average of each measurement?</p><ul><li right><code>x.mean(axis=0)</code></li><li><code>x.mean(axis=1)</code></li><li><code>x.mean()</code></li></ul><div><code>axis=0</code> removes the 100 rows, and one average for each of the 4 columns stays.</div></quick-check>
+<h2 id="sources-and-further-reading">Sources and further reading</h2>
+<ul class="links"><li><a href="https://numpy.org/doc/stable/user/absolute_beginners.html">NumPy: the absolute basics for beginners</a></li><li><a href="https://numpy.org/doc/stable/user/basics.broadcasting.html">NumPy: Broadcasting</a></li><li><a href="https://cs231n.github.io/python-numpy-tutorial/">Stanford CS231n: Python and NumPy tutorial</a></li></ul>
+<nav class="next" aria-label="Previous and next lesson" data-still><a class="next-link back" href="../python-functions/"><small>Back</small>Functions, classes and files</a><a class="next-link on" href="../pandas/"><small>Next</small>pandas: tables</a></nav>
+</main>
+</div>
+<dialog id="search-dialog" class="palette" aria-label="Search"></dialog>
+<dialog id="settings-dialog" class="settings" aria-labelledby="settings-title"></dialog>
+<dialog id="help-dialog" aria-labelledby="help-title"></dialog>
+<div id="toast" class="toast-area" role="status"></div>
+<noscript><style>.top-middle,.top-end,#menu{display:none}step-diagram,live-chart,try-code{display:block;padding:4px 20px}.frame{display:block}</style></noscript>
+<script type="module" src="../app.js"></script>
+</body>
+</html>

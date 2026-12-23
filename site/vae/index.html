@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en" data-facet="amber">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Autoencoders and VAEs · AI</title>
+<meta name="description" content="Squeeze an image through a narrow door, and rebuild it on the other side. What gets through the door must be the essence.">
+<meta name="application-name" content="AI">
+<meta name="apple-mobile-web-app-title" content="AI">
+<meta property="og:site_name" content="Promptuary AI">
+<meta property="og:title" content="Autoencoders and VAEs · Promptuary AI">
+<meta property="og:description" content="Squeeze an image through a narrow door, and rebuild it on the other side. What gets through the door must be the essence.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ai.promptuary.in/vae/">
+<meta property="og:image" content="https://ai.promptuary.in/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Promptuary AI: logo and address">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ai.promptuary.in/vae/">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<script>try{var t=localStorage.getItem('ai-theme')||'system',c=localStorage.getItem('ai-contrast'),e=document.documentElement,d=e.classList;d.add('js');
+if(t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches))d.add('dark');
+if(t==='sepia')d.add('theme-sepia');
+if(localStorage.getItem('ai-look')==='bold')e.dataset.look='bold';
+if(c?c==='high':matchMedia('(prefers-contrast: more)').matches)d.add('high-contrast');
+var r=JSON.parse(localStorage.getItem('ai-reading')||'{}');for(var k in r)if(/^(text|code|size|spacing|width|justify)$/.test(k))e.dataset[k]=r[k]}catch(e){}</script>
+<link rel="stylesheet" href="../promptuary.css">
+<link rel="stylesheet" href="../kit/kit.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../kit/calm.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Autoencoders and VAEs","description":"Squeeze an image through a narrow door, and rebuild it on the other side. What gets through the door must be the essence.","url":"https://ai.promptuary.in/vae/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Lesson","educationalLevel":"Intermediate","timeRequired":"PT7M","dateModified":"2026-12-23","isPartOf":{"@type":"Course","@id":"https://ai.promptuary.in/#course","name":"Promptuary AI","url":"https://ai.promptuary.in/","description":"A free course on AI and data science, from the first line of Python to agents. Lessons with drawings, charts you can move, code that was really run, and quizzes.","provider":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}},"publisher":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}}</script>
+</head>
+<body>
+<a class="skip" href="#page">Skip to content</a>
+<header class="top">
+  <div class="top-start">
+    <button id="menu-button" class="pr-icon-btn" aria-label="Lessons" data-tooltip="Lessons" aria-expanded="false" aria-controls="menu"></button>
+    <a class="lockup" href="../"><img src="../favicon.svg" alt="" width="28" height="28"><b>Promptuary</b><span>AI</span></a>
+  </div>
+  <div class="top-middle"><button id="search-button" class="search-button" aria-haspopup="dialog"></button></div>
+  <div class="top-end">
+    <button id="search-icon" class="pr-icon-btn" aria-label="Search" data-tooltip="Search" aria-haspopup="dialog"></button>
+    <button id="theme-button" class="pr-icon-btn"></button>
+    <button id="settings-button" class="pr-icon-btn" aria-label="Settings" data-tooltip="Settings" aria-haspopup="dialog"></button>
+    <button id="help-button" class="pr-icon-btn" aria-label="Help" data-tooltip="Help" aria-haspopup="dialog"></button>
+  </div>
+</header>
+<div class="frame">
+  <nav id="menu" aria-label="Lessons"></nav>
+  <main id="page" tabindex="-1" class="guide" data-at="vae">
+<p class="facts" data-still><span>Generative models</span><span>Intermediate</span><span>7 min</span></p>
+<h1>Autoencoders and VAEs</h1>
+<p class="lead">Squeeze an image through a narrow door, and rebuild it on the other side. What gets through the door must be the essence.</p>
+<h2 id="the-autoencoder">The autoencoder</h2>
+<p>An <strong>encoder</strong> turns <span class="m"><math><mi>𝐱</mi></math></span> into a short code <span class="m"><math><mi>𝐳</mi></math></span>. A <strong>decoder</strong> rebuilds <span class="m"><math><mi>𝐱</mi></math></span> from it. The loss is the difference between the two. No labels needed.</p>
+<p>With straight layers, this is <a href="../pca/">PCA</a>. With bends, it can do more: clean noise, find odd cases (they are rebuilt badly), compress.</p>
+<p>But you can’t <em>create</em> with it. Pick a random code, and the result is mostly nonsense, because nobody made sure that the space between the codes means anything.</p>
+<h2 id="the-variational-autoencoder">The variational autoencoder</h2>
+<p>A <strong>VAE</strong> fixes this with two changes.</p>
+<ol>
+<li>The encoder doesn’t give a point but a small cloud: a mean <span class="m"><math><mi>𝝁</mi></math></span> and a spread <span class="m"><math><mi>𝝈</mi></math></span>. The decoder gets a random point from this cloud.</li>
+<li>All clouds are pulled gently towards the standard bell curve, so they overlap and leave no holes.</li>
+</ol>
+<step-diagram name="vae" heading="Through the bottleneck and back"><noscript><p><b>Through the bottleneck and back</b></p><ol><li>The encoder squeezes the picture …</li><li>… into the centre of a small cloud …</li><li>… and its size.</li><li>Draw a random point from this cloud.</li><li>The decoder makes a picture from it.</li><li>It should resemble the original.</li><li>To <b>create</b>, forget the first half: draw a point from the bell curve and decode it.</li></ol></noscript></step-diagram>
+<div class="maths" tabindex="0" role="region" aria-label="Formula 1"><math display="block" class="tml-display" style="display:block math;"><mrow><mi>L</mi><mo>=</mo><mrow><munder><munder><mrow><mi>‖</mi><mi>𝐱</mi><mo>−</mo><mover><mi>𝐱</mi><mo stretchy="false" class="wbk-acc" style="math-depth:0;">ˆ</mo></mover><msup><mi>‖</mi><mn>2</mn></msup></mrow><mo stretchy="true" style="math-depth:0;">⏟</mo></munder><mtext>rebuild well</mtext></munder></mrow><mo>+</mo><mi>β</mi><mrow><munder><munder><mrow><msub><mi>D</mi><mrow><mi>K</mi><mi>L</mi></mrow></msub><mrow><mo fence="true" form="prefix" stretchy="true">(</mo><mi>q</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>𝐳</mi><mo lspace="0.22em" rspace="0.22em" stretchy="false">|</mo><mi>𝐱</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mspace width="0.1667em"></mspace><mi>‖</mi><mspace width="0.1667em"></mspace><mi class="mathcal">𝒩</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>0</mn><mo separator="true">,</mo><mi>I</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo fence="true" form="postfix" stretchy="true">)</mo></mrow></mrow><mo stretchy="true" style="math-depth:0;">⏟</mo></munder><mtext>stay orderly</mtext></munder></mrow></mrow></math></div>
+<p>This is (up to constants) the negative of the <strong>ELBO</strong>, a lower bound of the likelihood.</p>
+<h2 id="the-trick">The trick</h2>
+<p>You can’t send a gradient through “draw at random”. So move the randomness outside:</p>
+<div class="maths" tabindex="0" role="region" aria-label="Formula 2"><math display="block" class="tml-display" style="display:block math;"><mrow><mi>𝐳</mi><mo>=</mo><mi>𝝁</mi><mo>+</mo><mi>𝝈</mi><mo>⊙</mo><mi>𝝐</mi><mspace width="2em"></mspace><mi>𝝐</mi><mo>∼</mo><mi class="mathcal">𝒩</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>0</mn><mo separator="true">,</mo><mi>I</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math></div>
+<p>Now <span class="m"><math><mi>𝐳</mi></math></span> is an ordinary calculation, with a random number as input. This is the <strong>reparameterisation trick</strong>.</p>
+<figure class="example"><figcaption><b>A VAE for digits</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: A VAE for digits"><span class="k">import</span> torch
+<span class="k">from</span> torch <span class="k">import</span> nn
+<span class="k">from</span> sklearn.datasets <span class="k">import</span> load_digits
+torch.manual_seed(<span class="n">0</span>)
+X = torch.tensor(load_digits().data / <span class="n">16</span>, dtype=torch.float32)
+enc = nn.Sequential(nn.Linear(<span class="n">64</span>, <span class="n">128</span>), nn.ReLU(), nn.Linear(<span class="n">128</span>, <span class="n">2</span> * <span class="n">8</span>))
+dec = nn.Sequential(nn.Linear(<span class="n">8</span>, <span class="n">128</span>), nn.ReLU(), nn.Linear(<span class="n">128</span>, <span class="n">64</span>), nn.Sigmoid())
+opt = torch.optim.Adam([*enc.parameters(), *dec.parameters()], 2e-<span class="n">3</span>)
+<span class="k">for</span> step <span class="k">in</span> range(<span class="n">1501</span>):
+    x = X[torch.randint(<span class="n">0</span>, len(X), (<span class="n">128</span>,))]
+    mean, log_var = enc(x).chunk(<span class="n">2</span>, dim=<span class="n">1</span>)
+    z = mean + (log_var / <span class="n">2</span>).exp() * torch.randn_like(mean)
+    rebuild = ((dec(z) - x) ** <span class="n">2</span>).sum(<span class="n">1</span>).mean()
+    orderly = (-<span class="n">0.5</span> * (<span class="n">1</span> + log_var - mean ** <span class="n">2</span> - log_var.exp())).sum(<span class="n">1</span>).mean()
+    opt.zero_grad(); (rebuild + <span class="n">0.1</span> * orderly).backward(); opt.step()
+    <span class="k">if</span> step % <span class="n">750</span> == <span class="n">0</span>: print(<span class="s">f&#34;step {step}: rebuild {rebuild.item():.2f}, orderly {orderly.item():.2f}&#34;</span>)
+picture = dec(torch.randn(<span class="n">1</span>, <span class="n">8</span>)).detach().view(<span class="n">8</span>, <span class="n">8</span>)
+print(<span class="s">&#34;\n&#34;</span>.join(<span class="s">&#34;&#34;</span>.join(<span class="s">&#34; .:oO@&#34;</span>[int(v * <span class="n">5.99</span>)] * <span class="n">2</span> <span class="k">for</span> v <span class="k">in</span> row) <span class="k">for</span> row <span class="k">in</span> picture))</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: A VAE for digits">step 0: rebuild 11.56, orderly 0.08
+step 750: rebuild 1.30, orderly 8.32
+step 1500: rebuild 1.23, orderly 8.49
+      ::@@OO    
+    ::OOOO@@    
+    ::::ooOO    
+    ....@@oo    
+    ::OO@@::    
+  ..OO@@OO..    
+    ::OOoo      
+      oooo::</pre></figure>
+<p>A digit from pure chance, not from the data. It may look like something between two digits: that is typical for a VAE.</p>
+<h2 id="why-are-they-blurry">Why are they blurry?</h2>
+<p>If the code leaves open whether an edge is here or one pixel to the right, the squared error is smallest for the average of both: a blur.</p>
+<h2 id="where-they-live-on">Where they live on</h2>
+<ul>
+<li><strong>Latent diffusion</strong> uses an autoencoder to work in a small space. Nearly every image generator does this.</li>
+<li><strong>VQ-VAE</strong> uses a fixed list of codes. An image becomes a row of tokens, which a transformer can write.</li>
+<li>In biology and chemistry, to walk through a space of cells or molecules.</li>
+</ul>
+<quick-check><p>Why does a VAE add randomness to the code?</p><ul><li>To make training faster</li><li right>So that neighbouring points in the space give sensible results as well</li><li>To hide the input</li></ul><div>The decoder must cope with a whole cloud around each code. That fills the gaps.</div></quick-check>
+<h2 id="sources-and-further-reading">Sources and further reading</h2>
+<ul class="links"><li><a href="https://arxiv.org/abs/1906.02691">Kingma and Welling: An introduction to variational autoencoders</a></li><li><a href="https://lilianweng.github.io/posts/2018-08-12-vae/">Lilian Weng: From autoencoder to beta-VAE</a></li><li><a href="https://arxiv.org/abs/1711.00937">van den Oord and others: VQ-VAE</a></li></ul>
+<nav class="next" aria-label="Previous and next lesson" data-still><a class="next-link back" href="../generative-overview/"><small>Back</small>Models that create</a><a class="next-link on" href="../gans/"><small>Next</small>GANs</a></nav>
+</main>
+</div>
+<dialog id="search-dialog" class="palette" aria-label="Search"></dialog>
+<dialog id="settings-dialog" class="settings" aria-labelledby="settings-title"></dialog>
+<dialog id="help-dialog" aria-labelledby="help-title"></dialog>
+<div id="toast" class="toast-area" role="status"></div>
+<noscript><style>.top-middle,.top-end,#menu{display:none}step-diagram,live-chart,try-code{display:block;padding:4px 20px}.frame{display:block}</style></noscript>
+<script type="module" src="../app.js"></script>
+</body>
+</html>

@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en" data-facet="amber">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Find objects in images · AI</title>
+<meta name="description" content="“There’s a dog in this photo” is classification. “There are two dogs, here and here” is detection: a box and a name for each object.">
+<meta name="application-name" content="AI">
+<meta name="apple-mobile-web-app-title" content="AI">
+<meta property="og:site_name" content="Promptuary AI">
+<meta property="og:title" content="Find objects in images · Promptuary AI">
+<meta property="og:description" content="“There’s a dog in this photo” is classification. “There are two dogs, here and here” is detection: a box and a name for each object.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ai.promptuary.in/object-detection/">
+<meta property="og:image" content="https://ai.promptuary.in/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Promptuary AI: logo and address">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ai.promptuary.in/object-detection/">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<script>try{var t=localStorage.getItem('ai-theme')||'system',c=localStorage.getItem('ai-contrast'),e=document.documentElement,d=e.classList;d.add('js');
+if(t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches))d.add('dark');
+if(t==='sepia')d.add('theme-sepia');
+if(localStorage.getItem('ai-look')==='bold')e.dataset.look='bold';
+if(c?c==='high':matchMedia('(prefers-contrast: more)').matches)d.add('high-contrast');
+var r=JSON.parse(localStorage.getItem('ai-reading')||'{}');for(var k in r)if(/^(text|code|size|spacing|width|justify)$/.test(k))e.dataset[k]=r[k]}catch(e){}</script>
+<link rel="stylesheet" href="../promptuary.css">
+<link rel="stylesheet" href="../kit/kit.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../kit/calm.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Find objects in images","description":"“There’s a dog in this photo” is classification. “There are two dogs, here and here” is detection: a box and a name for each object.","url":"https://ai.promptuary.in/object-detection/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Lesson","educationalLevel":"Intermediate","timeRequired":"PT7M","dateModified":"2026-12-23","isPartOf":{"@type":"Course","@id":"https://ai.promptuary.in/#course","name":"Promptuary AI","url":"https://ai.promptuary.in/","description":"A free course on AI and data science, from the first line of Python to agents. Lessons with drawings, charts you can move, code that was really run, and quizzes.","provider":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}},"publisher":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}}</script>
+</head>
+<body>
+<a class="skip" href="#page">Skip to content</a>
+<header class="top">
+  <div class="top-start">
+    <button id="menu-button" class="pr-icon-btn" aria-label="Lessons" data-tooltip="Lessons" aria-expanded="false" aria-controls="menu"></button>
+    <a class="lockup" href="../"><img src="../favicon.svg" alt="" width="28" height="28"><b>Promptuary</b><span>AI</span></a>
+  </div>
+  <div class="top-middle"><button id="search-button" class="search-button" aria-haspopup="dialog"></button></div>
+  <div class="top-end">
+    <button id="search-icon" class="pr-icon-btn" aria-label="Search" data-tooltip="Search" aria-haspopup="dialog"></button>
+    <button id="theme-button" class="pr-icon-btn"></button>
+    <button id="settings-button" class="pr-icon-btn" aria-label="Settings" data-tooltip="Settings" aria-haspopup="dialog"></button>
+    <button id="help-button" class="pr-icon-btn" aria-label="Help" data-tooltip="Help" aria-haspopup="dialog"></button>
+  </div>
+</header>
+<div class="frame">
+  <nav id="menu" aria-label="Lessons"></nav>
+  <main id="page" tabindex="-1" class="guide" data-at="object-detection">
+<p class="facts" data-still><span>Computer vision</span><span>Intermediate</span><span>7 min</span></p>
+<h1>Find objects in images</h1>
+<p class="lead">“There’s a dog in this photo” is classification. “There are two dogs, here and here” is detection: a box and a name for each object.</p>
+<h2 id="measure-a-box-iou">Measure a box: IoU</h2>
+<p><strong>Intersection over union:</strong> the shared area divided by the total area. 1 is a perfect match, and 0 means they don’t touch. Often 0.5 counts as found.</p>
+<live-chart name="iou" heading="Move the box"><noscript><p>Move the box: this chart needs JavaScript.</p></noscript></live-chart>
+<h2 id="two-families">Two families</h2>
+<p><strong>Two stages (Faster R-CNN):</strong> first propose places where something might be, then look at each closely. Exact, slower.</p>
+<p><strong>One stage (YOLO, SSD, RetinaNet):</strong> put a grid over the image. Every cell says at once: is there something, what is it, and what’s the exact box? Fast enough for live video.</p>
+<p><strong>DETR</strong> and its successors use a transformer: 100 or more “questions” look at the image, and each returns one object or nothing. Fewer hand-made parts.</p>
+<h2 id="many-boxes-for-one-object">Many boxes for one object</h2>
+<p>One dog triggers several cells. <strong>Non-maximum suppression</strong> cleans up: keep the box with the highest score, delete all that overlap it strongly, and repeat.</p>
+<figure class="example"><figcaption><b>Non-maximum suppression</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: Non-maximum suppression"><span class="k">import</span> numpy <span class="k">as</span> np
+<span class="k">def</span> iou(a, b):
+    w = min(a[<span class="n">2</span>], b[<span class="n">2</span>]) - max(a[<span class="n">0</span>], b[<span class="n">0</span>]); h = min(a[<span class="n">3</span>], b[<span class="n">3</span>]) - max(a[<span class="n">1</span>], b[<span class="n">1</span>])
+    both = max(w, <span class="n">0</span>) * max(h, <span class="n">0</span>)
+    area = <span class="k">lambda</span> r: (r[<span class="n">2</span>] - r[<span class="n">0</span>]) * (r[<span class="n">3</span>] - r[<span class="n">1</span>])
+    <span class="k">return</span> both / (area(a) + area(b) - both)
+
+boxes = [(<span class="n">10</span>, <span class="n">10</span>, <span class="n">60</span>, <span class="n">60</span>, .<span class="n">9</span>), (<span class="n">12</span>, <span class="n">8</span>, <span class="n">62</span>, <span class="n">58</span>, .<span class="n">8</span>), (<span class="n">100</span>, <span class="n">20</span>, <span class="n">150</span>, <span class="n">70</span>, .<span class="n">75</span>), (<span class="n">11</span>, <span class="n">14</span>, <span class="n">58</span>, <span class="n">63</span>, .<span class="n">6</span>)]  <span class="m"># corners, score</span>
+left, kept = sorted(boxes, key=<span class="k">lambda</span> b: -b[<span class="n">4</span>]), []
+<span class="k">while</span> left:
+    best = left.pop(<span class="n">0</span>); kept.append(best)
+    left = [b <span class="k">for</span> b <span class="k">in</span> left <span class="k">if</span> iou(best, b) &#60; <span class="n">0.5</span>]
+print(<span class="s">&#34;overlap of the first two:&#34;</span>, round(iou(boxes[<span class="n">0</span>], boxes[<span class="n">1</span>]), <span class="n">2</span>)); print(<span class="s">&#34;kept:&#34;</span>, kept)</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: Non-maximum suppression">overlap of the first two: 0.85
+kept: [(10, 10, 60, 60, 0.9), (100, 20, 150, 70, 0.75)]</pre></figure>
+<p>It fails in crowds: two people close together look like one box too many. DETR and newer YOLO versions get along without it.</p>
+<h2 id="the-measure-map">The measure: mAP</h2>
+<p>For each class, sort the found boxes by score, draw precision against recall, and take the area: the <strong>average precision</strong>. The mean over all classes is <strong>mAP</strong>. COCO also averages over IoU limits from 0.5 to 0.95, so exact boxes count.</p>
+<h2 id="in-practice">In practice</h2>
+<ol>
+<li>Start with a pretrained model and 100 to 500 labelled images for each class.</li>
+<li>Look at the mistakes: small objects? Wrong names? Missing labels in the training data?</li>
+<li>For small objects, use larger images or cut them into tiles.</li>
+<li>Check the <strong>licence</strong>. Some popular YOLO versions demand that you publish your own code (AGPL), unless you pay.</li>
+</ol>
+<p><strong>Open-vocabulary</strong> detectors such as Grounding DINO and OWL-ViT find things you describe in words, with no training. They are great for getting first labels.</p>
+<quick-check><p>Two boxes have an IoU of 0.8 and the same class. What does non-maximum suppression do?</p><ul><li>Keeps both</li><li right>Keeps the one with the higher score</li><li>Takes their average</li></ul><div>So much overlap most likely means one object found twice.</div></quick-check>
+<h2 id="sources-and-further-reading">Sources and further reading</h2>
+<ul class="links"><li><a href="https://arxiv.org/abs/1506.02640">Redmon and others: You only look once</a></li><li><a href="https://arxiv.org/abs/1506.01497">Ren and others: Faster R-CNN</a></li><li><a href="https://arxiv.org/abs/2005.12872">Carion and others: DETR</a></li><li><a href="https://huggingface.co/docs/transformers/tasks/object_detection">Hugging Face: Object detection</a></li></ul>
+<nav class="next" aria-label="Previous and next lesson" data-still><a class="next-link back" href="../transfer-learning/"><small>Back</small>Transfer learning</a><a class="next-link on" href="../segmentation/"><small>Next</small>Outline objects</a></nav>
+</main>
+</div>
+<dialog id="search-dialog" class="palette" aria-label="Search"></dialog>
+<dialog id="settings-dialog" class="settings" aria-labelledby="settings-title"></dialog>
+<dialog id="help-dialog" aria-labelledby="help-title"></dialog>
+<div id="toast" class="toast-area" role="status"></div>
+<noscript><style>.top-middle,.top-end,#menu{display:none}step-diagram,live-chart,try-code{display:block;padding:4px 20px}.frame{display:block}</style></noscript>
+<script type="module" src="../app.js"></script>
+</body>
+</html>

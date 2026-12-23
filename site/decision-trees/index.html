@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en" data-facet="amber">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Decision trees · AI</title>
+<meta name="description" content="Is it raining? No. Is it warmer than 20 degrees? Yes. Then go to the park. A decision tree asks simple questions, one after the other, and learns from data…">
+<meta name="application-name" content="AI">
+<meta name="apple-mobile-web-app-title" content="AI">
+<meta property="og:site_name" content="Promptuary AI">
+<meta property="og:title" content="Decision trees · Promptuary AI">
+<meta property="og:description" content="Is it raining? No. Is it warmer than 20 degrees? Yes. Then go to the park. A decision tree asks simple questions, one after the other, and learns from data…">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ai.promptuary.in/decision-trees/">
+<meta property="og:image" content="https://ai.promptuary.in/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Promptuary AI: logo and address">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ai.promptuary.in/decision-trees/">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<script>try{var t=localStorage.getItem('ai-theme')||'system',c=localStorage.getItem('ai-contrast'),e=document.documentElement,d=e.classList;d.add('js');
+if(t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches))d.add('dark');
+if(t==='sepia')d.add('theme-sepia');
+if(localStorage.getItem('ai-look')==='bold')e.dataset.look='bold';
+if(c?c==='high':matchMedia('(prefers-contrast: more)').matches)d.add('high-contrast');
+var r=JSON.parse(localStorage.getItem('ai-reading')||'{}');for(var k in r)if(/^(text|code|size|spacing|width|justify)$/.test(k))e.dataset[k]=r[k]}catch(e){}</script>
+<link rel="stylesheet" href="../promptuary.css">
+<link rel="stylesheet" href="../kit/kit.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../kit/calm.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Decision trees","description":"Is it raining? No. Is it warmer than 20 degrees? Yes. Then go to the park. A decision tree asks simple questions, one after the other, and learns from data which questions to ask.","url":"https://ai.promptuary.in/decision-trees/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Lesson","educationalLevel":"Beginner","timeRequired":"PT8M","dateModified":"2026-12-23","isPartOf":{"@type":"Course","@id":"https://ai.promptuary.in/#course","name":"Promptuary AI","url":"https://ai.promptuary.in/","description":"A free course on AI and data science, from the first line of Python to agents. Lessons with drawings, charts you can move, code that was really run, and quizzes.","provider":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}},"publisher":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}}</script>
+</head>
+<body>
+<a class="skip" href="#page">Skip to content</a>
+<header class="top">
+  <div class="top-start">
+    <button id="menu-button" class="pr-icon-btn" aria-label="Lessons" data-tooltip="Lessons" aria-expanded="false" aria-controls="menu"></button>
+    <a class="lockup" href="../"><img src="../favicon.svg" alt="" width="28" height="28"><b>Promptuary</b><span>AI</span></a>
+  </div>
+  <div class="top-middle"><button id="search-button" class="search-button" aria-haspopup="dialog"></button></div>
+  <div class="top-end">
+    <button id="search-icon" class="pr-icon-btn" aria-label="Search" data-tooltip="Search" aria-haspopup="dialog"></button>
+    <button id="theme-button" class="pr-icon-btn"></button>
+    <button id="settings-button" class="pr-icon-btn" aria-label="Settings" data-tooltip="Settings" aria-haspopup="dialog"></button>
+    <button id="help-button" class="pr-icon-btn" aria-label="Help" data-tooltip="Help" aria-haspopup="dialog"></button>
+  </div>
+</header>
+<div class="frame">
+  <nav id="menu" aria-label="Lessons"></nav>
+  <main id="page" tabindex="-1" class="guide" data-at="decision-trees">
+<p class="facts" data-still><span>Machine learning</span><span>Beginner</span><span>8 min</span></p>
+<h1>Decision trees</h1>
+<p class="lead">Is it raining? No. Is it warmer than 20 degrees? Yes. Then go to the park. A decision tree asks simple questions, one after the other, and learns from data which questions to ask.</p>
+<h2 id="growing-a-tree">Growing a tree</h2>
+<p>At each step, try every feature and every possible limit. Take the question that separates the classes best. Repeat in both halves.</p>
+<step-diagram name="tree-growing" heading="Who will cancel?"><noscript><p><b>Who will cancel?</b></p><ol><li>Before the first question, the group is mixed: 40 of 100 cancel.</li><li>Try every question. The length of the contract separates best.</li><li>On this side, almost all stay. Pure enough: this is a leaf.</li><li>On this side, most cancel.</li><li>Ask again, only for this group.</li><li>Ten customers, half and half. Too few to split further.</li><li>Almost all cancel. A new customer walks down from the top and gets the answer of the leaf.</li></ol></noscript></step-diagram>
+<p>“Best” means that the groups become as pure as possible. Two common measures:</p>
+<ul>
+<li><strong>Gini:</strong> <span class="m"><math><mrow><mn>1</mn><mo>−</mo><msub><mo movablelimits="false">∑</mo><mi>k</mi></msub><msubsup><mi>p</mi><mi>k</mi><mn class="tml-med-pad">2</mn></msubsup></mrow></math></span>. The chance of a mistake if you label at random. 0 is pure.</li>
+<li><strong>Entropy:</strong> <span class="m"><math><mrow><mo form="prefix" stretchy="false">−</mo><msub><mo movablelimits="false">∑</mo><mi>k</mi></msub><msub><mi>p</mi><mi>k</mi></msub><mspace width="0.1667em"></mspace><msub><mi>log</mi><mn>2</mn></msub><mo>⁡</mo><mspace width="0.1667em"></mspace><msub><mi>p</mi><mi>k</mi></msub></mrow></math></span>. The <a href="../information/">information</a> still missing.</li>
+</ul>
+<p>They nearly always choose the same splits. For regression, the tree lowers the squared error, and each leaf predicts its average.</p>
+<figure class="example"><figcaption><b>A tree you can read</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: A tree you can read"><span class="k">from</span> sklearn.datasets <span class="k">import</span> load_iris
+<span class="k">from</span> sklearn.tree <span class="k">import</span> DecisionTreeClassifier, export_text
+iris = load_iris()
+tree = DecisionTreeClassifier(max_depth=<span class="n">2</span>, random_state=<span class="n">0</span>).fit(iris.data, iris.target)
+print(export_text(tree, feature_names=iris.feature_names, class_names=list(iris.target_names)))
+print(<span class="s">&#34;right:&#34;</span>, round(tree.score(iris.data, iris.target), <span class="n">2</span>))</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: A tree you can read">|--- petal width (cm) &lt;= 0.80
+|   |--- class: setosa
+|--- petal width (cm) &gt;  0.80
+|   |--- petal width (cm) &lt;= 1.75
+|   |   |--- class: versicolor
+|   |--- petal width (cm) &gt;  1.75
+|   |   |--- class: virginica
+
+right: 0.96</pre></figure>
+<h2 id="strong-and-weak-points">Strong and weak points</h2>
+<p><strong>Good:</strong> easy to explain, no scaling, handles numbers and categories, finds interactions by itself.</p>
+<p><strong>Bad:</strong> it learns by heart if you let it. A tree without limits makes a leaf for every example. And it is <strong>unstable</strong>: change a few examples and a very different tree grows.</p>
+<figure class="example"><figcaption><b>Without a limit, it learns by heart</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: Without a limit, it learns by heart"><span class="k">from</span> sklearn.datasets <span class="k">import</span> load_breast_cancer
+<span class="k">from</span> sklearn.model_selection <span class="k">import</span> train_test_split
+<span class="k">from</span> sklearn.tree <span class="k">import</span> DecisionTreeClassifier
+X, y = load_breast_cancer(return_X_y=<span class="k">True</span>)
+a, b, c, d = train_test_split(X, y, random_state=<span class="n">1</span>, stratify=y)
+<span class="k">for</span> depth <span class="k">in</span> (<span class="n">1</span>, <span class="n">3</span>, <span class="k">None</span>):
+    t = DecisionTreeClassifier(max_depth=depth, random_state=<span class="n">0</span>).fit(a, c)
+    print(<span class="s">f&#34;max_depth={depth}: {t.get_n_leaves():&#62;2} leaves, training {t.score(a, c):.2f}, test {t.score(b, d):.2f}&#34;</span>)</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: Without a limit, it learns by heart">max_depth=1:  2 leaves, training 0.92, test 0.90
+max_depth=3:  7 leaves, training 0.97, test 0.94
+max_depth=None: 16 leaves, training 1.00, test 0.94</pre></figure>
+<h2 id="keep-it-small">Keep it small</h2>
+<ul>
+<li><code>max_depth</code>, <code>min_samples_leaf</code>: stop early.</li>
+<li><strong>Pruning</strong> (<code>ccp_alpha</code>): grow it fully, then cut branches that don’t pay for themselves.</li>
+</ul>
+<p>A tree predicts steps, not smooth curves, and it can’t go beyond what it has seen: a tree trained on flats up to 200 square metres gives a 500 square metre villa the price of the largest flat.</p>
+<p>Single trees are rarely the best model. Hundreds of them together often are: see <a href="../random-forests/">random forests</a> and <a href="../boosting/">boosting</a>.</p>
+<quick-check><p>A node holds 50 yes and 50 no. Another holds 90 yes and 10 no. Which has the higher Gini?</p><ul><li right>The first: it is the most mixed</li><li>The second</li><li>Both the same</li></ul><div><span class="m"><math><mrow><mn>1</mn><mo>−</mo><msup><mn>0.5</mn><mn>2</mn></msup><mo>−</mo><msup><mn>0.5</mn><mn>2</mn></msup><mo>=</mo><mn>0.5</mn></mrow></math></span> against <span class="m"><math><mrow><mn>1</mn><mo>−</mo><msup><mn>0.9</mn><mn>2</mn></msup><mo>−</mo><msup><mn>0.1</mn><mn>2</mn></msup><mo>=</mo><mn>0.18</mn></mrow></math></span>.</div></quick-check>
+<h2 id="sources-and-further-reading">Sources and further reading</h2>
+<ul class="links"><li><a href="https://r2d3.us/visual-intro-to-machine-learning-part-1/">R2D3: A visual introduction to machine learning</a></li><li><a href="https://mlu-explain.github.io/decision-tree/">MLU-Explain: Decision trees</a></li><li><a href="https://scikit-learn.org/stable/modules/tree.html">scikit-learn: Decision trees</a></li></ul>
+<nav class="next" aria-label="Previous and next lesson" data-still><a class="next-link back" href="../svm/"><small>Back</small>Support vector machines</a><a class="next-link on" href="../random-forests/"><small>Next</small>Random forests</a></nav>
+</main>
+</div>
+<dialog id="search-dialog" class="palette" aria-label="Search"></dialog>
+<dialog id="settings-dialog" class="settings" aria-labelledby="settings-title"></dialog>
+<dialog id="help-dialog" aria-labelledby="help-title"></dialog>
+<div id="toast" class="toast-area" role="status"></div>
+<noscript><style>.top-middle,.top-end,#menu{display:none}step-diagram,live-chart,try-code{display:block;padding:4px 20px}.frame{display:block}</style></noscript>
+<script type="module" src="../app.js"></script>
+</body>
+</html>

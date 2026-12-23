@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en" data-facet="amber">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Graph neural networks · AI</title>
+<meta name="description" content="Tell me who your friends are, and I’ll tell you who you are. A graph network does precisely that, in layers.">
+<meta name="application-name" content="AI">
+<meta name="apple-mobile-web-app-title" content="AI">
+<meta property="og:site_name" content="Promptuary AI">
+<meta property="og:title" content="Graph neural networks · Promptuary AI">
+<meta property="og:description" content="Tell me who your friends are, and I’ll tell you who you are. A graph network does precisely that, in layers.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ai.promptuary.in/gnn/">
+<meta property="og:image" content="https://ai.promptuary.in/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Promptuary AI: logo and address">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ai.promptuary.in/gnn/">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<script>try{var t=localStorage.getItem('ai-theme')||'system',c=localStorage.getItem('ai-contrast'),e=document.documentElement,d=e.classList;d.add('js');
+if(t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches))d.add('dark');
+if(t==='sepia')d.add('theme-sepia');
+if(localStorage.getItem('ai-look')==='bold')e.dataset.look='bold';
+if(c?c==='high':matchMedia('(prefers-contrast: more)').matches)d.add('high-contrast');
+var r=JSON.parse(localStorage.getItem('ai-reading')||'{}');for(var k in r)if(/^(text|code|size|spacing|width|justify)$/.test(k))e.dataset[k]=r[k]}catch(e){}</script>
+<link rel="stylesheet" href="../promptuary.css">
+<link rel="stylesheet" href="../kit/kit.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../kit/calm.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Graph neural networks","description":"Tell me who your friends are, and I’ll tell you who you are. A graph network does precisely that, in layers.","url":"https://ai.promptuary.in/gnn/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Lesson","educationalLevel":"Intermediate","timeRequired":"PT7M","dateModified":"2026-12-23","isPartOf":{"@type":"Course","@id":"https://ai.promptuary.in/#course","name":"Promptuary AI","url":"https://ai.promptuary.in/","description":"A free course on AI and data science, from the first line of Python to agents. Lessons with drawings, charts you can move, code that was really run, and quizzes.","provider":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}},"publisher":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}}</script>
+</head>
+<body>
+<a class="skip" href="#page">Skip to content</a>
+<header class="top">
+  <div class="top-start">
+    <button id="menu-button" class="pr-icon-btn" aria-label="Lessons" data-tooltip="Lessons" aria-expanded="false" aria-controls="menu"></button>
+    <a class="lockup" href="../"><img src="../favicon.svg" alt="" width="28" height="28"><b>Promptuary</b><span>AI</span></a>
+  </div>
+  <div class="top-middle"><button id="search-button" class="search-button" aria-haspopup="dialog"></button></div>
+  <div class="top-end">
+    <button id="search-icon" class="pr-icon-btn" aria-label="Search" data-tooltip="Search" aria-haspopup="dialog"></button>
+    <button id="theme-button" class="pr-icon-btn"></button>
+    <button id="settings-button" class="pr-icon-btn" aria-label="Settings" data-tooltip="Settings" aria-haspopup="dialog"></button>
+    <button id="help-button" class="pr-icon-btn" aria-label="Help" data-tooltip="Help" aria-haspopup="dialog"></button>
+  </div>
+</header>
+<div class="frame">
+  <nav id="menu" aria-label="Lessons"></nav>
+  <main id="page" tabindex="-1" class="guide" data-at="gnn">
+<p class="facts" data-still><span>Graph learning</span><span>Intermediate</span><span>7 min</span></p>
+<h1>Graph neural networks</h1>
+<p class="lead">Tell me who your friends are, and I’ll tell you who you are. A graph network does precisely that, in layers.</p>
+<h2 id="pass-messages">Pass messages</h2>
+<p>In each layer, every node</p>
+<ol>
+<li>collects the vectors of its neighbours,</li>
+<li>combines them in a way that doesn’t depend on the order: sum, mean or maximum,</li>
+<li>updates its own vector.</li>
+</ol>
+<div class="maths" tabindex="0" role="region" aria-label="Formula 1"><math display="block" class="tml-display" style="display:block math;"><mrow><msub><mi>𝐡</mi><mi>v</mi></msub><mo stretchy="false">←</mo><mi>ϕ</mi><mrow><mo fence="true" form="prefix" stretchy="true">(</mo><mi>W</mi><mo>⋅</mo><mtext>combine</mtext><mrow><mo fence="true" form="prefix" stretchy="false">{</mo><msub><mi>𝐡</mi><mi>u</mi></msub><mo lspace="0.2222em" rspace="0.2222em">:</mo><mi>u</mi><mtext> next to </mtext><mi>v</mi><mo fence="true" form="postfix" stretchy="false">}</mo></mrow><mo fence="true" form="postfix" stretchy="true">)</mo></mrow></mrow></math></div>
+<step-diagram name="message-passing" heading="News travels one edge per layer"><noscript><p><b>News travels one edge per layer</b></p><ol><li>Only Ann knows something.</li><li>Layer 1: everyone tells their neighbours. Ben knows it now.</li><li>Layer 2: it reaches Eva, the friend of a friend.</li><li>Layer 3: now Raj too. With 3 layers, you see 3 steps far.</li><li>With too many layers, everyone knows the same, and nobody is special any more.</li></ol></noscript></step-diagram>
+<p>After two layers, a node knows about the friends of its friends.</p>
+<figure class="example"><figcaption><b>A graph network with four labels for 34 people</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: A graph network with four labels for 34 people"><span class="k">import</span> networkx <span class="k">as</span> nx, torch
+<span class="k">from</span> torch <span class="k">import</span> nn
+torch.manual_seed(<span class="n">0</span>)
+G = nx.karate_club_graph()
+club = torch.tensor([int(G.nodes[i][<span class="s">&#34;club&#34;</span>] == <span class="s">&#34;Officer&#34;</span>) <span class="k">for</span> i <span class="k">in</span> G])
+A = torch.tensor(nx.to_numpy_array(G, weight=<span class="k">None</span>), dtype=torch.float32) + torch.eye(<span class="n">34</span>)      <span class="m"># myself too</span>
+d = A.sum(<span class="n">1</span>).rsqrt(); A = d[:, <span class="k">None</span>] * A * d                                                   <span class="m"># share fairly</span>
+<span class="k">class</span> GCN(nn.Module):
+    <span class="k">def</span> __init__(self): super().__init__(); self.a, self.b = nn.Linear(<span class="n">34</span>, <span class="n">16</span>), nn.Linear(<span class="n">16</span>, <span class="n">2</span>)
+    <span class="k">def</span> forward(self, x): <span class="k">return</span> A @ self.b(torch.relu(A @ self.a(x)))
+net, x = GCN(), torch.eye(<span class="n">34</span>)                                                                  <span class="m"># we know nothing about the people</span>
+known = torch.tensor([<span class="n">0</span>, <span class="n">1</span>, <span class="n">32</span>, <span class="n">33</span>])
+opt = torch.optim.Adam(net.parameters(), 1e-<span class="n">2</span>, weight_decay=5e-<span class="n">4</span>)
+<span class="k">for</span> _ <span class="k">in</span> range(<span class="n">200</span>):
+    opt.zero_grad(); nn.functional.cross_entropy(net(x)[known], club[known]).backward(); opt.step()
+rest = torch.tensor([i <span class="k">for</span> i <span class="k">in</span> range(<span class="n">34</span>) <span class="k">if</span> i <span class="k">not</span> <span class="k">in</span> known])
+print(<span class="s">f&#34;right for the other 30 people: {(net(x).argmax(1) == club)[rest].float().mean():.0%}&#34;</span>)</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: A graph network with four labels for 34 people">right for the other 30 people: 97%</pre></figure>
+<p>Two known people on each side, and the connections do the rest.</p>
+<h2 id="the-usual-kinds">The usual kinds</h2>
+<ul>
+<li><strong>GCN:</strong> an average, weighted by degree. Simple and quick.</li>
+<li><strong>GraphSAGE:</strong> takes a sample of neighbours, so it works for giant graphs and new nodes.</li>
+<li><strong>GAT:</strong> <a href="../self-attention/">attention</a> decides which neighbours matter.</li>
+<li><strong>GIN:</strong> sums, and can tell more graphs apart than the others.</li>
+</ul>
+<p>A transformer, by the way, is a graph network in which everyone is connected with everyone.</p>
+<h2 id="not-too-deep">Not too deep</h2>
+<p>With many layers, all nodes become alike, since everyone has heard from everyone. This is <strong>over-smoothing</strong>. Two to four layers are usual. And if a great deal has to pass through a few edges, it gets lost (<strong>over-squashing</strong>).</p>
+<h2 id="traps">Traps</h2>
+<ul>
+<li>Splitting nodes at random leaks information: neighbours in the test set are connected to those in training. For payments or friendships, split by <strong>time</strong>.</li>
+<li>Compare with a model that ignores the edges. Sometimes they add nothing.</li>
+<li>In some graphs, unlike things connect (fraudsters with victims). Then averaging hurts.</li>
+</ul>
+<p>Tools: <strong>PyTorch Geometric</strong> and <strong>DGL</strong>.</p>
+<quick-check><p>Why must the messages be combined with a sum, a mean or a maximum?</p><ul><li>Because it’s faster</li><li right>Neighbours have no order, so the result mustn’t depend on it</li><li>To avoid negative numbers</li></ul><div>If you change the numbering of the nodes, the same graph must give the same result.</div></quick-check>
+<h2 id="sources-and-further-reading">Sources and further reading</h2>
+<ul class="links"><li><a href="https://distill.pub/2021/gnn-intro/">Distill: A gentle introduction to graph neural networks</a></li><li><a href="https://arxiv.org/abs/1609.02907">Kipf and Welling: Graph convolutional networks</a></li><li><a href="https://pytorch-geometric.readthedocs.io/">PyTorch Geometric</a></li></ul>
+<nav class="next" aria-label="Previous and next lesson" data-still><a class="next-link back" href="../graphs/"><small>Back</small>Data with connections</a><a class="next-link on" href="../graph-uses/"><small>Next</small>Molecules, knowledge and maps</a></nav>
+</main>
+</div>
+<dialog id="search-dialog" class="palette" aria-label="Search"></dialog>
+<dialog id="settings-dialog" class="settings" aria-labelledby="settings-title"></dialog>
+<dialog id="help-dialog" aria-labelledby="help-title"></dialog>
+<div id="toast" class="toast-area" role="status"></div>
+<noscript><style>.top-middle,.top-end,#menu{display:none}step-diagram,live-chart,try-code{display:block;padding:4px 20px}.frame{display:block}</style></noscript>
+<script type="module" src="../app.js"></script>
+</body>
+</html>

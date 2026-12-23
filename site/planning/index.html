@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en" data-facet="amber">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plan, check, improve · AI</title>
+<meta name="description" content="“Organise a conference” isn’t a step but a hundred. Good agents break down large goals, and check themselves on the way.">
+<meta name="application-name" content="AI">
+<meta name="apple-mobile-web-app-title" content="AI">
+<meta property="og:site_name" content="Promptuary AI">
+<meta property="og:title" content="Plan, check, improve · Promptuary AI">
+<meta property="og:description" content="“Organise a conference” isn’t a step but a hundred. Good agents break down large goals, and check themselves on the way.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ai.promptuary.in/planning/">
+<meta property="og:image" content="https://ai.promptuary.in/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Promptuary AI: logo and address">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ai.promptuary.in/planning/">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<script>try{var t=localStorage.getItem('ai-theme')||'system',c=localStorage.getItem('ai-contrast'),e=document.documentElement,d=e.classList;d.add('js');
+if(t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches))d.add('dark');
+if(t==='sepia')d.add('theme-sepia');
+if(localStorage.getItem('ai-look')==='bold')e.dataset.look='bold';
+if(c?c==='high':matchMedia('(prefers-contrast: more)').matches)d.add('high-contrast');
+var r=JSON.parse(localStorage.getItem('ai-reading')||'{}');for(var k in r)if(/^(text|code|size|spacing|width|justify)$/.test(k))e.dataset[k]=r[k]}catch(e){}</script>
+<link rel="stylesheet" href="../promptuary.css">
+<link rel="stylesheet" href="../kit/kit.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../kit/calm.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Plan, check, improve","description":"“Organise a conference” isn’t a step but a hundred. Good agents break down large goals, and check themselves on the way.","url":"https://ai.promptuary.in/planning/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Lesson","educationalLevel":"Intermediate","timeRequired":"PT8M","dateModified":"2026-12-23","isPartOf":{"@type":"Course","@id":"https://ai.promptuary.in/#course","name":"Promptuary AI","url":"https://ai.promptuary.in/","description":"A free course on AI and data science, from the first line of Python to agents. Lessons with drawings, charts you can move, code that was really run, and quizzes.","provider":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}},"publisher":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}}</script>
+</head>
+<body>
+<a class="skip" href="#page">Skip to content</a>
+<header class="top">
+  <div class="top-start">
+    <button id="menu-button" class="pr-icon-btn" aria-label="Lessons" data-tooltip="Lessons" aria-expanded="false" aria-controls="menu"></button>
+    <a class="lockup" href="../"><img src="../favicon.svg" alt="" width="28" height="28"><b>Promptuary</b><span>AI</span></a>
+  </div>
+  <div class="top-middle"><button id="search-button" class="search-button" aria-haspopup="dialog"></button></div>
+  <div class="top-end">
+    <button id="search-icon" class="pr-icon-btn" aria-label="Search" data-tooltip="Search" aria-haspopup="dialog"></button>
+    <button id="theme-button" class="pr-icon-btn"></button>
+    <button id="settings-button" class="pr-icon-btn" aria-label="Settings" data-tooltip="Settings" aria-haspopup="dialog"></button>
+    <button id="help-button" class="pr-icon-btn" aria-label="Help" data-tooltip="Help" aria-haspopup="dialog"></button>
+  </div>
+</header>
+<div class="frame">
+  <nav id="menu" aria-label="Lessons"></nav>
+  <main id="page" tabindex="-1" class="guide" data-at="planning">
+<p class="facts" data-still><span>Agentic AI</span><span>Intermediate</span><span>8 min</span></p>
+<h1>Plan, check, improve</h1>
+<p class="lead">“Organise a conference” isn’t a step but a hundred. Good agents break down large goals, and check themselves on the way.</p>
+<h2 id="plan-first">Plan first</h2>
+<step-diagram name="plan-execute" heading="Plan, carry out, plan again"><noscript><p><b>Plan, carry out, plan again</b></p><ol><li>A strong model makes a plan first. A person can check it.</li><li>A cheaper model can carry out the steps.</li><li>Step 2 doesn’t work: the service doesn’t exist any more.</li><li>So the planner looks at the results so far …</li><li>… and changes the <b>rest</b> of the plan. What is done stays done.</li></ol></noscript></step-diagram>
+<p><strong>Plan and execute:</strong> one strong model writes a list of steps, cheaper ones carry them out. Easy to check, and a person can approve the plan.</p>
+<p>Plans rarely survive reality. So after each important step: is the plan still right?</p>
+<p>A <strong>task list</strong> the agent keeps up to date helps with long jobs. It stands at the end of the context and reminds the agent what is still open.</p>
+<figure class="example"><figcaption><b>Do what is ready, in the right order</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: Do what is ready, in the right order">tasks = {<span class="s">&#34;book room&#34;</span>: [], <span class="s">&#34;invite speakers&#34;</span>: [], <span class="s">&#34;set programme&#34;</span>: [<span class="s">&#34;invite speakers&#34;</span>], <span class="s">&#34;website&#34;</span>: [<span class="s">&#34;book room&#34;</span>, <span class="s">&#34;set programme&#34;</span>], <span class="s">&#34;sell tickets&#34;</span>: [<span class="s">&#34;website&#34;</span>]}
+done, wave = set(), <span class="n">1</span>
+<span class="k">while</span> len(done) &#60; len(tasks):
+    ready = [t <span class="k">for</span> t, needs <span class="k">in</span> tasks.items() <span class="k">if</span> t <span class="k">not</span> <span class="k">in</span> done <span class="k">and</span> set(needs) &#60;= done]
+    assert ready, <span class="s">&#34;circle in the plan&#34;</span>
+    print(<span class="s">f&#34;round {wave}, at the same time:&#34;</span>, ready); done |= set(ready); wave += <span class="n">1</span></pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: Do what is ready, in the right order">round 1, at the same time: ['book room', 'invite speakers']
+round 2, at the same time: ['set programme']
+round 3, at the same time: ['website']
+round 4, at the same time: ['sell tickets']</pre></figure>
+<h2 id="look-again-reflection">Look again: reflection</h2>
+<p>Have the result criticised, then improved. That works well when there’s something <strong>outside</strong> to hold on to:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Feedback</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tests, compiler, calculator</td>
+<td>strong</td>
+</tr>
+<tr>
+<td>Search results, a checklist</td>
+<td>good</td>
+</tr>
+<tr>
+<td>A second model with clear criteria</td>
+<td>medium</td>
+</tr>
+<tr>
+<td>“Are you sure?”</td>
+<td>weak: models sometimes change right answers into wrong ones</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Reflexion</strong> stores the lesson from a failure (“The file uses semicolons, not commas”) for the next attempt.</p>
+<live-chart name="reflection-rounds" heading="The first round brings the most"><noscript><p>The first round brings the most: this chart needs JavaScript.</p></noscript></live-chart>
+<h2 id="several-ways-at-once">Several ways at once</h2>
+<ul>
+<li><strong>Tree of thoughts:</strong> follow several beginnings, judge them, and continue the best.</li>
+<li><strong>Several attempts, one judge:</strong> simple and strong for code. Three solutions, and the one that passes the tests wins.</li>
+</ul>
+<p>It costs as many times more as there are ways. Use it for hard, valuable tasks.</p>
+<h2 id="how-much-planning">How much planning?</h2>
+<p>For small tasks, none: planning costs more than the work. For large ones, have the plan written into a <strong>file</strong>. Then it survives a full context, and other agents and people can read it.</p>
+<quick-check><p>Which feedback improves the work of an agent the most?</p><ul><li>“Try harder”</li><li right>The error messages of a test</li><li>The opinion of the same model in the same conversation</li></ul><div>Tests bring new, true information. Mere reconsidering does not.</div></quick-check>
+<h2 id="sources-and-further-reading">Sources and further reading</h2>
+<ul class="links"><li><a href="https://arxiv.org/abs/2305.04091">Wang and others: Plan-and-solve prompting</a></li><li><a href="https://arxiv.org/abs/2303.11366">Shinn and others: Reflexion</a></li><li><a href="https://arxiv.org/abs/2310.01798">Huang and others: Large language models cannot self-correct reasoning yet</a></li><li><a href="https://arxiv.org/abs/2305.10601">Yao and others: Tree of thoughts</a></li></ul>
+<nav class="next" aria-label="Previous and next lesson" data-still><a class="next-link back" href="../agent-memory/"><small>Back</small>Memory</a><a class="next-link on" href="../workflow-patterns/"><small>Next</small>Six patterns that are often enough</a></nav>
+</main>
+</div>
+<dialog id="search-dialog" class="palette" aria-label="Search"></dialog>
+<dialog id="settings-dialog" class="settings" aria-labelledby="settings-title"></dialog>
+<dialog id="help-dialog" aria-labelledby="help-title"></dialog>
+<div id="toast" class="toast-area" role="status"></div>
+<noscript><style>.top-middle,.top-end,#menu{display:none}step-diagram,live-chart,try-code{display:block;padding:4px 20px}.frame{display:block}</style></noscript>
+<script type="module" src="../app.js"></script>
+</body>
+</html>

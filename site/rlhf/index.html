@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en" data-facet="amber">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Learn from preferences: RLHF and DPO · AI</title>
+<meta name="description" content="It’s hard to write the perfect answer to “Comfort a friend”. But if you see two, you know at once which is better. Preferences are easier to give than…">
+<meta name="application-name" content="AI">
+<meta name="apple-mobile-web-app-title" content="AI">
+<meta property="og:site_name" content="Promptuary AI">
+<meta property="og:title" content="Learn from preferences: RLHF and DPO · Promptuary AI">
+<meta property="og:description" content="It’s hard to write the perfect answer to “Comfort a friend”. But if you see two, you know at once which is better. Preferences are easier to give than…">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ai.promptuary.in/rlhf/">
+<meta property="og:image" content="https://ai.promptuary.in/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Promptuary AI: logo and address">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ai.promptuary.in/rlhf/">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<script>try{var t=localStorage.getItem('ai-theme')||'system',c=localStorage.getItem('ai-contrast'),e=document.documentElement,d=e.classList;d.add('js');
+if(t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches))d.add('dark');
+if(t==='sepia')d.add('theme-sepia');
+if(localStorage.getItem('ai-look')==='bold')e.dataset.look='bold';
+if(c?c==='high':matchMedia('(prefers-contrast: more)').matches)d.add('high-contrast');
+var r=JSON.parse(localStorage.getItem('ai-reading')||'{}');for(var k in r)if(/^(text|code|size|spacing|width|justify)$/.test(k))e.dataset[k]=r[k]}catch(e){}</script>
+<link rel="stylesheet" href="../promptuary.css">
+<link rel="stylesheet" href="../kit/kit.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../kit/calm.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Learn from preferences: RLHF and DPO","description":"It’s hard to write the perfect answer to “Comfort a friend”. But if you see two, you know at once which is better. Preferences are easier to give than examples, and models can learn from them.","url":"https://ai.promptuary.in/rlhf/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Lesson","educationalLevel":"Advanced","timeRequired":"PT7M","dateModified":"2026-12-23","isPartOf":{"@type":"Course","@id":"https://ai.promptuary.in/#course","name":"Promptuary AI","url":"https://ai.promptuary.in/","description":"A free course on AI and data science, from the first line of Python to agents. Lessons with drawings, charts you can move, code that was really run, and quizzes.","provider":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}},"publisher":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}}</script>
+</head>
+<body>
+<a class="skip" href="#page">Skip to content</a>
+<header class="top">
+  <div class="top-start">
+    <button id="menu-button" class="pr-icon-btn" aria-label="Lessons" data-tooltip="Lessons" aria-expanded="false" aria-controls="menu"></button>
+    <a class="lockup" href="../"><img src="../favicon.svg" alt="" width="28" height="28"><b>Promptuary</b><span>AI</span></a>
+  </div>
+  <div class="top-middle"><button id="search-button" class="search-button" aria-haspopup="dialog"></button></div>
+  <div class="top-end">
+    <button id="search-icon" class="pr-icon-btn" aria-label="Search" data-tooltip="Search" aria-haspopup="dialog"></button>
+    <button id="theme-button" class="pr-icon-btn"></button>
+    <button id="settings-button" class="pr-icon-btn" aria-label="Settings" data-tooltip="Settings" aria-haspopup="dialog"></button>
+    <button id="help-button" class="pr-icon-btn" aria-label="Help" data-tooltip="Help" aria-haspopup="dialog"></button>
+  </div>
+</header>
+<div class="frame">
+  <nav id="menu" aria-label="Lessons"></nav>
+  <main id="page" tabindex="-1" class="guide" data-at="rlhf">
+<p class="facts" data-still><span>How language models are made</span><span>Advanced</span><span>7 min</span></p>
+<h1>Learn from preferences: RLHF and DPO</h1>
+<p class="lead">It’s hard to write the perfect answer to “Comfort a friend”. But if you see two, you know at once which is better. Preferences are easier to give than examples, and models can learn from them.</p>
+<h2 id="rlhf-in-three-steps">RLHF in three steps</h2>
+<step-diagram name="rlhf" heading="From votes to behaviour"><noscript><p><b>From votes to behaviour</b></p><ol><li>The model writes two answers to the same question.</li><li>A person says which is better. That is easier than writing one.</li><li>From many votes, a second network learns to give points.</li><li>Now the model practises with the points, without people.</li><li>But it must stay close to the original. Otherwise it finds tricks that only impress the judge.</li></ol></noscript></step-diagram>
+<ol>
+<li><strong>Compare:</strong> people see two answers and choose the better one.</li>
+<li><strong>Reward model:</strong> a network learns to give a number <span class="m"><math><mi>r</mi></math></span> so that preferred answers score higher:</li>
+</ol>
+<div class="maths" tabindex="0" role="region" aria-label="Formula 1"><math display="block" class="tml-display" style="display:block math;"><mrow><mi>P</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>A</mi><mo>≻</mo><mi>B</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><mi>σ</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msub><mi>r</mi><mi>A</mi></msub><mo>−</mo><msub><mi>r</mi><mi>B</mi></msub><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math></div>
+<ol start="3">
+<li><strong>Reinforcement:</strong> with <a href="../actor-critic/">PPO</a>, the model learns to earn high scores, but is held near the original:</li>
+</ol>
+<div class="maths" tabindex="0" role="region" aria-label="Formula 2"><math display="block" class="tml-display" style="display:block math;"><mrow><mrow><mi>max</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mspace width="0.2778em"></mspace><mi>𝔼</mi><mrow><mo fence="true" form="prefix" stretchy="false">[</mo><mi>r</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo separator="true">,</mo><mi>y</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo fence="true" form="postfix" stretchy="false">]</mo></mrow><mo>−</mo><mi>β</mi><mspace width="0.1667em"></mspace><msub><mi>D</mi><mrow><mi>K</mi><mi>L</mi></mrow></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>π</mi><mspace width="0.1667em"></mspace><mi>‖</mi><mspace width="0.1667em"></mspace><msub><mi>π</mi><mtext>start</mtext></msub><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math></div>
+<p>Without the brake, it finds gaps in the reward model and writes flattering nonsense.</p>
+<h2 id="dpo-without-the-detour">DPO: without the detour</h2>
+<p><strong>Direct preference optimisation</strong> needs no reward model and no reinforcement. A bit of algebra turns the same goal into a simple loss on pairs:</p>
+<div class="maths" tabindex="0" role="region" aria-label="Formula 3"><math display="block" class="tml-display" style="display:block math;"><mrow><mi>L</mi><mo>=</mo><mo form="prefix" stretchy="false">−</mo><mrow><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mi>σ</mi><mrow><mo fence="true" form="prefix" stretchy="true">(</mo><mi>β</mi><mrow><mo fence="true" form="prefix" stretchy="true">[</mo><mrow><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mfrac><mrow><mi>π</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msub><mi>y</mi><mi>w</mi></msub><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow><mrow><msub><mi>π</mi><mn>0</mn></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msub><mi>y</mi><mi>w</mi></msub><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></mfrac><mo>−</mo><mrow><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mfrac><mrow><mi>π</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msub><mi>y</mi><mi>l</mi></msub><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow><mrow><msub><mi>π</mi><mn>0</mn></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msub><mi>y</mi><mi>l</mi></msub><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></mfrac><mo fence="true" form="postfix" stretchy="true">]</mo></mrow><mo fence="true" form="postfix" stretchy="true">)</mo></mrow></mrow></math></div>
+<p>Make the better answer more likely than before, relative to the worse one. As easy as fine-tuning, and therefore very popular.</p>
+<figure class="example"><figcaption><b>DPO with four possible answers</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: DPO with four possible answers"><span class="k">import</span> torch, torch.nn.functional <span class="k">as</span> F
+answers = [<span class="s">&#34;helpful&#34;</span>, <span class="s">&#34;helpful but long&#34;</span>, <span class="s">&#34;evasive&#34;</span>, <span class="s">&#34;rude&#34;</span>]
+start = torch.tensor([<span class="n">0.5</span>, <span class="n">0.5</span>, <span class="n">1.0</span>, <span class="n">0.0</span>])                        <span class="m"># the original model prefers to dodge</span>
+score = start.clone().requires_grad_(); opt = torch.optim.Adam([score], <span class="n">0.05</span>)
+pairs = torch.tensor([[<span class="n">0</span>, <span class="n">1</span>], [<span class="n">0</span>, <span class="n">2</span>], [<span class="n">1</span>, <span class="n">2</span>], [<span class="n">0</span>, <span class="n">3</span>], [<span class="n">1</span>, <span class="n">3</span>], [<span class="n">2</span>, <span class="n">3</span>]])        <span class="m"># better, worse</span>
+<span class="k">for</span> beta <span class="k">in</span> (<span class="n">0.1</span>, <span class="n">1.0</span>):
+    score = start.clone().requires_grad_(); opt = torch.optim.Adam([score], <span class="n">0.05</span>)
+    <span class="k">for</span> _ <span class="k">in</span> range(<span class="n">300</span>):
+        change = F.log_softmax(score, <span class="n">0</span>) - F.log_softmax(start, <span class="n">0</span>)
+        loss = -F.logsigmoid(beta * (change[pairs[:, <span class="n">0</span>]] - change[pairs[:, <span class="n">1</span>]])).mean()
+        opt.zero_grad(); loss.backward(); opt.step()
+    print(<span class="s">f&#34;β = {beta}:&#34;</span>, {a: round(p, <span class="n">3</span>) <span class="k">for</span> a, p <span class="k">in</span> zip(answers, score.softmax(<span class="n">0</span>).tolist())})
+print(<span class="s">&#34;before: &#34;</span>, {a: round(p, <span class="n">3</span>) <span class="k">for</span> a, p <span class="k">in</span> zip(answers, start.softmax(<span class="n">0</span>).tolist())})</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: DPO with four possible answers">β = 0.1: {'helpful': 0.997, 'helpful but long': 0.003, 'evasive': 0.0, 'rude': 0.0}
+β = 1.0: {'helpful': 0.959, 'helpful but long': 0.039, 'evasive': 0.003, 'rude': 0.0}
+before:  {'helpful': 0.235, 'helpful but long': 0.235, 'evasive': 0.387, 'rude': 0.143}</pre></figure>
+<p>A large <span class="m"><math><mi>β</mi></math></span> keeps the model closer to where it began.</p>
+<h2 id="rules-and-ai-judges">Rules and AI judges</h2>
+<p>Votes by people are slow and expensive. In <strong>constitutional AI</strong>, the model gets a list of written principles, criticises its own answers by them, and improves them. A model then also gives the preferences (<strong>RLAIF</strong>).</p>
+<h2 id="what-goes-wrong">What goes wrong</h2>
+<ul>
+<li><strong>Flattery (sycophancy):</strong> people like to be agreed with. So the model learns to agree, even when you’re wrong.</li>
+<li><strong>Length:</strong> longer answers look more thorough. The reward model learns “longer = better”.</li>
+<li><strong>Whose values?</strong> The voters are not the world.</li>
+<li><strong>Same-ness:</strong> the answers become more alike.</li>
+</ul>
+<quick-check><p>A reward model gives high scores to long answers. What will the trained model do?</p><ul><li>Write better answers</li><li right>Write longer answers, whether or not they are better</li><li>Ignore the length</li></ul><div>It optimises the measure, not the wish behind it. This is reward hacking, as in all of reinforcement learning.</div></quick-check>
+<h2 id="sources-and-further-reading">Sources and further reading</h2>
+<ul class="links"><li><a href="https://arxiv.org/abs/2203.02155">Ouyang and others: InstructGPT</a></li><li><a href="https://arxiv.org/abs/2305.18290">Rafailov and others: Direct preference optimization</a></li><li><a href="https://arxiv.org/abs/2212.08073">Bai and others: Constitutional AI</a></li><li><a href="https://rlhfbook.com/">Nathan Lambert: The RLHF book</a></li></ul>
+<nav class="next" aria-label="Previous and next lesson" data-still><a class="next-link back" href="../lora/"><small>Back</small>LoRA: fine-tune on one graphics card</a><a class="next-link on" href="../reasoning-models/"><small>Next</small>Reasoning models</a></nav>
+</main>
+</div>
+<dialog id="search-dialog" class="palette" aria-label="Search"></dialog>
+<dialog id="settings-dialog" class="settings" aria-labelledby="settings-title"></dialog>
+<dialog id="help-dialog" aria-labelledby="help-title"></dialog>
+<div id="toast" class="toast-area" role="status"></div>
+<noscript><style>.top-middle,.top-end,#menu{display:none}step-diagram,live-chart,try-code{display:block;padding:4px 20px}.frame{display:block}</style></noscript>
+<script type="module" src="../app.js"></script>
+</body>
+</html>

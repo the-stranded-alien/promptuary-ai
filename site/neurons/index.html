@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en" data-facet="amber">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>From a neuron to a network · AI</title>
+<meta name="description" content="A neuron adds up its inputs, each with its own weight, and then bends the result. That is all. Put thousands of them together and they recognise faces.">
+<meta name="application-name" content="AI">
+<meta name="apple-mobile-web-app-title" content="AI">
+<meta property="og:site_name" content="Promptuary AI">
+<meta property="og:title" content="From a neuron to a network · Promptuary AI">
+<meta property="og:description" content="A neuron adds up its inputs, each with its own weight, and then bends the result. That is all. Put thousands of them together and they recognise faces.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ai.promptuary.in/neurons/">
+<meta property="og:image" content="https://ai.promptuary.in/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Promptuary AI: logo and address">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ai.promptuary.in/neurons/">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<script>try{var t=localStorage.getItem('ai-theme')||'system',c=localStorage.getItem('ai-contrast'),e=document.documentElement,d=e.classList;d.add('js');
+if(t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches))d.add('dark');
+if(t==='sepia')d.add('theme-sepia');
+if(localStorage.getItem('ai-look')==='bold')e.dataset.look='bold';
+if(c?c==='high':matchMedia('(prefers-contrast: more)').matches)d.add('high-contrast');
+var r=JSON.parse(localStorage.getItem('ai-reading')||'{}');for(var k in r)if(/^(text|code|size|spacing|width|justify)$/.test(k))e.dataset[k]=r[k]}catch(e){}</script>
+<link rel="stylesheet" href="../promptuary.css">
+<link rel="stylesheet" href="../kit/kit.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../kit/calm.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"From a neuron to a network","description":"A neuron adds up its inputs, each with its own weight, and then bends the result. That is all. Put thousands of them together and they recognise faces.","url":"https://ai.promptuary.in/neurons/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Lesson","educationalLevel":"Beginner","timeRequired":"PT8M","dateModified":"2026-12-23","isPartOf":{"@type":"Course","@id":"https://ai.promptuary.in/#course","name":"Promptuary AI","url":"https://ai.promptuary.in/","description":"A free course on AI and data science, from the first line of Python to agents. Lessons with drawings, charts you can move, code that was really run, and quizzes.","provider":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}},"publisher":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}}</script>
+</head>
+<body>
+<a class="skip" href="#page">Skip to content</a>
+<header class="top">
+  <div class="top-start">
+    <button id="menu-button" class="pr-icon-btn" aria-label="Lessons" data-tooltip="Lessons" aria-expanded="false" aria-controls="menu"></button>
+    <a class="lockup" href="../"><img src="../favicon.svg" alt="" width="28" height="28"><b>Promptuary</b><span>AI</span></a>
+  </div>
+  <div class="top-middle"><button id="search-button" class="search-button" aria-haspopup="dialog"></button></div>
+  <div class="top-end">
+    <button id="search-icon" class="pr-icon-btn" aria-label="Search" data-tooltip="Search" aria-haspopup="dialog"></button>
+    <button id="theme-button" class="pr-icon-btn"></button>
+    <button id="settings-button" class="pr-icon-btn" aria-label="Settings" data-tooltip="Settings" aria-haspopup="dialog"></button>
+    <button id="help-button" class="pr-icon-btn" aria-label="Help" data-tooltip="Help" aria-haspopup="dialog"></button>
+  </div>
+</header>
+<div class="frame">
+  <nav id="menu" aria-label="Lessons"></nav>
+  <main id="page" tabindex="-1" class="guide" data-at="neurons">
+<p class="facts" data-still><span>Deep learning foundations</span><span>Beginner</span><span>8 min</span></p>
+<h1>From a neuron to a network</h1>
+<p class="lead">A neuron adds up its inputs, each with its own weight, and then bends the result. That is all. Put thousands of them together and they recognise faces.</p>
+<h2 id="one-neuron">One neuron</h2>
+<div class="maths" tabindex="0" role="region" aria-label="Formula 1"><math display="block" class="tml-display" style="display:block math;"><mrow><mi>a</mi><mo>=</mo><mi>ϕ</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msub><mi>w</mi><mn>1</mn></msub><msub><mi>x</mi><mn>1</mn></msub><mo>+</mo><msub><mi>w</mi><mn>2</mn></msub><msub><mi>x</mi><mn>2</mn></msub><mo>+</mo><mi>⋯</mi><mo>+</mo><mi>b</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math></div>
+<p>First a weighted sum, then a function <span class="m"><math><mi>ϕ</mi></math></span> that isn’t a straight line, the <strong>activation function</strong>. If <span class="m"><math><mi>ϕ</mi></math></span> is the sigmoid, one neuron <em>is</em> <a href="../logistic-regression/">logistic regression</a>.</p>
+<p>The name comes from the brain, but the likeness is thin. Think of it as a small adjustable function.</p>
+<h2 id="why-one-isn-t-enough">Why one isn’t enough</h2>
+<p>One neuron draws one straight line. The famous example is <strong>XOR</strong>: “one or the other, but not both”. No line separates it. Two lines do.</p>
+<step-diagram name="xor-network" heading="Three neurons solve what one can’t"><noscript><p><b>Three neurons solve what one can’t</b></p><ol><li>One neuron draws one line. No single line separates “one, not both”.</li><li>The first hidden neuron asks: is <b>at least one</b> on?</li><li>The second asks: are <b>both</b> on?</li><li>The last one says yes if the first is on …</li><li>… and the second is not.</li></ol></noscript></step-diagram>
+<figure class="example"><figcaption><b>XOR with weights set by hand</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: XOR with weights set by hand"><span class="k">import</span> numpy <span class="k">as</span> np
+step = <span class="k">lambda</span> z: (z &#62; <span class="n">0</span>).astype(int)
+x = np.array([[<span class="n">0</span>, <span class="n">0</span>], [<span class="n">0</span>, <span class="n">1</span>], [<span class="n">1</span>, <span class="n">0</span>], [<span class="n">1</span>, <span class="n">1</span>]])
+either = step(x @ [<span class="n">1</span>, <span class="n">1</span>] - <span class="n">0.5</span>)        <span class="m"># first hidden neuron: at least one</span>
+both = step(x @ [<span class="n">1</span>, <span class="n">1</span>] - <span class="n">1.5</span>)          <span class="m"># second: both</span>
+print(step(either - <span class="n">2</span> * both - <span class="n">0.5</span>))   <span class="m"># one, but not both</span></pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: XOR with weights set by hand">[0 1 1 0]</pre></figure>
+<h2 id="layers">Layers</h2>
+<p>Neurons that work side by side form a <strong>layer</strong>. The output of one layer is the input of the next. In matrix form, a layer is short:</p>
+<div class="maths" tabindex="0" role="region" aria-label="Formula 2"><math display="block" class="tml-display" style="display:block math;"><mrow><mi>𝐡</mi><mo>=</mo><mi>ϕ</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>W</mi><mi>𝐱</mi><mo>+</mo><mi>𝐛</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math></div>
+<p>A network of such layers is called a <strong>multilayer perceptron (MLP)</strong>, or a fully connected network. The layers between input and output are <strong>hidden</strong>. “Deep” just means several of them.</p>
+<h2 id="why-the-bend-matters">Why the bend matters</h2>
+<p>Without the bend, a stack of layers collapses: <span class="m"><math><mrow><msub><mi>W</mi><mn>2</mn></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msub><mi>W</mi><mn>1</mn></msub><mi>𝐱</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msub><mi>W</mi><mn>2</mn></msub><msub><mi>W</mi><mn>1</mn></msub><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mi>𝐱</mi></mrow></math></span> is again one straight-line layer. The bend is what gives depth its power.</p>
+<h2 id="what-can-it-learn">What can it learn?</h2>
+<p>With enough hidden neurons, one layer can come as close as you like to any continuous function. This is the <strong>universal approximation theorem</strong>. It promises that good weights <em>exist</em>. It says nothing about finding them, or how many neurons you need. In practice, several layers do more with fewer neurons: early layers find simple patterns, and later ones combine them.</p>
+<live-chart name="relu-sum" heading="Build a curve from bent lines"><noscript><p>Build a curve from bent lines: this chart needs JavaScript.</p></noscript></live-chart>
+<quick-check><p>You remove all activation functions from a network with ten layers. What is left?</p><ul><li>A slower network with the same power</li><li right>A linear model</li><li>Nothing</li></ul><div>A product of matrices is one matrix. Without bends, depth adds nothing.</div></quick-check>
+<h2 id="sources-and-further-reading">Sources and further reading</h2>
+<ul class="links"><li><a href="https://www.3blue1brown.com/lessons/neural-networks">3Blue1Brown: But what is a neural network?</a></li><li><a href="http://neuralnetworksanddeeplearning.com/">Nielsen: Neural Networks and Deep Learning, free online</a></li><li><a href="https://playground.tensorflow.org/">TensorFlow Playground</a></li><li><a href="https://www.deeplearningbook.org/">Goodfellow, Bengio, Courville: Deep Learning, chapter 6</a></li></ul>
+<nav class="next" aria-label="Previous and next lesson" data-still><a class="next-link back" href="../uplift/"><small>Back</small>Whom does it help?</a><a class="next-link on" href="../activations/"><small>Next</small>Activation functions</a></nav>
+</main>
+</div>
+<dialog id="search-dialog" class="palette" aria-label="Search"></dialog>
+<dialog id="settings-dialog" class="settings" aria-labelledby="settings-title"></dialog>
+<dialog id="help-dialog" aria-labelledby="help-title"></dialog>
+<div id="toast" class="toast-area" role="status"></div>
+<noscript><style>.top-middle,.top-end,#menu{display:none}step-diagram,live-chart,try-code{display:block;padding:4px 20px}.frame{display:block}</style></noscript>
+<script type="module" src="../app.js"></script>
+</body>
+</html>

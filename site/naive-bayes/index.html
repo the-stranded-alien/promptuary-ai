@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en" data-facet="amber">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Naive Bayes and LDA · AI</title>
+<meta name="description" content="Logistic regression learns the border between classes. This family does something else: it learns what each class looks like, and then asks which class would…">
+<meta name="application-name" content="AI">
+<meta name="apple-mobile-web-app-title" content="AI">
+<meta property="og:site_name" content="Promptuary AI">
+<meta property="og:title" content="Naive Bayes and LDA · Promptuary AI">
+<meta property="og:description" content="Logistic regression learns the border between classes. This family does something else: it learns what each class looks like, and then asks which class would…">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ai.promptuary.in/naive-bayes/">
+<meta property="og:image" content="https://ai.promptuary.in/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Promptuary AI: logo and address">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ai.promptuary.in/naive-bayes/">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<script>try{var t=localStorage.getItem('ai-theme')||'system',c=localStorage.getItem('ai-contrast'),e=document.documentElement,d=e.classList;d.add('js');
+if(t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches))d.add('dark');
+if(t==='sepia')d.add('theme-sepia');
+if(localStorage.getItem('ai-look')==='bold')e.dataset.look='bold';
+if(c?c==='high':matchMedia('(prefers-contrast: more)').matches)d.add('high-contrast');
+var r=JSON.parse(localStorage.getItem('ai-reading')||'{}');for(var k in r)if(/^(text|code|size|spacing|width|justify)$/.test(k))e.dataset[k]=r[k]}catch(e){}</script>
+<link rel="stylesheet" href="../promptuary.css">
+<link rel="stylesheet" href="../kit/kit.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../kit/calm.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Naive Bayes and LDA","description":"Logistic regression learns the border between classes. This family does something else: it learns what each class looks like, and then asks which class would most likely produce this example.","url":"https://ai.promptuary.in/naive-bayes/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Lesson","educationalLevel":"Intermediate","timeRequired":"PT5M","dateModified":"2026-12-23","isPartOf":{"@type":"Course","@id":"https://ai.promptuary.in/#course","name":"Promptuary AI","url":"https://ai.promptuary.in/","description":"A free course on AI and data science, from the first line of Python to agents. Lessons with drawings, charts you can move, code that was really run, and quizzes.","provider":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}},"publisher":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}}</script>
+</head>
+<body>
+<a class="skip" href="#page">Skip to content</a>
+<header class="top">
+  <div class="top-start">
+    <button id="menu-button" class="pr-icon-btn" aria-label="Lessons" data-tooltip="Lessons" aria-expanded="false" aria-controls="menu"></button>
+    <a class="lockup" href="../"><img src="../favicon.svg" alt="" width="28" height="28"><b>Promptuary</b><span>AI</span></a>
+  </div>
+  <div class="top-middle"><button id="search-button" class="search-button" aria-haspopup="dialog"></button></div>
+  <div class="top-end">
+    <button id="search-icon" class="pr-icon-btn" aria-label="Search" data-tooltip="Search" aria-haspopup="dialog"></button>
+    <button id="theme-button" class="pr-icon-btn"></button>
+    <button id="settings-button" class="pr-icon-btn" aria-label="Settings" data-tooltip="Settings" aria-haspopup="dialog"></button>
+    <button id="help-button" class="pr-icon-btn" aria-label="Help" data-tooltip="Help" aria-haspopup="dialog"></button>
+  </div>
+</header>
+<div class="frame">
+  <nav id="menu" aria-label="Lessons"></nav>
+  <main id="page" tabindex="-1" class="guide" data-at="naive-bayes">
+<p class="facts" data-still><span>Machine learning</span><span>Intermediate</span><span>5 min</span></p>
+<h1>Naive Bayes and LDA</h1>
+<p class="lead">Logistic regression learns the border between classes. This family does something else: it learns what each class <em>looks like</em>, and then asks which class would most likely produce this example.</p>
+<h2 id="the-idea">The idea</h2>
+<p>By <a href="../probability/">Bayes’ rule</a>:</p>
+<div class="maths" tabindex="0" role="region" aria-label="Formula 1"><math display="block" class="tml-display" style="display:block math;"><mrow><mi>P</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mtext>spam</mtext><mo lspace="0.22em" rspace="0.22em" stretchy="false">|</mo><mtext>words</mtext><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>∝</mo><mi>P</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mtext>spam</mtext><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mrow><munder><mo movablelimits="false">∏</mo><mi>i</mi></munder></mrow><mi>P</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msub><mtext>word</mtext><mi>i</mi></msub><mo lspace="0.22em" rspace="0.22em" stretchy="false">|</mo><mtext>spam</mtext><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math></div>
+<p>The product assumes that words appear independently of each other. That is <strong>naive</strong> and clearly wrong: “New” and “York” like to appear together. But to choose the right class, the probabilities needn’t be exact, only in the right order.</p>
+<figure class="example"><figcaption><b>A spam filter in ten lines</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: A spam filter in ten lines"><span class="k">import</span> math
+<span class="k">from</span> collections <span class="k">import</span> Counter
+spam = [<span class="s">&#34;win money now&#34;</span>, <span class="s">&#34;free money offer&#34;</span>, <span class="s">&#34;win a free prize&#34;</span>]
+good = [<span class="s">&#34;meeting at noon&#34;</span>, <span class="s">&#34;lunch money for the trip&#34;</span>, <span class="s">&#34;see you at the meeting&#34;</span>]
+count = {<span class="s">&#34;spam&#34;</span>: Counter(<span class="s">&#34; &#34;</span>.join(spam).split()), <span class="s">&#34;good&#34;</span>: Counter(<span class="s">&#34; &#34;</span>.join(good).split())}
+words = set(count[<span class="s">&#34;spam&#34;</span>]) | set(count[<span class="s">&#34;good&#34;</span>])
+
+<span class="k">def</span> score(text, kind):
+    total = sum(count[kind].values())
+    <span class="k">return</span> math.log(<span class="n">0.5</span>) + sum(math.log((count[kind][w] + <span class="n">1</span>) / (total + len(words))) <span class="k">for</span> w <span class="k">in</span> text.split())
+
+<span class="k">for</span> text <span class="k">in</span> (<span class="s">&#34;free money&#34;</span>, <span class="s">&#34;meeting at lunch&#34;</span>):
+    print(text, <span class="s">&#34;→&#34;</span>, max(count, key=<span class="k">lambda</span> kind: score(text, kind)))</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: A spam filter in ten lines">free money → spam
+meeting at lunch → good</pre></figure>
+<p>Two details matter. <strong>Add 1</strong> to every count (<strong>Laplace smoothing</strong>), or one unknown word would make the whole product zero. And add <strong>logarithms</strong> instead of multiplying tiny numbers.</p>
+<h2 id="three-versions">Three versions</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Version</th>
+<th>For</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Multinomial</td>
+<td>word counts</td>
+</tr>
+<tr>
+<td>Bernoulli</td>
+<td>word there, yes or no</td>
+</tr>
+<tr>
+<td>Gaussian</td>
+<td>measured numbers, each a normal distribution</td>
+</tr>
+</tbody>
+</table></div>
+<p>It trains in one pass, needs little data, and is hard to beat as a first baseline for text. Its probabilities, though, are far too confident.</p>
+<h2 id="lda-and-qda">LDA and QDA</h2>
+<p><strong>Linear discriminant analysis</strong> describes each class as a cloud with the shape of a normal distribution. If all clouds have the same shape, the border is a straight line. <strong>Quadratic</strong> discriminant analysis gives each class its own shape, and the border becomes a curve. LDA can also squeeze data into few dimensions so that the classes are as far apart as possible.</p>
+<h2 id="generative-and-discriminative">Generative and discriminative</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<td></td>
+<th>Discriminative</th>
+<th>Generative</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Learns</td>
+<td><span class="m"><math><mrow><mi>P</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>y</mi><mo lspace="0.22em" rspace="0.22em" stretchy="false">|</mo><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math></span>: the border</td>
+<td><span class="m"><math><mrow><mi>P</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo lspace="0.22em" rspace="0.22em" stretchy="false">|</mo><mi>y</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math></span>: what each class looks like</td>
+</tr>
+<tr>
+<td>Examples</td>
+<td>logistic regression, SVM, trees</td>
+<td>naive Bayes, LDA, <a href="../gmm/">Gaussian mixtures</a></td>
+</tr>
+<tr>
+<td>Little data</td>
+<td>weaker</td>
+<td>often better</td>
+</tr>
+<tr>
+<td>Much data</td>
+<td>often better</td>
+<td>limited by its assumptions</td>
+</tr>
+<tr>
+<td>Can make new examples</td>
+<td>no</td>
+<td>yes</td>
+</tr>
+</tbody>
+</table></div>
+<quick-check><p>Why do we add 1 to each word count?</p><ul><li>To make the model faster</li><li right>So that a word never seen in a class doesn’t make its probability zero</li><li>To balance the classes</li></ul><div>One zero in a product makes everything zero, whatever the other words say.</div></quick-check>
+<h2 id="sources-and-further-reading">Sources and further reading</h2>
+<ul class="links"><li><a href="https://web.stanford.edu/~jurafsky/slp3/">Jurafsky and Martin: Speech and Language Processing, free online</a></li><li><a href="https://scikit-learn.org/stable/modules/naive_bayes.html">scikit-learn: Naive Bayes</a></li><li><a href="https://scikit-learn.org/stable/modules/lda_qda.html">scikit-learn: LDA and QDA</a></li></ul>
+<nav class="next" aria-label="Previous and next lesson" data-still><a class="next-link back" href="../knn/"><small>Back</small>Nearest neighbours</a><a class="next-link on" href="../svm/"><small>Next</small>Support vector machines</a></nav>
+</main>
+</div>
+<dialog id="search-dialog" class="palette" aria-label="Search"></dialog>
+<dialog id="settings-dialog" class="settings" aria-labelledby="settings-title"></dialog>
+<dialog id="help-dialog" aria-labelledby="help-title"></dialog>
+<div id="toast" class="toast-area" role="status"></div>
+<noscript><style>.top-middle,.top-end,#menu{display:none}step-diagram,live-chart,try-code{display:block;padding:4px 20px}.frame{display:block}</style></noscript>
+<script type="module" src="../app.js"></script>
+</body>
+</html>

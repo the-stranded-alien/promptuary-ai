@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en" data-facet="amber">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Let the model use tools · AI</title>
+<meta name="description" content="A language model doesn’t know the weather, can’t calculate reliably, and has no access to your calendar. But it can say: “Someone should call weather(&quot;Pune&quot;)…">
+<meta name="application-name" content="AI">
+<meta name="apple-mobile-web-app-title" content="AI">
+<meta property="og:site_name" content="Promptuary AI">
+<meta property="og:title" content="Let the model use tools · Promptuary AI">
+<meta property="og:description" content="A language model doesn’t know the weather, can’t calculate reliably, and has no access to your calendar. But it can say: “Someone should call weather(&quot;Pune&quot;)…">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ai.promptuary.in/tool-calling/">
+<meta property="og:image" content="https://ai.promptuary.in/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Promptuary AI: logo and address">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ai.promptuary.in/tool-calling/">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<script>try{var t=localStorage.getItem('ai-theme')||'system',c=localStorage.getItem('ai-contrast'),e=document.documentElement,d=e.classList;d.add('js');
+if(t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches))d.add('dark');
+if(t==='sepia')d.add('theme-sepia');
+if(localStorage.getItem('ai-look')==='bold')e.dataset.look='bold';
+if(c?c==='high':matchMedia('(prefers-contrast: more)').matches)d.add('high-contrast');
+var r=JSON.parse(localStorage.getItem('ai-reading')||'{}');for(var k in r)if(/^(text|code|size|spacing|width|justify)$/.test(k))e.dataset[k]=r[k]}catch(e){}</script>
+<link rel="stylesheet" href="../promptuary.css">
+<link rel="stylesheet" href="../kit/kit.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../kit/calm.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Let the model use tools","description":"A language model doesn’t know the weather, can’t calculate reliably, and has no access to your calendar. But it can say: “Someone should call weather(\"Pune\") now.” That is enough.","url":"https://ai.promptuary.in/tool-calling/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Lesson","educationalLevel":"Intermediate","timeRequired":"PT7M","dateModified":"2026-12-23","isPartOf":{"@type":"Course","@id":"https://ai.promptuary.in/#course","name":"Promptuary AI","url":"https://ai.promptuary.in/","description":"A free course on AI and data science, from the first line of Python to agents. Lessons with drawings, charts you can move, code that was really run, and quizzes.","provider":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}},"publisher":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}}</script>
+</head>
+<body>
+<a class="skip" href="#page">Skip to content</a>
+<header class="top">
+  <div class="top-start">
+    <button id="menu-button" class="pr-icon-btn" aria-label="Lessons" data-tooltip="Lessons" aria-expanded="false" aria-controls="menu"></button>
+    <a class="lockup" href="../"><img src="../favicon.svg" alt="" width="28" height="28"><b>Promptuary</b><span>AI</span></a>
+  </div>
+  <div class="top-middle"><button id="search-button" class="search-button" aria-haspopup="dialog"></button></div>
+  <div class="top-end">
+    <button id="search-icon" class="pr-icon-btn" aria-label="Search" data-tooltip="Search" aria-haspopup="dialog"></button>
+    <button id="theme-button" class="pr-icon-btn"></button>
+    <button id="settings-button" class="pr-icon-btn" aria-label="Settings" data-tooltip="Settings" aria-haspopup="dialog"></button>
+    <button id="help-button" class="pr-icon-btn" aria-label="Help" data-tooltip="Help" aria-haspopup="dialog"></button>
+  </div>
+</header>
+<div class="frame">
+  <nav id="menu" aria-label="Lessons"></nav>
+  <main id="page" tabindex="-1" class="guide" data-at="tool-calling">
+<p class="facts" data-still><span>Building with language models</span><span>Intermediate</span><span>7 min</span></p>
+<h1>Let the model use tools</h1>
+<p class="lead">A language model doesn’t know the weather, can’t calculate reliably, and has no access to your calendar. But it can say: “Someone should call <code>weather(&quot;Pune&quot;)</code> now.” That is enough.</p>
+<h2 id="who-does-what">Who does what?</h2>
+<p>The model <strong>asks</strong> for a call. <strong>Your program</strong> makes it and sends back the result. The model itself runs nothing.</p>
+<step-diagram name="tool-call" heading="Ask, run, report back"><noscript><p><b>Ask, run, report back</b></p><ol><li>A question the model can’t know the answer to.</li><li>You send it along with a list of the available tools.</li><li>The model answers with a <b>request</b>. It doesn’t run anything itself.</li><li>Your program checks the request and runs it.</li><li>The result comes back.</li><li>It is added to the conversation.</li><li>Now the model can answer.</li></ol></noscript></step-diagram>
+<ol>
+<li>You send the question and a list of tools: name, description, parameters as a schema.</li>
+<li>The model answers with a request instead of text: <code>{&quot;name&quot;: &quot;weather&quot;, &quot;arguments&quot;: {&quot;city&quot;: &quot;Pune&quot;}}</code>.</li>
+<li>Your code checks and runs it.</li>
+<li>The result goes back as a new message.</li>
+<li>The model answers, or asks for another tool.</li>
+</ol>
+<figure class="example"><figcaption><b>The loop, with a stand-in for the model</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: The loop, with a stand-in for the model"><span class="k">import</span> json
+<span class="k">def</span> stock(item): <span class="k">return</span> {<span class="s">&#34;pump&#34;</span>: <span class="n">3</span>, <span class="s">&#34;bell&#34;</span>: <span class="n">0</span>}.get(item, <span class="s">&#34;unknown item&#34;</span>)
+<span class="k">def</span> price(item): <span class="k">return</span> {<span class="s">&#34;pump&#34;</span>: <span class="n">18.5</span>, <span class="s">&#34;bell&#34;</span>: <span class="n">7.0</span>}.get(item, <span class="s">&#34;unknown item&#34;</span>)
+TOOLS = {<span class="s">&#34;stock&#34;</span>: stock, <span class="s">&#34;price&#34;</span>: price}
+
+script = iter([{<span class="s">&#34;tool&#34;</span>: <span class="s">&#34;stock&#34;</span>, <span class="s">&#34;arguments&#34;</span>: {<span class="s">&#34;item&#34;</span>: <span class="s">&#34;pump&#34;</span>}}, {<span class="s">&#34;tool&#34;</span>: <span class="s">&#34;price&#34;</span>, <span class="s">&#34;arguments&#34;</span>: {<span class="s">&#34;item&#34;</span>: <span class="s">&#34;pump&#34;</span>}},
+               {<span class="s">&#34;text&#34;</span>: <span class="s">&#34;Yes, we have 3 pumps in stock, at €18.50 each.&#34;</span>}])
+<span class="k">def</span> model(messages): <span class="k">return</span> next(script)                         <span class="m"># a real model decides here, from the messages</span>
+
+messages = [{<span class="s">&#34;role&#34;</span>: <span class="s">&#34;user&#34;</span>, <span class="s">&#34;content&#34;</span>: <span class="s">&#34;Do you have pumps, and what do they cost?&#34;</span>}]
+<span class="k">for</span> _ <span class="k">in</span> range(<span class="n">10</span>):                                              <span class="m"># never without a limit</span>
+    answer = model(messages)
+    <span class="k">if</span> <span class="s">&#34;text&#34;</span> <span class="k">in</span> answer: print(<span class="s">&#34;answer:&#34;</span>, answer[<span class="s">&#34;text&#34;</span>]); <span class="k">break</span>
+    <span class="k">try</span>: result = TOOLS[answer[<span class="s">&#34;tool&#34;</span>]](**answer[<span class="s">&#34;arguments&#34;</span>])
+    <span class="k">except</span> Exception <span class="k">as</span> error: result = <span class="s">f&#34;Error: {error}&#34;</span>        <span class="m"># the model may correct itself</span>
+    print(<span class="s">&#34;call:  &#34;</span>, answer[<span class="s">&#34;tool&#34;</span>], json.dumps(answer[<span class="s">&#34;arguments&#34;</span>]), <span class="s">&#34;→&#34;</span>, result)
+    messages.append({<span class="s">&#34;role&#34;</span>: <span class="s">&#34;tool&#34;</span>, <span class="s">&#34;name&#34;</span>: answer[<span class="s">&#34;tool&#34;</span>], <span class="s">&#34;content&#34;</span>: str(result)})</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: The loop, with a stand-in for the model">call:   stock {&quot;item&quot;: &quot;pump&quot;} → 3
+call:   price {&quot;item&quot;: &quot;pump&quot;} → 18.5
+answer: Yes, we have 3 pumps in stock, at €18.50 each.</pre></figure>
+<p>This loop, by the way, is already the core of an <a href="../what-is-an-agent/">agent</a>.</p>
+<h2 id="describe-tools-well">Describe tools well</h2>
+<p>The description is the model’s only manual.</p>
+<ul>
+<li><strong>When</strong> to use it, and when not.</li>
+<li>What each parameter means, with an example: <code>date: like 2026-03-02</code>.</li>
+<li>What comes back.</li>
+<li>Few, clearly different tools. With 60 similar ones, the choice becomes poor.</li>
+<li><strong>Errors that help:</strong> “Unknown city ‘Puna’. Did you mean ‘Pune’?” beats “Error 400”.</li>
+<li><strong>Short results.</strong> 5,000 lines of raw data fill the context.</li>
+</ul>
+<h2 id="safety">Safety</h2>
+<p>Treat arguments from the model like input from a stranger.</p>
+<ul>
+<li>Check types, ranges and <strong>permissions</strong>: may <em>this user</em> see this order?</li>
+<li>Never put them unchecked into SQL or a shell.</li>
+<li>Reading may be free. Writing, paying, deleting and sending should need a <a href="../human-in-the-loop/">person’s yes</a>.</li>
+<li>Make calls repeatable without harm, with an ID that prevents double bookings.</li>
+</ul>
+<h2 id="several-at-once">Several at once</h2>
+<p>If calls don’t depend on each other, models can ask for several in one step. Run them at the same time.</p>
+<quick-check><p>Who runs the function in tool calling?</p><ul><li>The model</li><li right>Your program, after checking the request</li><li>The provider of the model, always</li></ul><div>That’s the point at which you keep control. Some providers offer their own tools as well, such as web search, which run on their side.</div></quick-check>
+<h2 id="sources-and-further-reading">Sources and further reading</h2>
+<ul class="links"><li><a href="https://arxiv.org/abs/2302.04761">Schick and others: Toolformer</a></li><li><a href="https://huggingface.co/docs/transformers/chat_extras">Hugging Face: Tool use</a></li><li><a href="https://gorilla.cs.berkeley.edu/leaderboard.html">Berkeley Function-Calling Leaderboard</a></li></ul>
+<nav class="next" aria-label="Previous and next lesson" data-still><a class="next-link back" href="../structured-output/"><small>Back</small>Answers that code can read</a><a class="next-link on" href="../embeddings-search/"><small>Next</small>Search by meaning</a></nav>
+</main>
+</div>
+<dialog id="search-dialog" class="palette" aria-label="Search"></dialog>
+<dialog id="settings-dialog" class="settings" aria-labelledby="settings-title"></dialog>
+<dialog id="help-dialog" aria-labelledby="help-title"></dialog>
+<div id="toast" class="toast-area" role="status"></div>
+<noscript><style>.top-middle,.top-end,#menu{display:none}step-diagram,live-chart,try-code{display:block;padding:4px 20px}.frame{display:block}</style></noscript>
+<script type="module" src="../app.js"></script>
+</body>
+</html>

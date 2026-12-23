@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en" data-facet="amber">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Learning rate schedules · AI</title>
+<meta name="description" content="If you can tune only one thing, tune the learning rate. And it shouldn’t stay the same from start to end.">
+<meta name="application-name" content="AI">
+<meta name="apple-mobile-web-app-title" content="AI">
+<meta property="og:site_name" content="Promptuary AI">
+<meta property="og:title" content="Learning rate schedules · Promptuary AI">
+<meta property="og:description" content="If you can tune only one thing, tune the learning rate. And it shouldn’t stay the same from start to end.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ai.promptuary.in/lr-schedules/">
+<meta property="og:image" content="https://ai.promptuary.in/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Promptuary AI: logo and address">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ai.promptuary.in/lr-schedules/">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<script>try{var t=localStorage.getItem('ai-theme')||'system',c=localStorage.getItem('ai-contrast'),e=document.documentElement,d=e.classList;d.add('js');
+if(t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches))d.add('dark');
+if(t==='sepia')d.add('theme-sepia');
+if(localStorage.getItem('ai-look')==='bold')e.dataset.look='bold';
+if(c?c==='high':matchMedia('(prefers-contrast: more)').matches)d.add('high-contrast');
+var r=JSON.parse(localStorage.getItem('ai-reading')||'{}');for(var k in r)if(/^(text|code|size|spacing|width|justify)$/.test(k))e.dataset[k]=r[k]}catch(e){}</script>
+<link rel="stylesheet" href="../promptuary.css">
+<link rel="stylesheet" href="../kit/kit.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../kit/calm.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Learning rate schedules","description":"If you can tune only one thing, tune the learning rate. And it shouldn’t stay the same from start to end.","url":"https://ai.promptuary.in/lr-schedules/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Lesson","educationalLevel":"Intermediate","timeRequired":"PT7M","dateModified":"2026-12-23","isPartOf":{"@type":"Course","@id":"https://ai.promptuary.in/#course","name":"Promptuary AI","url":"https://ai.promptuary.in/","description":"A free course on AI and data science, from the first line of Python to agents. Lessons with drawings, charts you can move, code that was really run, and quizzes.","provider":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}},"publisher":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}}</script>
+</head>
+<body>
+<a class="skip" href="#page">Skip to content</a>
+<header class="top">
+  <div class="top-start">
+    <button id="menu-button" class="pr-icon-btn" aria-label="Lessons" data-tooltip="Lessons" aria-expanded="false" aria-controls="menu"></button>
+    <a class="lockup" href="../"><img src="../favicon.svg" alt="" width="28" height="28"><b>Promptuary</b><span>AI</span></a>
+  </div>
+  <div class="top-middle"><button id="search-button" class="search-button" aria-haspopup="dialog"></button></div>
+  <div class="top-end">
+    <button id="search-icon" class="pr-icon-btn" aria-label="Search" data-tooltip="Search" aria-haspopup="dialog"></button>
+    <button id="theme-button" class="pr-icon-btn"></button>
+    <button id="settings-button" class="pr-icon-btn" aria-label="Settings" data-tooltip="Settings" aria-haspopup="dialog"></button>
+    <button id="help-button" class="pr-icon-btn" aria-label="Help" data-tooltip="Help" aria-haspopup="dialog"></button>
+  </div>
+</header>
+<div class="frame">
+  <nav id="menu" aria-label="Lessons"></nav>
+  <main id="page" tabindex="-1" class="guide" data-at="lr-schedules">
+<p class="facts" data-still><span>Deep learning foundations</span><span>Intermediate</span><span>7 min</span></p>
+<h1>Learning rate schedules</h1>
+<p class="lead">If you can tune only one thing, tune the learning rate. And it shouldn’t stay the same from start to end.</p>
+<h2 id="large-steps-first-small-steps-later">Large steps first, small steps later</h2>
+<p>Early on, you want to cross the landscape quickly. At the end, you want to settle at the bottom, and large steps would bounce around it.</p>
+<live-chart name="schedules" heading="Warm-up and decay"><noscript><p>Warm-up and decay: this chart needs JavaScript.</p></noscript></live-chart>
+<ul>
+<li><strong>Step decay:</strong> divide by 10 at certain epochs. The classic for image models.</li>
+<li><strong>Cosine decay:</strong> falls gently to nearly zero. The usual choice today.</li>
+<li><strong>Linear decay:</strong> much the same, and just as good for fine-tuning.</li>
+<li><strong>One cycle:</strong> up, then down. Fast training for small models.</li>
+</ul>
+<h2 id="warm-up">Warm-up</h2>
+<p>Start with a tiny rate and raise it over the first few hundred or thousand steps. At the beginning, the weights are random, gradients are large, and Adam’s averages know nothing yet. One huge early step can ruin the run. Transformers nearly always need it.</p>
+<figure class="example"><figcaption><b>Warm-up, then cosine</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: Warm-up, then cosine"><span class="k">import</span> math
+<span class="k">def</span> rate(step, total=<span class="n">1000</span>, warmup=<span class="n">100</span>, top=3e-<span class="n">4</span>, lowest=3e-<span class="n">5</span>):
+    <span class="k">if</span> step &#60; warmup:
+        <span class="k">return</span> top * (step + <span class="n">1</span>) / warmup
+    done = (step - warmup) / (total - warmup)
+    <span class="k">return</span> lowest + (top - lowest) * (<span class="n">1</span> + math.cos(math.pi * done)) / <span class="n">2</span>
+print([<span class="s">f&#34;{rate(s):.1e}&#34;</span> <span class="k">for</span> s <span class="k">in</span> (<span class="n">0</span>, <span class="n">50</span>, <span class="n">100</span>, <span class="n">400</span>, <span class="n">700</span>, <span class="n">999</span>)])</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: Warm-up, then cosine">['3.0e-06', '1.5e-04', '3.0e-04', '2.3e-04', '9.8e-05', '3.0e-05']</pre></figure>
+<h2 id="find-a-good-rate-in-two-minutes">Find a good rate in two minutes</h2>
+<p>The <strong>range test</strong>: begin with 1e-7, multiply a little after each batch, and draw the loss. It is flat, then falls, then explodes. Choose about a tenth of the value where it explodes.</p>
+<h2 id="batch-size-and-learning-rate-belong-together">Batch size and learning rate belong together</h2>
+<p>A larger batch gives a more exact gradient, so you may take larger steps. Rules of thumb: twice the batch, twice the rate with SGD, and about 1.4 times (<span class="m"><math><msqrt><mn>2</mn></msqrt></math></span>) with Adam. They hold only up to a point.</p>
+<h2 id="averages-at-the-end">Averages at the end</h2>
+<p>The path near the end still trembles. An average of the last weights often lies closer to the middle of the valley. An <strong>exponential moving average (EMA)</strong> of the weights is standard for image generators.</p>
+<quick-check><p>Training a transformer, the loss jumps to <code>nan</code> within the first 50 steps. What do you try?</p><ul><li>Longer training</li><li right>A warm-up and gradient clipping, or a lower top rate</li><li>A larger batch only</li></ul><div>The first steps are the most fragile. A gentle start and a limit on the gradient usually fix it.</div></quick-check>
+<h2 id="sources-and-further-reading">Sources and further reading</h2>
+<ul class="links"><li><a href="https://arxiv.org/abs/1506.01186">Smith: Cyclical learning rates and the range test</a></li><li><a href="https://arxiv.org/abs/1706.02677">Goyal and others: Accurate, large minibatch SGD</a></li><li><a href="https://docs.pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate">PyTorch: How to adjust the learning rate</a></li></ul>
+<nav class="next" aria-label="Previous and next lesson" data-still><a class="next-link back" href="../optimisers/"><small>Back</small>Optimisers: from SGD to Adam</a><a class="next-link on" href="../init-norm/"><small>Next</small>Starting values and normalisation</a></nav>
+</main>
+</div>
+<dialog id="search-dialog" class="palette" aria-label="Search"></dialog>
+<dialog id="settings-dialog" class="settings" aria-labelledby="settings-title"></dialog>
+<dialog id="help-dialog" aria-labelledby="help-title"></dialog>
+<div id="toast" class="toast-area" role="status"></div>
+<noscript><style>.top-middle,.top-end,#menu{display:none}step-diagram,live-chart,try-code{display:block;padding:4px 20px}.frame{display:block}</style></noscript>
+<script type="module" src="../app.js"></script>
+</body>
+</html>

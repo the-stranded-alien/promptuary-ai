@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en" data-facet="amber">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What an agent is · AI</title>
+<meta name="description" content="A chatbot answers. An agent gets things done: it looks at the situation, does something, looks at the result, and goes on until the goal is reached.">
+<meta name="application-name" content="AI">
+<meta name="apple-mobile-web-app-title" content="AI">
+<meta property="og:site_name" content="Promptuary AI">
+<meta property="og:title" content="What an agent is · Promptuary AI">
+<meta property="og:description" content="A chatbot answers. An agent gets things done: it looks at the situation, does something, looks at the result, and goes on until the goal is reached.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ai.promptuary.in/what-is-an-agent/">
+<meta property="og:image" content="https://ai.promptuary.in/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Promptuary AI: logo and address">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ai.promptuary.in/what-is-an-agent/">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<script>try{var t=localStorage.getItem('ai-theme')||'system',c=localStorage.getItem('ai-contrast'),e=document.documentElement,d=e.classList;d.add('js');
+if(t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches))d.add('dark');
+if(t==='sepia')d.add('theme-sepia');
+if(localStorage.getItem('ai-look')==='bold')e.dataset.look='bold';
+if(c?c==='high':matchMedia('(prefers-contrast: more)').matches)d.add('high-contrast');
+var r=JSON.parse(localStorage.getItem('ai-reading')||'{}');for(var k in r)if(/^(text|code|size|spacing|width|justify)$/.test(k))e.dataset[k]=r[k]}catch(e){}</script>
+<link rel="stylesheet" href="../promptuary.css">
+<link rel="stylesheet" href="../kit/kit.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../kit/calm.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"What an agent is","description":"A chatbot answers. An agent gets things done: it looks at the situation, does something, looks at the result, and goes on until the goal is reached.","url":"https://ai.promptuary.in/what-is-an-agent/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Lesson","educationalLevel":"Beginner","timeRequired":"PT8M","dateModified":"2026-12-23","isPartOf":{"@type":"Course","@id":"https://ai.promptuary.in/#course","name":"Promptuary AI","url":"https://ai.promptuary.in/","description":"A free course on AI and data science, from the first line of Python to agents. Lessons with drawings, charts you can move, code that was really run, and quizzes.","provider":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}},"publisher":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}}</script>
+</head>
+<body>
+<a class="skip" href="#page">Skip to content</a>
+<header class="top">
+  <div class="top-start">
+    <button id="menu-button" class="pr-icon-btn" aria-label="Lessons" data-tooltip="Lessons" aria-expanded="false" aria-controls="menu"></button>
+    <a class="lockup" href="../"><img src="../favicon.svg" alt="" width="28" height="28"><b>Promptuary</b><span>AI</span></a>
+  </div>
+  <div class="top-middle"><button id="search-button" class="search-button" aria-haspopup="dialog"></button></div>
+  <div class="top-end">
+    <button id="search-icon" class="pr-icon-btn" aria-label="Search" data-tooltip="Search" aria-haspopup="dialog"></button>
+    <button id="theme-button" class="pr-icon-btn"></button>
+    <button id="settings-button" class="pr-icon-btn" aria-label="Settings" data-tooltip="Settings" aria-haspopup="dialog"></button>
+    <button id="help-button" class="pr-icon-btn" aria-label="Help" data-tooltip="Help" aria-haspopup="dialog"></button>
+  </div>
+</header>
+<div class="frame">
+  <nav id="menu" aria-label="Lessons"></nav>
+  <main id="page" tabindex="-1" class="guide" data-at="what-is-an-agent">
+<p class="facts" data-still><span>Agentic AI</span><span>Beginner</span><span>8 min</span></p>
+<h1>What an agent is</h1>
+<p class="lead">A chatbot answers. An agent gets things done: it looks at the situation, does something, looks at the result, and goes on until the goal is reached.</p>
+<h2 id="the-definition">The definition</h2>
+<p><strong>An agent is a language model that uses tools in a loop to reach a goal.</strong> The decisive part: the <em>model</em> chooses the next step, not your code.</p>
+<step-diagram name="agent-loop" heading="Look, decide, act, again"><noscript><p><b>Look, decide, act, again</b></p><ol><li>You give a goal, not the steps.</li><li>The model chooses the next action.</li><li>The tool does it.</li><li>The result comes back. The model <b>sees</b> what happened.</li><li>It decides again, now knowing more. And again, and again.</li><li>Until the goal is reached, or a limit.</li></ol></noscript></step-diagram>
+<h2 id="a-question-of-degree">A question of degree</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Who decides the way?</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>One request</td>
+<td>nobody, there’s only one step</td>
+<td>summarise</td>
+</tr>
+<tr>
+<td><strong>Workflow</strong></td>
+<td>your code, with fixed steps</td>
+<td>translate → check → send</td>
+</tr>
+<tr>
+<td><strong>Router</strong></td>
+<td>the model chooses one of a few paths</td>
+<td>sort support requests</td>
+</tr>
+<tr>
+<td><strong>Agent</strong></td>
+<td>the model, at each step</td>
+<td>“Find the bug and fix it”</td>
+</tr>
+</tbody>
+</table></div>
+<p>More freedom means more possible tasks, and also more cost, waiting time and surprises.</p>
+<h2 id="do-you-need-one">Do you need one?</h2>
+<p>Use an agent when</p>
+<ul>
+<li>the number of steps <strong>isn’t known</strong> beforehand,</li>
+<li>the path depends on what turns up,</li>
+<li>you can <strong>check</strong> the result,</li>
+<li>mistakes can be undone.</li>
+</ul>
+<p>If you can draw the process as a flow chart, write it as a flow chart. A <a href="../workflow-patterns/">workflow</a> is faster, cheaper and easier to test.</p>
+<h2 id="why-long-tasks-are-hard">Why long tasks are hard</h2>
+<p>If each step succeeds with 95%, how often do 20 in a row succeed?</p>
+<live-chart name="steps-success" heading="Small errors add up"><noscript><p>Small errors add up: this chart needs JavaScript.</p></noscript></live-chart>
+<figure class="example"><figcaption><b>Repairing is worth more than perfection</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: Repairing is worth more than perfection"><span class="k">import</span> numpy <span class="k">as</span> np
+rng = np.random.default_rng(<span class="n">0</span>)
+<span class="k">def</span> run(steps, ok, notices, tries=20_000):
+    good = np.ones(tries, bool)
+    <span class="k">for</span> _ <span class="k">in</span> range(steps):
+        fail = rng.random(tries) &#62; ok
+        repaired = fail &#38; (rng.random(tries) &#60; notices) &#38; (rng.random(tries) &#60; ok)
+        good &#38;= ~fail | repaired
+    <span class="k">return</span> good.mean()
+<span class="k">for</span> n <span class="k">in</span> (<span class="n">0</span>, .<span class="n">5</span>, .<span class="n">9</span>): print(<span class="s">f&#34;20 steps at 95%, notices {n:.0%} of its mistakes: {run(20, .95, n):.0%} succeed&#34;</span>)</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: Repairing is worth more than perfection">20 steps at 95%, notices 0% of its mistakes: 36% succeed
+20 steps at 95%, notices 50% of its mistakes: 59% succeed
+20 steps at 95%, notices 90% of its mistakes: 87% succeed</pre></figure>
+<p>So the ability to <strong>check and correct</strong> is more important than a perfect single step. Give an agent tests, error messages and ways to look at its results.</p>
+<h2 id="the-parts">The parts</h2>
+<ul>
+<li><strong>Model:</strong> decides.</li>
+<li><strong><a href="../agent-tools/">Tools</a>:</strong> act.</li>
+<li><strong><a href="../agent-memory/">Context and memory</a>:</strong> what it knows.</li>
+<li><strong><a href="../agent-safety/">Limits</a>:</strong> steps, money, rights.</li>
+<li><strong><a href="../agent-observability/">Records</a>:</strong> what did it do?</li>
+</ul>
+<p>How different frameworks build this is shown, with a drawing for every step, in our course <a href="https://ai-frameworks.promptuary.in">AI Frameworks</a>.</p>
+<quick-check><p>An online shop wants: “New order → check address → create label → send mail.” What do you build?</p><ul><li>An agent with four tools</li><li right>A fixed workflow, without an agent</li><li>Several agents</li></ul><div>Steps and order are known. A model would only add doubt.</div></quick-check>
+<h2 id="sources-and-further-reading">Sources and further reading</h2>
+<ul class="links"><li><a href="https://huggingface.co/learn/agents-course/unit0/introduction">Hugging Face: AI agents course</a></li><li><a href="https://www.anthropic.com/engineering/building-effective-agents">Anthropic: Building effective agents</a></li><li><a href="https://llmagents-learning.org/">Berkeley: Large language model agents</a></li></ul>
+<nav class="next" aria-label="Previous and next lesson" data-still><a class="next-link back" href="../prompt-injection/"><small>Back</small>Attacks and guardrails</a><a class="next-link on" href="../react-loop/"><small>Next</small>The loop: think, act, look</a></nav>
+</main>
+</div>
+<dialog id="search-dialog" class="palette" aria-label="Search"></dialog>
+<dialog id="settings-dialog" class="settings" aria-labelledby="settings-title"></dialog>
+<dialog id="help-dialog" aria-labelledby="help-title"></dialog>
+<div id="toast" class="toast-area" role="status"></div>
+<noscript><style>.top-middle,.top-end,#menu{display:none}step-diagram,live-chart,try-code{display:block;padding:4px 20px}.frame{display:block}</style></noscript>
+<script type="module" src="../app.js"></script>
+</body>
+</html>

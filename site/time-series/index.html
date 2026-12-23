@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en" data-facet="amber">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Time series · AI</title>
+<meta name="description" content="Sales by day, temperature by hour, heartbeats by millisecond. The order matters, and yesterday tells you about today. That changes nearly everything.">
+<meta name="application-name" content="AI">
+<meta name="apple-mobile-web-app-title" content="AI">
+<meta property="og:site_name" content="Promptuary AI">
+<meta property="og:title" content="Time series · Promptuary AI">
+<meta property="og:description" content="Sales by day, temperature by hour, heartbeats by millisecond. The order matters, and yesterday tells you about today. That changes nearly everything.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ai.promptuary.in/time-series/">
+<meta property="og:image" content="https://ai.promptuary.in/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Promptuary AI: logo and address">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ai.promptuary.in/time-series/">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<script>try{var t=localStorage.getItem('ai-theme')||'system',c=localStorage.getItem('ai-contrast'),e=document.documentElement,d=e.classList;d.add('js');
+if(t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches))d.add('dark');
+if(t==='sepia')d.add('theme-sepia');
+if(localStorage.getItem('ai-look')==='bold')e.dataset.look='bold';
+if(c?c==='high':matchMedia('(prefers-contrast: more)').matches)d.add('high-contrast');
+var r=JSON.parse(localStorage.getItem('ai-reading')||'{}');for(var k in r)if(/^(text|code|size|spacing|width|justify)$/.test(k))e.dataset[k]=r[k]}catch(e){}</script>
+<link rel="stylesheet" href="../promptuary.css">
+<link rel="stylesheet" href="../kit/kit.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../kit/calm.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Time series","description":"Sales by day, temperature by hour, heartbeats by millisecond. The order matters, and yesterday tells you about today. That changes nearly everything.","url":"https://ai.promptuary.in/time-series/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Lesson","educationalLevel":"Intermediate","timeRequired":"PT8M","dateModified":"2026-12-23","isPartOf":{"@type":"Course","@id":"https://ai.promptuary.in/#course","name":"Promptuary AI","url":"https://ai.promptuary.in/","description":"A free course on AI and data science, from the first line of Python to agents. Lessons with drawings, charts you can move, code that was really run, and quizzes.","provider":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}},"publisher":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}}</script>
+</head>
+<body>
+<a class="skip" href="#page">Skip to content</a>
+<header class="top">
+  <div class="top-start">
+    <button id="menu-button" class="pr-icon-btn" aria-label="Lessons" data-tooltip="Lessons" aria-expanded="false" aria-controls="menu"></button>
+    <a class="lockup" href="../"><img src="../favicon.svg" alt="" width="28" height="28"><b>Promptuary</b><span>AI</span></a>
+  </div>
+  <div class="top-middle"><button id="search-button" class="search-button" aria-haspopup="dialog"></button></div>
+  <div class="top-end">
+    <button id="search-icon" class="pr-icon-btn" aria-label="Search" data-tooltip="Search" aria-haspopup="dialog"></button>
+    <button id="theme-button" class="pr-icon-btn"></button>
+    <button id="settings-button" class="pr-icon-btn" aria-label="Settings" data-tooltip="Settings" aria-haspopup="dialog"></button>
+    <button id="help-button" class="pr-icon-btn" aria-label="Help" data-tooltip="Help" aria-haspopup="dialog"></button>
+  </div>
+</header>
+<div class="frame">
+  <nav id="menu" aria-label="Lessons"></nav>
+  <main id="page" tabindex="-1" class="guide" data-at="time-series">
+<p class="facts" data-still><span>Machine learning at work</span><span>Intermediate</span><span>8 min</span></p>
+<h1>Time series</h1>
+<p class="lead">Sales by day, temperature by hour, heartbeats by millisecond. The order matters, and yesterday tells you about today. That changes nearly everything.</p>
+<h2 id="take-it-apart">Take it apart</h2>
+<div class="maths" tabindex="0" role="region" aria-label="Formula 1"><math display="block" class="tml-display" style="display:block math;"><mrow><msub><mi>y</mi><mi>t</mi></msub><mo>=</mo><msub><mtext>trend</mtext><mi>t</mi></msub><mrow><mspace width="0.222em"></mspace><mo>+</mo><mspace width="0.222em"></mspace></mrow><msub><mtext>season</mtext><mi>t</mi></msub><mrow><mspace width="0.222em"></mspace><mo>+</mo><mspace width="0.222em"></mspace></mrow><msub><mtext>rest</mtext><mi>t</mi></msub></mrow></math></div>
+<ul>
+<li><strong>Trend:</strong> the slow movement.</li>
+<li><strong>Season:</strong> a pattern with a fixed period, such as the week.</li>
+<li><strong>Rest:</strong> what is left. If you still see a pattern there, you missed something.</li>
+</ul>
+<p>If the ups and downs grow with the level, the parts are multiplied. Take logarithms, and they add up again.</p>
+<live-chart name="time-parts" heading="Trend, season and noise"><noscript><p>Trend, season and noise: this chart needs JavaScript.</p></noscript></live-chart>
+<h2 id="words-to-know">Words to know</h2>
+<ul>
+<li><strong>Autocorrelation:</strong> how strongly does a value relate to the one <span class="m"><math><mi>k</mi></math></span> steps before? A peak at 7 means a weekly pattern.</li>
+<li><strong>Stationary:</strong> the behaviour doesn’t change over time. Many methods need that. <strong>Differencing</strong> (<span class="m"><math><mrow><msub><mi>y</mi><mi>t</mi></msub><mo>−</mo><msub><mi>y</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub></mrow></math></span>) removes a trend.</li>
+<li><strong>Random walk:</strong> today is yesterday plus noise. Share prices look very much like that. The best forecast is today’s value.</li>
+</ul>
+<h2 id="baselines-that-are-hard-to-beat">Baselines that are hard to beat</h2>
+<ul>
+<li><strong>Naive:</strong> the last value.</li>
+<li><strong>Seasonal naive:</strong> the value a week, or a year, ago.</li>
+</ul>
+<p>Many impressive models lose to the second one. Always compare.</p>
+<h2 id="classical-models">Classical models</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Idea</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Exponential smoothing (ETS)</strong></td>
+<td>A weighted average, where recent values count more. Trend and season as extras</td>
+</tr>
+<tr>
+<td><strong>ARIMA</strong></td>
+<td>AR: past values. I: differences. MA: past errors</td>
+</tr>
+<tr>
+<td><strong>SARIMAX</strong></td>
+<td>The same with season and outside influences such as holidays</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="example"><figcaption><b>Beat last week’s value</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: Beat last week’s value"><span class="k">import</span> numpy <span class="k">as</span> np
+<span class="k">import</span> warnings; warnings.filterwarnings(<span class="s">&#34;ignore&#34;</span>)
+<span class="k">from</span> statsmodels.tsa.holtwinters <span class="k">import</span> ExponentialSmoothing
+rng = np.random.default_rng(<span class="n">0</span>)
+t = np.arange(<span class="n">400</span>)
+sales = <span class="n">100</span> + <span class="n">0.1</span> * t + <span class="n">20</span> * np.sin(<span class="n">2</span> * np.pi * t / <span class="n">7</span>) + rng.normal(<span class="n">0</span>, <span class="n">5</span>, <span class="n">400</span>)
+past, future = sales[:<span class="n">372</span>], sales[<span class="n">372</span>:]
+model = ExponentialSmoothing(past, trend=<span class="s">&#34;add&#34;</span>, seasonal=<span class="s">&#34;add&#34;</span>, seasonal_periods=<span class="n">7</span>).fit()
+mae = <span class="k">lambda</span> guess: np.abs(guess - future).mean().round(<span class="n">1</span>)
+print(<span class="s">&#34;last value:   &#34;</span>, mae(np.full(<span class="n">28</span>, past[-<span class="n">1</span>])))
+print(<span class="s">&#34;last week:    &#34;</span>, mae(np.tile(past[-<span class="n">7</span>:], <span class="n">4</span>)))
+print(<span class="s">&#34;smoothing:    &#34;</span>, mae(model.forecast(<span class="n">28</span>)))</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: Beat last week’s value">last value:    12.5
+last week:     4.3
+smoothing:     3.7</pre></figure>
+<h2 id="test-in-the-direction-of-time">Test in the direction of time</h2>
+<p>Never shuffle. Train up to March and test on April. Then train up to April and test on May. This <strong>rolling origin</strong> shows how the method would have done in real life.</p>
+<step-diagram name="rolling-origin" heading="Move the border forward"><noscript><p><b>Move the border forward</b></p><ol><li>Train on January to March, and test on April. May doesn’t exist yet.</li><li>Move the border: now April is known, and May is the test.</li><li>The future never helps to predict the past, just as in real life.</li></ol></noscript></step-diagram>
+<quick-check><p>You shuffle a time series before splitting it. Why is the score too good?</p><ul><li>It isn’t</li><li right>The model has seen days right before and after each test day</li><li>Shuffling removes the noise</li></ul><div>It only has to fill small gaps, and never has to predict the future.</div></quick-check>
+<h2 id="sources-and-further-reading">Sources and further reading</h2>
+<ul class="links"><li><a href="https://otexts.com/fpp3/">Forecasting: Principles and Practice, free online</a></li><li><a href="https://www.statsmodels.org/stable/tsa.html">statsmodels: Time series analysis</a></li><li><a href="https://www.kaggle.com/learn/time-series">Kaggle Learn: Time Series</a></li></ul>
+<nav class="next" aria-label="Previous and next lesson" data-still><a class="next-link back" href="../semi-supervised/"><small>Back</small>Few labels, much data</a><a class="next-link on" href="../forecasting-ml/"><small>Next</small>Forecasts with machine learning</a></nav>
+</main>
+</div>
+<dialog id="search-dialog" class="palette" aria-label="Search"></dialog>
+<dialog id="settings-dialog" class="settings" aria-labelledby="settings-title"></dialog>
+<dialog id="help-dialog" aria-labelledby="help-title"></dialog>
+<div id="toast" class="toast-area" role="status"></div>
+<noscript><style>.top-middle,.top-end,#menu{display:none}step-diagram,live-chart,try-code{display:block;padding:4px 20px}.frame{display:block}</style></noscript>
+<script type="module" src="../app.js"></script>
+</body>
+</html>

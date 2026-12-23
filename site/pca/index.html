@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en" data-facet="amber">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Principal component analysis · AI</title>
+<meta name="description" content="A shadow on the wall shows a hand in two dimensions. Turn the hand well, and you can tell what it is. PCA finds the direction of light that keeps the most.">
+<meta name="application-name" content="AI">
+<meta name="apple-mobile-web-app-title" content="AI">
+<meta property="og:site_name" content="Promptuary AI">
+<meta property="og:title" content="Principal component analysis · Promptuary AI">
+<meta property="og:description" content="A shadow on the wall shows a hand in two dimensions. Turn the hand well, and you can tell what it is. PCA finds the direction of light that keeps the most.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ai.promptuary.in/pca/">
+<meta property="og:image" content="https://ai.promptuary.in/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Promptuary AI: logo and address">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ai.promptuary.in/pca/">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<script>try{var t=localStorage.getItem('ai-theme')||'system',c=localStorage.getItem('ai-contrast'),e=document.documentElement,d=e.classList;d.add('js');
+if(t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches))d.add('dark');
+if(t==='sepia')d.add('theme-sepia');
+if(localStorage.getItem('ai-look')==='bold')e.dataset.look='bold';
+if(c?c==='high':matchMedia('(prefers-contrast: more)').matches)d.add('high-contrast');
+var r=JSON.parse(localStorage.getItem('ai-reading')||'{}');for(var k in r)if(/^(text|code|size|spacing|width|justify)$/.test(k))e.dataset[k]=r[k]}catch(e){}</script>
+<link rel="stylesheet" href="../promptuary.css">
+<link rel="stylesheet" href="../kit/kit.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../kit/calm.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Principal component analysis","description":"A shadow on the wall shows a hand in two dimensions. Turn the hand well, and you can tell what it is. PCA finds the direction of light that keeps the most.","url":"https://ai.promptuary.in/pca/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Lesson","educationalLevel":"Intermediate","timeRequired":"PT7M","dateModified":"2026-12-23","isPartOf":{"@type":"Course","@id":"https://ai.promptuary.in/#course","name":"Promptuary AI","url":"https://ai.promptuary.in/","description":"A free course on AI and data science, from the first line of Python to agents. Lessons with drawings, charts you can move, code that was really run, and quizzes.","provider":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}},"publisher":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}}</script>
+</head>
+<body>
+<a class="skip" href="#page">Skip to content</a>
+<header class="top">
+  <div class="top-start">
+    <button id="menu-button" class="pr-icon-btn" aria-label="Lessons" data-tooltip="Lessons" aria-expanded="false" aria-controls="menu"></button>
+    <a class="lockup" href="../"><img src="../favicon.svg" alt="" width="28" height="28"><b>Promptuary</b><span>AI</span></a>
+  </div>
+  <div class="top-middle"><button id="search-button" class="search-button" aria-haspopup="dialog"></button></div>
+  <div class="top-end">
+    <button id="search-icon" class="pr-icon-btn" aria-label="Search" data-tooltip="Search" aria-haspopup="dialog"></button>
+    <button id="theme-button" class="pr-icon-btn"></button>
+    <button id="settings-button" class="pr-icon-btn" aria-label="Settings" data-tooltip="Settings" aria-haspopup="dialog"></button>
+    <button id="help-button" class="pr-icon-btn" aria-label="Help" data-tooltip="Help" aria-haspopup="dialog"></button>
+  </div>
+</header>
+<div class="frame">
+  <nav id="menu" aria-label="Lessons"></nav>
+  <main id="page" tabindex="-1" class="guide" data-at="pca">
+<p class="facts" data-still><span>Finding structure</span><span>Intermediate</span><span>7 min</span></p>
+<h1>Principal component analysis</h1>
+<p class="lead">A shadow on the wall shows a hand in two dimensions. Turn the hand well, and you can tell what it is. PCA finds the direction of light that keeps the most.</p>
+<h2 id="the-idea">The idea</h2>
+<p>Look for the direction in which the data varies the most. That’s the first <strong>principal component</strong>. The second is at a right angle to it and takes most of what is left, and so on. Keep the first few and drop the rest.</p>
+<live-chart name="pca" heading="Turn the line and watch how much it keeps"><noscript><p>Turn the line and watch how much it keeps: this chart needs JavaScript.</p></noscript></live-chart>
+<p>These directions are the <a href="../eigen-svd/">eigenvectors</a> of the covariance matrix. Their eigenvalues say how much variance each one holds. In practice, one computes them with the SVD.</p>
+<figure class="example"><figcaption><b>64 pixels, how many do you need?</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: 64 pixels, how many do you need?"><span class="k">import</span> numpy <span class="k">as</span> np
+<span class="k">from</span> sklearn.datasets <span class="k">import</span> load_digits
+<span class="k">from</span> sklearn.decomposition <span class="k">import</span> PCA
+<span class="k">from</span> sklearn.linear_model <span class="k">import</span> LogisticRegression
+<span class="k">from</span> sklearn.model_selection <span class="k">import</span> cross_val_score
+<span class="k">from</span> sklearn.pipeline <span class="k">import</span> make_pipeline
+X, y = load_digits(return_X_y=<span class="k">True</span>)                          <span class="m"># small pictures of handwritten digits</span>
+kept = PCA().fit(X).explained_variance_ratio_.cumsum()
+<span class="k">for</span> n <span class="k">in</span> (<span class="n">2</span>, <span class="n">10</span>, <span class="n">20</span>, <span class="n">40</span>):
+    score = cross_val_score(make_pipeline(PCA(n), LogisticRegression(max_iter=<span class="n">3000</span>)), X, y, cv=<span class="n">3</span>).mean()
+    print(<span class="s">f&#34;{n:&#62;2} components keep {kept[n - 1]:.0%} of the variance, and give {score:.0%} right answers&#34;</span>)</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: 64 pixels, how many do you need?"> 2 components keep 29% of the variance, and give 59% right answers
+10 components keep 74% of the variance, and give 89% right answers
+20 components keep 89% of the variance, and give 90% right answers
+40 components keep 99% of the variance, and give 93% right answers</pre></figure>
+<h2 id="before-you-use-it">Before you use it</h2>
+<ul>
+<li><strong>Centre</strong> the data (PCA does it), and <strong>scale</strong> it if the units differ. Without scaling, the feature with the largest numbers becomes the first component.</li>
+<li><strong>How many?</strong> Enough for 90 or 95% of the variance, or as many as work best in cross-validation.</li>
+</ul>
+<h2 id="what-it-is-good-for">What it is good for</h2>
+<p>Fewer columns for a slower model. Removing noise. Drawing data in two dimensions. Removing correlation between features.</p>
+<h2 id="what-it-can-t-do">What it can’t do</h2>
+<ul>
+<li>It sees only straight directions. A rolled-up sheet stays rolled up. See <a href="../tsne-umap/">t-SNE and UMAP</a>.</li>
+<li><strong>Large variance isn’t the same as important.</strong> The thing you want to predict may hide in a small direction.</li>
+<li>Components are mixtures of all features, so they can be hard to name.</li>
+</ul>
+<h2 id="relatives">Relatives</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Difference</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Truncated SVD</strong></td>
+<td>Works on huge tables with many zeros, such as word counts</td>
+</tr>
+<tr>
+<td><strong>NMF</strong></td>
+<td>Only positive parts, which are easier to interpret</td>
+</tr>
+<tr>
+<td><strong>ICA</strong></td>
+<td>Looks for independent sources: separate two voices in a recording</td>
+</tr>
+<tr>
+<td><strong>Autoencoder</strong></td>
+<td>A neural network does the same with curves: see <a href="../vae/">autoencoders</a></td>
+</tr>
+</tbody>
+</table></div>
+<quick-check><p>The first component keeps 95% of the variance, but the model gets much worse with it alone. How can that be?</p><ul><li>PCA was computed wrongly</li><li right>What predicts the target lies in the other 5%</li><li>The data wasn’t shuffled</li></ul><div>PCA never looks at the target. The direction with the most variance need not be the useful one.</div></quick-check>
+<h2 id="sources-and-further-reading">Sources and further reading</h2>
+<ul class="links"><li><a href="https://setosa.io/ev/principal-component-analysis/">Setosa: Principal component analysis explained visually</a></li><li><a href="https://scikit-learn.org/stable/modules/decomposition.html">scikit-learn: Decomposing signals in components</a></li><li><a href="https://www.statlearning.com/">An Introduction to Statistical Learning, chapter 12</a></li></ul>
+<nav class="next" aria-label="Previous and next lesson" data-still><a class="next-link back" href="../gmm/"><small>Back</small>Gaussian mixtures and EM</a><a class="next-link on" href="../tsne-umap/"><small>Next</small>Maps of data: t-SNE and UMAP</a></nav>
+</main>
+</div>
+<dialog id="search-dialog" class="palette" aria-label="Search"></dialog>
+<dialog id="settings-dialog" class="settings" aria-labelledby="settings-title"></dialog>
+<dialog id="help-dialog" aria-labelledby="help-title"></dialog>
+<div id="toast" class="toast-area" role="status"></div>
+<noscript><style>.top-middle,.top-end,#menu{display:none}step-diagram,live-chart,try-code{display:block;padding:4px 20px}.frame{display:block}</style></noscript>
+<script type="module" src="../app.js"></script>
+</body>
+</html>

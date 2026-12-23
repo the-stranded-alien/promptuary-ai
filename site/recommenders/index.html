@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en" data-facet="amber">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recommendations · AI</title>
+<meta name="description" content="“People who bought this also bought …” Recommendations decide much of what we watch, read and buy. The data is odd: nearly every cell of the table is empty.">
+<meta name="application-name" content="AI">
+<meta name="apple-mobile-web-app-title" content="AI">
+<meta property="og:site_name" content="Promptuary AI">
+<meta property="og:title" content="Recommendations · Promptuary AI">
+<meta property="og:description" content="“People who bought this also bought …” Recommendations decide much of what we watch, read and buy. The data is odd: nearly every cell of the table is empty.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ai.promptuary.in/recommenders/">
+<meta property="og:image" content="https://ai.promptuary.in/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Promptuary AI: logo and address">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ai.promptuary.in/recommenders/">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<script>try{var t=localStorage.getItem('ai-theme')||'system',c=localStorage.getItem('ai-contrast'),e=document.documentElement,d=e.classList;d.add('js');
+if(t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches))d.add('dark');
+if(t==='sepia')d.add('theme-sepia');
+if(localStorage.getItem('ai-look')==='bold')e.dataset.look='bold';
+if(c?c==='high':matchMedia('(prefers-contrast: more)').matches)d.add('high-contrast');
+var r=JSON.parse(localStorage.getItem('ai-reading')||'{}');for(var k in r)if(/^(text|code|size|spacing|width|justify)$/.test(k))e.dataset[k]=r[k]}catch(e){}</script>
+<link rel="stylesheet" href="../promptuary.css">
+<link rel="stylesheet" href="../kit/kit.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../kit/calm.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Recommendations","description":"“People who bought this also bought …” Recommendations decide much of what we watch, read and buy. The data is odd: nearly every cell of the table is empty.","url":"https://ai.promptuary.in/recommenders/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Lesson","educationalLevel":"Intermediate","timeRequired":"PT9M","dateModified":"2026-12-23","isPartOf":{"@type":"Course","@id":"https://ai.promptuary.in/#course","name":"Promptuary AI","url":"https://ai.promptuary.in/","description":"A free course on AI and data science, from the first line of Python to agents. Lessons with drawings, charts you can move, code that was really run, and quizzes.","provider":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}},"publisher":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}}</script>
+</head>
+<body>
+<a class="skip" href="#page">Skip to content</a>
+<header class="top">
+  <div class="top-start">
+    <button id="menu-button" class="pr-icon-btn" aria-label="Lessons" data-tooltip="Lessons" aria-expanded="false" aria-controls="menu"></button>
+    <a class="lockup" href="../"><img src="../favicon.svg" alt="" width="28" height="28"><b>Promptuary</b><span>AI</span></a>
+  </div>
+  <div class="top-middle"><button id="search-button" class="search-button" aria-haspopup="dialog"></button></div>
+  <div class="top-end">
+    <button id="search-icon" class="pr-icon-btn" aria-label="Search" data-tooltip="Search" aria-haspopup="dialog"></button>
+    <button id="theme-button" class="pr-icon-btn"></button>
+    <button id="settings-button" class="pr-icon-btn" aria-label="Settings" data-tooltip="Settings" aria-haspopup="dialog"></button>
+    <button id="help-button" class="pr-icon-btn" aria-label="Help" data-tooltip="Help" aria-haspopup="dialog"></button>
+  </div>
+</header>
+<div class="frame">
+  <nav id="menu" aria-label="Lessons"></nav>
+  <main id="page" tabindex="-1" class="guide" data-at="recommenders">
+<p class="facts" data-still><span>Machine learning at work</span><span>Intermediate</span><span>9 min</span></p>
+<h1>Recommendations</h1>
+<p class="lead">“People who bought this also bought …” Recommendations decide much of what we watch, read and buy. The data is odd: nearly every cell of the table is empty.</p>
+<h2 id="two-basic-ideas">Two basic ideas</h2>
+<ul>
+<li><strong>Content-based:</strong> recommend things similar to those you liked. Works for new items. It never surprises you.</li>
+<li><strong>Collaborative filtering:</strong> people who agreed with you before will agree again. It needs no knowledge about the items, only who liked what.</li>
+</ul>
+<h2 id="matrix-factorisation">Matrix factorisation</h2>
+<p>Give each user and each item a short vector of numbers. Their dot product should predict the rating:</p>
+<div class="maths" tabindex="0" role="region" aria-label="Formula 1"><math display="block" class="tml-display" style="display:block math;"><mrow><msub><mover><mi>r</mi><mo stretchy="false" class="chr-sml wbk-sml-acc" style="math-depth:0;">ˆ</mo></mover><mrow><mi>u</mi><mi>i</mi></mrow></msub><mo>=</mo><mi>μ</mi><mo>+</mo><msub><mi>b</mi><mi>u</mi></msub><mo>+</mo><msub><mi>b</mi><mi>i</mi></msub><mo>+</mo><msubsup><mi>𝐩</mi><mi>u</mi><mi>⊤</mi></msubsup><msub><mi>𝐪</mi><mi>i</mi></msub></mrow></math></div>
+<p><span class="m"><math><msub><mi>b</mi><mi>u</mi></msub></math></span> and <span class="m"><math><msub><mi>b</mi><mi>i</mi></msub></math></span> catch that some people rate everything high, and that some films please everyone. The vectors are learned from the few cells that are filled.</p>
+<step-diagram name="factorisation" heading="Two thin tables fill the large one"><noscript><p><b>Two thin tables fill the large one</b></p><ol><li>The big table has 500,000 cells, most of them empty. Two thin ones have only 30,000 numbers.</li><li>Each person has a short row: <b>what do I like?</b></li><li>Each film has one of the same length: <b>what am I?</b></li><li>Do they fit? The dot product says so.</li><li>That fills a cell nobody has rated. The numbers were learned from the few that are known.</li></ol></noscript></step-diagram>
+<figure class="example"><figcaption><b>Learn tastes from a third of the ratings</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: Learn tastes from a third of the ratings"><span class="k">import</span> numpy <span class="k">as</span> np
+rng = np.random.default_rng(<span class="n">0</span>)
+users, items, k = <span class="n">200</span>, <span class="n">100</span>, <span class="n">3</span>
+truth = <span class="n">3.5</span> + rng.normal(size=(users, k)) @ rng.normal(size=(items, k)).T * <span class="n">0.5</span>
+ratings = truth + rng.normal(<span class="n">0</span>, <span class="n">0.5</span>, truth.shape)          <span class="m"># moods and slips</span>
+seen = rng.random(truth.shape) &#60; <span class="n">0.35</span>
+P, Q, bu, bi = rng.normal(<span class="n">0</span>, .<span class="n">1</span>, (users, k)), rng.normal(<span class="n">0</span>, .<span class="n">1</span>, (items, k)), np.zeros(users), np.zeros(items)
+mu = ratings[seen].mean()
+<span class="k">for</span> epoch <span class="k">in</span> range(<span class="n">300</span>):
+    error = np.where(seen, ratings - (mu + bu[:, <span class="k">None</span>] + bi + P @ Q.T), <span class="n">0</span>)
+    P, Q = P + .<span class="n">01</span> * (error @ Q - .<span class="n">1</span> * P), Q + .<span class="n">01</span> * (error.T @ P - .<span class="n">1</span> * Q)
+    bu, bi = bu + .<span class="n">01</span> * error.sum(<span class="n">1</span>), bi + .<span class="n">01</span> * error.sum(<span class="n">0</span>)
+guess = mu + bu[:, <span class="k">None</span>] + bi + P @ Q.T
+rmse = <span class="k">lambda</span> g: np.sqrt(((g - truth)[~seen] ** <span class="n">2</span>).mean()).round(<span class="n">2</span>)
+print(<span class="s">&#34;error on hidden ratings: always the mean&#34;</span>, rmse(np.full_like(truth, mu)), <span class="s">&#34;| factorisation&#34;</span>, rmse(guess))</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: Learn tastes from a third of the ratings">error on hidden ratings: always the mean 0.8 | factorisation 0.24</pre></figure>
+<h2 id="clicks-aren-t-ratings">Clicks aren’t ratings</h2>
+<p>Most systems have only clicks and purchases. A click means <em>some</em> interest. No click means… nothing: perhaps the person never saw it. One treats seen items as likely good, and samples others as probably less good (<strong>negative sampling</strong>).</p>
+<h2 id="how-large-systems-do-it">How large systems do it</h2>
+<step-diagram name="recommender-stages" heading="From millions to ten"><noscript><p><b>From millions to ten</b></p><ol><li>You have about 200 milliseconds. No careful model can look at ten million things.</li><li>A quick search by vectors leaves 500 that might fit.</li><li>Now there’s time for a careful model with many features.</li><li>It sorts them by how likely you are to be pleased.</li><li>Not ten times the same, nothing already seen, something new.</li><li>Ten remain.</li></ol></noscript></step-diagram>
+<ol>
+<li><strong>Retrieve:</strong> from millions to a few hundred, fast. Often a <strong>two-tower</strong> network turns users and items into vectors, then <a href="../vector-search/">searches for the nearest</a>.</li>
+<li><strong>Rank:</strong> a heavier model scores these few hundred with many features.</li>
+<li><strong>Re-rank:</strong> rules for variety, freshness, and what is in stock.</li>
+</ol>
+<h2 id="hard-parts">Hard parts</h2>
+<ul>
+<li><strong>Cold start:</strong> new users and items have no history. Use content and popularity, and explore.</li>
+<li><strong>Feedback loop:</strong> people can only click what they are shown, so popular things become more popular.</li>
+<li><strong>What do you optimise?</strong> Clicks reward loud headlines. Watch time rewards endless scrolling. Choose what you’d be proud of.</li>
+</ul>
+<p>Measure offline with recall@10 or NDCG (<a href="../ranking/">next lesson</a>), but trust only an <a href="../ab-tests/">A/B test</a>.</p>
+<quick-check><p>A new film has no ratings. Which method can still recommend it?</p><ul><li>Collaborative filtering</li><li right>Content-based, from its genre, actors and description</li><li>Neither</li></ul><div>Collaborative filtering needs somebody who has rated it. This is the cold start problem.</div></quick-check>
+<h2 id="sources-and-further-reading">Sources and further reading</h2>
+<ul class="links"><li><a href="https://developers.google.com/machine-learning/recommendation">Google: Recommendation systems course</a></li><li><a href="https://doi.org/10.1109/MC.2009.263">Koren, Bell and Volinsky: Matrix factorization techniques</a></li><li><a href="https://doi.org/10.1145/2959100.2959190">Covington and others: Deep Neural Networks for YouTube Recommendations</a></li></ul>
+<nav class="next" aria-label="Previous and next lesson" data-still><a class="next-link back" href="../forecasting-ml/"><small>Back</small>Forecasts with machine learning</a><a class="next-link on" href="../ranking/"><small>Next</small>Search and ranking</a></nav>
+</main>
+</div>
+<dialog id="search-dialog" class="palette" aria-label="Search"></dialog>
+<dialog id="settings-dialog" class="settings" aria-labelledby="settings-title"></dialog>
+<dialog id="help-dialog" aria-labelledby="help-title"></dialog>
+<div id="toast" class="toast-area" role="status"></div>
+<noscript><style>.top-middle,.top-end,#menu{display:none}step-diagram,live-chart,try-code{display:block;padding:4px 20px}.frame{display:block}</style></noscript>
+<script type="module" src="../app.js"></script>
+</body>
+</html>

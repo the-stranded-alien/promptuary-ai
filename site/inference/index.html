@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en" data-facet="amber">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fast and cheap answers · AI</title>
+<meta name="description" content="Behind every chat is a machine that serves hundreds of people at once. Knowing how it works, you can make your own system faster, and understand the bill.">
+<meta name="application-name" content="AI">
+<meta name="apple-mobile-web-app-title" content="AI">
+<meta property="og:site_name" content="Promptuary AI">
+<meta property="og:title" content="Fast and cheap answers · Promptuary AI">
+<meta property="og:description" content="Behind every chat is a machine that serves hundreds of people at once. Knowing how it works, you can make your own system faster, and understand the bill.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ai.promptuary.in/inference/">
+<meta property="og:image" content="https://ai.promptuary.in/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Promptuary AI: logo and address">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ai.promptuary.in/inference/">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<script>try{var t=localStorage.getItem('ai-theme')||'system',c=localStorage.getItem('ai-contrast'),e=document.documentElement,d=e.classList;d.add('js');
+if(t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches))d.add('dark');
+if(t==='sepia')d.add('theme-sepia');
+if(localStorage.getItem('ai-look')==='bold')e.dataset.look='bold';
+if(c?c==='high':matchMedia('(prefers-contrast: more)').matches)d.add('high-contrast');
+var r=JSON.parse(localStorage.getItem('ai-reading')||'{}');for(var k in r)if(/^(text|code|size|spacing|width|justify)$/.test(k))e.dataset[k]=r[k]}catch(e){}</script>
+<link rel="stylesheet" href="../promptuary.css">
+<link rel="stylesheet" href="../kit/kit.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../kit/calm.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Fast and cheap answers","description":"Behind every chat is a machine that serves hundreds of people at once. Knowing how it works, you can make your own system faster, and understand the bill.","url":"https://ai.promptuary.in/inference/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Lesson","educationalLevel":"Advanced","timeRequired":"PT11M","dateModified":"2026-12-23","isPartOf":{"@type":"Course","@id":"https://ai.promptuary.in/#course","name":"Promptuary AI","url":"https://ai.promptuary.in/","description":"A free course on AI and data science, from the first line of Python to agents. Lessons with drawings, charts you can move, code that was really run, and quizzes.","provider":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}},"publisher":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}}</script>
+</head>
+<body>
+<a class="skip" href="#page">Skip to content</a>
+<header class="top">
+  <div class="top-start">
+    <button id="menu-button" class="pr-icon-btn" aria-label="Lessons" data-tooltip="Lessons" aria-expanded="false" aria-controls="menu"></button>
+    <a class="lockup" href="../"><img src="../favicon.svg" alt="" width="28" height="28"><b>Promptuary</b><span>AI</span></a>
+  </div>
+  <div class="top-middle"><button id="search-button" class="search-button" aria-haspopup="dialog"></button></div>
+  <div class="top-end">
+    <button id="search-icon" class="pr-icon-btn" aria-label="Search" data-tooltip="Search" aria-haspopup="dialog"></button>
+    <button id="theme-button" class="pr-icon-btn"></button>
+    <button id="settings-button" class="pr-icon-btn" aria-label="Settings" data-tooltip="Settings" aria-haspopup="dialog"></button>
+    <button id="help-button" class="pr-icon-btn" aria-label="Help" data-tooltip="Help" aria-haspopup="dialog"></button>
+  </div>
+</header>
+<div class="frame">
+  <nav id="menu" aria-label="Lessons"></nav>
+  <main id="page" tabindex="-1" class="guide" data-at="inference">
+<p class="facts" data-still><span>Building with language models</span><span>Advanced</span><span>11 min</span></p>
+<h1>Fast and cheap answers</h1>
+<p class="lead">Behind every chat is a machine that serves hundreds of people at once. Knowing how it works, you can make your own system faster, and understand the bill.</p>
+<h2 id="two-phases">Two phases</h2>
+<ol>
+<li><strong>Reading (prefill):</strong> all input tokens at once. Limited by <em>computing</em>. Decides the time to the first token.</li>
+<li><strong>Writing (decode):</strong> one token after another. Limited by <em>memory speed</em>. Decides the flow.</li>
+</ol>
+<step-diagram name="prefill-decode" heading="First read, then write"><noscript><p><b>First read, then write</b></p><ol><li><b>Reading:</b> all tokens are processed together. The card is busy calculating.</li><li>The keys and values are stored. This decides the time to the <b>first</b> word.</li><li><b>Writing:</b> each new token needs the whole model once.</li><li>One …</li><li>… after another. Now the card mostly waits for its memory. That’s why output costs more than input.</li></ol></noscript></step-diagram>
+<p>The upper limit for writing: to make one token, all (active) weights must travel through the memory once.</p>
+<figure class="example"><figcaption><b>The speed limit of writing</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: The speed limit of writing"><span class="k">def</span> limit(weights_billion, bytes_each, memory_gb_s): <span class="k">return</span> memory_gb_s / (weights_billion * bytes_each)
+<span class="k">for</span> name, speed <span class="k">in</span> ((<span class="s">&#34;laptop, 120 GB/s&#34;</span>, <span class="n">120</span>), (<span class="s">&#34;graphics card, 1,000 GB/s&#34;</span>, <span class="n">1000</span>), (<span class="s">&#34;data centre card, 3,350 GB/s&#34;</span>, <span class="n">3350</span>)):
+    print(<span class="s">f&#34;{name:&#60;29} 8 billion in 4 bits: at most {limit(8, .5, speed):4.0f} tokens/s | 70 billion: {limit(70, .5, speed):3.0f}&#34;</span>)</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: The speed limit of writing">laptop, 120 GB/s              8 billion in 4 bits: at most   30 tokens/s | 70 billion:   3
+graphics card, 1,000 GB/s     8 billion in 4 bits: at most  250 tokens/s | 70 billion:  29
+data centre card, 3,350 GB/s  8 billion in 4 bits: at most  838 tokens/s | 70 billion:  96</pre></figure>
+<h2 id="the-tricks-of-the-servers">The tricks of the servers</h2>
+<ul>
+<li><strong>Continuous batching:</strong> don’t wait until a whole group has finished. When one answer ends, the next request moves up at once. Many times the throughput.</li>
+<li><strong>Paged attention (vLLM):</strong> manage the <a href="../efficient-attention/">KV cache</a> in small pages, like an operating system. Hardly any memory is wasted.</li>
+<li><strong>Prefix caching:</strong> requests with the same beginning share the computed cache.</li>
+<li><strong>Speculative decoding:</strong> a small model proposes a few tokens, and the large one checks them all at once. If they are right, you gain several tokens in one step. With the correct acceptance rule, the result has <em>exactly</em> the same distribution.</li>
+<li><strong>Separate machines</strong> for reading and writing.</li>
+</ul>
+<step-diagram name="speculative" heading="The small one proposes, the large one checks"><noscript><p><b>The small one proposes, the large one checks</b></p><ol><li>A small model quickly guesses the next four tokens.</li><li>The large one checks all four in <b>one</b> pass, as if it were reading.</li><li>“sat on the” is fine. “roof” isn’t what it would have said.</li><li>It keeps three and adds its own. Four tokens for the price of one step, and no loss of quality.</li></ol></noscript></step-diagram>
+<figure class="example"><figcaption><b>How much does speculation bring?</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: How much does speculation bring?"><span class="k">def</span> gain(k, accept, small_cost):
+    tokens = sum(accept ** i <span class="k">for</span> i <span class="k">in</span> range(k + <span class="n">1</span>))              <span class="m"># the accepted ones, plus one from the large model</span>
+    <span class="k">return</span> tokens / (<span class="n">1</span> + k * small_cost)
+<span class="k">for</span> accept <span class="k">in</span> (<span class="n">0.5</span>, <span class="n">0.8</span>, <span class="n">0.95</span>): print(<span class="s">f&#34;hit rate {accept:.0%}:&#34;</span>, {k: round(gain(k, accept, <span class="n">0.05</span>), <span class="n">2</span>) <span class="k">for</span> k <span class="k">in</span> (<span class="n">2</span>, <span class="n">4</span>, <span class="n">8</span>)})</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: How much does speculation bring?">hit rate 50%: {2: 1.59, 4: 1.61, 8: 1.43}
+hit rate 80%: {2: 2.22, 4: 2.8, 8: 3.09}
+hit rate 95%: {2: 2.59, 4: 3.77, 8: 5.28}</pre></figure>
+<h2 id="what-you-can-do">What you can do</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Measure</th>
+<th>Saves</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fixed parts at the beginning → <strong>prompt caching</strong></td>
+<td>up to 90% of input costs, and time to the first token</td>
+</tr>
+<tr>
+<td>A smaller model for easy requests (<strong>routing</strong>)</td>
+<td>often the most</td>
+</tr>
+<tr>
+<td>Shorter answers</td>
+<td>money and time, since writing is the slow part</td>
+</tr>
+<tr>
+<td>Send jobs that can wait in <strong>batches</strong></td>
+<td>often half</td>
+</tr>
+<tr>
+<td>Cache whole answers to the same question</td>
+<td>everything, for that request</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="run-it-yourself">Run it yourself?</h2>
+<ul>
+<li><strong>On your computer:</strong> Ollama, LM Studio, llama.cpp.</li>
+<li><strong>For many users:</strong> vLLM, SGLang.</li>
+</ul>
+<p>Pays off with a steady heavy load, strict data protection, or a model of your own. A card that stands idle most of the time is expensive. Calculate honestly, including the people who look after it.</p>
+<quick-check><p>You put the current time in the first line of the system prompt. What happens to prompt caching?</p><ul><li>Nothing</li><li right>It practically never works, since every request begins differently</li><li>It gets faster</li></ul><div>The cache applies from the beginning to the first difference. Put changing things last.</div></quick-check>
+<h2 id="sources-and-further-reading">Sources and further reading</h2>
+<ul class="links"><li><a href="https://arxiv.org/abs/2309.06180">Kwon and others: Efficient memory management for LLM serving (vLLM)</a></li><li><a href="https://arxiv.org/abs/2211.17192">Leviathan and others: Speculative decoding</a></li><li><a href="https://docs.vllm.ai/">vLLM documentation</a></li><li><a href="https://www.baseten.co/blog/llm-transformer-inference-guide/">Baseten: A guide to LLM inference and performance</a></li></ul>
+<nav class="next" aria-label="Previous and next lesson" data-still><a class="next-link back" href="../context-engineering/"><small>Back</small>What belongs in the context</a><a class="next-link on" href="../prompt-injection/"><small>Next</small>Attacks and guardrails</a></nav>
+</main>
+</div>
+<dialog id="search-dialog" class="palette" aria-label="Search"></dialog>
+<dialog id="settings-dialog" class="settings" aria-labelledby="settings-title"></dialog>
+<dialog id="help-dialog" aria-labelledby="help-title"></dialog>
+<div id="toast" class="toast-area" role="status"></div>
+<noscript><style>.top-middle,.top-end,#menu{display:none}step-diagram,live-chart,try-code{display:block;padding:4px 20px}.frame{display:block}</style></noscript>
+<script type="module" src="../app.js"></script>
+</body>
+</html>

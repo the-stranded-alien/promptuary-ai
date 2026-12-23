@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en" data-facet="amber">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Several agents · AI</title>
+<meta name="description" content="Would five agents do better than one? Sometimes. Often they do the same for five times the money and talk past one another.">
+<meta name="application-name" content="AI">
+<meta name="apple-mobile-web-app-title" content="AI">
+<meta property="og:site_name" content="Promptuary AI">
+<meta property="og:title" content="Several agents · Promptuary AI">
+<meta property="og:description" content="Would five agents do better than one? Sometimes. Often they do the same for five times the money and talk past one another.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ai.promptuary.in/multi-agent-systems/">
+<meta property="og:image" content="https://ai.promptuary.in/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Promptuary AI: logo and address">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ai.promptuary.in/multi-agent-systems/">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<script>try{var t=localStorage.getItem('ai-theme')||'system',c=localStorage.getItem('ai-contrast'),e=document.documentElement,d=e.classList;d.add('js');
+if(t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches))d.add('dark');
+if(t==='sepia')d.add('theme-sepia');
+if(localStorage.getItem('ai-look')==='bold')e.dataset.look='bold';
+if(c?c==='high':matchMedia('(prefers-contrast: more)').matches)d.add('high-contrast');
+var r=JSON.parse(localStorage.getItem('ai-reading')||'{}');for(var k in r)if(/^(text|code|size|spacing|width|justify)$/.test(k))e.dataset[k]=r[k]}catch(e){}</script>
+<link rel="stylesheet" href="../promptuary.css">
+<link rel="stylesheet" href="../kit/kit.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../kit/calm.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Several agents","description":"Would five agents do better than one? Sometimes. Often they do the same for five times the money and talk past one another.","url":"https://ai.promptuary.in/multi-agent-systems/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Lesson","educationalLevel":"Intermediate","timeRequired":"PT7M","dateModified":"2026-12-23","isPartOf":{"@type":"Course","@id":"https://ai.promptuary.in/#course","name":"Promptuary AI","url":"https://ai.promptuary.in/","description":"A free course on AI and data science, from the first line of Python to agents. Lessons with drawings, charts you can move, code that was really run, and quizzes.","provider":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}},"publisher":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}}</script>
+</head>
+<body>
+<a class="skip" href="#page">Skip to content</a>
+<header class="top">
+  <div class="top-start">
+    <button id="menu-button" class="pr-icon-btn" aria-label="Lessons" data-tooltip="Lessons" aria-expanded="false" aria-controls="menu"></button>
+    <a class="lockup" href="../"><img src="../favicon.svg" alt="" width="28" height="28"><b>Promptuary</b><span>AI</span></a>
+  </div>
+  <div class="top-middle"><button id="search-button" class="search-button" aria-haspopup="dialog"></button></div>
+  <div class="top-end">
+    <button id="search-icon" class="pr-icon-btn" aria-label="Search" data-tooltip="Search" aria-haspopup="dialog"></button>
+    <button id="theme-button" class="pr-icon-btn"></button>
+    <button id="settings-button" class="pr-icon-btn" aria-label="Settings" data-tooltip="Settings" aria-haspopup="dialog"></button>
+    <button id="help-button" class="pr-icon-btn" aria-label="Help" data-tooltip="Help" aria-haspopup="dialog"></button>
+  </div>
+</header>
+<div class="frame">
+  <nav id="menu" aria-label="Lessons"></nav>
+  <main id="page" tabindex="-1" class="guide" data-at="multi-agent-systems">
+<p class="facts" data-still><span>Agentic AI</span><span>Intermediate</span><span>7 min</span></p>
+<h1>Several agents</h1>
+<p class="lead">Would five agents do better than one? Sometimes. Often they do the same for five times the money and talk past one another.</p>
+<h2 id="good-reasons">Good reasons</h2>
+<ol>
+<li><strong>Separate contexts.</strong> Each helper reads 50 pages and reports back half a page. The boss’s head stays clear.</li>
+<li><strong>Parallel work</strong> on independent parts, such as research.</li>
+<li><strong>Different rights.</strong> The one who reads foreign mail can’t send any.</li>
+<li><strong>A fresh pair of eyes.</strong> A checker who hasn’t seen how the text came about finds more.</li>
+</ol>
+<p>“It’s like a company with roles” is not a good reason.</p>
+<h2 id="forms">Forms</h2>
+<step-diagram name="team-shapes" heading="Who talks to whom?"><noscript><p><b>Who talks to whom?</b></p><ol><li><b>Boss and helpers:</b> each gets a clear order …</li><li>… and returns only the result. The boss’s head stays clear.</li><li><b>Handover:</b> the conversation moves on to a specialist, with everything in it.</li><li><b>Chain:</b> one after another, like on an assembly line.</li><li><b>Group chat:</b> everybody talks to everybody. Lively, expensive, and hard to steer.</li></ol></noscript></step-diagram>
+<ul>
+<li><strong>Boss and helpers:</strong> one splits, others work, the boss joins. The most reliable form.</li>
+<li><strong>Handover:</strong> the conversation goes on to a specialist. Good for support.</li>
+<li><strong>Chain:</strong> each passes its result to the next.</li>
+<li><strong>Group chat:</strong> everyone talks to everyone. Interesting, hard to control.</li>
+</ul>
+<h2 id="what-breaks">What breaks</h2>
+<p>An analysis of many failed runs found three groups: unclear <strong>tasks</strong>, <strong>misunderstandings</strong> between agents, and missing <strong>checking</strong>. The remedy is the same as with people:</p>
+<ul>
+<li>Give a helper a goal, the needed background, the limits, and the <strong>form of the result</strong>. It doesn’t know your conversation.</li>
+<li><strong>One</strong> writes, many read. Two agents that change the same file at once make a mess.</li>
+<li>Whoever decides must know all the decisions so far.</li>
+</ul>
+<figure class="example"><figcaption><b>Is it worth it?</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: Is it worth it?"><span class="k">def</span> compare(parts, read_each, report, answer=<span class="n">1500</span>):
+    one, context = <span class="n">0</span>, <span class="n">1000</span>
+    <span class="k">for</span> _ <span class="k">in</span> range(parts): context += read_each; one += context                    <span class="m"># it carries everything along at each step</span>
+    team = parts * (<span class="n">1000</span> + read_each) + <span class="n">1000</span> + parts * report
+    <span class="k">return</span> one + answer, team + answer + parts * report
+<span class="k">for</span> parts, read <span class="k">in</span> ((<span class="n">2</span>, 2_000), (<span class="n">8</span>, 15_000)):
+    one, team = compare(parts, read, <span class="n">500</span>)
+    print(<span class="s">f&#34;{parts} parts of {read:,} tokens: one agent {one:&#62;9,} tokens | boss with helpers {team:&#62;9,}&#34;</span>)</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: Is it worth it?">2 parts of 2,000 tokens: one agent     9,500 tokens | boss with helpers    10,500
+8 parts of 15,000 tokens: one agent   549,500 tokens | boss with helpers   138,500</pre></figure>
+<p>In this rough calculation, a team reads less for large jobs, since nobody has to carry everything along. For small ones, there’s hardly any gain. In practice, teams often use <em>more</em>, because helpers search further and do things twice. Measure it.</p>
+<h2 id="try-this-first">Try this first</h2>
+<p>One agent with better tools and a tidier context. Only when it demonstrably reaches its limits, take out <strong>one</strong> task and give it to a helper.</p>
+<quick-check><p>Three helpers research three markets independently. What must the order for each contain?</p><ul><li>Only the name of the market</li><li right>Goal, background, limits, and the form in which to report</li><li>The full history of the conversation</li></ul><div>They can’t ask what you meant. And a common form makes joining easy.</div></quick-check>
+<h2 id="sources-and-further-reading">Sources and further reading</h2>
+<ul class="links"><li><a href="https://arxiv.org/abs/2503.13657">Cemri and others: Why do multi-agent LLM systems fail?</a></li><li><a href="https://www.anthropic.com/engineering/multi-agent-research-system">Anthropic: How we built our multi-agent research system</a></li><li><a href="https://cognition.com/blog/dont-build-multi-agents">Cognition: Don’t build multi-agents</a></li></ul>
+<nav class="next" aria-label="Previous and next lesson" data-still><a class="next-link back" href="../workflow-patterns/"><small>Back</small>Six patterns that are often enough</a><a class="next-link on" href="../mcp/"><small>Next</small>MCP: one plug for tools</a></nav>
+</main>
+</div>
+<dialog id="search-dialog" class="palette" aria-label="Search"></dialog>
+<dialog id="settings-dialog" class="settings" aria-labelledby="settings-title"></dialog>
+<dialog id="help-dialog" aria-labelledby="help-title"></dialog>
+<div id="toast" class="toast-area" role="status"></div>
+<noscript><style>.top-middle,.top-end,#menu{display:none}step-diagram,live-chart,try-code{display:block;padding:4px 20px}.frame{display:block}</style></noscript>
+<script type="module" src="../app.js"></script>
+</body>
+</html>

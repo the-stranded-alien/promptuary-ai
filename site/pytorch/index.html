@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en" data-facet="amber">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PyTorch · AI</title>
+<meta name="description" content="PyTorch is NumPy with two extras: it runs on graphics cards, and it works out gradients by itself. Most research and much of industry uses it.">
+<meta name="application-name" content="AI">
+<meta name="apple-mobile-web-app-title" content="AI">
+<meta property="og:site_name" content="Promptuary AI">
+<meta property="og:title" content="PyTorch · Promptuary AI">
+<meta property="og:description" content="PyTorch is NumPy with two extras: it runs on graphics cards, and it works out gradients by itself. Most research and much of industry uses it.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ai.promptuary.in/pytorch/">
+<meta property="og:image" content="https://ai.promptuary.in/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Promptuary AI: logo and address">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ai.promptuary.in/pytorch/">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<script>try{var t=localStorage.getItem('ai-theme')||'system',c=localStorage.getItem('ai-contrast'),e=document.documentElement,d=e.classList;d.add('js');
+if(t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches))d.add('dark');
+if(t==='sepia')d.add('theme-sepia');
+if(localStorage.getItem('ai-look')==='bold')e.dataset.look='bold';
+if(c?c==='high':matchMedia('(prefers-contrast: more)').matches)d.add('high-contrast');
+var r=JSON.parse(localStorage.getItem('ai-reading')||'{}');for(var k in r)if(/^(text|code|size|spacing|width|justify)$/.test(k))e.dataset[k]=r[k]}catch(e){}</script>
+<link rel="stylesheet" href="../promptuary.css">
+<link rel="stylesheet" href="../kit/kit.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../kit/calm.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"PyTorch","description":"PyTorch is NumPy with two extras: it runs on graphics cards, and it works out gradients by itself. Most research and much of industry uses it.","url":"https://ai.promptuary.in/pytorch/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Lesson","educationalLevel":"Beginner","timeRequired":"PT8M","dateModified":"2026-12-23","isPartOf":{"@type":"Course","@id":"https://ai.promptuary.in/#course","name":"Promptuary AI","url":"https://ai.promptuary.in/","description":"A free course on AI and data science, from the first line of Python to agents. Lessons with drawings, charts you can move, code that was really run, and quizzes.","provider":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}},"publisher":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}}</script>
+</head>
+<body>
+<a class="skip" href="#page">Skip to content</a>
+<header class="top">
+  <div class="top-start">
+    <button id="menu-button" class="pr-icon-btn" aria-label="Lessons" data-tooltip="Lessons" aria-expanded="false" aria-controls="menu"></button>
+    <a class="lockup" href="../"><img src="../favicon.svg" alt="" width="28" height="28"><b>Promptuary</b><span>AI</span></a>
+  </div>
+  <div class="top-middle"><button id="search-button" class="search-button" aria-haspopup="dialog"></button></div>
+  <div class="top-end">
+    <button id="search-icon" class="pr-icon-btn" aria-label="Search" data-tooltip="Search" aria-haspopup="dialog"></button>
+    <button id="theme-button" class="pr-icon-btn"></button>
+    <button id="settings-button" class="pr-icon-btn" aria-label="Settings" data-tooltip="Settings" aria-haspopup="dialog"></button>
+    <button id="help-button" class="pr-icon-btn" aria-label="Help" data-tooltip="Help" aria-haspopup="dialog"></button>
+  </div>
+</header>
+<div class="frame">
+  <nav id="menu" aria-label="Lessons"></nav>
+  <main id="page" tabindex="-1" class="guide" data-at="pytorch">
+<p class="facts" data-still><span>Deep learning foundations</span><span>Beginner</span><span>8 min</span></p>
+<h1>PyTorch</h1>
+<p class="lead">PyTorch is NumPy with two extras: it runs on graphics cards, and it works out gradients by itself. Most research and much of industry uses it.</p>
+<h2 id="tensors">Tensors</h2>
+<figure class="example"><figcaption><b>Like NumPy, with a memory of what happened</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: Like NumPy, with a memory of what happened"><span class="k">import</span> torch
+x = torch.tensor([[<span class="n">1</span>., <span class="n">2</span>.], [<span class="n">3</span>., <span class="n">4</span>.]])
+print(x.shape, x.dtype, x.device)
+print(x @ x.T)
+print(x.view(<span class="n">4</span>), x.unsqueeze(<span class="n">0</span>).shape, x.mean(dim=<span class="n">0</span>))
+device = <span class="s">&#34;cuda&#34;</span> <span class="k">if</span> torch.cuda.is_available() <span class="k">else</span> <span class="s">&#34;mps&#34;</span> <span class="k">if</span> torch.backends.mps.is_available() <span class="k">else</span> <span class="s">&#34;cpu&#34;</span>
+w = torch.ones(<span class="n">2</span>, requires_grad=<span class="k">True</span>)
+((x @ w) ** <span class="n">2</span>).sum().backward()
+print(w.grad)</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: Like NumPy, with a memory of what happened">torch.Size([2, 2]) torch.float32 cpu
+tensor([[ 5., 11.],
+        [11., 25.]])
+tensor([1., 2., 3., 4.]) torch.Size([1, 2, 2]) tensor([2., 3.])
+tensor([48., 68.])</pre></figure>
+<p><code>dim</code> is what NumPy calls <code>axis</code>. Move a model and its data to the same device with <code>.to(device)</code>. Mixing devices is the most common error for beginners.</p>
+<h2 id="a-model">A model</h2>
+<figure class="example"><figcaption><b>A small network</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: A small network"><span class="k">import</span> torch
+<span class="k">from</span> torch <span class="k">import</span> nn
+
+<span class="k">class</span> Net(nn.Module):
+    <span class="k">def</span> __init__(self, inputs, hidden, outputs):
+        super().__init__()
+        self.layers = nn.Sequential(nn.Linear(inputs, hidden), nn.ReLU(), nn.Linear(hidden, outputs))
+    <span class="k">def</span> forward(self, x):
+        <span class="k">return</span> self.layers(x)
+
+net = Net(<span class="n">64</span>, <span class="n">32</span>, <span class="n">10</span>)
+print(net(torch.randn(<span class="n">5</span>, <span class="n">64</span>)).shape)
+print(<span class="s">&#34;weights:&#34;</span>, sum(p.numel() <span class="k">for</span> p <span class="k">in</span> net.parameters()), <span class="s">&#34;=&#34;</span>, (<span class="n">64</span> + <span class="n">1</span>) * <span class="n">32</span> + (<span class="n">32</span> + <span class="n">1</span>) * <span class="n">10</span>)</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: A small network">torch.Size([5, 10])
+weights: 2410 = 2410</pre></figure>
+<p>In <code>__init__</code> you say what the model has. In <code>forward</code> you say what happens to the data. PyTorch does the backward part.</p>
+<h2 id="data">Data</h2>
+<p>A <code>Dataset</code> gives one example by number. A <code>DataLoader</code> makes shuffled batches of them, with several workers.</p>
+<figure class="example"><figcaption><b>Batches</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: Batches"><span class="k">import</span> torch
+<span class="k">from</span> torch.utils.data <span class="k">import</span> DataLoader, TensorDataset
+data = TensorDataset(torch.randn(<span class="n">100</span>, <span class="n">3</span>), torch.randint(<span class="n">0</span>, <span class="n">2</span>, (<span class="n">100</span>,)))
+<span class="k">for</span> x, y <span class="k">in</span> DataLoader(data, batch_size=<span class="n">32</span>, shuffle=<span class="k">True</span>):
+    print(tuple(x.shape), tuple(y.shape), end=<span class="s">&#34;  &#34;</span>)</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: Batches">(32, 3) (32,)  (32, 3) (32,)  (32, 3) (32,)  (4, 3) (4,)</pre></figure>
+<h2 id="two-modes">Two modes</h2>
+<ul>
+<li><code>model.train()</code>: dropout is on, batch norm uses the batch.</li>
+<li><code>model.eval()</code> <strong>and</strong> <code>with torch.inference_mode():</code> for testing: dropout off, no memory for gradients.</li>
+</ul>
+<p>Forgetting <code>eval()</code> makes test results worse and random.</p>
+<h2 id="save">Save</h2>
+<p>Save the weights, not the object: <code>torch.save(net.state_dict(), &quot;net.pt&quot;)</code>, then <code>net.load_state_dict(torch.load(&quot;net.pt&quot;, weights_only=True))</code>. For sharing, use the <a href="https://huggingface.co/docs/safetensors">safetensors</a> format, which can’t contain hidden code.</p>
+<h2 id="and-the-others">And the others?</h2>
+<p><strong>JAX</strong> (Google) is built from pure functions and is strong on many machines. <strong>TensorFlow</strong> with <strong>Keras</strong> is older and still common in products. The ideas are the same. Once you know one, the others take days, not months.</p>
+<quick-check><p>Your test accuracy changes each time you run it on the same data. What did you forget?</p><ul><li right><code>model.eval()</code></li><li><code>loss.backward()</code></li><li><code>shuffle=True</code></li></ul><div>In training mode, dropout switches off random neurons, so each run is different.</div></quick-check>
+<h2 id="sources-and-further-reading">Sources and further reading</h2>
+<ul class="links"><li><a href="https://docs.pytorch.org/tutorials/beginner/basics/intro.html">PyTorch: Learn the basics</a></li><li><a href="https://www.learnpytorch.io/">Learn PyTorch for Deep Learning</a></li><li><a href="https://d2l.ai/">Dive into Deep Learning</a></li></ul>
+<nav class="next" aria-label="Previous and next lesson" data-still><a class="next-link back" href="../backprop/"><small>Back</small>Backpropagation</a><a class="next-link on" href="../training-loop/"><small>Next</small>The training loop</a></nav>
+</main>
+</div>
+<dialog id="search-dialog" class="palette" aria-label="Search"></dialog>
+<dialog id="settings-dialog" class="settings" aria-labelledby="settings-title"></dialog>
+<dialog id="help-dialog" aria-labelledby="help-title"></dialog>
+<div id="toast" class="toast-area" role="status"></div>
+<noscript><style>.top-middle,.top-end,#menu{display:none}step-diagram,live-chart,try-code{display:block;padding:4px 20px}.frame{display:block}</style></noscript>
+<script type="module" src="../app.js"></script>
+</body>
+</html>

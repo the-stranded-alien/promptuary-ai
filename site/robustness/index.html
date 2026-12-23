@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en" data-facet="amber">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Attacks on models · AI</title>
+<meta name="description" content="Change a photo of a panda so slightly that no person can see it. The network is now 99% sure: a gibbon. That is not a curiosity but a property of today’s…">
+<meta name="application-name" content="AI">
+<meta name="apple-mobile-web-app-title" content="AI">
+<meta property="og:site_name" content="Promptuary AI">
+<meta property="og:title" content="Attacks on models · Promptuary AI">
+<meta property="og:description" content="Change a photo of a panda so slightly that no person can see it. The network is now 99% sure: a gibbon. That is not a curiosity but a property of today’s…">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ai.promptuary.in/robustness/">
+<meta property="og:image" content="https://ai.promptuary.in/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Promptuary AI: logo and address">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ai.promptuary.in/robustness/">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<script>try{var t=localStorage.getItem('ai-theme')||'system',c=localStorage.getItem('ai-contrast'),e=document.documentElement,d=e.classList;d.add('js');
+if(t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches))d.add('dark');
+if(t==='sepia')d.add('theme-sepia');
+if(localStorage.getItem('ai-look')==='bold')e.dataset.look='bold';
+if(c?c==='high':matchMedia('(prefers-contrast: more)').matches)d.add('high-contrast');
+var r=JSON.parse(localStorage.getItem('ai-reading')||'{}');for(var k in r)if(/^(text|code|size|spacing|width|justify)$/.test(k))e.dataset[k]=r[k]}catch(e){}</script>
+<link rel="stylesheet" href="../promptuary.css">
+<link rel="stylesheet" href="../kit/kit.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../kit/calm.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Attacks on models","description":"Change a photo of a panda so slightly that no person can see it. The network is now 99% sure: a gibbon. That is not a curiosity but a property of today’s networks.","url":"https://ai.promptuary.in/robustness/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Lesson","educationalLevel":"Advanced","timeRequired":"PT7M","dateModified":"2026-12-23","isPartOf":{"@type":"Course","@id":"https://ai.promptuary.in/#course","name":"Promptuary AI","url":"https://ai.promptuary.in/","description":"A free course on AI and data science, from the first line of Python to agents. Lessons with drawings, charts you can move, code that was really run, and quizzes.","provider":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}},"publisher":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}}</script>
+</head>
+<body>
+<a class="skip" href="#page">Skip to content</a>
+<header class="top">
+  <div class="top-start">
+    <button id="menu-button" class="pr-icon-btn" aria-label="Lessons" data-tooltip="Lessons" aria-expanded="false" aria-controls="menu"></button>
+    <a class="lockup" href="../"><img src="../favicon.svg" alt="" width="28" height="28"><b>Promptuary</b><span>AI</span></a>
+  </div>
+  <div class="top-middle"><button id="search-button" class="search-button" aria-haspopup="dialog"></button></div>
+  <div class="top-end">
+    <button id="search-icon" class="pr-icon-btn" aria-label="Search" data-tooltip="Search" aria-haspopup="dialog"></button>
+    <button id="theme-button" class="pr-icon-btn"></button>
+    <button id="settings-button" class="pr-icon-btn" aria-label="Settings" data-tooltip="Settings" aria-haspopup="dialog"></button>
+    <button id="help-button" class="pr-icon-btn" aria-label="Help" data-tooltip="Help" aria-haspopup="dialog"></button>
+  </div>
+</header>
+<div class="frame">
+  <nav id="menu" aria-label="Lessons"></nav>
+  <main id="page" tabindex="-1" class="guide" data-at="robustness">
+<p class="facts" data-still><span>Responsible AI</span><span>Advanced</span><span>7 min</span></p>
+<h1>Attacks on models</h1>
+<p class="lead">Change a photo of a panda so slightly that no person can see it. The network is now 99% sure: a gibbon. That is not a curiosity but a property of today’s networks.</p>
+<h2 id="adversarial-examples">Adversarial examples</h2>
+<p>In training, one asks: how do I change the <em>weights</em> so that the loss falls? An attacker asks: how do I change the <em>image</em> so that it <strong>rises</strong>? The same gradient gives the answer:</p>
+<div class="maths" tabindex="0" role="region" aria-label="Formula 1"><math display="block" class="tml-display" style="display:block math;"><mrow><msup><mi>𝐱</mi><mo lspace="0em" rspace="0em" class="tml-prime">′</mo></msup><mo>=</mo><mi>𝐱</mi><mo>+</mo><mi>ε</mi><mo>⋅</mo><mtext>sign</mtext><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msub><mo form="prefix" stretchy="false">∇</mo><mi>𝐱</mi></msub><mi>L</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math></div>
+<figure class="example"><figcaption><b>Fool a digit reader</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: Fool a digit reader"><span class="k">import</span> torch
+<span class="k">from</span> torch <span class="k">import</span> nn
+<span class="k">from</span> sklearn.datasets <span class="k">import</span> load_digits
+torch.manual_seed(<span class="n">0</span>)
+X, y = load_digits(return_X_y=<span class="k">True</span>); X, y = torch.tensor(X / <span class="n">16</span>, dtype=torch.float32), torch.tensor(y); a, b, c, d = X[:<span class="n">1300</span>], X[<span class="n">1300</span>:], y[:<span class="n">1300</span>], y[<span class="n">1300</span>:]
+<span class="k">def</span> attack(net, x, t, eps):
+    x = x.clone().requires_grad_(); nn.functional.cross_entropy(net(x), t).backward(); <span class="k">return</span> (x + eps * x.grad.sign()).clamp(<span class="n">0</span>, <span class="n">1</span>).detach()
+<span class="k">def</span> fit(defend):
+    net = nn.Sequential(nn.Linear(<span class="n">64</span>, <span class="n">128</span>), nn.ReLU(), nn.Linear(<span class="n">128</span>, <span class="n">10</span>)); opt = torch.optim.Adam(net.parameters(), 3e-<span class="n">3</span>)
+    <span class="k">for</span> _ <span class="k">in</span> range(<span class="n">300</span>):
+        x = attack(net, a, c, .<span class="n">15</span>) <span class="k">if</span> defend <span class="k">else</span> a
+        opt.zero_grad(); nn.functional.cross_entropy(net(x), c).backward(); opt.step()
+    <span class="k">return</span> net
+score = <span class="k">lambda</span> net, x: <span class="s">f&#34;{(net(x).argmax(1) == d).float().mean():.0%}&#34;</span>
+<span class="k">for</span> name, net <span class="k">in</span> ((<span class="s">&#34;ordinary&#34;</span>, fit(<span class="k">False</span>)), (<span class="s">&#34;trained with attacks&#34;</span>, fit(<span class="k">True</span>))):
+    noise = (b + .<span class="n">15</span> * torch.randn_like(b).sign()).clamp(<span class="n">0</span>, <span class="n">1</span>)
+    print(<span class="s">f&#34;{name:&#60;21} clean {score(net, b)} | random noise {score(net, noise)} | attack of the same size {score(net, attack(net, b, d, .15))}&#34;</span>)</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: Fool a digit reader">ordinary              clean 93% | random noise 89% | attack of the same size 9%
+trained with attacks  clean 93% | random noise 92% | attack of the same size 64%</pre></figure>
+<step-diagram name="adversarial" heading="The same gradient, the other way round"><noscript><p><b>The same gradient, the other way round</b></p><ol><li>The network looks at the picture …</li><li>… and is right.</li><li>The attacker asks: how must I change each <b>pixel</b> so that the error rises?</li><li>A tiny step for each pixel. No person can see it.</li><li>The same network …</li><li>… is now very sure, and wrong.</li></ol></noscript></step-diagram>
+<p>Random noise of the same size does little. The attack goes exactly in the worst direction. It also works on models whose weights you don’t know, since attacks often <strong>transfer</strong> from one to another.</p>
+<p><strong>Adversarial training</strong> helps, but costs accuracy and time. Many other defences were broken shortly after they were published.</p>
+<h2 id="poisoned-training">Poisoned training</h2>
+<ul>
+<li><strong>Poisoning:</strong> slip bad examples into the training data. Whoever collects from the web is open to it.</li>
+<li><strong>Backdoors:</strong> everything works normally, until a secret sign appears. A yellow sticker on the stop sign → “speed limit 80”.</li>
+</ul>
+<p>Know where your data and models come from, and compare checksums.</p>
+<h2 id="stealing">Stealing</h2>
+<p>With enough questions, a model can be copied (<strong>distilled</strong>) by someone else. Limits on the number of requests, and watching for unusual patterns, help a little.</p>
+<h2 id="with-language-models">With language models</h2>
+<p><strong>Jailbreaks</strong> (role play, foreign languages, very long contexts) get around trained caution. Automatically searched strings of characters do so too. This is the same phenomenon in text. That’s why you need <a href="../agent-safety/">several layers</a>, not only a well-trained model.</p>
+<h2 id="what-you-should-do">What you should do</h2>
+<ol>
+<li>Who would have an advantage from fooling the model? If nobody, relax.</li>
+<li>Test with <em>natural</em> changes first: blur, rain, typing errors. These happen every day.</li>
+<li>For decisions with consequences: a second signal that is independent of the model.</li>
+</ol>
+<quick-check><p>Why is random noise so much less harmful than an attack of the same strength?</p><ul><li>It is smaller</li><li right>The attack follows the gradient: every pixel pushes in the harmful direction</li><li>Networks ignore noise</li></ul><div>In a space with many dimensions, a random direction is almost always harmless.</div></quick-check>
+<h2 id="sources-and-further-reading">Sources and further reading</h2>
+<ul class="links"><li><a href="https://arxiv.org/abs/1412.6572">Goodfellow and others: Explaining and harnessing adversarial examples</a></li><li><a href="https://adversarial-ml-tutorial.org/">Madry and Kolter: Adversarial robustness, a tutorial</a></li><li><a href="https://arxiv.org/abs/2307.15043">Zou and others: Universal and transferable attacks on aligned language models</a></li><li><a href="https://csrc.nist.gov/pubs/ai/100/2/e2025/final">NIST: Adversarial machine learning taxonomy</a></li></ul>
+<nav class="next" aria-label="Previous and next lesson" data-still><a class="next-link back" href="../privacy/"><small>Back</small>Privacy</a><a class="next-link on" href="../alignment/"><small>Next</small>Alignment and AI safety</a></nav>
+</main>
+</div>
+<dialog id="search-dialog" class="palette" aria-label="Search"></dialog>
+<dialog id="settings-dialog" class="settings" aria-labelledby="settings-title"></dialog>
+<dialog id="help-dialog" aria-labelledby="help-title"></dialog>
+<div id="toast" class="toast-area" role="status"></div>
+<noscript><style>.top-middle,.top-end,#menu{display:none}step-diagram,live-chart,try-code{display:block;padding:4px 20px}.frame{display:block}</style></noscript>
+<script type="module" src="../app.js"></script>
+</body>
+</html>

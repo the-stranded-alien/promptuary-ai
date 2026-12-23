@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en" data-facet="amber">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Measure a regression · AI</title>
+<meta name="description" content="When the answer is a number, the question is how far off you are, and which kind of miss hurts.">
+<meta name="application-name" content="AI">
+<meta name="apple-mobile-web-app-title" content="AI">
+<meta property="og:site_name" content="Promptuary AI">
+<meta property="og:title" content="Measure a regression · Promptuary AI">
+<meta property="og:description" content="When the answer is a number, the question is how far off you are, and which kind of miss hurts.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ai.promptuary.in/regression-metrics/">
+<meta property="og:image" content="https://ai.promptuary.in/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Promptuary AI: logo and address">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ai.promptuary.in/regression-metrics/">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<script>try{var t=localStorage.getItem('ai-theme')||'system',c=localStorage.getItem('ai-contrast'),e=document.documentElement,d=e.classList;d.add('js');
+if(t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches))d.add('dark');
+if(t==='sepia')d.add('theme-sepia');
+if(localStorage.getItem('ai-look')==='bold')e.dataset.look='bold';
+if(c?c==='high':matchMedia('(prefers-contrast: more)').matches)d.add('high-contrast');
+var r=JSON.parse(localStorage.getItem('ai-reading')||'{}');for(var k in r)if(/^(text|code|size|spacing|width|justify)$/.test(k))e.dataset[k]=r[k]}catch(e){}</script>
+<link rel="stylesheet" href="../promptuary.css">
+<link rel="stylesheet" href="../kit/kit.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../kit/calm.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Measure a regression","description":"When the answer is a number, the question is how far off you are, and which kind of miss hurts.","url":"https://ai.promptuary.in/regression-metrics/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Lesson","educationalLevel":"Beginner","timeRequired":"PT7M","dateModified":"2026-12-23","isPartOf":{"@type":"Course","@id":"https://ai.promptuary.in/#course","name":"Promptuary AI","url":"https://ai.promptuary.in/","description":"A free course on AI and data science, from the first line of Python to agents. Lessons with drawings, charts you can move, code that was really run, and quizzes.","provider":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}},"publisher":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}}</script>
+</head>
+<body>
+<a class="skip" href="#page">Skip to content</a>
+<header class="top">
+  <div class="top-start">
+    <button id="menu-button" class="pr-icon-btn" aria-label="Lessons" data-tooltip="Lessons" aria-expanded="false" aria-controls="menu"></button>
+    <a class="lockup" href="../"><img src="../favicon.svg" alt="" width="28" height="28"><b>Promptuary</b><span>AI</span></a>
+  </div>
+  <div class="top-middle"><button id="search-button" class="search-button" aria-haspopup="dialog"></button></div>
+  <div class="top-end">
+    <button id="search-icon" class="pr-icon-btn" aria-label="Search" data-tooltip="Search" aria-haspopup="dialog"></button>
+    <button id="theme-button" class="pr-icon-btn"></button>
+    <button id="settings-button" class="pr-icon-btn" aria-label="Settings" data-tooltip="Settings" aria-haspopup="dialog"></button>
+    <button id="help-button" class="pr-icon-btn" aria-label="Help" data-tooltip="Help" aria-haspopup="dialog"></button>
+  </div>
+</header>
+<div class="frame">
+  <nav id="menu" aria-label="Lessons"></nav>
+  <main id="page" tabindex="-1" class="guide" data-at="regression-metrics">
+<p class="facts" data-still><span>Machine learning</span><span>Beginner</span><span>7 min</span></p>
+<h1>Measure a regression</h1>
+<p class="lead">When the answer is a number, the question is how far off you are, and which kind of miss hurts.</p>
+<h2 id="the-usual-measures">The usual measures</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Measure</th>
+<th>Formula</th>
+<th>In words</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>MAE</strong></td>
+<td><span class="m"><math><mrow><mfrac><mn>1</mn><mi>n</mi></mfrac><mo movablelimits="false">∑</mo><mrow><mo fence="true" form="prefix" stretchy="false">|</mo><mi>y</mi><mo>−</mo><mover><mi>y</mi><mo stretchy="false" class="chr-sml wbk-sml-acc" style="math-depth:0;">ˆ</mo></mover><mo fence="true" form="postfix" stretchy="false">|</mo></mrow></mrow></math></span></td>
+<td>On average, this far off. Same unit as <span class="m"><math><mi>y</mi></math></span></td>
+</tr>
+<tr>
+<td><strong>RMSE</strong></td>
+<td><span class="m"><math><msqrt><mrow><mfrac><mn>1</mn><mi>n</mi></mfrac><mo movablelimits="false">∑</mo><msup><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>y</mi><mo>−</mo><mover><mi>y</mi><mo stretchy="false" class="chr-sml wbk-sml-acc" style="math-depth:0;">ˆ</mo></mover><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mn>2</mn></msup></mrow></msqrt></math></span></td>
+<td>Same unit, but large misses count more</td>
+</tr>
+<tr>
+<td><strong>MAPE</strong></td>
+<td><span class="m"><math><mrow><mfrac><mn>1</mn><mi>n</mi></mfrac><mo movablelimits="false">∑</mo><mrow><mo fence="true" form="prefix" stretchy="true">|</mo><mfrac><mrow><mi>y</mi><mo>−</mo><mover><mi>y</mi><mo stretchy="false" class="chr-sml wbk-sml-acc" style="math-depth:0;">ˆ</mo></mover></mrow><mi>y</mi></mfrac><mo fence="true" form="postfix" stretchy="true">|</mo></mrow></mrow></math></span></td>
+<td>In percent. Breaks when <span class="m"><math><mi>y</mi></math></span> is near zero, and rewards guessing low</td>
+</tr>
+<tr>
+<td><strong>R²</strong></td>
+<td><span class="m"><math><mrow><mn>1</mn><mo>−</mo><mfrac><mrow><mo movablelimits="false" lspace="0em" rspace="0em">∑</mo><msup><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>y</mi><mo>−</mo><mover><mi>y</mi><mo stretchy="false" class="chr-sml wbk-sml-acc" style="math-depth:0;">ˆ</mo></mover><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mn>2</mn></msup></mrow><mrow><mo movablelimits="false" lspace="0em" rspace="0em">∑</mo><msup><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>y</mi><mo>−</mo><mover><mi>y</mi><mo stretchy="false" class="chr-sml wbk-sml-acc" style="math-depth:0;">‾</mo></mover><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mn>2</mn></msup></mrow></mfrac></mrow></math></span></td>
+<td>Share explained. Can be negative: worse than the mean</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="example"><figcaption><b>Same average error, different danger</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: Same average error, different danger"><span class="k">import</span> numpy <span class="k">as</span> np
+<span class="k">from</span> sklearn.metrics <span class="k">import</span> mean_absolute_error, root_mean_squared_error
+real = np.array([<span class="n">100</span>, <span class="n">100</span>, <span class="n">100</span>, <span class="n">100</span>, <span class="n">100</span>])
+steady, wild = np.array([<span class="n">90</span>, <span class="n">110</span>, <span class="n">90</span>, <span class="n">110</span>, <span class="n">90</span>]), np.array([<span class="n">100</span>, <span class="n">100</span>, <span class="n">100</span>, <span class="n">100</span>, <span class="n">150</span>])
+<span class="k">for</span> name, guess <span class="k">in</span> ((<span class="s">&#34;steady&#34;</span>, steady), (<span class="s">&#34;wild&#34;</span>, wild)):
+    print(<span class="s">f&#34;{name:&#60;7} MAE {mean_absolute_error(real, guess):.0f}   RMSE {root_mean_squared_error(real, guess):.1f}&#34;</span>)</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: Same average error, different danger">steady  MAE 10   RMSE 10.0
+wild    MAE 10   RMSE 22.4</pre></figure>
+<p>If one big miss is as bad as many small ones, use MAE. If big misses are dangerous, use RMSE.</p>
+<h2 id="what-you-minimise-is-what-you-get">What you minimise is what you get</h2>
+<p>A model trained on squared error learns the <strong>mean</strong>. One trained on absolute error learns the <strong>median</strong>. For delivery times you may want neither: customers are angry when you are late, not when you are early. Train on the <strong>quantile loss</strong> for 90%, and the model tells you a time that is kept 9 times out of 10.</p>
+<figure class="example"><figcaption><b>Predict a time you can keep</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: Predict a time you can keep"><span class="k">import</span> numpy <span class="k">as</span> np
+<span class="k">from</span> sklearn.ensemble <span class="k">import</span> GradientBoostingRegressor
+rng = np.random.default_rng(<span class="n">0</span>)
+km = rng.uniform(<span class="n">1</span>, <span class="n">20</span>, <span class="n">3000</span>)
+minutes = <span class="n">10</span> + <span class="n">2</span> * km + rng.gamma(<span class="n">2</span>, <span class="n">1</span> + km / <span class="n">5</span>, <span class="n">3000</span>)           <span class="m"># sometimes much later</span>
+X, new = km[:<span class="n">2000</span>, <span class="k">None</span>], km[<span class="n">2000</span>:, <span class="k">None</span>]
+<span class="k">for</span> q <span class="k">in</span> (<span class="n">0.5</span>, <span class="n">0.9</span>):
+    promise = GradientBoostingRegressor(loss=<span class="s">&#34;quantile&#34;</span>, alpha=q, random_state=<span class="n">0</span>).fit(X, minutes[:<span class="n">2000</span>]).predict(new)
+    print(<span class="s">f&#34;promise the {q:.0%} time: kept in {(minutes[2000:] &#60;= promise).mean():.0%} of cases&#34;</span>)</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: Predict a time you can keep">promise the 50% time: kept in 50% of cases
+promise the 90% time: kept in 91% of cases</pre></figure>
+<h2 id="say-how-sure-you-are">Say how sure you are</h2>
+<p>Instead of one number, give a range. <strong>Conformal prediction</strong> is a simple, general way. Keep some data aside, look at how large the errors are there, and make the interval wide enough to cover 90% of them. It works with any model, as long as new data looks like the old.</p>
+<h2 id="always-compare-with-something">Always compare with something</h2>
+<p>“An RMSE of 12.4” means nothing by itself. Is that better than guessing the average? Better than last week’s value? Better than today’s method?</p>
+<quick-check><p>R² is −0.2 on the test set. What does that mean?</p><ul><li>That is impossible</li><li right>The model is worse than always predicting the mean</li><li>20% of the variance is explained</li></ul><div>On new data, R² can drop below zero. The mean would have been the better model.</div></quick-check>
+<h2 id="sources-and-further-reading">Sources and further reading</h2>
+<ul class="links"><li><a href="https://scikit-learn.org/stable/modules/model_evaluation.html#regression-metrics">scikit-learn: Regression metrics</a></li><li><a href="https://arxiv.org/abs/2107.07511">Angelopoulos and Bates: A gentle introduction to conformal prediction</a></li><li><a href="https://otexts.com/fpp3/accuracy.html">Forecasting: Principles and Practice, accuracy</a></li></ul>
+<nav class="next" aria-label="Previous and next lesson" data-still><a class="next-link back" href="../classification-metrics/"><small>Back</small>Measure a classifier</a><a class="next-link on" href="../regularisation/"><small>Next</small>Regularisation: ridge and lasso</a></nav>
+</main>
+</div>
+<dialog id="search-dialog" class="palette" aria-label="Search"></dialog>
+<dialog id="settings-dialog" class="settings" aria-labelledby="settings-title"></dialog>
+<dialog id="help-dialog" aria-labelledby="help-title"></dialog>
+<div id="toast" class="toast-area" role="status"></div>
+<noscript><style>.top-middle,.top-end,#menu{display:none}step-diagram,live-chart,try-code{display:block;padding:4px 20px}.frame{display:block}</style></noscript>
+<script type="module" src="../app.js"></script>
+</body>
+</html>

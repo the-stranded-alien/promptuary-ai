@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en" data-facet="amber">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Samples and the central limit theorem · AI</title>
+<meta name="description" content="You want to know something about all customers, but can only ask 500. Statistics exists because of this gap.">
+<meta name="application-name" content="AI">
+<meta name="apple-mobile-web-app-title" content="AI">
+<meta property="og:site_name" content="Promptuary AI">
+<meta property="og:title" content="Samples and the central limit theorem · Promptuary AI">
+<meta property="og:description" content="You want to know something about all customers, but can only ask 500. Statistics exists because of this gap.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ai.promptuary.in/sampling/">
+<meta property="og:image" content="https://ai.promptuary.in/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Promptuary AI: logo and address">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ai.promptuary.in/sampling/">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<script>try{var t=localStorage.getItem('ai-theme')||'system',c=localStorage.getItem('ai-contrast'),e=document.documentElement,d=e.classList;d.add('js');
+if(t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches))d.add('dark');
+if(t==='sepia')d.add('theme-sepia');
+if(localStorage.getItem('ai-look')==='bold')e.dataset.look='bold';
+if(c?c==='high':matchMedia('(prefers-contrast: more)').matches)d.add('high-contrast');
+var r=JSON.parse(localStorage.getItem('ai-reading')||'{}');for(var k in r)if(/^(text|code|size|spacing|width|justify)$/.test(k))e.dataset[k]=r[k]}catch(e){}</script>
+<link rel="stylesheet" href="../promptuary.css">
+<link rel="stylesheet" href="../kit/kit.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../kit/calm.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Samples and the central limit theorem","description":"You want to know something about all customers, but can only ask 500. Statistics exists because of this gap.","url":"https://ai.promptuary.in/sampling/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Lesson","educationalLevel":"Beginner","timeRequired":"PT9M","dateModified":"2026-12-23","isPartOf":{"@type":"Course","@id":"https://ai.promptuary.in/#course","name":"Promptuary AI","url":"https://ai.promptuary.in/","description":"A free course on AI and data science, from the first line of Python to agents. Lessons with drawings, charts you can move, code that was really run, and quizzes.","provider":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}},"publisher":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}}</script>
+</head>
+<body>
+<a class="skip" href="#page">Skip to content</a>
+<header class="top">
+  <div class="top-start">
+    <button id="menu-button" class="pr-icon-btn" aria-label="Lessons" data-tooltip="Lessons" aria-expanded="false" aria-controls="menu"></button>
+    <a class="lockup" href="../"><img src="../favicon.svg" alt="" width="28" height="28"><b>Promptuary</b><span>AI</span></a>
+  </div>
+  <div class="top-middle"><button id="search-button" class="search-button" aria-haspopup="dialog"></button></div>
+  <div class="top-end">
+    <button id="search-icon" class="pr-icon-btn" aria-label="Search" data-tooltip="Search" aria-haspopup="dialog"></button>
+    <button id="theme-button" class="pr-icon-btn"></button>
+    <button id="settings-button" class="pr-icon-btn" aria-label="Settings" data-tooltip="Settings" aria-haspopup="dialog"></button>
+    <button id="help-button" class="pr-icon-btn" aria-label="Help" data-tooltip="Help" aria-haspopup="dialog"></button>
+  </div>
+</header>
+<div class="frame">
+  <nav id="menu" aria-label="Lessons"></nav>
+  <main id="page" tabindex="-1" class="guide" data-at="sampling">
+<p class="facts" data-still><span>Statistics</span><span>Beginner</span><span>9 min</span></p>
+<h1>Samples and the central limit theorem</h1>
+<p class="lead">You want to know something about all customers, but can only ask 500. Statistics exists because of this gap.</p>
+<h2 id="population-and-sample">Population and sample</h2>
+<p>The <strong>population</strong> is everything you care about. The <strong>sample</strong> is what you have. A number from the sample (a <strong>statistic</strong>) is a guess for the number in the population (a <strong>parameter</strong>).</p>
+<p>A good sample is <strong>random</strong>: everyone has the same chance to be in it. A large sample can’t repair a bad way of choosing. In 1936, a magazine asked over two million people about the US election and got it wrong, because its lists came from phone books and car owners, and because mostly angry people replied.</p>
+<p>Common traps:</p>
+<ul>
+<li><strong>Selection bias:</strong> those you can reach differ from the others.</li>
+<li><strong>Survivorship bias:</strong> you only see the ones that made it. Advice from successful founders ignores those who did the same and failed.</li>
+<li><strong>Non-response:</strong> those who answer differ from those who don’t.</li>
+</ul>
+<h2 id="the-average-of-a-sample-also-varies">The average of a sample also varies</h2>
+<p>Take another sample and you get another average. How much do these averages differ from each other? That spread is the <strong>standard error</strong>:</p>
+<div class="maths" tabindex="0" role="region" aria-label="Formula 1"><math display="block" class="tml-display" style="display:block math;"><mrow><mi>S</mi><mi>E</mi><mo>=</mo><mfrac><mi>s</mi><msqrt><mrow><mi>n</mi><mspace width="0pt" height="0.5em"></mspace></mrow></msqrt></mfrac></mrow></math></div>
+<p>The square root is bad news: to halve the uncertainty, you need <strong>four times</strong> as much data.</p>
+<h2 id="the-central-limit-theorem">The central limit theorem</h2>
+<p>Take many samples and draw all their averages. The picture is a bell, even if the data itself looks nothing like one.</p>
+<live-chart name="clt" heading="Averages turn into a bell"><noscript><p>Averages turn into a bell: this chart needs JavaScript.</p></noscript></live-chart>
+<figure class="example"><figcaption><b>Very skewed data, well-behaved averages</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: Very skewed data, well-behaved averages"><span class="k">import</span> numpy <span class="k">as</span> np
+<span class="k">from</span> scipy.stats <span class="k">import</span> skew
+rng = np.random.default_rng(<span class="n">0</span>)
+<span class="k">for</span> n <span class="k">in</span> (<span class="n">1</span>, <span class="n">5</span>, <span class="n">30</span>, <span class="n">200</span>):
+    means = rng.exponential(<span class="n">10</span>, size=(50_000, n)).mean(axis=<span class="n">1</span>)
+    print(<span class="s">f&#34;n={n:&#62;3}  spread of the averages {means.std():5.2f}  expected {10 / np.sqrt(n):5.2f}  skew {skew(means):.2f}&#34;</span>)</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: Very skewed data, well-behaved averages">n=  1  spread of the averages 10.05  expected 10.00  skew 2.02
+n=  5  spread of the averages  4.49  expected  4.47  skew 0.89
+n= 30  spread of the averages  1.81  expected  1.83  skew 0.37
+n=200  spread of the averages  0.71  expected  0.71  skew 0.14</pre></figure>
+<p>This is why so many formulas use the normal distribution. It needs a finite variance, though. With very heavy tails, it takes far longer or doesn’t work at all.</p>
+<h2 id="the-bootstrap">The bootstrap</h2>
+<p>No formula for your statistic? Pretend that your sample is the population. Draw from it again and again, <strong>with replacement</strong>, and see how much the result varies.</p>
+<figure class="example"><figcaption><b>How sure are we about a median?</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: How sure are we about a median?"><span class="k">import</span> numpy <span class="k">as</span> np
+rng = np.random.default_rng(<span class="n">1</span>)
+prices = rng.lognormal(<span class="n">3</span>, <span class="n">0.6</span>, <span class="n">80</span>)
+medians = [np.median(rng.choice(prices, len(prices))) <span class="k">for</span> _ <span class="k">in</span> range(<span class="n">5000</span>)]
+print(<span class="s">f&#34;median {np.median(prices):.1f}, 95% interval {np.percentile(medians, 2.5):.1f} to {np.percentile(medians, 97.5):.1f}&#34;</span>)</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: How sure are we about a median?">median 20.3, 95% interval 17.0 to 22.8</pre></figure>
+<p>It works for almost anything: a median, a ratio, the accuracy of a model.</p>
+<quick-check><p>A survey of 400 people has a margin of error of 5 points. How many people do you need for 2.5 points?</p><ul><li>800</li><li right>1,600</li><li>160,000</li></ul><div>The error shrinks with the square root of the number. Half the error needs four times the people.</div></quick-check>
+<h2 id="sources-and-further-reading">Sources and further reading</h2>
+<ul class="links"><li><a href="https://seeing-theory.brown.edu/probability-distributions/index.html">Seeing Theory: Central limit theorem</a></li><li><a href="https://www.openintro.org/book/os/">OpenIntro Statistics, chapter 5</a></li><li><a href="https://hastie.su.domains/CASI/">Efron and Hastie: Computer Age Statistical Inference, free online</a></li></ul>
+<nav class="next" aria-label="Previous and next lesson" data-still><a class="next-link back" href="../describe-data/"><small>Back</small>Describe data with a few numbers</a><a class="next-link on" href="../estimation/"><small>Next</small>Estimating: likelihood and MAP</a></nav>
+</main>
+</div>
+<dialog id="search-dialog" class="palette" aria-label="Search"></dialog>
+<dialog id="settings-dialog" class="settings" aria-labelledby="settings-title"></dialog>
+<dialog id="help-dialog" aria-labelledby="help-title"></dialog>
+<div id="toast" class="toast-area" role="status"></div>
+<noscript><style>.top-middle,.top-end,#menu{display:none}step-diagram,live-chart,try-code{display:block;padding:4px 20px}.frame{display:block}</style></noscript>
+<script type="module" src="../app.js"></script>
+</body>
+</html>

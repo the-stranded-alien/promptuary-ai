@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en" data-facet="amber">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A2A: agents talk to agents · AI</title>
+<meta name="description" content="Your travel agent wants something from the hotel’s agent. The two were built by different companies, with different tools. A2A is the language they can share.">
+<meta name="application-name" content="AI">
+<meta name="apple-mobile-web-app-title" content="AI">
+<meta property="og:site_name" content="Promptuary AI">
+<meta property="og:title" content="A2A: agents talk to agents · Promptuary AI">
+<meta property="og:description" content="Your travel agent wants something from the hotel’s agent. The two were built by different companies, with different tools. A2A is the language they can share.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ai.promptuary.in/a2a/">
+<meta property="og:image" content="https://ai.promptuary.in/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Promptuary AI: logo and address">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ai.promptuary.in/a2a/">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<script>try{var t=localStorage.getItem('ai-theme')||'system',c=localStorage.getItem('ai-contrast'),e=document.documentElement,d=e.classList;d.add('js');
+if(t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches))d.add('dark');
+if(t==='sepia')d.add('theme-sepia');
+if(localStorage.getItem('ai-look')==='bold')e.dataset.look='bold';
+if(c?c==='high':matchMedia('(prefers-contrast: more)').matches)d.add('high-contrast');
+var r=JSON.parse(localStorage.getItem('ai-reading')||'{}');for(var k in r)if(/^(text|code|size|spacing|width|justify)$/.test(k))e.dataset[k]=r[k]}catch(e){}</script>
+<link rel="stylesheet" href="../promptuary.css">
+<link rel="stylesheet" href="../kit/kit.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../kit/calm.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"A2A: agents talk to agents","description":"Your travel agent wants something from the hotel’s agent. The two were built by different companies, with different tools. A2A is the language they can share.","url":"https://ai.promptuary.in/a2a/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Lesson","educationalLevel":"Advanced","timeRequired":"PT7M","dateModified":"2026-12-23","isPartOf":{"@type":"Course","@id":"https://ai.promptuary.in/#course","name":"Promptuary AI","url":"https://ai.promptuary.in/","description":"A free course on AI and data science, from the first line of Python to agents. Lessons with drawings, charts you can move, code that was really run, and quizzes.","provider":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}},"publisher":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}}</script>
+</head>
+<body>
+<a class="skip" href="#page">Skip to content</a>
+<header class="top">
+  <div class="top-start">
+    <button id="menu-button" class="pr-icon-btn" aria-label="Lessons" data-tooltip="Lessons" aria-expanded="false" aria-controls="menu"></button>
+    <a class="lockup" href="../"><img src="../favicon.svg" alt="" width="28" height="28"><b>Promptuary</b><span>AI</span></a>
+  </div>
+  <div class="top-middle"><button id="search-button" class="search-button" aria-haspopup="dialog"></button></div>
+  <div class="top-end">
+    <button id="search-icon" class="pr-icon-btn" aria-label="Search" data-tooltip="Search" aria-haspopup="dialog"></button>
+    <button id="theme-button" class="pr-icon-btn"></button>
+    <button id="settings-button" class="pr-icon-btn" aria-label="Settings" data-tooltip="Settings" aria-haspopup="dialog"></button>
+    <button id="help-button" class="pr-icon-btn" aria-label="Help" data-tooltip="Help" aria-haspopup="dialog"></button>
+  </div>
+</header>
+<div class="frame">
+  <nav id="menu" aria-label="Lessons"></nav>
+  <main id="page" tabindex="-1" class="guide" data-at="a2a">
+<p class="facts" data-still><span>Agentic AI</span><span>Advanced</span><span>7 min</span></p>
+<h1>A2A: agents talk to agents</h1>
+<p class="lead">Your travel agent wants something from the hotel’s agent. The two were built by different companies, with different tools. A2A is the language they can share.</p>
+<h2 id="mcp-or-a2a">MCP or A2A?</h2>
+<ul>
+<li><strong>MCP</strong> connects an agent with <strong>tools</strong>: “Run this function.”</li>
+<li><strong>A2A</strong> connects an agent with <strong>another agent</strong>: “Please take care of this.” The other one decides how, and doesn’t show how it works inside.</li>
+</ul>
+<step-diagram name="a2a" heading="Read the card, give a task, get a result"><noscript><p><b>Read the card, give a task, get a result</b></p><ol><li>It reads the card: what can the other one do, and how do I reach it?</li><li>It hands over a <b>task</b>, not a function call.</li><li>The other agent works by itself, and may ask back.</li><li>Your agent asks you …</li><li>… and passes on the answer.</li><li>The task ends with a result. How the other one got there stays its own business.</li></ol></noscript></step-diagram>
+<h2 id="the-parts">The parts</h2>
+<ul>
+<li><strong>Agent card:</strong> a public description. What can it do, where is it, how do I sign in?</li>
+<li><strong>Task:</strong> a piece of work with a state: submitted, working, input needed, completed, failed.</li>
+<li><strong>Message:</strong> a contribution to the conversation, made of parts (text, files, data).</li>
+<li><strong>Artifact:</strong> the result.</li>
+</ul>
+<p>Tasks may take hours. The caller can ask for the state, watch a stream, or be notified.</p>
+<figure class="example"><figcaption><b>A task goes through its states</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: A task goes through its states">NEXT = {<span class="s">&#34;submitted&#34;</span>: {<span class="s">&#34;working&#34;</span>, <span class="s">&#34;rejected&#34;</span>}, <span class="s">&#34;working&#34;</span>: {<span class="s">&#34;input-required&#34;</span>, <span class="s">&#34;completed&#34;</span>, <span class="s">&#34;failed&#34;</span>, <span class="s">&#34;canceled&#34;</span>}, <span class="s">&#34;input-required&#34;</span>: {<span class="s">&#34;working&#34;</span>, <span class="s">&#34;canceled&#34;</span>}}
+<span class="k">class</span> Task:
+    <span class="k">def</span> __init__(self, text): self.state, self.log = <span class="s">&#34;submitted&#34;</span>, [<span class="s">f&#34;submitted: {text}&#34;</span>]
+    <span class="k">def</span> to(self, state, note=<span class="s">&#34;&#34;</span>):
+        <span class="k">if</span> state <span class="k">not</span> <span class="k">in</span> NEXT.get(self.state, set()): <span class="k">raise</span> ValueError(<span class="s">f&#34;{self.state} → {state} isn’t allowed&#34;</span>)
+        self.state = state; self.log.append(<span class="s">f&#34;{state}: {note}&#34;</span>)
+t = Task(<span class="s">&#34;Two nights in Pune, quiet room&#34;</span>); t.to(<span class="s">&#34;working&#34;</span>, <span class="s">&#34;searching&#34;</span>); t.to(<span class="s">&#34;input-required&#34;</span>, <span class="s">&#34;Which dates?&#34;</span>)
+t.to(<span class="s">&#34;working&#34;</span>, <span class="s">&#34;3 to 5 May&#34;</span>); t.to(<span class="s">&#34;completed&#34;</span>, <span class="s">&#34;offer.pdf&#34;</span>); print(<span class="s">&#34;\n&#34;</span>.join(t.log))
+<span class="k">try</span>: t.to(<span class="s">&#34;working&#34;</span>)
+<span class="k">except</span> ValueError <span class="k">as</span> e: print(<span class="s">&#34;error:&#34;</span>, e)</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: A task goes through its states">submitted: Two nights in Pune, quiet room
+working: searching
+input-required: Which dates?
+working: 3 to 5 May
+completed: offer.pdf
+error: completed → working isn’t allowed</pre></figure>
+<h2 id="where-it-stands">Where it stands</h2>
+<p>Google introduced A2A in April 2025, and it’s now looked after by the Linux Foundation. Version 1.0 came out in March 2026. After one year, more than 150 organisations supported it.</p>
+<h2 id="do-you-need-it">Do you need it?</h2>
+<ul>
+<li>Agents in <strong>one</strong> program: ordinary function calls.</li>
+<li>Agents of your own on different servers: an ordinary interface, or A2A.</li>
+<li>Agents of <strong>different companies</strong>: that’s what A2A was made for.</li>
+</ul>
+<h2 id="trust">Trust</h2>
+<p>A foreign agent is a foreign service. Check who it is, give it as little as possible, treat its answers as <a href="../prompt-injection/">foreign text</a>, and set limits for money and time. Who is liable if the two agree on something wrong? Settle that <em>before</em> they do business.</p>
+<quick-check><p>An agent needs a function that converts currencies. MCP or A2A?</p><ul><li right>MCP, or simply a function</li><li>A2A</li><li>Both together</li></ul><div>Converting is a tool, not an independent partner with its own decisions.</div></quick-check>
+<h2 id="sources-and-further-reading">Sources and further reading</h2>
+<ul class="links"><li><a href="https://a2a-protocol.org/latest/">A2A protocol</a></li><li><a href="https://www.linuxfoundation.org/press/a2a-protocol-surpasses-150-organizations-lands-in-major-cloud-platforms-and-sees-enterprise-production-use-in-first-year">Linux Foundation: A2A surpasses 150 organizations</a></li><li><a href="https://opensource.googleblog.com/2026/04/a-year-of-open-collaboration-celebrating-the-anniversary-of-a2a.html">Google: One year of A2A</a></li></ul>
+<nav class="next" aria-label="Previous and next lesson" data-still><a class="next-link back" href="../mcp/"><small>Back</small>MCP: one plug for tools</a><a class="next-link on" href="../agent-frameworks/"><small>Next</small>Frameworks</a></nav>
+</main>
+</div>
+<dialog id="search-dialog" class="palette" aria-label="Search"></dialog>
+<dialog id="settings-dialog" class="settings" aria-labelledby="settings-title"></dialog>
+<dialog id="help-dialog" aria-labelledby="help-title"></dialog>
+<div id="toast" class="toast-area" role="status"></div>
+<noscript><style>.top-middle,.top-end,#menu{display:none}step-diagram,live-chart,try-code{display:block;padding:4px 20px}.frame{display:block}</style></noscript>
+<script type="module" src="../app.js"></script>
+</body>
+</html>

@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en" data-facet="amber">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Find what doesn’t fit · AI</title>
+<meta name="description" content="A payment at 3 in the morning from a new country. A machine that hums a little differently. You can’t collect examples of every possible problem, but you can…">
+<meta name="application-name" content="AI">
+<meta name="apple-mobile-web-app-title" content="AI">
+<meta property="og:site_name" content="Promptuary AI">
+<meta property="og:title" content="Find what doesn’t fit · Promptuary AI">
+<meta property="og:description" content="A payment at 3 in the morning from a new country. A machine that hums a little differently. You can’t collect examples of every possible problem, but you can…">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ai.promptuary.in/anomalies/">
+<meta property="og:image" content="https://ai.promptuary.in/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Promptuary AI: logo and address">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ai.promptuary.in/anomalies/">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<script>try{var t=localStorage.getItem('ai-theme')||'system',c=localStorage.getItem('ai-contrast'),e=document.documentElement,d=e.classList;d.add('js');
+if(t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches))d.add('dark');
+if(t==='sepia')d.add('theme-sepia');
+if(localStorage.getItem('ai-look')==='bold')e.dataset.look='bold';
+if(c?c==='high':matchMedia('(prefers-contrast: more)').matches)d.add('high-contrast');
+var r=JSON.parse(localStorage.getItem('ai-reading')||'{}');for(var k in r)if(/^(text|code|size|spacing|width|justify)$/.test(k))e.dataset[k]=r[k]}catch(e){}</script>
+<link rel="stylesheet" href="../promptuary.css">
+<link rel="stylesheet" href="../kit/kit.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../kit/calm.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Find what doesn’t fit","description":"A payment at 3 in the morning from a new country. A machine that hums a little differently. You can’t collect examples of every possible problem, but you can learn what normal looks like.","url":"https://ai.promptuary.in/anomalies/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Lesson","educationalLevel":"Intermediate","timeRequired":"PT5M","dateModified":"2026-12-23","isPartOf":{"@type":"Course","@id":"https://ai.promptuary.in/#course","name":"Promptuary AI","url":"https://ai.promptuary.in/","description":"A free course on AI and data science, from the first line of Python to agents. Lessons with drawings, charts you can move, code that was really run, and quizzes.","provider":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}},"publisher":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}}</script>
+</head>
+<body>
+<a class="skip" href="#page">Skip to content</a>
+<header class="top">
+  <div class="top-start">
+    <button id="menu-button" class="pr-icon-btn" aria-label="Lessons" data-tooltip="Lessons" aria-expanded="false" aria-controls="menu"></button>
+    <a class="lockup" href="../"><img src="../favicon.svg" alt="" width="28" height="28"><b>Promptuary</b><span>AI</span></a>
+  </div>
+  <div class="top-middle"><button id="search-button" class="search-button" aria-haspopup="dialog"></button></div>
+  <div class="top-end">
+    <button id="search-icon" class="pr-icon-btn" aria-label="Search" data-tooltip="Search" aria-haspopup="dialog"></button>
+    <button id="theme-button" class="pr-icon-btn"></button>
+    <button id="settings-button" class="pr-icon-btn" aria-label="Settings" data-tooltip="Settings" aria-haspopup="dialog"></button>
+    <button id="help-button" class="pr-icon-btn" aria-label="Help" data-tooltip="Help" aria-haspopup="dialog"></button>
+  </div>
+</header>
+<div class="frame">
+  <nav id="menu" aria-label="Lessons"></nav>
+  <main id="page" tabindex="-1" class="guide" data-at="anomalies">
+<p class="facts" data-still><span>Finding structure</span><span>Intermediate</span><span>5 min</span></p>
+<h1>Find what doesn’t fit</h1>
+<p class="lead">A payment at 3 in the morning from a new country. A machine that hums a little differently. You can’t collect examples of every possible problem, but you can learn what normal looks like.</p>
+<h2 id="three-situations">Three situations</h2>
+<ul>
+<li><strong>Outlier detection:</strong> the strangers are somewhere in the data you have.</li>
+<li><strong>Novelty detection:</strong> you have clean, normal data, and check new things against it.</li>
+<li><strong>With labels:</strong> you know enough past cases. Then use a <a href="../imbalance/">classifier for rare classes</a>. It’s nearly always better.</li>
+</ul>
+<h2 id="methods">Methods</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Idea</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Z-score, IQR</strong></td>
+<td>Far from the middle of one column. Simple, and a good start</td>
+</tr>
+<tr>
+<td><strong>Isolation forest</strong></td>
+<td>Cut the data at random. Strangers are cut off after a few cuts</td>
+</tr>
+<tr>
+<td><strong>Local outlier factor</strong></td>
+<td>Is it lonelier than its neighbours are?</td>
+</tr>
+<tr>
+<td><strong>Gaussian or mixture</strong></td>
+<td>How likely is this point under the model?</td>
+</tr>
+<tr>
+<td><strong>Autoencoder</strong></td>
+<td>Learn to copy normal data. What is copied badly is strange</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="example"><figcaption><b>Two columns that look normal one by one</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: Two columns that look normal one by one"><span class="k">import</span> numpy <span class="k">as</span> np
+<span class="k">from</span> sklearn.ensemble <span class="k">import</span> IsolationForest
+<span class="k">from</span> sklearn.neighbors <span class="k">import</span> LocalOutlierFactor
+rng = np.random.default_rng(<span class="n">0</span>)
+height = rng.normal(<span class="n">170</span>, <span class="n">10</span>, <span class="n">1000</span>)
+weight = <span class="n">0.9</span> * height - <span class="n">88</span> + rng.normal(<span class="n">0</span>, <span class="n">5</span>, <span class="n">1000</span>)
+X = np.r_[np.c_[height, weight], [[<span class="n">155</span>, <span class="n">85</span>]]]                     <span class="m"># short and heavy: each alone is fine</span>
+print(<span class="s">&#34;z-scores of the stranger:&#34;</span>, ((X[-<span class="n">1</span>] - X.mean(<span class="n">0</span>)) / X.std(<span class="n">0</span>)).round(<span class="n">1</span>))
+centre, inverse = X.mean(<span class="n">0</span>), np.linalg.inv(np.cov(X.T))
+distance = np.einsum(<span class="s">&#34;ij,jk,ik-&#62;i&#34;</span>, X - centre, inverse, X - centre)   <span class="m"># Mahalanobis: distance that knows the correlation</span>
+print(<span class="s">&#34;its rank by Mahalanobis distance:&#34;</span>, (distance &#62; distance[-<span class="n">1</span>]).sum() + <span class="n">1</span>)
+print(<span class="s">&#34;its rank by isolation forest:    &#34;</span>, (IsolationForest(random_state=<span class="n">0</span>).fit(X).score_samples(X) &#60; IsolationForest(random_state=<span class="n">0</span>).fit(X).score_samples(X)[-<span class="n">1</span>]).sum() + <span class="n">1</span>)
+print(<span class="s">&#34;its rank by local outlier factor:&#34;</span>, (<span class="k">lambda</span> s: (s &#60; s[-<span class="n">1</span>]).sum() + <span class="n">1</span>)(LocalOutlierFactor(<span class="n">20</span>).fit(X).negative_outlier_factor_))</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: Two columns that look normal one by one">z-scores of the stranger: [-1.5  2. ]
+its rank by Mahalanobis distance: 1
+its rank by isolation forest:     16
+its rank by local outlier factor: 1</pre></figure>
+<p>Neither column alone is extreme. The <em>combination</em> is.</p>
+<h2 id="in-practice">In practice</h2>
+<ul>
+<li>You must choose how many alarms people can check a day. That sets the threshold.</li>
+<li><strong>Strange isn’t bad.</strong> The best customer is an outlier too. Someone has to look.</li>
+<li>Collect the results of those checks. After some months you have labels, and can train a real classifier.</li>
+<li>Normal changes. December isn’t like March.</li>
+</ul>
+<h2 id="in-time-series">In time series</h2>
+<p>Predict the next value, and raise an alarm when reality is far outside the expected range. That handles weekdays and seasons, which a fixed limit can’t.</p>
+<quick-check><p>You have 5,000 labelled frauds. What do you use?</p><ul><li right>A classifier that handles rare classes</li><li>An isolation forest</li><li>k-means</li></ul><div>When you have labels, use them. Methods without labels find what is unusual, which isn’t the same as fraud.</div></quick-check>
+<h2 id="sources-and-further-reading">Sources and further reading</h2>
+<ul class="links"><li><a href="https://scikit-learn.org/stable/modules/outlier_detection.html">scikit-learn: Novelty and outlier detection</a></li><li><a href="https://pyod.readthedocs.io/">PyOD: a library for anomaly detection</a></li></ul>
+<nav class="next" aria-label="Previous and next lesson" data-still><a class="next-link back" href="../tsne-umap/"><small>Back</small>Maps of data: t-SNE and UMAP</a><a class="next-link on" href="../semi-supervised/"><small>Next</small>Few labels, much data</a></nav>
+</main>
+</div>
+<dialog id="search-dialog" class="palette" aria-label="Search"></dialog>
+<dialog id="settings-dialog" class="settings" aria-labelledby="settings-title"></dialog>
+<dialog id="help-dialog" aria-labelledby="help-title"></dialog>
+<div id="toast" class="toast-area" role="status"></div>
+<noscript><style>.top-middle,.top-end,#menu{display:none}step-diagram,live-chart,try-code{display:block;padding:4px 20px}.frame{display:block}</style></noscript>
+<script type="module" src="../app.js"></script>
+</body>
+</html>

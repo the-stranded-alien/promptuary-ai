@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en" data-facet="amber">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MCP: one plug for tools · AI</title>
+<meta name="description" content="Ten assistants and a hundred services would mean a thousand connections. With a common plug, a hundred and ten are enough. That is the idea of the Model…">
+<meta name="application-name" content="AI">
+<meta name="apple-mobile-web-app-title" content="AI">
+<meta property="og:site_name" content="Promptuary AI">
+<meta property="og:title" content="MCP: one plug for tools · Promptuary AI">
+<meta property="og:description" content="Ten assistants and a hundred services would mean a thousand connections. With a common plug, a hundred and ten are enough. That is the idea of the Model…">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ai.promptuary.in/mcp/">
+<meta property="og:image" content="https://ai.promptuary.in/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Promptuary AI: logo and address">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ai.promptuary.in/mcp/">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<script>try{var t=localStorage.getItem('ai-theme')||'system',c=localStorage.getItem('ai-contrast'),e=document.documentElement,d=e.classList;d.add('js');
+if(t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches))d.add('dark');
+if(t==='sepia')d.add('theme-sepia');
+if(localStorage.getItem('ai-look')==='bold')e.dataset.look='bold';
+if(c?c==='high':matchMedia('(prefers-contrast: more)').matches)d.add('high-contrast');
+var r=JSON.parse(localStorage.getItem('ai-reading')||'{}');for(var k in r)if(/^(text|code|size|spacing|width|justify)$/.test(k))e.dataset[k]=r[k]}catch(e){}</script>
+<link rel="stylesheet" href="../promptuary.css">
+<link rel="stylesheet" href="../kit/kit.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../kit/calm.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"MCP: one plug for tools","description":"Ten assistants and a hundred services would mean a thousand connections. With a common plug, a hundred and ten are enough. That is the idea of the Model Context Protocol.","url":"https://ai.promptuary.in/mcp/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Lesson","educationalLevel":"Intermediate","timeRequired":"PT8M","dateModified":"2026-12-23","isPartOf":{"@type":"Course","@id":"https://ai.promptuary.in/#course","name":"Promptuary AI","url":"https://ai.promptuary.in/","description":"A free course on AI and data science, from the first line of Python to agents. Lessons with drawings, charts you can move, code that was really run, and quizzes.","provider":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}},"publisher":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}}</script>
+</head>
+<body>
+<a class="skip" href="#page">Skip to content</a>
+<header class="top">
+  <div class="top-start">
+    <button id="menu-button" class="pr-icon-btn" aria-label="Lessons" data-tooltip="Lessons" aria-expanded="false" aria-controls="menu"></button>
+    <a class="lockup" href="../"><img src="../favicon.svg" alt="" width="28" height="28"><b>Promptuary</b><span>AI</span></a>
+  </div>
+  <div class="top-middle"><button id="search-button" class="search-button" aria-haspopup="dialog"></button></div>
+  <div class="top-end">
+    <button id="search-icon" class="pr-icon-btn" aria-label="Search" data-tooltip="Search" aria-haspopup="dialog"></button>
+    <button id="theme-button" class="pr-icon-btn"></button>
+    <button id="settings-button" class="pr-icon-btn" aria-label="Settings" data-tooltip="Settings" aria-haspopup="dialog"></button>
+    <button id="help-button" class="pr-icon-btn" aria-label="Help" data-tooltip="Help" aria-haspopup="dialog"></button>
+  </div>
+</header>
+<div class="frame">
+  <nav id="menu" aria-label="Lessons"></nav>
+  <main id="page" tabindex="-1" class="guide" data-at="mcp">
+<p class="facts" data-still><span>Agentic AI</span><span>Intermediate</span><span>8 min</span></p>
+<h1>MCP: one plug for tools</h1>
+<p class="lead">Ten assistants and a hundred services would mean a thousand connections. With a common plug, a hundred and ten are enough. That is the idea of the Model Context Protocol.</p>
+<h2 id="who-is-who">Who is who?</h2>
+<step-diagram name="mcp" heading="One protocol, many services"><noscript><p><b>One protocol, many services</b></p><ol><li>The app speaks only one language: MCP.</li><li>It asks each server for its tools.</li><li>The server answers with names, descriptions and parameters.</li><li>The model wants to use one of them.</li><li>The client passes on the request.</li><li>Only the server knows how the real calendar works.</li><li>The next service has the same plug. Nothing new to learn.</li></ol></noscript></step-diagram>
+<ul>
+<li><strong>Host:</strong> the application with the model, such as a chat app or an editor.</li>
+<li><strong>Client:</strong> the part of the host that keeps the connection to one server.</li>
+<li><strong>Server:</strong> offers something, such as files, a calendar or a database.</li>
+</ul>
+<p>A server can offer three things:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<td></td>
+<th>Who decides about its use?</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Tools</strong></td>
+<td>the model</td>
+<td><code>create_event</code></td>
+</tr>
+<tr>
+<td><strong>Resources</strong></td>
+<td>the application</td>
+<td>the content of a file</td>
+</tr>
+<tr>
+<td><strong>Prompts</strong></td>
+<td>the user</td>
+<td>a ready-made “Review this”</td>
+</tr>
+</tbody>
+</table></div>
+<p>It speaks JSON-RPC, locally through standard input and output (<strong>stdio</strong>), or over the network (<strong>Streamable HTTP</strong>).</p>
+<figure class="example"><figcaption><b>A call and its answer, shortened</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: A call and its answer, shortened">{&#34;jsonrpc&#34;: &#34;2.0&#34;, &#34;id&#34;: 7, &#34;method&#34;: &#34;tools/call&#34;,
+ &#34;params&#34;: {&#34;name&#34;: &#34;weather&#34;, &#34;arguments&#34;: {&#34;city&#34;: &#34;Pune&#34;},
+            &#34;_meta&#34;: {&#34;io.modelcontextprotocol/protocolVersion&#34;: &#34;2026-07-28&#34;}}}
+
+{&#34;jsonrpc&#34;: &#34;2.0&#34;, &#34;id&#34;: 7,
+ &#34;result&#34;: {&#34;resultType&#34;: &#34;complete&#34;, &#34;content&#34;: [{&#34;type&#34;: &#34;text&#34;, &#34;text&#34;: &#34;27 °C, clear&#34;}]}}</pre></figure>
+<h2 id="a-server-of-your-own">A server of your own</h2>
+<figure class="example"><figcaption><b>With the official Python SDK</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: With the official Python SDK"><span class="k">from</span> mcp.server.fastmcp <span class="k">import</span> FastMCP
+
+mcp = FastMCP(<span class="s">&#34;Weather&#34;</span>)
+<span class="d">
+@mcp.tool</span>()
+<span class="k">def</span> weather(city: str) -&#62; str:
+    <span class="m">&#34;&#34;&#34;Current temperature in a city. Not for forecasts.&#34;&#34;&#34;</span>
+    <span class="k">return</span> <span class="s">f&#34;{city}: 27 °C&#34;</span>
+
+<span class="k">if</span> __name__ == <span class="s">&#34;__main__&#34;</span>:
+    mcp.run()</pre></figure>
+<p>SDKs change with the protocol. Check the current instructions of the one you use.</p>
+<h2 id="what-changed-in-july-2026">What changed in July 2026</h2>
+<p>The version of 28 July 2026 made the protocol <strong>stateless</strong>:</p>
+<ul>
+<li>No greeting and no session any more. Each request carries its version and capabilities.</li>
+<li><code>server/discover</code> tells what a server can do.</li>
+<li>A server that must remember something returns a <strong>handle</strong>, which the model passes along like any other argument.</li>
+<li>If a server needs an answer from the user in the middle, it returns <code>input_required</code>, and the client repeats the request with the answer.</li>
+<li>Long jobs (<strong>tasks</strong>) are an extension of their own.</li>
+</ul>
+<p>This makes servers easier to run behind ordinary web infrastructure. Older versions are still around, so good clients speak both.</p>
+<h2 id="safety">Safety</h2>
+<p>A server you install can see what the model sends it, and its <strong>descriptions</strong> enter your context, where they can contain hidden instructions (<strong>tool poisoning</strong>).</p>
+<ul>
+<li>Install only servers whose origin you trust. Fix the version.</li>
+<li>Local servers run with <em>your</em> rights.</li>
+<li>Give each only the access it needs.</li>
+<li>The <a href="../prompt-injection/">lethal trio</a> quickly comes together when you combine several servers.</li>
+</ul>
+<h2 id="mcp-or-a-plain-function">MCP or a plain function?</h2>
+<p>If only your own program uses the tool, a function is enough. MCP pays off when several applications share it, or others are to use it.</p>
+<quick-check><p>Who decides whether an MCP <strong>tool</strong> is called?</p><ul><li>The server</li><li right>The model, within what the application and the user allow</li><li>The protocol</li></ul><div>Resources are chosen by the application, and prompts by the user.</div></quick-check>
+<h2 id="sources-and-further-reading">Sources and further reading</h2>
+<ul class="links"><li><a href="https://modelcontextprotocol.io/specification/2026-07-28">MCP: Specification of 28 July 2026</a></li><li><a href="https://modelcontextprotocol.io/specification/2026-07-28/changelog">MCP: What changed</a></li><li><a href="https://huggingface.co/learn/mcp-course/unit0/introduction">Hugging Face: MCP course</a></li></ul>
+<nav class="next" aria-label="Previous and next lesson" data-still><a class="next-link back" href="../multi-agent-systems/"><small>Back</small>Several agents</a><a class="next-link on" href="../a2a/"><small>Next</small>A2A: agents talk to agents</a></nav>
+</main>
+</div>
+<dialog id="search-dialog" class="palette" aria-label="Search"></dialog>
+<dialog id="settings-dialog" class="settings" aria-labelledby="settings-title"></dialog>
+<dialog id="help-dialog" aria-labelledby="help-title"></dialog>
+<div id="toast" class="toast-area" role="status"></div>
+<noscript><style>.top-middle,.top-end,#menu{display:none}step-diagram,live-chart,try-code{display:block;padding:4px 20px}.frame{display:block}</style></noscript>
+<script type="module" src="../app.js"></script>
+</body>
+</html>

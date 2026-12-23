@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en" data-facet="amber">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What a language model is · AI</title>
+<meta name="description" content="A large language model does one thing: it guesses the next piece of text. How can something so simple write poems, find bugs and explain a contract?">
+<meta name="application-name" content="AI">
+<meta name="apple-mobile-web-app-title" content="AI">
+<meta property="og:site_name" content="Promptuary AI">
+<meta property="og:title" content="What a language model is · Promptuary AI">
+<meta property="og:description" content="A large language model does one thing: it guesses the next piece of text. How can something so simple write poems, find bugs and explain a contract?">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ai.promptuary.in/what-is-an-llm/">
+<meta property="og:image" content="https://ai.promptuary.in/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Promptuary AI: logo and address">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ai.promptuary.in/what-is-an-llm/">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<script>try{var t=localStorage.getItem('ai-theme')||'system',c=localStorage.getItem('ai-contrast'),e=document.documentElement,d=e.classList;d.add('js');
+if(t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches))d.add('dark');
+if(t==='sepia')d.add('theme-sepia');
+if(localStorage.getItem('ai-look')==='bold')e.dataset.look='bold';
+if(c?c==='high':matchMedia('(prefers-contrast: more)').matches)d.add('high-contrast');
+var r=JSON.parse(localStorage.getItem('ai-reading')||'{}');for(var k in r)if(/^(text|code|size|spacing|width|justify)$/.test(k))e.dataset[k]=r[k]}catch(e){}</script>
+<link rel="stylesheet" href="../promptuary.css">
+<link rel="stylesheet" href="../kit/kit.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../kit/calm.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"What a language model is","description":"A large language model does one thing: it guesses the next piece of text. How can something so simple write poems, find bugs and explain a contract?","url":"https://ai.promptuary.in/what-is-an-llm/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Lesson","educationalLevel":"Beginner","timeRequired":"PT8M","dateModified":"2026-12-23","isPartOf":{"@type":"Course","@id":"https://ai.promptuary.in/#course","name":"Promptuary AI","url":"https://ai.promptuary.in/","description":"A free course on AI and data science, from the first line of Python to agents. Lessons with drawings, charts you can move, code that was really run, and quizzes.","provider":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}},"publisher":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}}</script>
+</head>
+<body>
+<a class="skip" href="#page">Skip to content</a>
+<header class="top">
+  <div class="top-start">
+    <button id="menu-button" class="pr-icon-btn" aria-label="Lessons" data-tooltip="Lessons" aria-expanded="false" aria-controls="menu"></button>
+    <a class="lockup" href="../"><img src="../favicon.svg" alt="" width="28" height="28"><b>Promptuary</b><span>AI</span></a>
+  </div>
+  <div class="top-middle"><button id="search-button" class="search-button" aria-haspopup="dialog"></button></div>
+  <div class="top-end">
+    <button id="search-icon" class="pr-icon-btn" aria-label="Search" data-tooltip="Search" aria-haspopup="dialog"></button>
+    <button id="theme-button" class="pr-icon-btn"></button>
+    <button id="settings-button" class="pr-icon-btn" aria-label="Settings" data-tooltip="Settings" aria-haspopup="dialog"></button>
+    <button id="help-button" class="pr-icon-btn" aria-label="Help" data-tooltip="Help" aria-haspopup="dialog"></button>
+  </div>
+</header>
+<div class="frame">
+  <nav id="menu" aria-label="Lessons"></nav>
+  <main id="page" tabindex="-1" class="guide" data-at="what-is-an-llm">
+<p class="facts" data-still><span>How language models are made</span><span>Beginner</span><span>8 min</span></p>
+<h1>What a language model is</h1>
+<p class="lead">A large language model does one thing: it guesses the next piece of text. How can something so simple write poems, find bugs and explain a contract?</p>
+<h2 id="one-question-again-and-again">One question, again and again</h2>
+<p>Text in → a probability for each token in the vocabulary → draw one → add it → start over. More is not happening. Everything else is a consequence of doing this <em>very</em> well.</p>
+<step-diagram name="next-token" heading="One token at a time"><noscript><p><b>One token at a time</b></p><ol><li>The whole text goes in.</li><li>Out comes a probability for <b>every</b> token in the vocabulary.</li><li>Draw one of them.</li><li>Add it to the text.</li><li>And again from the beginning, with one more token. Nothing else ever happens.</li></ol></noscript></step-diagram>
+<p>To guess the next word in a crime story just before the detective names the murderer, it helps to have understood the story. Whoever wants to continue any text needs grammar, facts, and something like reasoning.</p>
+<figure class="example"><figcaption><b>The smallest language model</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: The smallest language model"><span class="k">from</span> collections <span class="k">import</span> Counter, defaultdict
+<span class="k">import</span> random
+random.seed(<span class="n">4</span>)
+text = <span class="s">&#34;the cat sat on the mat . the dog sat on the rug . the cat saw the dog . the dog saw the cat on the mat .&#34;</span>.split()
+after = defaultdict(Counter)
+<span class="k">for</span> a, b <span class="k">in</span> zip(text, text[<span class="n">1</span>:]): after[a][b] += <span class="n">1</span>
+print(<span class="s">&#34;after &#39;the&#39;:&#34;</span>, dict(after[<span class="s">&#34;the&#34;</span>]))
+word, out = <span class="s">&#34;the&#34;</span>, [<span class="s">&#34;the&#34;</span>]
+<span class="k">for</span> _ <span class="k">in</span> range(<span class="n">12</span>):
+    word = random.choices(list(after[word]), after[word].values())[<span class="n">0</span>]; out.append(word)
+print(<span class="s">&#34; &#34;</span>.join(out))</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: The smallest language model">after 'the': {'cat': 3, 'mat': 2, 'dog': 3, 'rug': 1}
+the cat sat on the cat saw the dog saw the mat .</pre></figure>
+<p>This one looks at a single word. A large model looks at hundreds of thousands of tokens and has billions of weights. The question is the same.</p>
+<h2 id="the-three-stages-of-making">The three stages of making</h2>
+<ol>
+<li><strong><a href="../pretraining/">Pretraining</a>:</strong> read a large part of the web. Result: a <strong>base model</strong> that continues text. Ask it a question, and it may answer with more questions.</li>
+<li><strong><a href="../sft/">Instruction tuning</a>:</strong> examples of good answers. Now it behaves like an assistant.</li>
+<li><strong>Reinforcement:</strong> learn from <a href="../rlhf/">preferences</a> and from <a href="../reasoning-models/">checkable tasks</a>.</li>
+</ol>
+<step-diagram name="llm-stages" heading="From text to assistant"><noscript><p><b>From text to assistant</b></p><ol><li><b>Pretraining:</b> guess the next token. Months, and over 90% of the computing.</li><li>A base model knows a lot, but only continues text.</li><li><b>Instruction tuning</b> shows it what a good answer looks like.</li><li>Now it answers, not always well.</li><li><b>Reinforcement:</b> people’s preferences and tasks that can be checked make it better.</li></ol></noscript></step-diagram>
+<h2 id="what-it-is-not">What it is not</h2>
+<ul>
+<li><strong>Not a database.</strong> It doesn’t look things up. It rebuilds what fits, true or not. See <a href="../hallucination/">hallucination</a>.</li>
+<li><strong>Not up to date.</strong> Its knowledge ends on a certain day, unless you give it <a href="../tool-calling/">tools</a> or <a href="../rag/">documents</a>.</li>
+<li><strong>Not learning from you while you chat.</strong> The weights stay the same. It only sees what is in the current context.</li>
+<li><strong>Not one person.</strong> It can play many roles. The assistant is one that it was trained to play.</li>
+</ul>
+<h2 id="does-it-understand">Does it understand?</h2>
+<p>People disagree, partly because they mean different things by the word. More useful questions are: which tasks does it solve, where does it fail, and can I check it?</p>
+<quick-check><p>You tell a model your name today, and tomorrow, in a new conversation, it doesn’t know it. Why?</p><ul><li>It was switched off</li><li right>Its weights don’t change during a chat, and the new context is empty</li><li>It forgot on purpose</li></ul><div>Products with “memory” save notes and put them into the context again. The model itself hasn’t changed.</div></quick-check>
+<h2 id="sources-and-further-reading">Sources and further reading</h2>
+<ul class="links"><li><a href="https://karpathy.ai/">Karpathy: Deep dive into LLMs like ChatGPT</a></li><li><a href="https://huggingface.co/learn/llm-course/chapter1/1">Hugging Face: LLM course</a></li><li><a href="https://arxiv.org/abs/2005.14165">Brown and others: Language models are few-shot learners</a></li></ul>
+<nav class="next" aria-label="Previous and next lesson" data-still><a class="next-link back" href="../reward-design/"><small>Back</small>Rewards and exploration</a><a class="next-link on" href="../pretraining/"><small>Next</small>Pretraining and its data</a></nav>
+</main>
+</div>
+<dialog id="search-dialog" class="palette" aria-label="Search"></dialog>
+<dialog id="settings-dialog" class="settings" aria-labelledby="settings-title"></dialog>
+<dialog id="help-dialog" aria-labelledby="help-title"></dialog>
+<div id="toast" class="toast-area" role="status"></div>
+<noscript><style>.top-middle,.top-end,#menu{display:none}step-diagram,live-chart,try-code{display:block;padding:4px 20px}.frame{display:block}</style></noscript>
+<script type="module" src="../app.js"></script>
+</body>
+</html>

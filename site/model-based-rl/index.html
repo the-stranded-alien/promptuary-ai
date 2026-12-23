@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en" data-facet="amber">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Planning and world models · AI</title>
+<meta name="description" content="A chess player doesn’t try every move on the board. They play it through in their head. Agents that can imagine need far fewer real attempts.">
+<meta name="application-name" content="AI">
+<meta name="apple-mobile-web-app-title" content="AI">
+<meta property="og:site_name" content="Promptuary AI">
+<meta property="og:title" content="Planning and world models · Promptuary AI">
+<meta property="og:description" content="A chess player doesn’t try every move on the board. They play it through in their head. Agents that can imagine need far fewer real attempts.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ai.promptuary.in/model-based-rl/">
+<meta property="og:image" content="https://ai.promptuary.in/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Promptuary AI: logo and address">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ai.promptuary.in/model-based-rl/">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<script>try{var t=localStorage.getItem('ai-theme')||'system',c=localStorage.getItem('ai-contrast'),e=document.documentElement,d=e.classList;d.add('js');
+if(t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches))d.add('dark');
+if(t==='sepia')d.add('theme-sepia');
+if(localStorage.getItem('ai-look')==='bold')e.dataset.look='bold';
+if(c?c==='high':matchMedia('(prefers-contrast: more)').matches)d.add('high-contrast');
+var r=JSON.parse(localStorage.getItem('ai-reading')||'{}');for(var k in r)if(/^(text|code|size|spacing|width|justify)$/.test(k))e.dataset[k]=r[k]}catch(e){}</script>
+<link rel="stylesheet" href="../promptuary.css">
+<link rel="stylesheet" href="../kit/kit.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../kit/calm.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Planning and world models","description":"A chess player doesn’t try every move on the board. They play it through in their head. Agents that can imagine need far fewer real attempts.","url":"https://ai.promptuary.in/model-based-rl/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Lesson","educationalLevel":"Advanced","timeRequired":"PT8M","dateModified":"2026-12-23","isPartOf":{"@type":"Course","@id":"https://ai.promptuary.in/#course","name":"Promptuary AI","url":"https://ai.promptuary.in/","description":"A free course on AI and data science, from the first line of Python to agents. Lessons with drawings, charts you can move, code that was really run, and quizzes.","provider":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}},"publisher":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}}</script>
+</head>
+<body>
+<a class="skip" href="#page">Skip to content</a>
+<header class="top">
+  <div class="top-start">
+    <button id="menu-button" class="pr-icon-btn" aria-label="Lessons" data-tooltip="Lessons" aria-expanded="false" aria-controls="menu"></button>
+    <a class="lockup" href="../"><img src="../favicon.svg" alt="" width="28" height="28"><b>Promptuary</b><span>AI</span></a>
+  </div>
+  <div class="top-middle"><button id="search-button" class="search-button" aria-haspopup="dialog"></button></div>
+  <div class="top-end">
+    <button id="search-icon" class="pr-icon-btn" aria-label="Search" data-tooltip="Search" aria-haspopup="dialog"></button>
+    <button id="theme-button" class="pr-icon-btn"></button>
+    <button id="settings-button" class="pr-icon-btn" aria-label="Settings" data-tooltip="Settings" aria-haspopup="dialog"></button>
+    <button id="help-button" class="pr-icon-btn" aria-label="Help" data-tooltip="Help" aria-haspopup="dialog"></button>
+  </div>
+</header>
+<div class="frame">
+  <nav id="menu" aria-label="Lessons"></nav>
+  <main id="page" tabindex="-1" class="guide" data-at="model-based-rl">
+<p class="facts" data-still><span>Reinforcement learning</span><span>Advanced</span><span>8 min</span></p>
+<h1>Planning and world models</h1>
+<p class="lead">A chess player doesn’t try every move on the board. They play it through in their head. Agents that can imagine need far fewer real attempts.</p>
+<h2 id="learn-the-world-then-dream">Learn the world, then dream</h2>
+<p><strong>Model-based</strong> methods learn how the environment answers: <span class="m"><math><mrow><mi>s</mi><mo separator="true">,</mo><mi>a</mi><mo>→</mo><msup><mi>s</mi><mo lspace="0em" rspace="0em" class="tml-prime tml-sml-pad">′</mo></msup><mo separator="true">,</mo><mi>r</mi></mrow></math></span>. Then they can</p>
+<ul>
+<li><strong>plan:</strong> play through many action sequences in the model and take the first step of the best (<strong>model predictive control</strong>),</li>
+<li><strong>dream:</strong> train the policy in invented experience (<strong>Dyna</strong>, <strong>Dreamer</strong>).</li>
+</ul>
+<p>DreamerV3 learned to find diamonds in Minecraft without human examples, with one set of settings for more than 150 tasks.</p>
+<p>The danger: the agent exploits mistakes of the model. It finds places where the dream is wonderful and wrong. Short dreams, and several models that must agree, protect against this.</p>
+<h2 id="search-mcts">Search: MCTS</h2>
+<p>With known rules, as in board games, you can look ahead. <strong>Monte Carlo tree search</strong> repeats four steps:</p>
+<step-diagram name="mcts" heading="Four steps, a thousand times"><noscript><p><b>Four steps, a thousand times</b></p><ol><li><b>Select:</b> go down. A looks good, but B has seldom been tried. A formula weighs the two.</li><li><b>Expand:</b> add a position that was never seen.</li><li><b>Simulate:</b> play on quickly to the end, or ask a network who is ahead.</li><li><b>Back up:</b> carry the result up …</li><li>… along the whole path.</li><li>After a thousand rounds, play the move with the most visits.</li></ol></noscript></step-diagram>
+<ol>
+<li><strong>Select:</strong> go down the tree. Prefer moves that look good or were rarely tried (as with <a href="../bandits/">UCB</a>).</li>
+<li><strong>Expand:</strong> add a new position.</li>
+<li><strong>Simulate:</strong> play to the end at random, or ask a network for a judgement.</li>
+<li><strong>Back up:</strong> carry the result up the whole path.</li>
+</ol>
+<figure class="example"><figcaption><b>MCTS plays noughts and crosses</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: MCTS plays noughts and crosses"><span class="k">import</span> math, random
+random.seed(<span class="n">0</span>)
+LINES = [(<span class="n">0</span>,<span class="n">1</span>,<span class="n">2</span>),(<span class="n">3</span>,<span class="n">4</span>,<span class="n">5</span>),(<span class="n">6</span>,<span class="n">7</span>,<span class="n">8</span>),(<span class="n">0</span>,<span class="n">3</span>,<span class="n">6</span>),(<span class="n">1</span>,<span class="n">4</span>,<span class="n">7</span>),(<span class="n">2</span>,<span class="n">5</span>,<span class="n">8</span>),(<span class="n">0</span>,<span class="n">4</span>,<span class="n">8</span>),(<span class="n">2</span>,<span class="n">4</span>,<span class="n">6</span>)]
+<span class="k">def</span> winner(b): <span class="k">return</span> next((b[x] <span class="k">for</span> x, y, z <span class="k">in</span> LINES <span class="k">if</span> b[x] != <span class="s">&#34; &#34;</span> <span class="k">and</span> b[x] == b[y] == b[z]), <span class="s">&#34;draw&#34;</span> <span class="k">if</span> <span class="s">&#34; &#34;</span> <span class="k">not</span> <span class="k">in</span> b <span class="k">else</span> <span class="k">None</span>)
+other = {<span class="s">&#34;X&#34;</span>: <span class="s">&#34;O&#34;</span>, <span class="s">&#34;O&#34;</span>: <span class="s">&#34;X&#34;</span>}; free = <span class="k">lambda</span> b: [i <span class="k">for</span> i <span class="k">in</span> range(<span class="n">9</span>) <span class="k">if</span> b[i] == <span class="s">&#34; &#34;</span>]; put = <span class="k">lambda</span> b, i, p: b[:i] + p + b[i + <span class="n">1</span>:]
+<span class="k">class</span> Node:
+    <span class="k">def</span> __init__(self, board, player, parent=<span class="k">None</span>): self.b, self.p, self.up, self.kids, self.n, self.w = board, player, parent, {}, <span class="n">0</span>, <span class="n">0</span>
+<span class="k">def</span> mcts(board, player, rounds):
+    root = Node(board, player)
+    <span class="k">for</span> _ <span class="k">in</span> range(rounds):
+        node = root
+        <span class="k">while</span> winner(node.b) <span class="k">is</span> <span class="k">None</span> <span class="k">and</span> len(node.kids) == len(free(node.b)):                      <span class="m"># 1 select</span>
+            node = max(node.kids.values(), key=<span class="k">lambda</span> k: k.w / k.n + <span class="n">1.4</span> * math.sqrt(math.log(node.n) / k.n))
+        <span class="k">if</span> winner(node.b) <span class="k">is</span> <span class="k">None</span>:                                                                 <span class="m"># 2 expand</span>
+            i = random.choice([i <span class="k">for</span> i <span class="k">in</span> free(node.b) <span class="k">if</span> i <span class="k">not</span> <span class="k">in</span> node.kids])
+            node.kids[i] = Node(put(node.b, i, node.p), other[node.p], node); node = node.kids[i]
+        b, p = node.b, node.p
+        <span class="k">while</span> winner(b) <span class="k">is</span> <span class="k">None</span>: b, p = put(b, random.choice(free(b)), p), other[p]                <span class="m"># 3 simulate</span>
+        won = winner(b)
+        <span class="k">while</span> node: node.n += <span class="n">1</span>; node.w += .<span class="n">5</span> <span class="k">if</span> won == <span class="s">&#34;draw&#34;</span> <span class="k">else</span> won == other[node.p]; node = node.up   <span class="m"># 4 back up</span>
+    <span class="k">return</span> max(root.kids, key=<span class="k">lambda</span> i: root.kids[i].n)
+<span class="k">def</span> game(first):
+    b, p = <span class="s">&#34; &#34;</span> * <span class="n">9</span>, first
+    <span class="k">while</span> winner(b) <span class="k">is</span> <span class="k">None</span>: b = put(b, mcts(b, p, <span class="n">300</span>) <span class="k">if</span> p == <span class="s">&#34;X&#34;</span> <span class="k">else</span> random.choice(free(b)), p); p = other[p]
+    <span class="k">return</span> winner(b)
+results = [game(<span class="s">&#34;XO&#34;</span>[i % <span class="n">2</span>]) <span class="k">for</span> i <span class="k">in</span> range(<span class="n">40</span>)]
+print({k: results.count(k) <span class="k">for</span> k <span class="k">in</span> (<span class="s">&#34;X&#34;</span>, <span class="s">&#34;draw&#34;</span>, <span class="s">&#34;O&#34;</span>)}, <span class="s">&#34;(X thinks, O plays at random)&#34;</span>)</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: MCTS plays noughts and crosses">{'X': 37, 'draw': 3, 'O': 0} (X thinks, O plays at random)</pre></figure>
+<h2 id="from-alphago-to-muzero">From AlphaGo to MuZero</h2>
+<ul>
+<li><strong>AlphaGo</strong> (2016): search + networks that had learned from human games. Beat one of the best players in the world, Lee Sedol.</li>
+<li><strong>AlphaZero</strong> (2017): only the rules, playing against itself. Search improves the network, and the network improves the search.</li>
+<li><strong>MuZero</strong> (2019): doesn’t even know the rules, but learns a model of its own.</li>
+</ul>
+<p>Similar ideas return in language models that <a href="../reasoning-models/">search for answers and check them</a>.</p>
+<quick-check><p>What is the main advantage of a learned model of the environment?</p><ul><li>It never makes mistakes</li><li right>The agent needs fewer real attempts, because it can practise in the model</li><li>It makes rewards unnecessary</li></ul><div>The price: errors in the model, which the agent gladly exploits.</div></quick-check>
+<h2 id="sources-and-further-reading">Sources and further reading</h2>
+<ul class="links"><li><a href="https://arxiv.org/abs/1712.01815">Silver and others: AlphaZero</a></li><li><a href="https://arxiv.org/abs/1911.08265">Schrittwieser and others: MuZero</a></li><li><a href="https://arxiv.org/abs/2301.04104">Hafner and others: DreamerV3</a></li></ul>
+<nav class="next" aria-label="Previous and next lesson" data-still><a class="next-link back" href="../continuous-control/"><small>Back</small>Robots and continuous actions</a><a class="next-link on" href="../offline-rl/"><small>Next</small>Imitation and offline learning</a></nav>
+</main>
+</div>
+<dialog id="search-dialog" class="palette" aria-label="Search"></dialog>
+<dialog id="settings-dialog" class="settings" aria-labelledby="settings-title"></dialog>
+<dialog id="help-dialog" aria-labelledby="help-title"></dialog>
+<div id="toast" class="toast-area" role="status"></div>
+<noscript><style>.top-middle,.top-end,#menu{display:none}step-diagram,live-chart,try-code{display:block;padding:4px 20px}.frame{display:block}</style></noscript>
+<script type="module" src="../app.js"></script>
+</body>
+</html>

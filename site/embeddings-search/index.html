@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en" data-facet="amber">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Search by meaning · AI</title>
+<meta name="description" content="Someone types “my bike makes noises when stopping”. The article is called “Squeaking disc brakes”. Not one word in common, and yet it’s the right one. Search…">
+<meta name="application-name" content="AI">
+<meta name="apple-mobile-web-app-title" content="AI">
+<meta property="og:site_name" content="Promptuary AI">
+<meta property="og:title" content="Search by meaning · Promptuary AI">
+<meta property="og:description" content="Someone types “my bike makes noises when stopping”. The article is called “Squeaking disc brakes”. Not one word in common, and yet it’s the right one. Search…">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ai.promptuary.in/embeddings-search/">
+<meta property="og:image" content="https://ai.promptuary.in/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Promptuary AI: logo and address">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ai.promptuary.in/embeddings-search/">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<script>try{var t=localStorage.getItem('ai-theme')||'system',c=localStorage.getItem('ai-contrast'),e=document.documentElement,d=e.classList;d.add('js');
+if(t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches))d.add('dark');
+if(t==='sepia')d.add('theme-sepia');
+if(localStorage.getItem('ai-look')==='bold')e.dataset.look='bold';
+if(c?c==='high':matchMedia('(prefers-contrast: more)').matches)d.add('high-contrast');
+var r=JSON.parse(localStorage.getItem('ai-reading')||'{}');for(var k in r)if(/^(text|code|size|spacing|width|justify)$/.test(k))e.dataset[k]=r[k]}catch(e){}</script>
+<link rel="stylesheet" href="../promptuary.css">
+<link rel="stylesheet" href="../kit/kit.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../kit/calm.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Search by meaning","description":"Someone types “my bike makes noises when stopping”. The article is called “Squeaking disc brakes”. Not one word in common, and yet it’s the right one. Search by meaning finds it.","url":"https://ai.promptuary.in/embeddings-search/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Lesson","educationalLevel":"Beginner","timeRequired":"PT6M","dateModified":"2026-12-23","isPartOf":{"@type":"Course","@id":"https://ai.promptuary.in/#course","name":"Promptuary AI","url":"https://ai.promptuary.in/","description":"A free course on AI and data science, from the first line of Python to agents. Lessons with drawings, charts you can move, code that was really run, and quizzes.","provider":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}},"publisher":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}}</script>
+</head>
+<body>
+<a class="skip" href="#page">Skip to content</a>
+<header class="top">
+  <div class="top-start">
+    <button id="menu-button" class="pr-icon-btn" aria-label="Lessons" data-tooltip="Lessons" aria-expanded="false" aria-controls="menu"></button>
+    <a class="lockup" href="../"><img src="../favicon.svg" alt="" width="28" height="28"><b>Promptuary</b><span>AI</span></a>
+  </div>
+  <div class="top-middle"><button id="search-button" class="search-button" aria-haspopup="dialog"></button></div>
+  <div class="top-end">
+    <button id="search-icon" class="pr-icon-btn" aria-label="Search" data-tooltip="Search" aria-haspopup="dialog"></button>
+    <button id="theme-button" class="pr-icon-btn"></button>
+    <button id="settings-button" class="pr-icon-btn" aria-label="Settings" data-tooltip="Settings" aria-haspopup="dialog"></button>
+    <button id="help-button" class="pr-icon-btn" aria-label="Help" data-tooltip="Help" aria-haspopup="dialog"></button>
+  </div>
+</header>
+<div class="frame">
+  <nav id="menu" aria-label="Lessons"></nav>
+  <main id="page" tabindex="-1" class="guide" data-at="embeddings-search">
+<p class="facts" data-still><span>Building with language models</span><span>Beginner</span><span>6 min</span></p>
+<h1>Search by meaning</h1>
+<p class="lead">Someone types “my bike makes noises when stopping”. The article is called “Squeaking disc brakes”. Not one word in common, and yet it’s the right one. Search by meaning finds it.</p>
+<h2 id="sentences-as-points">Sentences as points</h2>
+<p>An <strong>embedding model</strong> turns a text into a vector so that similar meanings lie close together. It was trained <a href="../self-supervised-vision/">contrastively</a>: questions next to their answers, away from the others.</p>
+<ol>
+<li><strong>Once:</strong> compute a vector for every passage and store it.</li>
+<li><strong>For each question:</strong> compute its vector and find the nearest passages by <a href="../vectors/">cosine similarity</a>.</li>
+</ol>
+<step-diagram name="embed-search" heading="Question and passages in one space"><noscript><p><b>Question and passages in one space</b></p><ol><li><b>Once, beforehand:</b> each passage becomes a point.</li><li>Similar meanings end up close to each other.</li><li><b>For each question:</b> it becomes a point in the same space.</li><li>The nearest passage wins, though they don’t share a single word.</li></ol></noscript></step-diagram>
+<figure class="example"><figcaption><b>Search in five lines with sentence-transformers</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: Search in five lines with sentence-transformers"><span class="k">from</span> sentence_transformers <span class="k">import</span> SentenceTransformer
+
+model = SentenceTransformer(<span class="s">&#34;BAAI/bge-small-en-v1.5&#34;</span>)
+passages = [<span class="s">&#34;Squeaking disc brakes: clean the disc with alcohol.&#34;</span>, <span class="s">&#34;How to change a tube&#34;</span>, <span class="s">&#34;Opening hours in December&#34;</span>]
+vectors = model.encode(passages, normalize_embeddings=<span class="k">True</span>)
+question = model.encode([<span class="s">&#34;my bike makes noises when stopping&#34;</span>], normalize_embeddings=<span class="k">True</span>)
+print(passages[(question @ vectors.T).argmax()])</pre></figure>
+<h2 id="choosing-a-model">Choosing a model</h2>
+<ul>
+<li><strong>Your languages</strong> and your topic.</li>
+<li><strong>Length:</strong> how much text fits? What is longer is often silently cut off.</li>
+<li><strong>Size of the vector:</strong> 384 to 3,072 numbers. Larger is a little better and costs memory. Some models allow you to simply cut off the end (<strong>Matryoshka</strong>).</li>
+<li>The <strong>MTEB</strong> leaderboard gives a shortlist. Then test on 50 questions of your own.</li>
+<li>Some models want a prefix such as <code>query:</code> and <code>passage:</code>. Forgetting it costs quality, without an error message.</li>
+</ul>
+<p>Change the model, and you must recompute <strong>all</strong> vectors. Vectors from different models can’t be compared.</p>
+<h2 id="where-it-s-weak">Where it’s weak</h2>
+<ul>
+<li><strong>Exact things:</strong> order numbers, names, error codes. There, search by words is better. So <a href="../rag-retrieval/">combine both</a>.</li>
+<li><strong>Not:</strong> “hotels <em>without</em> a pool” lies next to “hotels with a pool”.</li>
+<li><strong>Similar isn’t correct:</strong> last year’s price list is very similar to this year’s.</li>
+</ul>
+<h2 id="more-than-search">More than search</h2>
+<p>Find duplicates, <a href="../kmeans/">cluster</a> feedback, sort texts with a small classifier on top of the vectors, spot unusual ones, recommend similar articles.</p>
+<quick-check><p>A customer searches for the error code “E-4711”. Which search finds it most reliably?</p><ul><li>Search by meaning</li><li right>Search by words</li><li>Both equally</li></ul><div>To an embedding model, E-4711 and E-4712 mean almost the same. To the customer, they don’t.</div></quick-check>
+<h2 id="sources-and-further-reading">Sources and further reading</h2>
+<ul class="links"><li><a href="https://arxiv.org/abs/1908.10084">Reimers and Gurevych: Sentence-BERT</a></li><li><a href="https://huggingface.co/spaces/mteb/leaderboard">MTEB leaderboard</a></li><li><a href="https://sbert.net/">Sentence Transformers documentation</a></li></ul>
+<nav class="next" aria-label="Previous and next lesson" data-still><a class="next-link back" href="../tool-calling/"><small>Back</small>Let the model use tools</a><a class="next-link on" href="../vector-search/"><small>Next</small>Search millions of vectors</a></nav>
+</main>
+</div>
+<dialog id="search-dialog" class="palette" aria-label="Search"></dialog>
+<dialog id="settings-dialog" class="settings" aria-labelledby="settings-title"></dialog>
+<dialog id="help-dialog" aria-labelledby="help-title"></dialog>
+<div id="toast" class="toast-area" role="status"></div>
+<noscript><style>.top-middle,.top-end,#menu{display:none}step-diagram,live-chart,try-code{display:block;padding:4px 20px}.frame{display:block}</style></noscript>
+<script type="module" src="../app.js"></script>
+</body>
+</html>

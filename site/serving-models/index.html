@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en" data-facet="amber">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Put a model into service · AI</title>
+<meta name="description" content="Your model should answer when someone asks. There are four ways, and the simplest that will do is the right one.">
+<meta name="application-name" content="AI">
+<meta name="apple-mobile-web-app-title" content="AI">
+<meta property="og:site_name" content="Promptuary AI">
+<meta property="og:title" content="Put a model into service · Promptuary AI">
+<meta property="og:description" content="Your model should answer when someone asks. There are four ways, and the simplest that will do is the right one.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ai.promptuary.in/serving-models/">
+<meta property="og:image" content="https://ai.promptuary.in/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Promptuary AI: logo and address">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ai.promptuary.in/serving-models/">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<script>try{var t=localStorage.getItem('ai-theme')||'system',c=localStorage.getItem('ai-contrast'),e=document.documentElement,d=e.classList;d.add('js');
+if(t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches))d.add('dark');
+if(t==='sepia')d.add('theme-sepia');
+if(localStorage.getItem('ai-look')==='bold')e.dataset.look='bold';
+if(c?c==='high':matchMedia('(prefers-contrast: more)').matches)d.add('high-contrast');
+var r=JSON.parse(localStorage.getItem('ai-reading')||'{}');for(var k in r)if(/^(text|code|size|spacing|width|justify)$/.test(k))e.dataset[k]=r[k]}catch(e){}</script>
+<link rel="stylesheet" href="../promptuary.css">
+<link rel="stylesheet" href="../kit/kit.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../kit/calm.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Put a model into service","description":"Your model should answer when someone asks. There are four ways, and the simplest that will do is the right one.","url":"https://ai.promptuary.in/serving-models/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Lesson","educationalLevel":"Intermediate","timeRequired":"PT9M","dateModified":"2026-12-23","isPartOf":{"@type":"Course","@id":"https://ai.promptuary.in/#course","name":"Promptuary AI","url":"https://ai.promptuary.in/","description":"A free course on AI and data science, from the first line of Python to agents. Lessons with drawings, charts you can move, code that was really run, and quizzes.","provider":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}},"publisher":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}}</script>
+</head>
+<body>
+<a class="skip" href="#page">Skip to content</a>
+<header class="top">
+  <div class="top-start">
+    <button id="menu-button" class="pr-icon-btn" aria-label="Lessons" data-tooltip="Lessons" aria-expanded="false" aria-controls="menu"></button>
+    <a class="lockup" href="../"><img src="../favicon.svg" alt="" width="28" height="28"><b>Promptuary</b><span>AI</span></a>
+  </div>
+  <div class="top-middle"><button id="search-button" class="search-button" aria-haspopup="dialog"></button></div>
+  <div class="top-end">
+    <button id="search-icon" class="pr-icon-btn" aria-label="Search" data-tooltip="Search" aria-haspopup="dialog"></button>
+    <button id="theme-button" class="pr-icon-btn"></button>
+    <button id="settings-button" class="pr-icon-btn" aria-label="Settings" data-tooltip="Settings" aria-haspopup="dialog"></button>
+    <button id="help-button" class="pr-icon-btn" aria-label="Help" data-tooltip="Help" aria-haspopup="dialog"></button>
+  </div>
+</header>
+<div class="frame">
+  <nav id="menu" aria-label="Lessons"></nav>
+  <main id="page" tabindex="-1" class="guide" data-at="serving-models">
+<p class="facts" data-still><span>Running models in the real world</span><span>Intermediate</span><span>9 min</span></p>
+<h1>Put a model into service</h1>
+<p class="lead">Your model should answer when someone asks. There are four ways, and the simplest that will do is the right one.</p>
+<h2 id="four-ways">Four ways</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Way</th>
+<th>When</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>In advance (batch)</strong></td>
+<td>an answer from last night is fine</td>
+<td>recommendations by mail</td>
+</tr>
+<tr>
+<td><strong>On request (online)</strong></td>
+<td>depends on what’s happening now</td>
+<td>fraud when paying</td>
+</tr>
+<tr>
+<td><strong>On a stream</strong></td>
+<td>reacts to events</td>
+<td>sensor alarms</td>
+</tr>
+<tr>
+<td><strong>On the device</strong></td>
+<td>must work offline, stays private</td>
+<td>keyboard, camera</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="a-small-service">A small service</h2>
+<figure class="example"><figcaption><b>A service with FastAPI</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: A service with FastAPI"><span class="k">from</span> contextlib <span class="k">import</span> asynccontextmanager
+<span class="k">import</span> joblib
+<span class="k">from</span> fastapi <span class="k">import</span> FastAPI
+<span class="k">from</span> pydantic <span class="k">import</span> BaseModel, Field
+
+<span class="k">class</span> House(BaseModel):
+    area: float = Field(gt=<span class="n">0</span>, lt=<span class="n">2000</span>)
+    rooms: int = Field(ge=<span class="n">1</span>, le=<span class="n">50</span>)
+<span class="d">
+@asynccontextmanager</span>
+<span class="k">async</span> <span class="k">def</span> start(app):
+    app.state.model = joblib.load(<span class="s">&#34;model.joblib&#34;</span>)       <span class="m"># load once, not for each request</span>
+    <span class="k">yield</span>
+
+app = FastAPI(lifespan=start)
+<span class="d">
+@app.get</span>(<span class="s">&#34;/health&#34;</span>)
+<span class="k">def</span> health(): <span class="k">return</span> {<span class="s">&#34;ok&#34;</span>: <span class="k">True</span>}
+<span class="d">
+@app.post</span>(<span class="s">&#34;/predict&#34;</span>)
+<span class="k">def</span> predict(house: House):
+    price = app.state.model.predict([[house.area, house.rooms]])[<span class="n">0</span>]
+    <span class="k">return</span> {<span class="s">&#34;price&#34;</span>: round(float(price)), <span class="s">&#34;model&#34;</span>: <span class="s">&#34;2026-11-03&#34;</span>}</pre></figure>
+<p>Three habits: check the input, load the model once at the start, and send the <strong>version</strong> of the model with the answer.</p>
+<p><strong>Warning:</strong> <code>joblib</code> and <code>pickle</code> files can run foreign code when loaded. Only open files you made yourself. <strong>ONNX</strong> and <strong>safetensors</strong> are safer.</p>
+<h2 id="pack-it-containers">Pack it: containers</h2>
+<p>A <strong>container</strong> holds the program with everything it needs, so that it runs the same everywhere.</p>
+<figure class="example"><figcaption><b>Dockerfile</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: Dockerfile">FROM python:3.12-slim
+WORKDIR /app
+COPY requirements.lock .
+RUN pip install --no-cache-dir -r requirements.lock
+COPY . .
+USER nobody
+CMD [&#34;uvicorn&#34;, &#34;service:app&#34;, &#34;--host&#34;, &#34;0.0.0.0&#34;, &#34;--port&#34;, &#34;8000&#34;]</pre></figure>
+<p>First the libraries, then the code: that way, a change in the code doesn’t install everything again.</p>
+<h2 id="fast-enough">Fast enough?</h2>
+<p>Look at the <strong>slowest 1%</strong> (p99), not only the mean. If a page asks ten services, one of them is often slow.</p>
+<figure class="example"><figcaption><b>Rare becomes common</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: Rare becomes common"><span class="k">for</span> n <span class="k">in</span> (<span class="n">1</span>, <span class="n">10</span>, <span class="n">50</span>): print(<span class="s">f&#34;{n:&#62;2} services, each slow in 1% of cases: the page is slow in {1 - .99 ** n:.0%}&#34;</span>)</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: Rare becomes common"> 1 services, each slow in 1% of cases: the page is slow in 1%
+10 services, each slow in 1% of cases: the page is slow in 10%
+50 services, each slow in 1% of cases: the page is slow in 39%</pre></figure>
+<p>What helps: smaller models, <a href="../quantisation/">quantising</a>, ONNX Runtime, collecting requests into small groups, storing frequent answers, and computing expensive features in advance.</p>
+<h2 id="plan-for-failure">Plan for failure</h2>
+<p>What happens if the model doesn’t answer within 200 ms? Have a plain substitute ready: the most popular items, yesterday’s value, a fixed rule. The page must not break because a recommendation is missing.</p>
+<quick-check><p>Why should the service return the version of the model as well?</p><ul><li>For advertising</li><li right>So that you can later trace every answer to the model that made it</li><li>Because the law always demands it</li></ul><div>When something goes wrong, it’s the first question: which version was that?</div></quick-check>
+<h2 id="sources-and-further-reading">Sources and further reading</h2>
+<ul class="links"><li><a href="https://fastapi.tiangolo.com/">FastAPI documentation</a></li><li><a href="https://onnxruntime.ai/docs/">ONNX Runtime</a></li><li><a href="https://github.com/DataTalksClub/mlops-zoomcamp/tree/main/04-deployment">DataTalks.Club: MLOps Zoomcamp, deployment</a></li></ul>
+<nav class="next" aria-label="Previous and next lesson" data-still><a class="next-link back" href="../feature-stores/"><small>Back</small>Features without surprises</a><a class="next-link on" href="../release-models/"><small>Next</small>Test and release safely</a></nav>
+</main>
+</div>
+<dialog id="search-dialog" class="palette" aria-label="Search"></dialog>
+<dialog id="settings-dialog" class="settings" aria-labelledby="settings-title"></dialog>
+<dialog id="help-dialog" aria-labelledby="help-title"></dialog>
+<div id="toast" class="toast-area" role="status"></div>
+<noscript><style>.top-middle,.top-end,#menu{display:none}step-diagram,live-chart,try-code{display:block;padding:4px 20px}.frame{display:block}</style></noscript>
+<script type="module" src="../app.js"></script>
+</body>
+</html>

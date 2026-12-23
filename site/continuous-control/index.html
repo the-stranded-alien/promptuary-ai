@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en" data-facet="amber">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Robots and continuous actions · AI</title>
+<meta name="description" content="Turn the wheel by 3.7 degrees. Push with 12 newtons. There are infinitely many actions, and “take the best” is a problem in itself.">
+<meta name="application-name" content="AI">
+<meta name="apple-mobile-web-app-title" content="AI">
+<meta property="og:site_name" content="Promptuary AI">
+<meta property="og:title" content="Robots and continuous actions · Promptuary AI">
+<meta property="og:description" content="Turn the wheel by 3.7 degrees. Push with 12 newtons. There are infinitely many actions, and “take the best” is a problem in itself.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ai.promptuary.in/continuous-control/">
+<meta property="og:image" content="https://ai.promptuary.in/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Promptuary AI: logo and address">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ai.promptuary.in/continuous-control/">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<script>try{var t=localStorage.getItem('ai-theme')||'system',c=localStorage.getItem('ai-contrast'),e=document.documentElement,d=e.classList;d.add('js');
+if(t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches))d.add('dark');
+if(t==='sepia')d.add('theme-sepia');
+if(localStorage.getItem('ai-look')==='bold')e.dataset.look='bold';
+if(c?c==='high':matchMedia('(prefers-contrast: more)').matches)d.add('high-contrast');
+var r=JSON.parse(localStorage.getItem('ai-reading')||'{}');for(var k in r)if(/^(text|code|size|spacing|width|justify)$/.test(k))e.dataset[k]=r[k]}catch(e){}</script>
+<link rel="stylesheet" href="../promptuary.css">
+<link rel="stylesheet" href="../kit/kit.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../kit/calm.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Robots and continuous actions","description":"Turn the wheel by 3.7 degrees. Push with 12 newtons. There are infinitely many actions, and “take the best” is a problem in itself.","url":"https://ai.promptuary.in/continuous-control/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Lesson","educationalLevel":"Advanced","timeRequired":"PT6M","dateModified":"2026-12-23","isPartOf":{"@type":"Course","@id":"https://ai.promptuary.in/#course","name":"Promptuary AI","url":"https://ai.promptuary.in/","description":"A free course on AI and data science, from the first line of Python to agents. Lessons with drawings, charts you can move, code that was really run, and quizzes.","provider":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}},"publisher":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}}</script>
+</head>
+<body>
+<a class="skip" href="#page">Skip to content</a>
+<header class="top">
+  <div class="top-start">
+    <button id="menu-button" class="pr-icon-btn" aria-label="Lessons" data-tooltip="Lessons" aria-expanded="false" aria-controls="menu"></button>
+    <a class="lockup" href="../"><img src="../favicon.svg" alt="" width="28" height="28"><b>Promptuary</b><span>AI</span></a>
+  </div>
+  <div class="top-middle"><button id="search-button" class="search-button" aria-haspopup="dialog"></button></div>
+  <div class="top-end">
+    <button id="search-icon" class="pr-icon-btn" aria-label="Search" data-tooltip="Search" aria-haspopup="dialog"></button>
+    <button id="theme-button" class="pr-icon-btn"></button>
+    <button id="settings-button" class="pr-icon-btn" aria-label="Settings" data-tooltip="Settings" aria-haspopup="dialog"></button>
+    <button id="help-button" class="pr-icon-btn" aria-label="Help" data-tooltip="Help" aria-haspopup="dialog"></button>
+  </div>
+</header>
+<div class="frame">
+  <nav id="menu" aria-label="Lessons"></nav>
+  <main id="page" tabindex="-1" class="guide" data-at="continuous-control">
+<p class="facts" data-still><span>Reinforcement learning</span><span>Advanced</span><span>6 min</span></p>
+<h1>Robots and continuous actions</h1>
+<p class="lead">Turn the wheel by 3.7 degrees. Push with 12 newtons. There are infinitely many actions, and “take the best” is a problem in itself.</p>
+<h2 id="let-the-actor-find-the-maximum">Let the actor find the maximum</h2>
+<p>With discrete actions, you compare all values. With continuous ones, you train an actor to output the action that the critic likes best. The gradient flows from the critic through the action into the actor.</p>
+<ul>
+<li><strong>DDPG:</strong> a DQN for continuous actions. Delicate.</li>
+<li><strong>TD3:</strong> three repairs: two critics and take the lower value, update the actor less often, add noise to the target.</li>
+<li><strong>SAC (soft actor-critic):</strong> also reward randomness:</li>
+</ul>
+<div class="maths" tabindex="0" role="region" aria-label="Formula 1"><math display="block" class="tml-display" style="display:block math;"><mrow><mi>J</mi><mo>=</mo><mi>𝔼</mi><mrow><mo fence="true" form="prefix" stretchy="true">[</mo><mrow><munder><mo movablelimits="false">∑</mo><mi>t</mi></munder></mrow><msub><mi>r</mi><mi>t</mi></msub><mo>+</mo><mi>α</mi><mspace width="0.1667em"></mspace><mi class="mathcal">ℋ</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>π</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mo form="prefix" stretchy="false">⋅</mo><mo lspace="0.22em" rspace="0.22em" stretchy="false">|</mo><msub><mi>s</mi><mi>t</mi></msub><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo fence="true" form="postfix" stretchy="true">]</mo></mrow></mrow></math></div>
+<p>SAC keeps several good ways open, explores by itself, and is robust. A good first choice when experience is expensive, as with real robots. PPO is a good one when the simulator is fast.</p>
+<h2 id="out-of-the-simulator">Out of the simulator</h2>
+<p>A simulator runs thousands of robots at once, and falling costs nothing. But its floor is a little too smooth, its motor a little too exact. The learned behaviour fails in reality: the <strong>sim-to-real gap</strong>.</p>
+<p>What helps:</p>
+<ul>
+<li><strong>Domain randomisation:</strong> vary friction, weight, delay and light in the simulator. Reality is then just one more variation.</li>
+<li><strong>Teacher and student:</strong> the teacher sees everything in the simulator. The student imitates it with only the real sensors.</li>
+<li><strong>A little training on the real robot</strong> at the end.</li>
+</ul>
+<figure class="example"><figcaption><b>Train for one delay, or for many</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: Train for one delay, or for many"><span class="k">import</span> numpy <span class="k">as</span> np
+<span class="k">from</span> scipy.optimize <span class="k">import</span> minimize
+rng = np.random.default_rng(<span class="n">0</span>)
+<span class="k">def</span> fall(gains, delay, steps=<span class="n">200</span>):                            <span class="m"># keep a wobbly pole upright: position gain, speed gain</span>
+    x, v, cost, waiting = <span class="n">0.2</span>, <span class="n">0.0</span>, <span class="n">0.0</span>, [<span class="n">0.0</span>] * delay
+    <span class="k">for</span> _ <span class="k">in</span> range(steps):
+        waiting.append(-gains[<span class="n">0</span>] * x - gains[<span class="n">1</span>] * v); push = np.clip(waiting.pop(<span class="n">0</span>), -<span class="n">30</span>, <span class="n">30</span>)
+        v += (<span class="n">9.8</span> * x + push) * <span class="n">0.02</span>; x += v * <span class="n">0.02</span>; cost += min(x * x, <span class="n">1</span>) + 1e-<span class="n">5</span> * push ** <span class="n">2</span>
+    <span class="k">return</span> cost / steps
+train = <span class="k">lambda</span> delays: minimize(<span class="k">lambda</span> g: np.mean([fall(g, d) <span class="k">for</span> d <span class="k">in</span> delays]), [<span class="n">15</span>, <span class="n">3</span>], method=<span class="s">&#34;Nelder-Mead&#34;</span>).x
+exact, varied = train([<span class="n">1</span>]), train(range(<span class="n">1</span>, <span class="n">11</span>))
+<span class="k">for</span> delay <span class="k">in</span> (<span class="n">1</span>, <span class="n">5</span>, <span class="n">8</span>, <span class="n">10</span>):
+    print(<span class="s">f&#34;real delay {delay * 20:&#62;3} ms, average error: trained at 20 ms {fall(exact, delay):.4f} | trained on many {fall(varied, delay):.4f}&#34;</span>)</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: Train for one delay, or for many">real delay  20 ms, average error: trained at 20 ms 0.0009 | trained on many 0.0050
+real delay 100 ms, average error: trained at 20 ms 0.6440 | trained on many 0.0062
+real delay 160 ms, average error: trained at 20 ms 0.8685 | trained on many 0.0083
+real delay 200 ms, average error: trained at 20 ms 0.9009 | trained on many 0.0180</pre></figure>
+<h2 id="robots-today">Robots today</h2>
+<p>Much of today’s progress in handling objects comes from <a href="../offline-rl/">imitation</a> of human demonstrations, and from large <strong>vision–language–action models</strong>. They see a camera image, read an instruction, and give movements. Reinforcement learning then adds the last bit of reliability. For walking, reinforcement learning in simulation is the standard.</p>
+<quick-check><p>What’s the idea of domain randomisation?</p><ul><li>To make training shorter</li><li right>To train with so many variations that reality looks like one of them</li><li>To let the robot act at random</li></ul><div>A policy that copes with every friction also copes with the real one.</div></quick-check>
+<h2 id="sources-and-further-reading">Sources and further reading</h2>
+<ul class="links"><li><a href="https://arxiv.org/abs/1801.01290">Haarnoja and others: Soft actor-critic</a></li><li><a href="https://arxiv.org/abs/1802.09477">Fujimoto and others: TD3</a></li><li><a href="https://rail.eecs.berkeley.edu/deeprlcourse/">Berkeley CS285: Deep reinforcement learning</a></li><li><a href="https://huggingface.co/learn/robotics-course/unit0/1">Hugging Face: Robotics course</a></li></ul>
+<nav class="next" aria-label="Previous and next lesson" data-still><a class="next-link back" href="../actor-critic/"><small>Back</small>Actor-critic and PPO</a><a class="next-link on" href="../model-based-rl/"><small>Next</small>Planning and world models</a></nav>
+</main>
+</div>
+<dialog id="search-dialog" class="palette" aria-label="Search"></dialog>
+<dialog id="settings-dialog" class="settings" aria-labelledby="settings-title"></dialog>
+<dialog id="help-dialog" aria-labelledby="help-title"></dialog>
+<div id="toast" class="toast-area" role="status"></div>
+<noscript><style>.top-middle,.top-end,#menu{display:none}step-diagram,live-chart,try-code{display:block;padding:4px 20px}.frame{display:block}</style></noscript>
+<script type="module" src="../app.js"></script>
+</body>
+</html>

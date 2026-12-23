@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en" data-facet="amber">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When training doesn’t work · AI</title>
+<meta name="description" content="Neural networks fail silently. The code runs, the loss falls a little, and the result is poor. You need a method, not luck.">
+<meta name="application-name" content="AI">
+<meta name="apple-mobile-web-app-title" content="AI">
+<meta property="og:site_name" content="Promptuary AI">
+<meta property="og:title" content="When training doesn’t work · Promptuary AI">
+<meta property="og:description" content="Neural networks fail silently. The code runs, the loss falls a little, and the result is poor. You need a method, not luck.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ai.promptuary.in/debug-training/">
+<meta property="og:image" content="https://ai.promptuary.in/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Promptuary AI: logo and address">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ai.promptuary.in/debug-training/">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<script>try{var t=localStorage.getItem('ai-theme')||'system',c=localStorage.getItem('ai-contrast'),e=document.documentElement,d=e.classList;d.add('js');
+if(t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches))d.add('dark');
+if(t==='sepia')d.add('theme-sepia');
+if(localStorage.getItem('ai-look')==='bold')e.dataset.look='bold';
+if(c?c==='high':matchMedia('(prefers-contrast: more)').matches)d.add('high-contrast');
+var r=JSON.parse(localStorage.getItem('ai-reading')||'{}');for(var k in r)if(/^(text|code|size|spacing|width|justify)$/.test(k))e.dataset[k]=r[k]}catch(e){}</script>
+<link rel="stylesheet" href="../promptuary.css">
+<link rel="stylesheet" href="../kit/kit.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../kit/calm.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"When training doesn’t work","description":"Neural networks fail silently. The code runs, the loss falls a little, and the result is poor. You need a method, not luck.","url":"https://ai.promptuary.in/debug-training/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Lesson","educationalLevel":"Intermediate","timeRequired":"PT7M","dateModified":"2026-12-23","isPartOf":{"@type":"Course","@id":"https://ai.promptuary.in/#course","name":"Promptuary AI","url":"https://ai.promptuary.in/","description":"A free course on AI and data science, from the first line of Python to agents. Lessons with drawings, charts you can move, code that was really run, and quizzes.","provider":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}},"publisher":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}}</script>
+</head>
+<body>
+<a class="skip" href="#page">Skip to content</a>
+<header class="top">
+  <div class="top-start">
+    <button id="menu-button" class="pr-icon-btn" aria-label="Lessons" data-tooltip="Lessons" aria-expanded="false" aria-controls="menu"></button>
+    <a class="lockup" href="../"><img src="../favicon.svg" alt="" width="28" height="28"><b>Promptuary</b><span>AI</span></a>
+  </div>
+  <div class="top-middle"><button id="search-button" class="search-button" aria-haspopup="dialog"></button></div>
+  <div class="top-end">
+    <button id="search-icon" class="pr-icon-btn" aria-label="Search" data-tooltip="Search" aria-haspopup="dialog"></button>
+    <button id="theme-button" class="pr-icon-btn"></button>
+    <button id="settings-button" class="pr-icon-btn" aria-label="Settings" data-tooltip="Settings" aria-haspopup="dialog"></button>
+    <button id="help-button" class="pr-icon-btn" aria-label="Help" data-tooltip="Help" aria-haspopup="dialog"></button>
+  </div>
+</header>
+<div class="frame">
+  <nav id="menu" aria-label="Lessons"></nav>
+  <main id="page" tabindex="-1" class="guide" data-at="debug-training">
+<p class="facts" data-still><span>Deep learning foundations</span><span>Intermediate</span><span>7 min</span></p>
+<h1>When training doesn’t work</h1>
+<p class="lead">Neural networks fail silently. The code runs, the loss falls a little, and the result is poor. You need a method, not luck.</p>
+<h2 id="start-small-and-grow">Start small, and grow</h2>
+<ol>
+<li><strong>Look at the data.</strong> Exactly what enters the network, after all preparation. Print the shapes, draw the images, read the text, check that the labels match.</li>
+<li><strong>Check the first loss.</strong> With 10 classes and random weights, it should be near <span class="m"><math><mrow><mrow><mi>ln</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mn>10</mn><mo>=</mo><mn>2.30</mn></mrow></math></span>. If not, something’s wrong already.</li>
+<li><strong>Learn one batch by heart.</strong> Take 10 examples, switch off dropout, and train. The loss <strong>must</strong> go to almost zero. If it doesn’t, you have a bug. Don’t go on.</li>
+<li><strong>Then the full data,</strong> with a simple, well-known network and Adam at 3e-4.</li>
+<li><strong>Change one thing at a time.</strong></li>
+</ol>
+<figure class="example"><figcaption><b>Two checks that find most bugs</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: Two checks that find most bugs"><span class="k">import</span> math, torch
+<span class="k">from</span> torch <span class="k">import</span> nn
+torch.manual_seed(<span class="n">0</span>)
+x, y = torch.randn(<span class="n">10</span>, <span class="n">20</span>), torch.randint(<span class="n">0</span>, <span class="n">5</span>, (<span class="n">10</span>,))
+net = nn.Sequential(nn.Linear(<span class="n">20</span>, <span class="n">64</span>), nn.ReLU(), nn.Linear(<span class="n">64</span>, <span class="n">5</span>))
+loss = <span class="k">lambda</span>: nn.functional.cross_entropy(net(x), y)
+print(<span class="s">f&#34;first loss {loss().item():.2f}, expected about {math.log(5):.2f}&#34;</span>)
+opt = torch.optim.Adam(net.parameters(), 1e-<span class="n">2</span>)
+<span class="k">for</span> _ <span class="k">in</span> range(<span class="n">200</span>):
+    opt.zero_grad(); l = loss(); l.backward(); opt.step()
+print(<span class="s">f&#34;after 200 steps on one batch: {l.item():.4f}&#34;</span>)</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: Two checks that find most bugs">first loss 1.67, expected about 1.61
+after 200 steps on one batch: 0.0001</pre></figure>
+<h2 id="read-the-curves">Read the curves</h2>
+<live-chart name="loss-curves" heading="What is this curve telling you?"><noscript><p>What is this curve telling you?: this chart needs JavaScript.</p></noscript></live-chart>
+<div class="table"><table>
+<thead>
+<tr>
+<th>You see</th>
+<th>Probably</th>
+<th>Try</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Loss is <code>nan</code></td>
+<td>rate too high, log of zero, bad data</td>
+<td>lower rate, clipping, search the data</td>
+</tr>
+<tr>
+<td>Doesn’t move at all</td>
+<td>weights not in the optimiser, gradients cut off, rate far too low</td>
+<td>print the gradient of each layer</td>
+</tr>
+<tr>
+<td>Training falls, validation rises</td>
+<td>overfitting</td>
+<td><a href="../dl-regularisation/">regularise</a></td>
+</tr>
+<tr>
+<td>Both flat and high</td>
+<td>too small a model, a bug, or wrong features</td>
+<td>the one-batch test</td>
+</tr>
+<tr>
+<td>Validation better than training</td>
+<td>dropout, or a leak</td>
+<td>check the split</td>
+</tr>
+<tr>
+<td>Jumps now and then</td>
+<td>odd batches</td>
+<td>clipping, a larger batch</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="silent-bugs-a-collection">Silent bugs, a collection</h2>
+<ul>
+<li>Shapes <code>(n,)</code> and <code>(n, 1)</code> <a href="../numpy/">broadcast</a> to <code>(n, n)</code>.</li>
+<li>Softmax twice.</li>
+<li><code>zero_grad</code>, <code>train()</code> or <code>eval()</code> forgotten.</li>
+<li>Images prepared differently in training and testing. Red and blue swapped.</li>
+<li>Shuffled inputs, but not the labels.</li>
+<li><code>view</code> where you needed <code>permute</code>: right shape, wrong content.</li>
+</ul>
+<h2 id="tools">Tools</h2>
+<p><code>torch.autograd.set_detect_anomaly(True)</code> finds the operation that made the first <code>nan</code>. A profiler shows where the time goes. Very often the graphics card is waiting for the data loader.</p>
+<div class="remember"><p>If the network can’t learn ten examples by heart, don’t give it ten million.</p></div>
+<quick-check><p>A new classifier with 100 classes starts with a loss of 12. What do you expect instead, and what does it suggest?</p><ul><li>1.0. The learning rate is wrong</li><li right>About 4.6, which is ln 100. The starting weights or the inputs are too large</li><li>100. All is fine</li></ul><div>At the start, every class should get about 1%. A higher loss means the network begins confident and wrong.</div></quick-check>
+<h2 id="sources-and-further-reading">Sources and further reading</h2>
+<ul class="links"><li><a href="https://karpathy.github.io/2019/04/25/recipe/">Karpathy: A recipe for training neural networks</a></li><li><a href="https://fullstackdeeplearning.com/course/2022/lecture-3-troubleshooting-and-testing/">Full Stack Deep Learning: Troubleshooting and testing</a></li><li><a href="https://github.com/google-research/tuning_playbook">Google: Deep Learning Tuning Playbook</a></li></ul>
+<nav class="next" aria-label="Previous and next lesson" data-still><a class="next-link back" href="../dl-regularisation/"><small>Back</small>Stop a network from learning by heart</a><a class="next-link on" href="../gpus/"><small>Next</small>GPUs and mixed precision</a></nav>
+</main>
+</div>
+<dialog id="search-dialog" class="palette" aria-label="Search"></dialog>
+<dialog id="settings-dialog" class="settings" aria-labelledby="settings-title"></dialog>
+<dialog id="help-dialog" aria-labelledby="help-title"></dialog>
+<div id="toast" class="toast-area" role="status"></div>
+<noscript><style>.top-middle,.top-end,#menu{display:none}step-diagram,live-chart,try-code{display:block;padding:4px 20px}.frame{display:block}</style></noscript>
+<script type="module" src="../app.js"></script>
+</body>
+</html>

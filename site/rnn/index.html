@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en" data-facet="amber">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recurrent networks · AI</title>
+<meta name="description" content="A sentence has an order and any length. A recurrent network reads it word by word and keeps a memory, as you do.">
+<meta name="application-name" content="AI">
+<meta name="apple-mobile-web-app-title" content="AI">
+<meta property="og:site_name" content="Promptuary AI">
+<meta property="og:title" content="Recurrent networks · Promptuary AI">
+<meta property="og:description" content="A sentence has an order and any length. A recurrent network reads it word by word and keeps a memory, as you do.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ai.promptuary.in/rnn/">
+<meta property="og:image" content="https://ai.promptuary.in/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Promptuary AI: logo and address">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ai.promptuary.in/rnn/">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<script>try{var t=localStorage.getItem('ai-theme')||'system',c=localStorage.getItem('ai-contrast'),e=document.documentElement,d=e.classList;d.add('js');
+if(t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches))d.add('dark');
+if(t==='sepia')d.add('theme-sepia');
+if(localStorage.getItem('ai-look')==='bold')e.dataset.look='bold';
+if(c?c==='high':matchMedia('(prefers-contrast: more)').matches)d.add('high-contrast');
+var r=JSON.parse(localStorage.getItem('ai-reading')||'{}');for(var k in r)if(/^(text|code|size|spacing|width|justify)$/.test(k))e.dataset[k]=r[k]}catch(e){}</script>
+<link rel="stylesheet" href="../promptuary.css">
+<link rel="stylesheet" href="../kit/kit.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../kit/calm.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Recurrent networks","description":"A sentence has an order and any length. A recurrent network reads it word by word and keeps a memory, as you do.","url":"https://ai.promptuary.in/rnn/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Lesson","educationalLevel":"Intermediate","timeRequired":"PT7M","dateModified":"2026-12-23","isPartOf":{"@type":"Course","@id":"https://ai.promptuary.in/#course","name":"Promptuary AI","url":"https://ai.promptuary.in/","description":"A free course on AI and data science, from the first line of Python to agents. Lessons with drawings, charts you can move, code that was really run, and quizzes.","provider":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}},"publisher":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}}</script>
+</head>
+<body>
+<a class="skip" href="#page">Skip to content</a>
+<header class="top">
+  <div class="top-start">
+    <button id="menu-button" class="pr-icon-btn" aria-label="Lessons" data-tooltip="Lessons" aria-expanded="false" aria-controls="menu"></button>
+    <a class="lockup" href="../"><img src="../favicon.svg" alt="" width="28" height="28"><b>Promptuary</b><span>AI</span></a>
+  </div>
+  <div class="top-middle"><button id="search-button" class="search-button" aria-haspopup="dialog"></button></div>
+  <div class="top-end">
+    <button id="search-icon" class="pr-icon-btn" aria-label="Search" data-tooltip="Search" aria-haspopup="dialog"></button>
+    <button id="theme-button" class="pr-icon-btn"></button>
+    <button id="settings-button" class="pr-icon-btn" aria-label="Settings" data-tooltip="Settings" aria-haspopup="dialog"></button>
+    <button id="help-button" class="pr-icon-btn" aria-label="Help" data-tooltip="Help" aria-haspopup="dialog"></button>
+  </div>
+</header>
+<div class="frame">
+  <nav id="menu" aria-label="Lessons"></nav>
+  <main id="page" tabindex="-1" class="guide" data-at="rnn">
+<p class="facts" data-still><span>Language and speech</span><span>Intermediate</span><span>7 min</span></p>
+<h1>Recurrent networks</h1>
+<p class="lead">A sentence has an order and any length. A recurrent network reads it word by word and keeps a memory, as you do.</p>
+<h2 id="a-loop-with-a-memory">A loop with a memory</h2>
+<div class="maths" tabindex="0" role="region" aria-label="Formula 1"><math display="block" class="tml-display" style="display:block math;"><mrow><msub><mi>𝐡</mi><mi>t</mi></msub><mo>=</mo><mrow><mi>tanh</mi><mo>⁡</mo></mrow><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msub><mi>W</mi><mi>h</mi></msub><msub><mi>𝐡</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>+</mo><msub><mi>W</mi><mi>x</mi></msub><msub><mi>𝐱</mi><mi>t</mi></msub><mo>+</mo><mi>𝐛</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math></div>
+<p>The new memory <span class="m"><math><msub><mi>𝐡</mi><mi>t</mi></msub></math></span> is made from the old memory and the new word. The same weights are used at each step, so the network can read texts of any length.</p>
+<step-diagram name="rnn" heading="One word after another"><noscript><p><b>One word after another</b></p><ol><li>The first word changes the empty memory.</li><li>The memory moves on to the next step.</li><li>There it meets the second word. The <b>same</b> weights are used each time.</li><li>And again, for as many words as there are.</li><li>At the end, the memory stands for the whole sentence.</li><li>In training, the gradient walks all the way back, and gets smaller with each step. That’s why old words are forgotten.</li></ol></noscript></step-diagram>
+<h2 id="what-you-can-build">What you can build</h2>
+<ul>
+<li><strong>One output at the end:</strong> is this review positive?</li>
+<li><strong>One output for each word:</strong> is it a name, a place, a verb?</li>
+<li><strong>Text in, text out:</strong> translation, with two networks (<a href="../seq2seq/">next lesson</a>).</li>
+<li><strong>Predict the next word:</strong> a language model.</li>
+</ul>
+<figure class="example"><figcaption><b>A network that learns to count brackets</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: A network that learns to count brackets"><span class="k">import</span> torch
+<span class="k">from</span> torch <span class="k">import</span> nn
+torch.manual_seed(<span class="n">0</span>)
+<span class="k">def</span> batch(n, length):                                    <span class="m"># +1 opens, −1 closes; does it end balanced or above?</span>
+    x = torch.randint(<span class="n">0</span>, <span class="n">2</span>, (n, length)) * <span class="n">2.0</span> - <span class="n">1</span>
+    <span class="k">return</span> x[..., <span class="k">None</span>], (x.sum(<span class="n">1</span>) &#62;= <span class="n">0</span>).float()
+<span class="k">class</span> Reader(nn.Module):
+    <span class="k">def</span> __init__(self):
+        super().__init__(); self.rnn = nn.GRU(<span class="n">1</span>, <span class="n">16</span>, batch_first=<span class="k">True</span>); self.out = nn.Linear(<span class="n">16</span>, <span class="n">1</span>)
+    <span class="k">def</span> forward(self, x): <span class="k">return</span> self.out(self.rnn(x)[<span class="n">0</span>][:, -<span class="n">1</span>])[:, <span class="n">0</span>]
+net = Reader(); opt = torch.optim.Adam(net.parameters(), 1e-<span class="n">2</span>)
+<span class="k">for</span> _ <span class="k">in</span> range(<span class="n">400</span>):
+    x, y = batch(<span class="n">128</span>, <span class="n">15</span>); opt.zero_grad()
+    nn.functional.binary_cross_entropy_with_logits(net(x), y).backward(); opt.step()
+<span class="k">for</span> length <span class="k">in</span> (<span class="n">15</span>, <span class="n">40</span>):
+    x, y = batch(<span class="n">4000</span>, length); print(<span class="s">f&#34;length {length}: {((net(x) &#62; 0) == y).float().mean():.1%} right&#34;</span>)</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: A network that learns to count brackets">length 15: 100.0% right
+length 40: 87.2% right</pre></figure>
+<p>It was trained on length 15 only. On length 40 it still gets most cases right, but it counts less exactly: the memory drifts.</p>
+<h2 id="the-problem-forgetting">The problem: forgetting</h2>
+<p>Backpropagation goes back through <strong>every step</strong>. It multiplies by nearly the same matrix again and again. After 50 words the gradient has vanished, or exploded. Exploding is easy to fix: <a href="../optimisers/">clip it</a>. Vanishing means that the network can’t learn that a word at the start matters at the end.</p>
+<h2 id="lstm-and-gru-a-memory-with-gates">LSTM and GRU: a memory with gates</h2>
+<p>The <strong>LSTM</strong> (1997) has a second memory, the cell, on which information can travel unchanged. Three gates decide, with values between 0 and 1:</p>
+<ul>
+<li><strong>Forget:</strong> what do we delete?</li>
+<li><strong>Input:</strong> what do we add?</li>
+<li><strong>Output:</strong> what do we show now?</li>
+</ul>
+<div class="maths" tabindex="0" role="region" aria-label="Formula 2"><math display="block" class="tml-display" style="display:block math;"><mrow><msub><mi>𝐜</mi><mi>t</mi></msub><mo>=</mo><msub><mi>𝐟</mi><mi>t</mi></msub><mo>⊙</mo><msub><mi>𝐜</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>+</mo><msub><mi>𝐢</mi><mi>t</mi></msub><mo>⊙</mo><msub><mover><mi>𝐜</mi><mo stretchy="false" style="math-depth:0;">~</mo></mover><mi>t</mi></msub></mrow></math></div>
+<p>The plus sign is the point. Adding, instead of multiplying, lets the gradient pass. It’s the same trick as the <a href="../cnn-architectures/">residual connection</a>, 18 years earlier. The <strong>GRU</strong> is simpler, with two gates, and often just as good.</p>
+<h2 id="where-are-they-now">Where are they now?</h2>
+<p>For text, transformers took over: they see all words at once and use graphics cards much better. Recurrent networks live on in small devices, in live signals, and in a new form: <a href="../state-space/">state space models</a>.</p>
+<quick-check><p>What do the gates of an LSTM solve?</p><ul><li>They make the network faster</li><li right>They let information and gradients survive over many steps</li><li>They reduce the number of words</li></ul><div>The cell passes values on by adding, so a gradient needn’t shrink at each step.</div></quick-check>
+<h2 id="sources-and-further-reading">Sources and further reading</h2>
+<ul class="links"><li><a href="https://colah.github.io/posts/2015-08-Understanding-LSTMs/">Christopher Olah: Understanding LSTM networks</a></li><li><a href="https://karpathy.github.io/2015/05/21/rnn-effectiveness/">Karpathy: The unreasonable effectiveness of recurrent neural networks</a></li><li><a href="https://doi.org/10.1162/neco.1997.9.8.1735">Hochreiter and Schmidhuber: Long short-term memory</a></li></ul>
+<nav class="next" aria-label="Previous and next lesson" data-still><a class="next-link back" href="../word-embeddings/"><small>Back</small>Word embeddings</a><a class="next-link on" href="../seq2seq/"><small>Next</small>Translation and the birth of attention</a></nav>
+</main>
+</div>
+<dialog id="search-dialog" class="palette" aria-label="Search"></dialog>
+<dialog id="settings-dialog" class="settings" aria-labelledby="settings-title"></dialog>
+<dialog id="help-dialog" aria-labelledby="help-title"></dialog>
+<div id="toast" class="toast-area" role="status"></div>
+<noscript><style>.top-middle,.top-end,#menu{display:none}step-diagram,live-chart,try-code{display:block;padding:4px 20px}.frame{display:block}</style></noscript>
+<script type="module" src="../app.js"></script>
+</body>
+</html>

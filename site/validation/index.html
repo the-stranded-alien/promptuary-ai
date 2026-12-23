@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en" data-facet="amber">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Split your data, avoid leaks · AI</title>
+<meta name="description" content="The score you get while building a model is worth nothing if the model has already seen the answers. This lesson is about being honest with yourself. Nothing…">
+<meta name="application-name" content="AI">
+<meta name="apple-mobile-web-app-title" content="AI">
+<meta property="og:site_name" content="Promptuary AI">
+<meta property="og:title" content="Split your data, avoid leaks · Promptuary AI">
+<meta property="og:description" content="The score you get while building a model is worth nothing if the model has already seen the answers. This lesson is about being honest with yourself. Nothing…">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ai.promptuary.in/validation/">
+<meta property="og:image" content="https://ai.promptuary.in/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Promptuary AI: logo and address">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ai.promptuary.in/validation/">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<script>try{var t=localStorage.getItem('ai-theme')||'system',c=localStorage.getItem('ai-contrast'),e=document.documentElement,d=e.classList;d.add('js');
+if(t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches))d.add('dark');
+if(t==='sepia')d.add('theme-sepia');
+if(localStorage.getItem('ai-look')==='bold')e.dataset.look='bold';
+if(c?c==='high':matchMedia('(prefers-contrast: more)').matches)d.add('high-contrast');
+var r=JSON.parse(localStorage.getItem('ai-reading')||'{}');for(var k in r)if(/^(text|code|size|spacing|width|justify)$/.test(k))e.dataset[k]=r[k]}catch(e){}</script>
+<link rel="stylesheet" href="../promptuary.css">
+<link rel="stylesheet" href="../kit/kit.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../kit/calm.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Split your data, avoid leaks","description":"The score you get while building a model is worth nothing if the model has already seen the answers. This lesson is about being honest with yourself. Nothing else saves so many projects.","url":"https://ai.promptuary.in/validation/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Lesson","educationalLevel":"Beginner","timeRequired":"PT9M","dateModified":"2026-12-23","isPartOf":{"@type":"Course","@id":"https://ai.promptuary.in/#course","name":"Promptuary AI","url":"https://ai.promptuary.in/","description":"A free course on AI and data science, from the first line of Python to agents. Lessons with drawings, charts you can move, code that was really run, and quizzes.","provider":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}},"publisher":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}}</script>
+</head>
+<body>
+<a class="skip" href="#page">Skip to content</a>
+<header class="top">
+  <div class="top-start">
+    <button id="menu-button" class="pr-icon-btn" aria-label="Lessons" data-tooltip="Lessons" aria-expanded="false" aria-controls="menu"></button>
+    <a class="lockup" href="../"><img src="../favicon.svg" alt="" width="28" height="28"><b>Promptuary</b><span>AI</span></a>
+  </div>
+  <div class="top-middle"><button id="search-button" class="search-button" aria-haspopup="dialog"></button></div>
+  <div class="top-end">
+    <button id="search-icon" class="pr-icon-btn" aria-label="Search" data-tooltip="Search" aria-haspopup="dialog"></button>
+    <button id="theme-button" class="pr-icon-btn"></button>
+    <button id="settings-button" class="pr-icon-btn" aria-label="Settings" data-tooltip="Settings" aria-haspopup="dialog"></button>
+    <button id="help-button" class="pr-icon-btn" aria-label="Help" data-tooltip="Help" aria-haspopup="dialog"></button>
+  </div>
+</header>
+<div class="frame">
+  <nav id="menu" aria-label="Lessons"></nav>
+  <main id="page" tabindex="-1" class="guide" data-at="validation">
+<p class="facts" data-still><span>Machine learning</span><span>Beginner</span><span>9 min</span></p>
+<h1>Split your data, avoid leaks</h1>
+<p class="lead">The score you get while building a model is worth nothing if the model has already seen the answers. This lesson is about being honest with yourself. Nothing else saves so many projects.</p>
+<h2 id="three-parts">Three parts</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Usual share</th>
+<th>What for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Training</strong></td>
+<td>60 to 80%</td>
+<td>Learn the weights</td>
+</tr>
+<tr>
+<td><strong>Validation</strong></td>
+<td>10 to 20%</td>
+<td>Compare models and settings</td>
+</tr>
+<tr>
+<td><strong>Test</strong></td>
+<td>10 to 20%</td>
+<td>One honest final check</td>
+</tr>
+</tbody>
+</table></div>
+<p>If you look at the test score and then change something, the test set has become a validation set. Every look uses it up a little.</p>
+<h2 id="cross-validation">Cross-validation</h2>
+<p>With little data, one split is a matter of luck. <strong>k-fold cross-validation</strong> cuts the data into <span class="m"><math><mi>k</mi></math></span> parts. Each part is the validation set once, and you average the results.</p>
+<step-diagram name="cross-validation" heading="Five folds, five scores"><noscript><p><b>Five folds, five scores</b></p><ol><li>Round 1: train on parts 2 to 5, test on part 1.</li><li>Round 2: a <b>new</b> model, tested on part 2.</li><li>Round 3.</li><li>Round 4.</li><li>Round 5. Every example was in the test exactly once.</li><li>The average is steadier than one split, and the spread shows how much luck is involved.</li></ol></noscript></step-diagram>
+<figure class="example"><figcaption><b>One split can mislead</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: One split can mislead"><span class="k">from</span> sklearn.datasets <span class="k">import</span> load_wine
+<span class="k">from</span> sklearn.model_selection <span class="k">import</span> cross_val_score, train_test_split
+<span class="k">from</span> sklearn.tree <span class="k">import</span> DecisionTreeClassifier
+
+X, y = load_wine(return_X_y=<span class="k">True</span>)
+single = []
+<span class="k">for</span> seed <span class="k">in</span> range(<span class="n">6</span>):
+    a, b, c, d = train_test_split(X, y, random_state=seed, test_size=<span class="n">0.2</span>)
+    single.append(round(DecisionTreeClassifier(random_state=<span class="n">0</span>).fit(a, c).score(b, d), <span class="n">2</span>))
+print(<span class="s">&#34;six different splits:&#34;</span>, single)
+scores = cross_val_score(DecisionTreeClassifier(random_state=<span class="n">0</span>), X, y, cv=<span class="n">10</span>)
+print(<span class="s">f&#34;10 folds: {scores.mean():.2f} ± {scores.std():.2f}&#34;</span>)</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: One split can mislead">six different splits: [0.97, 0.92, 0.94, 0.83, 0.89, 0.86]
+10 folds: 0.87 ± 0.08</pre></figure>
+<h2 id="split-the-way-you-will-use-it">Split the way you will use it</h2>
+<ul>
+<li><strong>Rare classes:</strong> keep the shares equal in all parts (<code>stratify</code>).</li>
+<li><strong>Several rows for one person:</strong> all of them go into the same part (<code>GroupKFold</code>). Otherwise the model recognises the person instead of the illness.</li>
+<li><strong>Time:</strong> train on the past, test on the future (<code>TimeSeriesSplit</code>). Never shuffle.</li>
+</ul>
+<h2 id="leakage">Leakage</h2>
+<p><strong>Data leakage</strong> means that the training data contains something you won’t have when it counts. The scores look wonderful, and the model fails in real life.</p>
+<figure class="example"><figcaption><b>Good results from pure noise</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: Good results from pure noise"><span class="k">import</span> numpy <span class="k">as</span> np
+<span class="k">from</span> sklearn.feature_selection <span class="k">import</span> SelectKBest, f_classif
+<span class="k">from</span> sklearn.linear_model <span class="k">import</span> LogisticRegression
+<span class="k">from</span> sklearn.model_selection <span class="k">import</span> cross_val_score
+<span class="k">from</span> sklearn.pipeline <span class="k">import</span> make_pipeline
+rng = np.random.default_rng(<span class="n">0</span>)
+X, y = rng.normal(size=(<span class="n">100</span>, <span class="n">5000</span>)), rng.integers(<span class="n">0</span>, <span class="n">2</span>, <span class="n">100</span>)       <span class="m"># nothing to learn here</span>
+
+chosen = SelectKBest(f_classif, k=<span class="n">20</span>).fit_transform(X, y)          <span class="m"># looks at all answers: a leak</span>
+print(<span class="s">&#34;features chosen first: &#34;</span>, cross_val_score(LogisticRegression(), chosen, y).mean().round(<span class="n">2</span>))
+honest = make_pipeline(SelectKBest(f_classif, k=<span class="n">20</span>), LogisticRegression())
+print(<span class="s">&#34;chosen inside each fold:&#34;</span>, cross_val_score(honest, X, y).mean().round(<span class="n">2</span>))</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: Good results from pure noise">features chosen first:  0.85
+chosen inside each fold: 0.48</pre></figure>
+<p>Over 80% right on coin flips. Leaks like this one have ended up in published papers.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Leak</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>From the future</td>
+<td>“Number of reminders” predicts who won’t pay</td>
+</tr>
+<tr>
+<td>From the test set</td>
+<td>Scaling or choosing features before the split</td>
+</tr>
+<tr>
+<td>Copies</td>
+<td>The same photo in training and test</td>
+</tr>
+<tr>
+<td>Groups</td>
+<td>The same patient on both sides</td>
+</tr>
+</tbody>
+</table></div>
+<div class="remember"><p>Split first. Then do everything else, and learn every step from the training part only. If a result looks too good, look for the leak.</p></div>
+<quick-check><p>You scale all the data, then split it. Is that a problem?</p><ul><li right>Yes. The scaler has seen the test data</li><li>No. Scaling doesn’t use the labels</li><li>Only with decision trees</li></ul><div>The mean and spread now contain information from the test set. The effect is often small, but with other steps it can be huge. Use a pipeline.</div></quick-check>
+<h2 id="sources-and-further-reading">Sources and further reading</h2>
+<ul class="links"><li><a href="https://scikit-learn.org/stable/modules/cross_validation.html">scikit-learn: Cross-validation</a></li><li><a href="https://scikit-learn.org/stable/common_pitfalls.html">scikit-learn: Common pitfalls</a></li><li><a href="https://reproducible.cs.princeton.edu/">Kapoor and Narayanan: Leakage and the reproducibility crisis</a></li></ul>
+<nav class="next" aria-label="Previous and next lesson" data-still><a class="next-link back" href="../bias-variance/"><small>Back</small>Overfitting, bias and variance</a><a class="next-link on" href="../classification-metrics/"><small>Next</small>Measure a classifier</a></nav>
+</main>
+</div>
+<dialog id="search-dialog" class="palette" aria-label="Search"></dialog>
+<dialog id="settings-dialog" class="settings" aria-labelledby="settings-title"></dialog>
+<dialog id="help-dialog" aria-labelledby="help-title"></dialog>
+<div id="toast" class="toast-area" role="status"></div>
+<noscript><style>.top-middle,.top-end,#menu{display:none}step-diagram,live-chart,try-code{display:block;padding:4px 20px}.frame{display:block}</style></noscript>
+<script type="module" src="../app.js"></script>
+</body>
+</html>

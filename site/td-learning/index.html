@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en" data-facet="amber">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Learn from experience · AI</title>
+<meta name="description" content="In real life, nobody hands you the rules. You have to learn from what happens. There are two ways: wait until the end, or learn at every step.">
+<meta name="application-name" content="AI">
+<meta name="apple-mobile-web-app-title" content="AI">
+<meta property="og:site_name" content="Promptuary AI">
+<meta property="og:title" content="Learn from experience · Promptuary AI">
+<meta property="og:description" content="In real life, nobody hands you the rules. You have to learn from what happens. There are two ways: wait until the end, or learn at every step.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ai.promptuary.in/td-learning/">
+<meta property="og:image" content="https://ai.promptuary.in/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Promptuary AI: logo and address">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ai.promptuary.in/td-learning/">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<script>try{var t=localStorage.getItem('ai-theme')||'system',c=localStorage.getItem('ai-contrast'),e=document.documentElement,d=e.classList;d.add('js');
+if(t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches))d.add('dark');
+if(t==='sepia')d.add('theme-sepia');
+if(localStorage.getItem('ai-look')==='bold')e.dataset.look='bold';
+if(c?c==='high':matchMedia('(prefers-contrast: more)').matches)d.add('high-contrast');
+var r=JSON.parse(localStorage.getItem('ai-reading')||'{}');for(var k in r)if(/^(text|code|size|spacing|width|justify)$/.test(k))e.dataset[k]=r[k]}catch(e){}</script>
+<link rel="stylesheet" href="../promptuary.css">
+<link rel="stylesheet" href="../kit/kit.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../kit/calm.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Learn from experience","description":"In real life, nobody hands you the rules. You have to learn from what happens. There are two ways: wait until the end, or learn at every step.","url":"https://ai.promptuary.in/td-learning/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Lesson","educationalLevel":"Intermediate","timeRequired":"PT7M","dateModified":"2026-12-23","isPartOf":{"@type":"Course","@id":"https://ai.promptuary.in/#course","name":"Promptuary AI","url":"https://ai.promptuary.in/","description":"A free course on AI and data science, from the first line of Python to agents. Lessons with drawings, charts you can move, code that was really run, and quizzes.","provider":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}},"publisher":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}}</script>
+</head>
+<body>
+<a class="skip" href="#page">Skip to content</a>
+<header class="top">
+  <div class="top-start">
+    <button id="menu-button" class="pr-icon-btn" aria-label="Lessons" data-tooltip="Lessons" aria-expanded="false" aria-controls="menu"></button>
+    <a class="lockup" href="../"><img src="../favicon.svg" alt="" width="28" height="28"><b>Promptuary</b><span>AI</span></a>
+  </div>
+  <div class="top-middle"><button id="search-button" class="search-button" aria-haspopup="dialog"></button></div>
+  <div class="top-end">
+    <button id="search-icon" class="pr-icon-btn" aria-label="Search" data-tooltip="Search" aria-haspopup="dialog"></button>
+    <button id="theme-button" class="pr-icon-btn"></button>
+    <button id="settings-button" class="pr-icon-btn" aria-label="Settings" data-tooltip="Settings" aria-haspopup="dialog"></button>
+    <button id="help-button" class="pr-icon-btn" aria-label="Help" data-tooltip="Help" aria-haspopup="dialog"></button>
+  </div>
+</header>
+<div class="frame">
+  <nav id="menu" aria-label="Lessons"></nav>
+  <main id="page" tabindex="-1" class="guide" data-at="td-learning">
+<p class="facts" data-still><span>Reinforcement learning</span><span>Intermediate</span><span>7 min</span></p>
+<h1>Learn from experience</h1>
+<p class="lead">In real life, nobody hands you the rules. You have to learn from what happens. There are two ways: wait until the end, or learn at every step.</p>
+<h2 id="wait-for-the-end-monte-carlo">Wait for the end: Monte Carlo</h2>
+<p>Play a whole game, note the total from each state, and take the average over many games. Simple and unbiased. But the totals scatter widely, and the game must have an end.</p>
+<h2 id="learn-on-the-way-temporal-difference">Learn on the way: temporal difference</h2>
+<p>You drive home and expect 30 minutes. After 10, you’re in a jam, and now you expect 45 in total. You don’t need to arrive to know that your first guess was too low.</p>
+<div class="maths" tabindex="0" role="region" aria-label="Formula 1"><math display="block" class="tml-display" style="display:block math;"><mrow><mi>V</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>s</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo stretchy="false">←</mo><mi>V</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>s</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>+</mo><mi>α</mi><mrow><mo fence="true" form="prefix" stretchy="true">[</mo><mrow><munder><munder><mrow><mi>r</mi><mo>+</mo><mi>γ</mi><mi>V</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msup><mi>s</mi><mo lspace="0em" rspace="0em" class="tml-prime tml-sml-pad">′</mo></msup><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow><mo stretchy="true" style="math-depth:0;">⏟</mo></munder><mtext>better guess</mtext></munder></mrow><mo>−</mo><mi>V</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>s</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo fence="true" form="postfix" stretchy="true">]</mo></mrow></mrow></math></div>
+<p>The bracket is the <strong>TD error</strong>: how surprised am I? Dopamine in the brain seems to signal something much like it.</p>
+<step-diagram name="td" heading="A guess learns from the next guess"><noscript><p><b>A guess learns from the next guess</b></p><ol><li>You leave work and expect 30 minutes.</li><li>After 10 minutes, you’re in a jam: 35 more.</li><li>So the first guess was too low: 10 + 35 = 45. Correct it <b>now</b>, not at home.</li><li>Off the motorway sooner than expected, and 10 minutes are left.</li><li>20 + 10 = 30, not 35. This guess gets better too.</li><li>Each guess has learned from the <b>next guess</b>. That’s temporal difference.</li></ol></noscript></step-diagram>
+<p>Learning a guess from a guess is called <strong>bootstrapping</strong>. It scatters less but starts out biased. In between are methods that look <span class="m"><math><mi>n</mi></math></span> steps ahead, or mix all lengths (<strong>TD(λ)</strong>).</p>
+<h2 id="learn-to-act-sarsa-and-q-learning">Learn to act: SARSA and Q-learning</h2>
+<p>For acting, you need <span class="m"><math><mrow><mi>Q</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>s</mi><mo separator="true">,</mo><mi>a</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math></span>. Two methods, one small difference:</p>
+<div class="maths" tabindex="0" role="region" aria-label="Formula 2"><math display="block" class="tml-display" style="display:block math;"><mrow><mtext>SARSA:</mtext><mspace width="1em"></mspace><mi>Q</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>s</mi><mo separator="true">,</mo><mi>a</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo stretchy="false">←</mo><mi>Q</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>s</mi><mo separator="true">,</mo><mi>a</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>+</mo><mi>α</mi><mrow><mo fence="true" form="prefix" stretchy="false">[</mo><mi>r</mi><mo>+</mo><mi>γ</mi><mi>Q</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msup><mi>s</mi><mo lspace="0em" rspace="0em" class="tml-prime tml-sml-pad">′</mo></msup><mo separator="true">,</mo><msup><mi>a</mi><mo lspace="0em" rspace="0em" class="tml-prime">′</mo></msup><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>−</mo><mi>Q</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>s</mi><mo separator="true">,</mo><mi>a</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo fence="true" form="postfix" stretchy="false">]</mo></mrow></mrow></math></div>
+<div class="maths" tabindex="0" role="region" aria-label="Formula 3"><math display="block" class="tml-display" style="display:block math;"><mrow><mtext>Q-learning:</mtext><mspace width="1em"></mspace><mi>Q</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>s</mi><mo separator="true">,</mo><mi>a</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo stretchy="false">←</mo><mi>Q</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>s</mi><mo separator="true">,</mo><mi>a</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>+</mo><mi>α</mi><mrow><mo fence="true" form="prefix" stretchy="false">[</mo><mi>r</mi><mo>+</mo><mi>γ</mi><mspace width="0.1667em"></mspace><munder><mi>max</mi><msup><mi>a</mi><mo lspace="0em" rspace="0em" class="tml-prime">′</mo></msup></munder><mo>⁡</mo><mspace width="0.1667em"></mspace><mi>Q</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msup><mi>s</mi><mo lspace="0em" rspace="0em" class="tml-prime tml-sml-pad">′</mo></msup><mo separator="true">,</mo><msup><mi>a</mi><mo lspace="0em" rspace="0em" class="tml-prime">′</mo></msup><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>−</mo><mi>Q</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>s</mi><mo separator="true">,</mo><mi>a</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo fence="true" form="postfix" stretchy="false">]</mo></mrow></mrow></math></div>
+<p>SARSA uses the action it <strong>really</strong> takes next. Q-learning uses the <strong>best</strong> one, no matter what it does.</p>
+<figure class="example"><figcaption><b>The path along the cliff</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: The path along the cliff"><span class="k">import</span> numpy <span class="k">as</span> np, gymnasium <span class="k">as</span> gym
+env = gym.make(<span class="s">&#34;CliffWalking-v1&#34;</span>)                            <span class="m"># −1 per step, −100 for falling</span>
+<span class="k">def</span> learn(kind, seed, games=<span class="n">500</span>, alpha=<span class="n">0.5</span>, eps=<span class="n">0.1</span>):
+    rng = np.random.default_rng(seed); Q = np.zeros((<span class="n">48</span>, <span class="n">4</span>)); totals = []
+    pick = <span class="k">lambda</span> s: int(rng.integers(<span class="n">4</span>)) <span class="k">if</span> rng.random() &#60; eps <span class="k">else</span> int(Q[s].argmax())
+    <span class="k">for</span> g <span class="k">in</span> range(games):
+        s, _ = env.reset(seed=g); a = pick(s); over, total = <span class="k">False</span>, <span class="n">0</span>
+        <span class="k">while</span> <span class="k">not</span> over:
+            t, r, over, _, _ = env.step(a); b = pick(t); total += r
+            future = <span class="n">0</span> <span class="k">if</span> over <span class="k">else</span> (Q[t].max() <span class="k">if</span> kind == <span class="s">&#34;Q&#34;</span> <span class="k">else</span> Q[t, b])
+            Q[s, a] += alpha * (r + future - Q[s, a]); s, a = t, b
+        totals.append(total)
+    s, _ = env.reset(); steps, over = <span class="n">0</span>, <span class="k">False</span>
+    <span class="k">while</span> <span class="k">not</span> over <span class="k">and</span> steps &#60; <span class="n">50</span>: s, _, over, _, _ = env.step(int(Q[s].argmax())); steps += <span class="n">1</span>
+    <span class="k">return</span> np.mean(totals[-<span class="n">100</span>:]), steps
+<span class="k">for</span> name, kind <span class="k">in</span> ((<span class="s">&#34;SARSA&#34;</span>, <span class="s">&#34;S&#34;</span>), (<span class="s">&#34;Q-learning&#34;</span>, <span class="s">&#34;Q&#34;</span>)):
+    runs = [learn(kind, i) <span class="k">for</span> i <span class="k">in</span> range(<span class="n">10</span>)]
+    print(<span class="s">f&#34;{name:&#60;11} while learning {np.mean([r[0] for r in runs]):6.1f} | path without random steps: {np.median([r[1] for r in runs]):.0f} steps&#34;</span>)</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: The path along the cliff">SARSA       while learning  -26.4 | path without random steps: 17 steps
+Q-learning  while learning  -47.5 | path without random steps: 13 steps</pre></figure>
+<p>Q-learning finds the shortest path, right at the edge. But while it’s still trying things at random, it falls more often. SARSA knows that it sometimes stumbles, and takes the safer way round.</p>
+<h2 id="on-policy-off-policy">On-policy, off-policy</h2>
+<ul>
+<li><strong>On-policy</strong> (SARSA): learns about its own behaviour. Old data is useless once the behaviour changes.</li>
+<li><strong>Off-policy</strong> (Q-learning): learns about the best behaviour while doing something else. Can use old data and that of others.</li>
+</ul>
+<quick-check><p>Why does Q-learning walk along the edge of the cliff?</p><ul><li>It can’t see it</li><li right>It rates paths as if it never took a random step again</li><li>Its learning rate is too low</li></ul><div>The maximum in the formula assumes perfect behaviour from the next step on.</div></quick-check>
+<h2 id="sources-and-further-reading">Sources and further reading</h2>
+<ul class="links"><li><a href="http://incompleteideas.net/book/the-book-2nd.html">Sutton and Barto, chapters 5 and 6</a></li><li><a href="https://doi.org/10.1126/science.275.5306.1593">Schultz, Dayan and Montague: A neural substrate of prediction and reward</a></li><li><a href="https://huggingface.co/learn/deep-rl-course/unit2/introduction">Hugging Face: Q-learning</a></li></ul>
+<nav class="next" aria-label="Previous and next lesson" data-still><a class="next-link back" href="../mdp/"><small>Back</small>States, values and the Bellman equation</a><a class="next-link on" href="../dqn/"><small>Next</small>Deep Q-networks</a></nav>
+</main>
+</div>
+<dialog id="search-dialog" class="palette" aria-label="Search"></dialog>
+<dialog id="settings-dialog" class="settings" aria-labelledby="settings-title"></dialog>
+<dialog id="help-dialog" aria-labelledby="help-title"></dialog>
+<div id="toast" class="toast-area" role="status"></div>
+<noscript><style>.top-middle,.top-end,#menu{display:none}step-diagram,live-chart,try-code{display:block;padding:4px 20px}.frame{display:block}</style></noscript>
+<script type="module" src="../app.js"></script>
+</body>
+</html>

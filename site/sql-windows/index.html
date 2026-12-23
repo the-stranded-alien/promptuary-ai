@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en" data-facet="amber">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SQL window functions · AI</title>
+<meta name="description" content="A group turns many rows into one. A window looks at many rows and keeps them all. That lets you ask for rankings, running totals, and “compared with last…">
+<meta name="application-name" content="AI">
+<meta name="apple-mobile-web-app-title" content="AI">
+<meta property="og:site_name" content="Promptuary AI">
+<meta property="og:title" content="SQL window functions · Promptuary AI">
+<meta property="og:description" content="A group turns many rows into one. A window looks at many rows and keeps them all. That lets you ask for rankings, running totals, and “compared with last…">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ai.promptuary.in/sql-windows/">
+<meta property="og:image" content="https://ai.promptuary.in/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Promptuary AI: logo and address">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ai.promptuary.in/sql-windows/">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<script>try{var t=localStorage.getItem('ai-theme')||'system',c=localStorage.getItem('ai-contrast'),e=document.documentElement,d=e.classList;d.add('js');
+if(t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches))d.add('dark');
+if(t==='sepia')d.add('theme-sepia');
+if(localStorage.getItem('ai-look')==='bold')e.dataset.look='bold';
+if(c?c==='high':matchMedia('(prefers-contrast: more)').matches)d.add('high-contrast');
+var r=JSON.parse(localStorage.getItem('ai-reading')||'{}');for(var k in r)if(/^(text|code|size|spacing|width|justify)$/.test(k))e.dataset[k]=r[k]}catch(e){}</script>
+<link rel="stylesheet" href="../promptuary.css">
+<link rel="stylesheet" href="../kit/kit.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../kit/calm.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"SQL window functions","description":"A group turns many rows into one. A window looks at many rows and keeps them all. That lets you ask for rankings, running totals, and “compared with last time”.","url":"https://ai.promptuary.in/sql-windows/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Lesson","educationalLevel":"Intermediate","timeRequired":"PT7M","dateModified":"2026-12-23","isPartOf":{"@type":"Course","@id":"https://ai.promptuary.in/#course","name":"Promptuary AI","url":"https://ai.promptuary.in/","description":"A free course on AI and data science, from the first line of Python to agents. Lessons with drawings, charts you can move, code that was really run, and quizzes.","provider":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}},"publisher":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}}</script>
+</head>
+<body>
+<a class="skip" href="#page">Skip to content</a>
+<header class="top">
+  <div class="top-start">
+    <button id="menu-button" class="pr-icon-btn" aria-label="Lessons" data-tooltip="Lessons" aria-expanded="false" aria-controls="menu"></button>
+    <a class="lockup" href="../"><img src="../favicon.svg" alt="" width="28" height="28"><b>Promptuary</b><span>AI</span></a>
+  </div>
+  <div class="top-middle"><button id="search-button" class="search-button" aria-haspopup="dialog"></button></div>
+  <div class="top-end">
+    <button id="search-icon" class="pr-icon-btn" aria-label="Search" data-tooltip="Search" aria-haspopup="dialog"></button>
+    <button id="theme-button" class="pr-icon-btn"></button>
+    <button id="settings-button" class="pr-icon-btn" aria-label="Settings" data-tooltip="Settings" aria-haspopup="dialog"></button>
+    <button id="help-button" class="pr-icon-btn" aria-label="Help" data-tooltip="Help" aria-haspopup="dialog"></button>
+  </div>
+</header>
+<div class="frame">
+  <nav id="menu" aria-label="Lessons"></nav>
+  <main id="page" tabindex="-1" class="guide" data-at="sql-windows">
+<p class="facts" data-still><span>Working with data</span><span>Intermediate</span><span>7 min</span></p>
+<h1>SQL window functions</h1>
+<p class="lead">A group turns many rows into one. A <strong>window</strong> looks at many rows and keeps them all. That lets you ask for rankings, running totals, and “compared with last time”.</p>
+<h2 id="the-shape">The shape</h2>
+<p><code>function() OVER (PARTITION BY … ORDER BY …)</code></p>
+<p><code>PARTITION BY</code> says which rows belong together. <code>ORDER BY</code> puts them in order.</p>
+<figure class="example"><figcaption><b>Rank, previous value, running total</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: Rank, previous value, running total"><span class="k">import</span> duckdb
+db = duckdb.connect()
+db.sql(<span class="m">&#34;&#34;&#34;CREATE TABLE sales AS SELECT * FROM (VALUES
+  (&#39;Oslo&#39;, 1, 10), (&#39;Oslo&#39;, 2, 14), (&#39;Oslo&#39;, 3, 9), (&#39;Pune&#39;, 1, 20), (&#39;Pune&#39;, 2, 18), (&#39;Pune&#39;, 3, 25)
+) t(shop, month, sold)&#34;&#34;&#34;</span>)
+print(db.sql(<span class="m">&#34;&#34;&#34;
+  SELECT shop, month, sold,
+         sold - LAG(sold) OVER (PARTITION BY shop ORDER BY month) AS change,
+         SUM(sold)  OVER (PARTITION BY shop ORDER BY month)       AS so_far,
+         RANK()     OVER (PARTITION BY shop ORDER BY sold DESC)   AS place
+  FROM sales ORDER BY shop, month
+&#34;&#34;&#34;</span>))</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: Rank, previous value, running total">┌─────────┬───────┬───────┬────────┬────────┬───────┐
+│  shop   │ month │ sold  │ change │ so_far │ place │
+│ varchar │ int32 │ int32 │ int32  │ int128 │ int64 │
+├─────────┼───────┼───────┼────────┼────────┼───────┤
+│ Oslo    │     1 │    10 │   NULL │     10 │     2 │
+│ Oslo    │     2 │    14 │      4 │     24 │     1 │
+│ Oslo    │     3 │     9 │     -5 │     33 │     3 │
+│ Pune    │     1 │    20 │   NULL │     20 │     2 │
+│ Pune    │     2 │    18 │     -2 │     38 │     3 │
+│ Pune    │     3 │    25 │      7 │     63 │     1 │
+└─────────┴───────┴───────┴────────┴────────┴───────┘</pre></figure>
+<h2 id="the-one-you-will-use-most-the-latest-row-of-each">The one you will use most: the latest row of each</h2>
+<figure class="example"><figcaption><b>Each customer’s latest order</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: Each customer’s latest order"><span class="k">import</span> duckdb
+db = duckdb.connect()
+db.sql(<span class="m">&#34;&#34;&#34;CREATE TABLE orders AS SELECT * FROM (VALUES
+  (&#39;Ana&#39;, DATE &#39;2026-03-01&#39;, &#39;Dune&#39;), (&#39;Ana&#39;, DATE &#39;2026-03-09&#39;, &#39;Emma&#39;), (&#39;Ben&#39;, DATE &#39;2026-03-04&#39;, &#39;Ulysses&#39;)
+) t(customer, day, book)&#34;&#34;&#34;</span>)
+print(db.sql(<span class="m">&#34;&#34;&#34;
+  SELECT customer, day, book FROM (
+    SELECT *, ROW_NUMBER() OVER (PARTITION BY customer ORDER BY day DESC) AS n FROM orders
+  ) WHERE n = 1 ORDER BY customer
+&#34;&#34;&#34;</span>))</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: Each customer’s latest order">┌──────────┬────────────┬─────────┐
+│ customer │    day     │  book   │
+│ varchar  │    date    │ varchar │
+├──────────┼────────────┼─────────┤
+│ Ana      │ 2026-03-09 │ Emma    │
+│ Ben      │ 2026-03-04 │ Ulysses │
+└──────────┴────────────┴─────────┘</pre></figure>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Function</th>
+<th>On equal values 10, 10, 8</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ROW_NUMBER()</code></td>
+<td>1, 2, 3</td>
+</tr>
+<tr>
+<td><code>RANK()</code></td>
+<td>1, 1, 3</td>
+</tr>
+<tr>
+<td><code>DENSE_RANK()</code></td>
+<td>1, 1, 2</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="a-moving-average">A moving average</h2>
+<p><code>AVG(sold) OVER (ORDER BY day ROWS BETWEEN 6 PRECEDING AND CURRENT ROW)</code> is the average of the last seven <strong>rows</strong>. If days are missing, that isn’t the last seven days. Fill the gaps first.</p>
+<p>For machine learning, end the window at <code>1 PRECEDING</code>. If today’s value is inside the feature that predicts today, you have <a href="../validation/">leakage</a>.</p>
+<h2 id="why-a-query-is-slow">Why a query is slow</h2>
+<p>Put <code>EXPLAIN</code> before it and look for the step that touches the most rows. The usual cures: read fewer columns, filter early, and add an index on the columns you search by.</p>
+<quick-check><p>Two shops sold the same amount and share second place. The next one should be third, not fourth. Which function?</p><ul><li><code>RANK()</code></li><li right><code>DENSE_RANK()</code></li><li><code>ROW_NUMBER()</code></li></ul><div><code>DENSE_RANK</code> leaves no gap after a tie.</div></quick-check>
+<h2 id="sources-and-further-reading">Sources and further reading</h2>
+<ul class="links"><li><a href="https://duckdb.org/docs/stable/sql/functions/window_functions">DuckDB: Window functions</a></li><li><a href="https://www.postgresql.org/docs/current/tutorial-window.html">PostgreSQL: Window functions tutorial</a></li><li><a href="https://use-the-index-luke.com/">Use The Index, Luke</a></li></ul>
+<nav class="next" aria-label="Previous and next lesson" data-still><a class="next-link back" href="../sql/"><small>Back</small>SQL</a><a class="next-link on" href="../cleaning/"><small>Next</small>Clean data</a></nav>
+</main>
+</div>
+<dialog id="search-dialog" class="palette" aria-label="Search"></dialog>
+<dialog id="settings-dialog" class="settings" aria-labelledby="settings-title"></dialog>
+<dialog id="help-dialog" aria-labelledby="help-title"></dialog>
+<div id="toast" class="toast-area" role="status"></div>
+<noscript><style>.top-middle,.top-end,#menu{display:none}step-diagram,live-chart,try-code{display:block;padding:4px 20px}.frame{display:block}</style></noscript>
+<script type="module" src="../app.js"></script>
+</body>
+</html>

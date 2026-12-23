@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en" data-facet="amber">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Functions, classes and files · AI</title>
+<meta name="description" content="Functions give a piece of work a name. Classes keep data and the functions that use it together. Every library in this course is made of these two.">
+<meta name="application-name" content="AI">
+<meta name="apple-mobile-web-app-title" content="AI">
+<meta property="og:site_name" content="Promptuary AI">
+<meta property="og:title" content="Functions, classes and files · Promptuary AI">
+<meta property="og:description" content="Functions give a piece of work a name. Classes keep data and the functions that use it together. Every library in this course is made of these two.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ai.promptuary.in/python-functions/">
+<meta property="og:image" content="https://ai.promptuary.in/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Promptuary AI: logo and address">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ai.promptuary.in/python-functions/">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<script>try{var t=localStorage.getItem('ai-theme')||'system',c=localStorage.getItem('ai-contrast'),e=document.documentElement,d=e.classList;d.add('js');
+if(t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches))d.add('dark');
+if(t==='sepia')d.add('theme-sepia');
+if(localStorage.getItem('ai-look')==='bold')e.dataset.look='bold';
+if(c?c==='high':matchMedia('(prefers-contrast: more)').matches)d.add('high-contrast');
+var r=JSON.parse(localStorage.getItem('ai-reading')||'{}');for(var k in r)if(/^(text|code|size|spacing|width|justify)$/.test(k))e.dataset[k]=r[k]}catch(e){}</script>
+<link rel="stylesheet" href="../promptuary.css">
+<link rel="stylesheet" href="../kit/kit.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../kit/calm.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Functions, classes and files","description":"Functions give a piece of work a name. Classes keep data and the functions that use it together. Every library in this course is made of these two.","url":"https://ai.promptuary.in/python-functions/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Lesson","educationalLevel":"Beginner","timeRequired":"PT13M","dateModified":"2026-12-23","isPartOf":{"@type":"Course","@id":"https://ai.promptuary.in/#course","name":"Promptuary AI","url":"https://ai.promptuary.in/","description":"A free course on AI and data science, from the first line of Python to agents. Lessons with drawings, charts you can move, code that was really run, and quizzes.","provider":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}},"publisher":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}}</script>
+</head>
+<body>
+<a class="skip" href="#page">Skip to content</a>
+<header class="top">
+  <div class="top-start">
+    <button id="menu-button" class="pr-icon-btn" aria-label="Lessons" data-tooltip="Lessons" aria-expanded="false" aria-controls="menu"></button>
+    <a class="lockup" href="../"><img src="../favicon.svg" alt="" width="28" height="28"><b>Promptuary</b><span>AI</span></a>
+  </div>
+  <div class="top-middle"><button id="search-button" class="search-button" aria-haspopup="dialog"></button></div>
+  <div class="top-end">
+    <button id="search-icon" class="pr-icon-btn" aria-label="Search" data-tooltip="Search" aria-haspopup="dialog"></button>
+    <button id="theme-button" class="pr-icon-btn"></button>
+    <button id="settings-button" class="pr-icon-btn" aria-label="Settings" data-tooltip="Settings" aria-haspopup="dialog"></button>
+    <button id="help-button" class="pr-icon-btn" aria-label="Help" data-tooltip="Help" aria-haspopup="dialog"></button>
+  </div>
+</header>
+<div class="frame">
+  <nav id="menu" aria-label="Lessons"></nav>
+  <main id="page" tabindex="-1" class="guide" data-at="python-functions">
+<p class="facts" data-still><span>Python for data</span><span>Beginner</span><span>13 min</span></p>
+<h1>Functions, classes and files</h1>
+<p class="lead">Functions give a piece of work a name. Classes keep data and the functions that use it together. Every library in this course is made of these two.</p>
+<h2 id="functions">Functions</h2>
+<figure class="example"><figcaption><b>A function with a default value and type hints</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: A function with a default value and type hints"><span class="k">def</span> discount(price: float, percent: float = <span class="n">10</span>) -&#62; float:
+    <span class="m">&#34;&#34;&#34;Return the price after a discount.&#34;&#34;&#34;</span>
+    <span class="k">if</span> <span class="k">not</span> <span class="n">0</span> &#60;= percent &#60;= <span class="n">100</span>:
+        <span class="k">raise</span> ValueError(<span class="s">f&#34;percent must be between 0 and 100, not {percent}&#34;</span>)
+    <span class="k">return</span> price * (<span class="n">1</span> - percent / <span class="n">100</span>)
+
+print(discount(<span class="n">50</span>), discount(<span class="n">50</span>, percent=<span class="n">20</span>))
+
+<span class="k">try</span>:
+    discount(<span class="n">50</span>, <span class="n">120</span>)
+<span class="k">except</span> ValueError <span class="k">as</span> problem:
+    print(<span class="s">&#34;Error:&#34;</span>, problem)</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: A function with a default value and type hints">45.0 40.0
+Error: percent must be between 0 and 100, not 120</pre></figure>
+<p>The hints (<code>: float</code>) are for people and editors. Python itself doesn’t check them.</p>
+<p>A function can also be a value. A <code>lambda</code> is a tiny function without a name:</p>
+<figure class="example"><figcaption><b>Functions as values</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: Functions as values">books = [(<span class="s">&#34;Dune&#34;</span>, <span class="n">612</span>), (<span class="s">&#34;Emma&#34;</span>, <span class="n">474</span>), (<span class="s">&#34;Ulysses&#34;</span>, <span class="n">730</span>)]
+print(sorted(books, key=<span class="k">lambda</span> book: book[<span class="n">1</span>])[<span class="n">0</span>])
+print(max(books, key=<span class="k">lambda</span> book: book[<span class="n">1</span>]))</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: Functions as values">('Emma', 474)
+('Ulysses', 730)</pre></figure>
+<h2 id="classes">Classes</h2>
+<p>A class describes a kind of thing. In machine learning, a model is nearly always an object with a <code>fit</code> and a <code>predict</code> method. Here is the smallest one that makes sense:</p>
+<figure class="example"><figcaption><b>A model that always predicts the average</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: A model that always predicts the average"><span class="k">class</span> MeanModel:
+    <span class="k">def</span> fit(self, y):
+        self.mean_ = sum(y) / len(y)   <span class="m"># what it learned</span>
+        <span class="k">return</span> self
+
+    <span class="k">def</span> predict(self, how_many):
+        <span class="k">return</span> [self.mean_] * how_many
+
+model = MeanModel().fit([<span class="n">10</span>, <span class="n">12</span>, <span class="n">17</span>])
+print(model.mean_, model.predict(<span class="n">2</span>))</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: A model that always predicts the average">13.0 [13.0, 13.0]</pre></figure>
+<p><code>self</code> is the object itself. The final underscore in <code>mean_</code> is a habit of scikit-learn: it marks things that were learned from data.</p>
+<p>When a class mostly holds data, a <strong>dataclass</strong> saves typing:</p>
+<figure class="example"><figcaption><b>A dataclass</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: A dataclass"><span class="k">from</span> dataclasses <span class="k">import</span> dataclass
+<span class="d">
+@dataclass</span>
+<span class="k">class</span> Settings:
+    learning_rate: float = <span class="n">0.01</span>
+    epochs: int = <span class="n">10</span>
+
+print(Settings(epochs=<span class="n">3</span>))</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: A dataclass">Settings(learning_rate=0.01, epochs=3)</pre></figure>
+<h2 id="files-and-other-formats">Files and other formats</h2>
+<figure class="example"><figcaption><b>Write and read JSON</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: Write and read JSON"><span class="k">import</span> json
+<span class="k">from</span> pathlib <span class="k">import</span> Path
+
+Path(<span class="s">&#34;run.json&#34;</span>).write_text(json.dumps({<span class="s">&#34;loss&#34;</span>: <span class="n">0.31</span>, <span class="s">&#34;epochs&#34;</span>: <span class="n">3</span>}))
+saved = json.loads(Path(<span class="s">&#34;run.json&#34;</span>).read_text())
+print(saved[<span class="s">&#34;loss&#34;</span>], type(saved))</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: Write and read JSON">0.31 &lt;class 'dict'&gt;</pre></figure>
+<p>Use <code>with open(...) as file:</code> when you read line by line. It closes the file even if something fails.</p>
+<h2 id="generators-for-data-that-doesn-t-fit">Generators, for data that doesn’t fit</h2>
+<p>A function with <code>yield</code> hands out one item at a time. Data loaders for training work like this, because a training set can be larger than your memory.</p>
+<figure class="example"><figcaption><b>One batch at a time</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: One batch at a time"><span class="k">def</span> batches(items, size):
+    <span class="k">for</span> start <span class="k">in</span> range(<span class="n">0</span>, len(items), size):
+        <span class="k">yield</span> items[start:start + size]
+
+<span class="k">for</span> batch <span class="k">in</span> batches(list(range(<span class="n">7</span>)), <span class="n">3</span>):
+    print(batch)</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: One batch at a time">[0, 1, 2]
+[3, 4, 5]
+[6]</pre></figure>
+<quick-check><p>In scikit-learn, what does the underscore at the end of <code>coef_</code> tell you?</p><ul><li>The value is private</li><li right>It was learned from data by <code>fit</code></li><li>It is a constant</li></ul><div>Settings you choose have no underscore. Learned values do.</div></quick-check>
+<h2 id="sources-and-further-reading">Sources and further reading</h2>
+<ul class="links"><li><a href="https://docs.python.org/3/tutorial/controlflow.html#defining-functions">Python: Defining functions</a></li><li><a href="https://docs.python.org/3/tutorial/classes.html">Python: Classes</a></li><li><a href="https://scikit-learn.org/stable/developers/develop.html">scikit-learn: Developing estimators</a></li></ul>
+<nav class="next" aria-label="Previous and next lesson" data-still><a class="next-link back" href="../python-basics/"><small>Back</small>Python in one lesson</a><a class="next-link on" href="../numpy/"><small>Next</small>NumPy: fast numbers</a></nav>
+</main>
+</div>
+<dialog id="search-dialog" class="palette" aria-label="Search"></dialog>
+<dialog id="settings-dialog" class="settings" aria-labelledby="settings-title"></dialog>
+<dialog id="help-dialog" aria-labelledby="help-title"></dialog>
+<div id="toast" class="toast-area" role="status"></div>
+<noscript><style>.top-middle,.top-end,#menu{display:none}step-diagram,live-chart,try-code{display:block;padding:4px 20px}.frame{display:block}</style></noscript>
+<script type="module" src="../app.js"></script>
+</body>
+</html>

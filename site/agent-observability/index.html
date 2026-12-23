@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en" data-facet="amber">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>See what it did · AI</title>
+<meta name="description" content="“It did something strange yesterday.” Without records, that’s the end of the investigation. With them, you’ll find the place in two minutes.">
+<meta name="application-name" content="AI">
+<meta name="apple-mobile-web-app-title" content="AI">
+<meta property="og:site_name" content="Promptuary AI">
+<meta property="og:title" content="See what it did · Promptuary AI">
+<meta property="og:description" content="“It did something strange yesterday.” Without records, that’s the end of the investigation. With them, you’ll find the place in two minutes.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ai.promptuary.in/agent-observability/">
+<meta property="og:image" content="https://ai.promptuary.in/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Promptuary AI: logo and address">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ai.promptuary.in/agent-observability/">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<script>try{var t=localStorage.getItem('ai-theme')||'system',c=localStorage.getItem('ai-contrast'),e=document.documentElement,d=e.classList;d.add('js');
+if(t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches))d.add('dark');
+if(t==='sepia')d.add('theme-sepia');
+if(localStorage.getItem('ai-look')==='bold')e.dataset.look='bold';
+if(c?c==='high':matchMedia('(prefers-contrast: more)').matches)d.add('high-contrast');
+var r=JSON.parse(localStorage.getItem('ai-reading')||'{}');for(var k in r)if(/^(text|code|size|spacing|width|justify)$/.test(k))e.dataset[k]=r[k]}catch(e){}</script>
+<link rel="stylesheet" href="../promptuary.css">
+<link rel="stylesheet" href="../kit/kit.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../kit/calm.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"See what it did","description":"“It did something strange yesterday.” Without records, that’s the end of the investigation. With them, you’ll find the place in two minutes.","url":"https://ai.promptuary.in/agent-observability/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Lesson","educationalLevel":"Intermediate","timeRequired":"PT7M","dateModified":"2026-12-23","isPartOf":{"@type":"Course","@id":"https://ai.promptuary.in/#course","name":"Promptuary AI","url":"https://ai.promptuary.in/","description":"A free course on AI and data science, from the first line of Python to agents. Lessons with drawings, charts you can move, code that was really run, and quizzes.","provider":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}},"publisher":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}}</script>
+</head>
+<body>
+<a class="skip" href="#page">Skip to content</a>
+<header class="top">
+  <div class="top-start">
+    <button id="menu-button" class="pr-icon-btn" aria-label="Lessons" data-tooltip="Lessons" aria-expanded="false" aria-controls="menu"></button>
+    <a class="lockup" href="../"><img src="../favicon.svg" alt="" width="28" height="28"><b>Promptuary</b><span>AI</span></a>
+  </div>
+  <div class="top-middle"><button id="search-button" class="search-button" aria-haspopup="dialog"></button></div>
+  <div class="top-end">
+    <button id="search-icon" class="pr-icon-btn" aria-label="Search" data-tooltip="Search" aria-haspopup="dialog"></button>
+    <button id="theme-button" class="pr-icon-btn"></button>
+    <button id="settings-button" class="pr-icon-btn" aria-label="Settings" data-tooltip="Settings" aria-haspopup="dialog"></button>
+    <button id="help-button" class="pr-icon-btn" aria-label="Help" data-tooltip="Help" aria-haspopup="dialog"></button>
+  </div>
+</header>
+<div class="frame">
+  <nav id="menu" aria-label="Lessons"></nav>
+  <main id="page" tabindex="-1" class="guide" data-at="agent-observability">
+<p class="facts" data-still><span>Agentic AI</span><span>Intermediate</span><span>7 min</span></p>
+<h1>See what it did</h1>
+<p class="lead">“It did something strange yesterday.” Without records, that’s the end of the investigation. With them, you’ll find the place in two minutes.</p>
+<h2 id="traces-and-spans">Traces and spans</h2>
+<p>A <strong>trace</strong> is a whole run. A <strong>span</strong> is one step in it, with a beginning and an end. Spans contain spans.</p>
+<step-diagram name="trace" heading="A run, taken apart"><noscript><p><b>A run, taken apart</b></p><ol><li>“It was slow.” Open the trace.</li><li>The first step: the model asks for the order. Quick.</li><li>The second: it decides to search.</li><li>There it is: the search took more than half of the time.</li><li>The last step wrote the answer. You’ve found the place in a minute, without guessing.</li></ol></noscript></step-diagram>
+<p>For each step, record:</p>
+<ul>
+<li>The exact input and output, model, version and settings</li>
+<li>Tokens, cost, time</li>
+<li>Tool, arguments, result, error</li>
+<li>IDs of the run, the session and the user (as a pseudonym)</li>
+</ul>
+<figure class="example"><figcaption><b>A small tracer</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: A small tracer"><span class="k">import</span> time
+<span class="k">from</span> contextlib <span class="k">import</span> contextmanager
+spans, depth = [], <span class="n">0</span>
+<span class="d">@contextmanager</span>
+<span class="k">def</span> span(name, **info):
+    global depth
+    entry = dict(name=name, depth=depth, info=info); spans.append(entry); depth += <span class="n">1</span>; start = time.perf_counter()
+    <span class="k">try</span>: <span class="k">yield</span> entry
+    <span class="k">except</span> Exception <span class="k">as</span> e: entry[<span class="s">&#34;error&#34;</span>] = str(e); <span class="k">raise</span>
+    <span class="k">finally</span>: depth -= <span class="n">1</span>; entry[<span class="s">&#34;ms&#34;</span>] = (time.perf_counter() - start) * <span class="n">1000</span>
+<span class="k">with</span> span(<span class="s">&#34;agent&#34;</span>, goal=<span class="s">&#34;refund order 17&#34;</span>):
+    <span class="k">with</span> span(<span class="s">&#34;model&#34;</span>, tokens=<span class="n">812</span>): time.sleep(.<span class="n">3</span>)
+    <span class="k">with</span> span(<span class="s">&#34;tool get_order&#34;</span>, id=<span class="n">17</span>): time.sleep(.<span class="n">05</span>)
+    <span class="k">with</span> span(<span class="s">&#34;model&#34;</span>, tokens=<span class="n">950</span>): time.sleep(.<span class="n">4</span>)
+total = spans[<span class="n">0</span>][<span class="s">&#34;ms&#34;</span>]
+<span class="k">for</span> s <span class="k">in</span> spans: print(<span class="s">f&#34;{&#39;  &#39; * s[&#39;depth&#39;]}{s[&#39;name&#39;]:&#60;{20 - 2 * s[&#39;depth&#39;]}} {&#39;█&#39; * max(1, round(s[&#39;ms&#39;] / total * 10)):&#60;10} {s[&#39;info&#39;]}&#34;</span>)</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: A small tracer">agent                ██████████ {'goal': 'refund order 17'}
+  model              ████       {'tokens': 812}
+  tool get_order     █          {'id': 17}
+  model              █████      {'tokens': 950}</pre></figure>
+<p><strong>OpenTelemetry</strong> is the common standard, also with agreed names for AI. Tools such as <strong>Langfuse</strong>, <strong>Phoenix</strong> and <strong>LangSmith</strong> build on it or accept it.</p>
+<h2 id="watch-in-operation">Watch in operation</h2>
+<ul>
+<li>Share of solved tasks, and of cancelled runs</li>
+<li>Cost and time: not only the mean, but the slowest 5% as well</li>
+<li>Steps for each task: does it suddenly rise? Then it’s going in circles</li>
+<li>Errors for each tool</li>
+<li>Quality: have a sample of runs graded</li>
+</ul>
+<h2 id="set-alarms">Set alarms</h2>
+<p>Cost for an hour, error rate, repeated calls. An agent in a loop can spend a lot of money overnight. That’s why there should be a <strong>hard limit</strong> too, not only an alarm.</p>
+<h2 id="privacy">Privacy</h2>
+<p>Records contain what people wrote. Remove personal data <em>before</em> storing, limit access, and delete after a fixed time. In tools with many logs, passwords tend to pile up as well.</p>
+<quick-check><p>The average time is fine, but users complain that it’s slow. What do you look at?</p><ul><li>The mean of the last month</li><li right>The slowest 5% of the runs (95th percentile)</li><li>The number of users</li></ul><div>A mean hides the few very slow runs, and people remember just those.</div></quick-check>
+<h2 id="sources-and-further-reading">Sources and further reading</h2>
+<ul class="links"><li><a href="https://opentelemetry.io/docs/specs/semconv/gen-ai/">OpenTelemetry: Semantic conventions for generative AI</a></li><li><a href="https://langfuse.com/docs">Langfuse documentation</a></li><li><a href="https://arize.com/docs/phoenix">Arize Phoenix</a></li></ul>
+<nav class="next" aria-label="Previous and next lesson" data-still><a class="next-link back" href="../agent-evaluation/"><small>Back</small>Test agents</a><a class="next-link on" href="../agent-safety/"><small>Next</small>Safe agents</a></nav>
+</main>
+</div>
+<dialog id="search-dialog" class="palette" aria-label="Search"></dialog>
+<dialog id="settings-dialog" class="settings" aria-labelledby="settings-title"></dialog>
+<dialog id="help-dialog" aria-labelledby="help-title"></dialog>
+<div id="toast" class="toast-area" role="status"></div>
+<noscript><style>.top-middle,.top-end,#menu{display:none}step-diagram,live-chart,try-code{display:block;padding:4px 20px}.frame{display:block}</style></noscript>
+<script type="module" src="../app.js"></script>
+</body>
+</html>

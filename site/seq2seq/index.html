@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en" data-facet="amber">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Translation and the birth of attention · AI</title>
+<meta name="description" content="One network reads a German sentence, another writes it in English. Between them there was a bottleneck, and the way out of it became the most important idea…">
+<meta name="application-name" content="AI">
+<meta name="apple-mobile-web-app-title" content="AI">
+<meta property="og:site_name" content="Promptuary AI">
+<meta property="og:title" content="Translation and the birth of attention · Promptuary AI">
+<meta property="og:description" content="One network reads a German sentence, another writes it in English. Between them there was a bottleneck, and the way out of it became the most important idea…">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ai.promptuary.in/seq2seq/">
+<meta property="og:image" content="https://ai.promptuary.in/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Promptuary AI: logo and address">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ai.promptuary.in/seq2seq/">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<script>try{var t=localStorage.getItem('ai-theme')||'system',c=localStorage.getItem('ai-contrast'),e=document.documentElement,d=e.classList;d.add('js');
+if(t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches))d.add('dark');
+if(t==='sepia')d.add('theme-sepia');
+if(localStorage.getItem('ai-look')==='bold')e.dataset.look='bold';
+if(c?c==='high':matchMedia('(prefers-contrast: more)').matches)d.add('high-contrast');
+var r=JSON.parse(localStorage.getItem('ai-reading')||'{}');for(var k in r)if(/^(text|code|size|spacing|width|justify)$/.test(k))e.dataset[k]=r[k]}catch(e){}</script>
+<link rel="stylesheet" href="../promptuary.css">
+<link rel="stylesheet" href="../kit/kit.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../kit/calm.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Translation and the birth of attention","description":"One network reads a German sentence, another writes it in English. Between them there was a bottleneck, and the way out of it became the most important idea of the decade.","url":"https://ai.promptuary.in/seq2seq/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Lesson","educationalLevel":"Intermediate","timeRequired":"PT7M","dateModified":"2026-12-23","isPartOf":{"@type":"Course","@id":"https://ai.promptuary.in/#course","name":"Promptuary AI","url":"https://ai.promptuary.in/","description":"A free course on AI and data science, from the first line of Python to agents. Lessons with drawings, charts you can move, code that was really run, and quizzes.","provider":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}},"publisher":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}}</script>
+</head>
+<body>
+<a class="skip" href="#page">Skip to content</a>
+<header class="top">
+  <div class="top-start">
+    <button id="menu-button" class="pr-icon-btn" aria-label="Lessons" data-tooltip="Lessons" aria-expanded="false" aria-controls="menu"></button>
+    <a class="lockup" href="../"><img src="../favicon.svg" alt="" width="28" height="28"><b>Promptuary</b><span>AI</span></a>
+  </div>
+  <div class="top-middle"><button id="search-button" class="search-button" aria-haspopup="dialog"></button></div>
+  <div class="top-end">
+    <button id="search-icon" class="pr-icon-btn" aria-label="Search" data-tooltip="Search" aria-haspopup="dialog"></button>
+    <button id="theme-button" class="pr-icon-btn"></button>
+    <button id="settings-button" class="pr-icon-btn" aria-label="Settings" data-tooltip="Settings" aria-haspopup="dialog"></button>
+    <button id="help-button" class="pr-icon-btn" aria-label="Help" data-tooltip="Help" aria-haspopup="dialog"></button>
+  </div>
+</header>
+<div class="frame">
+  <nav id="menu" aria-label="Lessons"></nav>
+  <main id="page" tabindex="-1" class="guide" data-at="seq2seq">
+<p class="facts" data-still><span>Language and speech</span><span>Intermediate</span><span>7 min</span></p>
+<h1>Translation and the birth of attention</h1>
+<p class="lead">One network reads a German sentence, another writes it in English. Between them there was a bottleneck, and the way out of it became the most important idea of the decade.</p>
+<h2 id="encoder-and-decoder">Encoder and decoder</h2>
+<p>The <strong>encoder</strong> reads the input and squeezes it into one vector. The <strong>decoder</strong> starts from it and writes, word by word. Each word it writes is its next input.</p>
+<p>The bottleneck: a sentence of 50 words must fit into one vector of fixed size. Long sentences went wrong.</p>
+<h2 id="attention-look-back">Attention: look back</h2>
+<p>Why remember everything, if you can look it up? Keep <strong>all</strong> states of the encoder. For each word it writes, the decoder asks: which input words matter now?</p>
+<step-diagram name="attention-translation" heading="Which word matters right now?"><noscript><p><b>Which word matters right now?</b></p><ol><li>First word: the writer looks mostly at “die”.</li><li>Second word: now “schwarze” matters.</li><li>Third word: “Katze”.</li><li>It looked back at every step, so nothing had to be squeezed into one vector.</li></ol></noscript></step-diagram>
+<ol>
+<li>Compare the decoder’s state with each input state: a <strong>score</strong>.</li>
+<li>Softmax turns the scores into shares that add up to 1.</li>
+<li>The weighted average of the input states is the <strong>context</strong>.</li>
+</ol>
+<div class="maths" tabindex="0" role="region" aria-label="Formula 1"><math display="block" class="tml-display" style="display:block math;"><mrow><msub><mi>α</mi><mi>i</mi></msub><mo>=</mo><mtext>softmax</mtext><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mtext>score</mtext><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>𝐬</mi><mo separator="true">,</mo><msub><mi>𝐡</mi><mi>i</mi></msub><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mspace width="2em"></mspace><mi>𝐜</mi><mo>=</mo><mrow><munder><mo movablelimits="false">∑</mo><mi>i</mi></munder></mrow><msub><mi>α</mi><mi>i</mi></msub><msub><mi>𝐡</mi><mi>i</mi></msub></mrow></math></div>
+<p>The network learns by itself which words belong together. Three years later, someone asked: if attention works so well, do we need the recurrent part at all? The answer was the <a href="../self-attention/">transformer</a>.</p>
+<h2 id="how-to-train-it">How to train it</h2>
+<p>During training, the decoder gets the <strong>correct</strong> previous word, not its own guess. This is called <strong>teacher forcing</strong>. It’s fast, but the network never practises recovering from its own mistakes.</p>
+<h2 id="how-to-write-decoding">How to write: decoding</h2>
+<ul>
+<li><strong>Greedy:</strong> always take the most likely next word. Quick, but one early mistake can’t be undone.</li>
+<li><strong>Beam search:</strong> keep the best <span class="m"><math><mi>k</mi></math></span> beginnings at each step. Good for translation, where there’s a right answer.</li>
+<li><strong>Sampling:</strong> draw at random. Good for free text. See <a href="../sampling-text/">sampling</a>.</li>
+</ul>
+<figure class="example"><figcaption><b>Greedy misses the best sentence</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: Greedy misses the best sentence"><span class="k">import</span> math
+next_word = {<span class="s">&#34;&#34;</span>: {<span class="s">&#34;the&#34;</span>: .<span class="n">5</span>, <span class="s">&#34;a&#34;</span>: .<span class="n">4</span>, <span class="s">&#34;one&#34;</span>: .<span class="n">1</span>}, <span class="s">&#34;the&#34;</span>: {<span class="s">&#34;cat&#34;</span>: .<span class="n">4</span>, <span class="s">&#34;dog&#34;</span>: .<span class="n">35</span>, <span class="s">&#34;end&#34;</span>: .<span class="n">25</span>}, <span class="s">&#34;a&#34;</span>: {<span class="s">&#34;dog&#34;</span>: .<span class="n">9</span>, <span class="s">&#34;cat&#34;</span>: .<span class="n">1</span>}, <span class="s">&#34;one&#34;</span>: {<span class="s">&#34;cat&#34;</span>: <span class="n">1</span>}}
+<span class="k">def</span> beam(width):
+    beams = [((), <span class="n">0.0</span>)]
+    <span class="k">for</span> _ <span class="k">in</span> range(<span class="n">2</span>):
+        grown = [(w + (n,), s + math.log(p)) <span class="k">for</span> w, s <span class="k">in</span> beams <span class="k">for</span> n, p <span class="k">in</span> next_word[w[-<span class="n">1</span>] <span class="k">if</span> w <span class="k">else</span> <span class="s">&#34;&#34;</span>].items()]
+        beams = sorted(grown, key=<span class="k">lambda</span> b: -b[<span class="n">1</span>])[:width]
+    <span class="k">return</span> <span class="s">f&#34;{&#39; &#39;.join(beams[0][0])} ({math.exp(beams[0][1]):.2f})&#34;</span>
+print(<span class="s">&#34;greedy:&#34;</span>, beam(<span class="n">1</span>), <span class="s">&#34;| beam of 2:&#34;</span>, beam(<span class="n">2</span>))</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: Greedy misses the best sentence">greedy: the cat (0.20) | beam of 2: a dog (0.36)</pre></figure>
+<h2 id="measure-it">Measure it</h2>
+<p><strong>BLEU</strong> counts how many short word groups match a human translation. <strong>ROUGE</strong> does the same for summaries. They are cheap and crude: a perfect translation with other words scores badly. Learned measures such as <strong>COMET</strong> agree better with people.</p>
+<quick-check><p>What was the bottleneck of the first encoder–decoder networks?</p><ul><li>Too few layers</li><li right>The whole input had to fit into one vector of fixed size</li><li>Beam search was slow</li></ul><div>Attention removed it: the decoder can look at every input word again.</div></quick-check>
+<h2 id="sources-and-further-reading">Sources and further reading</h2>
+<ul class="links"><li><a href="https://arxiv.org/abs/1409.0473">Bahdanau and others: Neural machine translation by jointly learning to align and translate</a></li><li><a href="https://arxiv.org/abs/1409.3215">Sutskever and others: Sequence to sequence learning</a></li><li><a href="https://jalammar.github.io/visualizing-neural-machine-translation-mechanics-of-seq2seq-models-with-attention/">Jay Alammar: Visualizing a neural machine translation model</a></li></ul>
+<nav class="next" aria-label="Previous and next lesson" data-still><a class="next-link back" href="../rnn/"><small>Back</small>Recurrent networks</a><a class="next-link on" href="../nlp-tasks/"><small>Next</small>The classic language tasks</a></nav>
+</main>
+</div>
+<dialog id="search-dialog" class="palette" aria-label="Search"></dialog>
+<dialog id="settings-dialog" class="settings" aria-labelledby="settings-title"></dialog>
+<dialog id="help-dialog" aria-labelledby="help-title"></dialog>
+<div id="toast" class="toast-area" role="status"></div>
+<noscript><style>.top-middle,.top-end,#menu{display:none}step-diagram,live-chart,try-code{display:block;padding:4px 20px}.frame{display:block}</style></noscript>
+<script type="module" src="../app.js"></script>
+</body>
+</html>

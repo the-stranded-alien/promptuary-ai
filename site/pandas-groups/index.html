@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en" data-facet="amber">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Group, join and reshape · AI</title>
+<meta name="description" content="Most questions about data have the form “how much X for each Y?”. That is a group. The other half need two tables put together. That is a join.">
+<meta name="application-name" content="AI">
+<meta name="apple-mobile-web-app-title" content="AI">
+<meta property="og:site_name" content="Promptuary AI">
+<meta property="og:title" content="Group, join and reshape · Promptuary AI">
+<meta property="og:description" content="Most questions about data have the form “how much X for each Y?”. That is a group. The other half need two tables put together. That is a join.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ai.promptuary.in/pandas-groups/">
+<meta property="og:image" content="https://ai.promptuary.in/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Promptuary AI: logo and address">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ai.promptuary.in/pandas-groups/">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<script>try{var t=localStorage.getItem('ai-theme')||'system',c=localStorage.getItem('ai-contrast'),e=document.documentElement,d=e.classList;d.add('js');
+if(t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches))d.add('dark');
+if(t==='sepia')d.add('theme-sepia');
+if(localStorage.getItem('ai-look')==='bold')e.dataset.look='bold';
+if(c?c==='high':matchMedia('(prefers-contrast: more)').matches)d.add('high-contrast');
+var r=JSON.parse(localStorage.getItem('ai-reading')||'{}');for(var k in r)if(/^(text|code|size|spacing|width|justify)$/.test(k))e.dataset[k]=r[k]}catch(e){}</script>
+<link rel="stylesheet" href="../promptuary.css">
+<link rel="stylesheet" href="../kit/kit.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../kit/calm.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Group, join and reshape","description":"Most questions about data have the form “how much X for each Y?”. That is a group. The other half need two tables put together. That is a join.","url":"https://ai.promptuary.in/pandas-groups/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Lesson","educationalLevel":"Beginner","timeRequired":"PT12M","dateModified":"2026-12-23","isPartOf":{"@type":"Course","@id":"https://ai.promptuary.in/#course","name":"Promptuary AI","url":"https://ai.promptuary.in/","description":"A free course on AI and data science, from the first line of Python to agents. Lessons with drawings, charts you can move, code that was really run, and quizzes.","provider":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}},"publisher":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}}</script>
+</head>
+<body>
+<a class="skip" href="#page">Skip to content</a>
+<header class="top">
+  <div class="top-start">
+    <button id="menu-button" class="pr-icon-btn" aria-label="Lessons" data-tooltip="Lessons" aria-expanded="false" aria-controls="menu"></button>
+    <a class="lockup" href="../"><img src="../favicon.svg" alt="" width="28" height="28"><b>Promptuary</b><span>AI</span></a>
+  </div>
+  <div class="top-middle"><button id="search-button" class="search-button" aria-haspopup="dialog"></button></div>
+  <div class="top-end">
+    <button id="search-icon" class="pr-icon-btn" aria-label="Search" data-tooltip="Search" aria-haspopup="dialog"></button>
+    <button id="theme-button" class="pr-icon-btn"></button>
+    <button id="settings-button" class="pr-icon-btn" aria-label="Settings" data-tooltip="Settings" aria-haspopup="dialog"></button>
+    <button id="help-button" class="pr-icon-btn" aria-label="Help" data-tooltip="Help" aria-haspopup="dialog"></button>
+  </div>
+</header>
+<div class="frame">
+  <nav id="menu" aria-label="Lessons"></nav>
+  <main id="page" tabindex="-1" class="guide" data-at="pandas-groups">
+<p class="facts" data-still><span>Python for data</span><span>Beginner</span><span>12 min</span></p>
+<h1>Group, join and reshape</h1>
+<p class="lead">Most questions about data have the form “how much X for each Y?”. That is a group. The other half need two tables put together. That is a join.</p>
+<h2 id="split-apply-combine">Split, apply, combine</h2>
+<step-diagram name="group-by" heading="What groupby does"><noscript><p><b>What groupby does</b></p><ol><li>One row for each order. We want one row for each customer.</li><li><b>Split:</b> all rows with the same name go together.</li><li>One small table for each name …</li><li>… until every row has its place.</li><li><b>Apply:</b> the same calculation runs on each group.</li><li><b>Combine:</b> the results become a new table, with one row for each group.</li></ol></noscript></step-diagram>
+<figure class="example"><figcaption><b>One line for each customer</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: One line for each customer"><span class="k">import</span> pandas <span class="k">as</span> pd
+
+orders = pd.DataFrame({
+    <span class="s">&#34;customer&#34;</span>: [<span class="s">&#34;Ana&#34;</span>, <span class="s">&#34;Ben&#34;</span>, <span class="s">&#34;Ana&#34;</span>, <span class="s">&#34;Cleo&#34;</span>, <span class="s">&#34;Ben&#34;</span>],
+    <span class="s">&#34;genre&#34;</span>: [<span class="s">&#34;scifi&#34;</span>, <span class="s">&#34;classic&#34;</span>, <span class="s">&#34;classic&#34;</span>, <span class="s">&#34;scifi&#34;</span>, <span class="s">&#34;scifi&#34;</span>],
+    <span class="s">&#34;price&#34;</span>: [<span class="n">12.5</span>, <span class="n">8.0</span>, <span class="n">15.0</span>, <span class="n">12.5</span>, <span class="n">11.0</span>],
+})
+print(orders.groupby(<span class="s">&#34;customer&#34;</span>)[<span class="s">&#34;price&#34;</span>].agg([<span class="s">&#34;count&#34;</span>, <span class="s">&#34;sum&#34;</span>, <span class="s">&#34;mean&#34;</span>]))
+print(orders.groupby(<span class="s">&#34;genre&#34;</span>, as_index=<span class="k">False</span>).agg(orders=(<span class="s">&#34;price&#34;</span>, <span class="s">&#34;size&#34;</span>), income=(<span class="s">&#34;price&#34;</span>, <span class="s">&#34;sum&#34;</span>)))</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: One line for each customer">          count   sum   mean
+customer                    
+Ana           2  27.5  13.75
+Ben           2  19.0   9.50
+Cleo          1  12.5  12.50
+     genre  orders  income
+0  classic       2    23.0
+1    scifi       3    36.0</pre></figure>
+<p><code>transform</code> gives a result for every row instead of one for each group. That is handy for comparing a row with its group:</p>
+<figure class="example"><figcaption><b>Compare each order with the customer’s average</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: Compare each order with the customer’s average"><span class="k">import</span> pandas <span class="k">as</span> pd
+
+orders = pd.DataFrame({<span class="s">&#34;customer&#34;</span>: [<span class="s">&#34;Ana&#34;</span>, <span class="s">&#34;Ben&#34;</span>, <span class="s">&#34;Ana&#34;</span>, <span class="s">&#34;Ben&#34;</span>], <span class="s">&#34;price&#34;</span>: [<span class="n">12.5</span>, <span class="n">8.0</span>, <span class="n">15.0</span>, <span class="n">11.0</span>]})
+orders[<span class="s">&#34;above_usual&#34;</span>] = orders[<span class="s">&#34;price&#34;</span>] - orders.groupby(<span class="s">&#34;customer&#34;</span>)[<span class="s">&#34;price&#34;</span>].transform(<span class="s">&#34;mean&#34;</span>)
+print(orders)</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: Compare each order with the customer’s average">  customer  price  above_usual
+0      Ana   12.5        -1.25
+1      Ben    8.0        -1.50
+2      Ana   15.0         1.25
+3      Ben   11.0         1.50</pre></figure>
+<h2 id="join-two-tables">Join two tables</h2>
+<figure class="example"><figcaption><b>Four kinds of join</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: Four kinds of join"><span class="k">import</span> pandas <span class="k">as</span> pd
+
+orders = pd.DataFrame({<span class="s">&#34;customer_id&#34;</span>: [<span class="n">1</span>, <span class="n">2</span>, <span class="n">2</span>, <span class="n">9</span>], <span class="s">&#34;price&#34;</span>: [<span class="n">12.5</span>, <span class="n">8.0</span>, <span class="n">11.0</span>, <span class="n">5.0</span>]})
+people = pd.DataFrame({<span class="s">&#34;customer_id&#34;</span>: [<span class="n">1</span>, <span class="n">2</span>, <span class="n">3</span>], <span class="s">&#34;city&#34;</span>: [<span class="s">&#34;Pune&#34;</span>, <span class="s">&#34;Delhi&#34;</span>, <span class="s">&#34;Oslo&#34;</span>]})
+
+<span class="k">for</span> how <span class="k">in</span> (<span class="s">&#34;inner&#34;</span>, <span class="s">&#34;left&#34;</span>, <span class="s">&#34;outer&#34;</span>):
+    print(how, len(orders.merge(people, on=<span class="s">&#34;customer_id&#34;</span>, how=how)))
+
+checked = orders.merge(people, on=<span class="s">&#34;customer_id&#34;</span>, how=<span class="s">&#34;left&#34;</span>, validate=<span class="s">&#34;many_to_one&#34;</span>, indicator=<span class="k">True</span>)
+print(checked)</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: Four kinds of join">inner 3
+left 4
+outer 5
+   customer_id  price   city     _merge
+0            1   12.5   Pune       both
+1            2    8.0  Delhi       both
+2            2   11.0  Delhi       both
+3            9    5.0    NaN  left_only</pre></figure>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Join</th>
+<th>Keeps</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>inner</td>
+<td>only keys that are in both tables</td>
+</tr>
+<tr>
+<td>left</td>
+<td>every row of the left table</td>
+</tr>
+<tr>
+<td>right</td>
+<td>every row of the right table</td>
+</tr>
+<tr>
+<td>outer</td>
+<td>everything</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Count your rows before and after a join.</strong> If a key appears twice on the right, every matching row on the left is doubled, and all your sums are wrong. <code>validate=</code> makes pandas stop when that happens.</p>
+<h2 id="long-and-wide">Long and wide</h2>
+<figure class="example"><figcaption><b>From wide to long and back</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: From wide to long and back"><span class="k">import</span> pandas <span class="k">as</span> pd
+
+wide = pd.DataFrame({<span class="s">&#34;shop&#34;</span>: [<span class="s">&#34;A&#34;</span>, <span class="s">&#34;B&#34;</span>], <span class="s">&#34;jan&#34;</span>: [<span class="n">10</span>, <span class="n">7</span>], <span class="s">&#34;feb&#34;</span>: [<span class="n">12</span>, <span class="n">9</span>]})
+long = wide.melt(id_vars=<span class="s">&#34;shop&#34;</span>, var_name=<span class="s">&#34;month&#34;</span>, value_name=<span class="s">&#34;sales&#34;</span>)
+print(long)
+print(long.pivot(index=<span class="s">&#34;shop&#34;</span>, columns=<span class="s">&#34;month&#34;</span>, values=<span class="s">&#34;sales&#34;</span>))</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: From wide to long and back">  shop month  sales
+0    A   jan     10
+1    B   jan      7
+2    A   feb     12
+3    B   feb      9
+month  feb  jan
+shop           
+A       12   10
+B        9    7</pre></figure>
+<p>Charts and models usually want the <strong>long</strong> form: one row for each observation, one column for each variable. People like to read the wide form.</p>
+<h2 id="dates">Dates</h2>
+<p>With a date column, <code>df.set_index(&quot;day&quot;).resample(&quot;W&quot;)[&quot;price&quot;].sum()</code> gives weekly sums, and <code>.rolling(7).mean()</code> gives a moving average. More in <a href="../time-series/">time series</a>.</p>
+<quick-check><p>After a left join, the table has more rows than before. Why?</p><ul><li>That can’t happen with a left join</li><li right>A key appears more than once in the right table</li><li>There are missing values on the left</li></ul><div>Each match makes a row. Two matches on the right turn one row into two. Check with <code>validate=&quot;many_to_one&quot;</code>.</div></quick-check>
+<h2 id="sources-and-further-reading">Sources and further reading</h2>
+<ul class="links"><li><a href="https://pandas.pydata.org/docs/user_guide/groupby.html">pandas: Group by</a></li><li><a href="https://pandas.pydata.org/docs/user_guide/merging.html">pandas: Merge, join and concatenate</a></li><li><a href="https://vita.had.co.nz/papers/tidy-data.pdf">Hadley Wickham: Tidy data</a></li></ul>
+<nav class="next" aria-label="Previous and next lesson" data-still><a class="next-link back" href="../pandas/"><small>Back</small>pandas: tables</a><a class="next-link on" href="../plotting/"><small>Next</small>Charts with Python</a></nav>
+</main>
+</div>
+<dialog id="search-dialog" class="palette" aria-label="Search"></dialog>
+<dialog id="settings-dialog" class="settings" aria-labelledby="settings-title"></dialog>
+<dialog id="help-dialog" aria-labelledby="help-title"></dialog>
+<div id="toast" class="toast-area" role="status"></div>
+<noscript><style>.top-middle,.top-end,#menu{display:none}step-diagram,live-chart,try-code{display:block;padding:4px 20px}.frame{display:block}</style></noscript>
+<script type="module" src="../app.js"></script>
+</body>
+</html>

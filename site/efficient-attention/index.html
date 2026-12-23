@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en" data-facet="amber">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Faster attention · AI</title>
+<meta name="description" content="Attention compares everything with everything. For a hundred thousand tokens, that is ten billion comparisons in every layer. Four ideas make it bearable.">
+<meta name="application-name" content="AI">
+<meta name="apple-mobile-web-app-title" content="AI">
+<meta property="og:site_name" content="Promptuary AI">
+<meta property="og:title" content="Faster attention · Promptuary AI">
+<meta property="og:description" content="Attention compares everything with everything. For a hundred thousand tokens, that is ten billion comparisons in every layer. Four ideas make it bearable.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ai.promptuary.in/efficient-attention/">
+<meta property="og:image" content="https://ai.promptuary.in/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Promptuary AI: logo and address">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ai.promptuary.in/efficient-attention/">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<script>try{var t=localStorage.getItem('ai-theme')||'system',c=localStorage.getItem('ai-contrast'),e=document.documentElement,d=e.classList;d.add('js');
+if(t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches))d.add('dark');
+if(t==='sepia')d.add('theme-sepia');
+if(localStorage.getItem('ai-look')==='bold')e.dataset.look='bold';
+if(c?c==='high':matchMedia('(prefers-contrast: more)').matches)d.add('high-contrast');
+var r=JSON.parse(localStorage.getItem('ai-reading')||'{}');for(var k in r)if(/^(text|code|size|spacing|width|justify)$/.test(k))e.dataset[k]=r[k]}catch(e){}</script>
+<link rel="stylesheet" href="../promptuary.css">
+<link rel="stylesheet" href="../kit/kit.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../kit/calm.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Faster attention","description":"Attention compares everything with everything. For a hundred thousand tokens, that is ten billion comparisons in every layer. Four ideas make it bearable.","url":"https://ai.promptuary.in/efficient-attention/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Lesson","educationalLevel":"Advanced","timeRequired":"PT9M","dateModified":"2026-12-23","isPartOf":{"@type":"Course","@id":"https://ai.promptuary.in/#course","name":"Promptuary AI","url":"https://ai.promptuary.in/","description":"A free course on AI and data science, from the first line of Python to agents. Lessons with drawings, charts you can move, code that was really run, and quizzes.","provider":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}},"publisher":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}}</script>
+</head>
+<body>
+<a class="skip" href="#page">Skip to content</a>
+<header class="top">
+  <div class="top-start">
+    <button id="menu-button" class="pr-icon-btn" aria-label="Lessons" data-tooltip="Lessons" aria-expanded="false" aria-controls="menu"></button>
+    <a class="lockup" href="../"><img src="../favicon.svg" alt="" width="28" height="28"><b>Promptuary</b><span>AI</span></a>
+  </div>
+  <div class="top-middle"><button id="search-button" class="search-button" aria-haspopup="dialog"></button></div>
+  <div class="top-end">
+    <button id="search-icon" class="pr-icon-btn" aria-label="Search" data-tooltip="Search" aria-haspopup="dialog"></button>
+    <button id="theme-button" class="pr-icon-btn"></button>
+    <button id="settings-button" class="pr-icon-btn" aria-label="Settings" data-tooltip="Settings" aria-haspopup="dialog"></button>
+    <button id="help-button" class="pr-icon-btn" aria-label="Help" data-tooltip="Help" aria-haspopup="dialog"></button>
+  </div>
+</header>
+<div class="frame">
+  <nav id="menu" aria-label="Lessons"></nav>
+  <main id="page" tabindex="-1" class="guide" data-at="efficient-attention">
+<p class="facts" data-still><span>Transformers</span><span>Advanced</span><span>9 min</span></p>
+<h1>Faster attention</h1>
+<p class="lead">Attention compares everything with everything. For a hundred thousand tokens, that is ten billion comparisons in every layer. Four ideas make it bearable.</p>
+<h2 id="1-don-t-compute-twice-the-kv-cache">1. Don’t compute twice: the KV cache</h2>
+<p>To write a new token, the model needs the keys and values of all earlier ones. They never change, so keep them. Each new token then costs one row instead of the whole table.</p>
+<step-diagram name="kv-cache" heading="What is kept, and what is new"><noscript><p><b>What is kept, and what is new</b></p><ol><li>Without a cache, every word is calculated again for each new one.</li><li>Keys and values of old words never change. So keep them.</li><li>For the new word, only <b>its</b> query, key and value are calculated.</li><li>It compares itself with all the stored keys. One row instead of a whole table.</li><li>The next word is written …</li><li>… and the new key and value go into the cache. It grows with every word.</li></ol></noscript></step-diagram>
+<figure class="example"><figcaption><b>The same answer with less work</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: The same answer with less work"><span class="k">import</span> torch, torch.nn.functional <span class="k">as</span> F
+torch.manual_seed(<span class="n">0</span>)
+W = torch.randn(<span class="n">3</span>, <span class="n">16</span>, <span class="n">16</span>); x = torch.randn(<span class="n">200</span>, <span class="n">16</span>)
+work_full = work_cache = <span class="n">0</span>; K = V = torch.empty(<span class="n">0</span>, <span class="n">16</span>)
+<span class="k">for</span> n <span class="k">in</span> range(<span class="n">1</span>, <span class="n">201</span>):
+    q, k, v = (x[:n] @ w <span class="k">for</span> w <span class="k">in</span> W); work_full += n * n
+    full = F.softmax(q @ k.T / <span class="n">4</span> + torch.full((n, n), -torch.inf).triu(<span class="n">1</span>), -<span class="n">1</span>) @ v
+    q1, K, V = x[n - <span class="n">1</span>:n] @ W[<span class="n">0</span>], torch.cat([K, x[n - <span class="n">1</span>:n] @ W[<span class="n">1</span>]]), torch.cat([V, x[n - <span class="n">1</span>:n] @ W[<span class="n">2</span>]]); work_cache += n
+    cached = F.softmax(q1 @ K.T / <span class="n">4</span>, -<span class="n">1</span>) @ V
+print(<span class="s">&#34;same result:&#34;</span>, torch.allclose(full[-<span class="n">1</span>:], cached, atol=1e-<span class="n">4</span>), <span class="s">f&#34;| comparisons {work_full:,} against {work_cache:,}&#34;</span>)</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: The same answer with less work">same result: True | comparisons 2,686,700 against 20,100</pre></figure>
+<p>The price is memory. For each token: 2 × layers × heads for keys × size of a head × bytes.</p>
+<live-chart name="kv-memory" heading="How large does the cache get?"><noscript><p>How large does the cache get?: this chart needs JavaScript.</p></noscript></live-chart>
+<h2 id="2-smaller-keys-and-values">2. Smaller keys and values</h2>
+<p><a href="../multi-head/">Grouped-query and latent attention</a> shrink the cache four to eight times or more, with little loss.</p>
+<h2 id="3-use-the-hardware-well-flashattention">3. Use the hardware well: FlashAttention</h2>
+<p>The table of scores is large, and moving it to memory and back takes longer than the calculation. <strong>FlashAttention</strong> works in small blocks that fit into the fastest memory, and never writes the whole table down. The result is exactly the same, several times faster. PyTorch uses it by itself in <code>scaled_dot_product_attention</code>.</p>
+<h2 id="4-look-at-less">4. Look at less</h2>
+<ul>
+<li><strong>Sliding window:</strong> only the last few thousand tokens. Over several layers, information still travels further.</li>
+<li><strong>Local and global in turns:</strong> most layers look nearby, and every few layers one sees all.</li>
+<li><strong>Sparse, learned:</strong> the model picks the blocks that matter.</li>
+<li><strong>Linear attention:</strong> leave out the softmax, so the order of multiplication can change, and the cost grows with <span class="m"><math><mi>n</mi></math></span> rather than <span class="m"><math><msup><mi>n</mi><mn>2</mn></msup></math></span>. It’s cheaper, but less precise at finding exact details. See <a href="../state-space/">state space models</a>.</li>
+</ul>
+<h2 id="which-one-helps-when">Which one helps when?</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Problem</th>
+<th>Helps most</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Writing is slow</td>
+<td>KV cache, smaller keys and values, <a href="../inference/">speculative decoding</a></td>
+</tr>
+<tr>
+<td>Reading long inputs is slow</td>
+<td>FlashAttention, sparse attention, <a href="../inference/">caching the prefix</a></td>
+</tr>
+<tr>
+<td>Memory is full</td>
+<td>smaller or quantised cache, sliding window</td>
+</tr>
+</tbody>
+</table></div>
+<quick-check><p>What does FlashAttention change in the result?</p><ul><li>It is slightly less exact</li><li right>Nothing. It is only computed in a cleverer order</li><li>It leaves out distant words</li></ul><div>It’s an exact method. Sliding windows and linear attention are approximations.</div></quick-check>
+<h2 id="sources-and-further-reading">Sources and further reading</h2>
+<ul class="links"><li><a href="https://arxiv.org/abs/2205.14135">Dao and others: FlashAttention</a></li><li><a href="https://magazine.sebastianraschka.com/p/coding-the-kv-cache-in-llms">Sebastian Raschka: Coding the KV cache</a></li><li><a href="https://docs.pytorch.org/docs/stable/generated/torch.nn.functional.scaled_dot_product_attention.html">PyTorch: scaled_dot_product_attention</a></li><li><a href="https://arxiv.org/abs/2004.05150">Beltagy and others: Longformer</a></li></ul>
+<nav class="next" aria-label="Previous and next lesson" data-still><a class="next-link back" href="../build-a-gpt/"><small>Back</small>Build a small GPT</a><a class="next-link on" href="../moe/"><small>Next</small>Mixture of experts</a></nav>
+</main>
+</div>
+<dialog id="search-dialog" class="palette" aria-label="Search"></dialog>
+<dialog id="settings-dialog" class="settings" aria-labelledby="settings-title"></dialog>
+<dialog id="help-dialog" aria-labelledby="help-title"></dialog>
+<div id="toast" class="toast-area" role="status"></div>
+<noscript><style>.top-middle,.top-end,#menu{display:none}step-diagram,live-chart,try-code{display:block;padding:4px 20px}.frame{display:block}</style></noscript>
+<script type="module" src="../app.js"></script>
+</body>
+</html>

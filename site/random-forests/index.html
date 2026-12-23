@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en" data-facet="amber">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Random forests · AI</title>
+<meta name="description" content="Ask one friend for the weight of an ox and you get a poor guess. Ask 500 people and take the average, and you get remarkably close. A random forest does this…">
+<meta name="application-name" content="AI">
+<meta name="apple-mobile-web-app-title" content="AI">
+<meta property="og:site_name" content="Promptuary AI">
+<meta property="og:title" content="Random forests · Promptuary AI">
+<meta property="og:description" content="Ask one friend for the weight of an ox and you get a poor guess. Ask 500 people and take the average, and you get remarkably close. A random forest does this…">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ai.promptuary.in/random-forests/">
+<meta property="og:image" content="https://ai.promptuary.in/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Promptuary AI: logo and address">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ai.promptuary.in/random-forests/">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<script>try{var t=localStorage.getItem('ai-theme')||'system',c=localStorage.getItem('ai-contrast'),e=document.documentElement,d=e.classList;d.add('js');
+if(t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches))d.add('dark');
+if(t==='sepia')d.add('theme-sepia');
+if(localStorage.getItem('ai-look')==='bold')e.dataset.look='bold';
+if(c?c==='high':matchMedia('(prefers-contrast: more)').matches)d.add('high-contrast');
+var r=JSON.parse(localStorage.getItem('ai-reading')||'{}');for(var k in r)if(/^(text|code|size|spacing|width|justify)$/.test(k))e.dataset[k]=r[k]}catch(e){}</script>
+<link rel="stylesheet" href="../promptuary.css">
+<link rel="stylesheet" href="../kit/kit.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../kit/calm.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Random forests","description":"Ask one friend for the weight of an ox and you get a poor guess. Ask 500 people and take the average, and you get remarkably close. A random forest does this with trees.","url":"https://ai.promptuary.in/random-forests/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Lesson","educationalLevel":"Beginner","timeRequired":"PT7M","dateModified":"2026-12-23","isPartOf":{"@type":"Course","@id":"https://ai.promptuary.in/#course","name":"Promptuary AI","url":"https://ai.promptuary.in/","description":"A free course on AI and data science, from the first line of Python to agents. Lessons with drawings, charts you can move, code that was really run, and quizzes.","provider":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}},"publisher":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}}</script>
+</head>
+<body>
+<a class="skip" href="#page">Skip to content</a>
+<header class="top">
+  <div class="top-start">
+    <button id="menu-button" class="pr-icon-btn" aria-label="Lessons" data-tooltip="Lessons" aria-expanded="false" aria-controls="menu"></button>
+    <a class="lockup" href="../"><img src="../favicon.svg" alt="" width="28" height="28"><b>Promptuary</b><span>AI</span></a>
+  </div>
+  <div class="top-middle"><button id="search-button" class="search-button" aria-haspopup="dialog"></button></div>
+  <div class="top-end">
+    <button id="search-icon" class="pr-icon-btn" aria-label="Search" data-tooltip="Search" aria-haspopup="dialog"></button>
+    <button id="theme-button" class="pr-icon-btn"></button>
+    <button id="settings-button" class="pr-icon-btn" aria-label="Settings" data-tooltip="Settings" aria-haspopup="dialog"></button>
+    <button id="help-button" class="pr-icon-btn" aria-label="Help" data-tooltip="Help" aria-haspopup="dialog"></button>
+  </div>
+</header>
+<div class="frame">
+  <nav id="menu" aria-label="Lessons"></nav>
+  <main id="page" tabindex="-1" class="guide" data-at="random-forests">
+<p class="facts" data-still><span>Machine learning</span><span>Beginner</span><span>7 min</span></p>
+<h1>Random forests</h1>
+<p class="lead">Ask one friend for the weight of an ox and you get a poor guess. Ask 500 people and take the average, and you get remarkably close. A random forest does this with trees.</p>
+<h2 id="why-averaging-helps">Why averaging helps</h2>
+<p>One deep tree has little bias and a lot of variance: it changes wildly with the data. Average many of them and the variance falls, <strong>if they make different mistakes</strong>. With a correlation <span class="m"><math><mi>ρ</mi></math></span> between trees, the variance of the average is</p>
+<div class="maths" tabindex="0" role="region" aria-label="Formula 1"><math display="block" class="tml-display" style="display:block math;"><mrow><mi>ρ</mi><msup><mi>σ</mi><mn>2</mn></msup><mo>+</mo><mfrac><mrow><mn>1</mn><mo>−</mo><mi>ρ</mi></mrow><mi>B</mi></mfrac><msup><mi>σ</mi><mn>2</mn></msup></mrow></math></div>
+<p>More trees (<span class="m"><math><mi>B</mi></math></span>) shrink only the second part. So the trick is to make the trees <strong>different</strong> from each other.</p>
+<h2 id="two-sources-of-difference">Two sources of difference</h2>
+<ol>
+<li><strong>Bagging:</strong> each tree gets its own sample, drawn with replacement. About 37% of the examples are left out each time.</li>
+<li><strong>Random features:</strong> at each split, a tree may choose only from a few random features. Otherwise all trees would begin with the same strong question.</li>
+</ol>
+<step-diagram name="forest-vote" heading="Many trees, one vote"><noscript><p><b>Many trees, one vote</b></p><ol><li>Tree 1 gets a random sample, and may use only some features at each split.</li><li>Tree 2 gets another sample. So it makes other mistakes.</li><li>The same for tree 3, and for hundreds more.</li><li>A new customer. Each tree gives its opinion.</li><li>This one is wrong …</li><li>… but it’s outvoted. Different mistakes cancel each other out.</li></ol></noscript></step-diagram>
+<figure class="example"><figcaption><b>One tree, and 300</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: One tree, and 300"><span class="k">from</span> sklearn.datasets <span class="k">import</span> load_breast_cancer
+<span class="k">from</span> sklearn.ensemble <span class="k">import</span> RandomForestClassifier
+<span class="k">from</span> sklearn.model_selection <span class="k">import</span> cross_val_score
+<span class="k">from</span> sklearn.tree <span class="k">import</span> DecisionTreeClassifier
+X, y = load_breast_cancer(return_X_y=<span class="k">True</span>)
+print(<span class="s">&#34;one tree:&#34;</span>, cross_val_score(DecisionTreeClassifier(random_state=<span class="n">0</span>), X, y, cv=<span class="n">5</span>).mean().round(<span class="n">3</span>))
+forest = RandomForestClassifier(<span class="n">300</span>, oob_score=<span class="k">True</span>, random_state=<span class="n">0</span>)
+print(<span class="s">&#34;forest:  &#34;</span>, cross_val_score(forest, X, y, cv=<span class="n">5</span>).mean().round(<span class="n">3</span>))
+print(<span class="s">&#34;free estimate from left-out examples:&#34;</span>, round(forest.fit(X, y).oob_score_, <span class="n">3</span>))</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: One tree, and 300">one tree: 0.917
+forest:   0.963
+free estimate from left-out examples: 0.965</pre></figure>
+<p>The examples a tree didn’t see test it for free. This is the <strong>out-of-bag</strong> score.</p>
+<h2 id="settings">Settings</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Meaning</th>
+<th>Hint</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>n_estimators</code></td>
+<td>number of trees</td>
+<td>More never hurts the quality, only the time. 300 is a good start</td>
+</tr>
+<tr>
+<td><code>max_features</code></td>
+<td>features per split</td>
+<td><code>&quot;sqrt&quot;</code> for classes; try a third for numbers</td>
+</tr>
+<tr>
+<td><code>min_samples_leaf</code></td>
+<td>smallest leaf</td>
+<td>1 to 10. Larger is smoother</td>
+</tr>
+</tbody>
+</table></div>
+<p>A forest is hard to break: the defaults are nearly always decent. That makes it a very good second model, right after a linear one.</p>
+<h2 id="which-features-matter">Which features matter?</h2>
+<p><code>feature_importances_</code> is quick, but it prefers features with many different values. <strong>Permutation importance</strong> on new data is more honest: shuffle one column and see how much worse the model gets. See <a href="../explain-models/">explaining models</a>.</p>
+<quick-check><p>You go from 300 to 3,000 trees. What happens?</p><ul><li>The forest overfits</li><li right>The result hardly changes, and it takes ten times as long</li><li>The bias falls</li></ul><div>The average has already settled. More trees reduce only the part of the variance that comes from chance.</div></quick-check>
+<h2 id="sources-and-further-reading">Sources and further reading</h2>
+<ul class="links"><li><a href="https://doi.org/10.1023/A:1010933404324">Breiman (2001): Random Forests</a></li><li><a href="https://mlu-explain.github.io/random-forest/">MLU-Explain: Random forest</a></li><li><a href="https://scikit-learn.org/stable/modules/ensemble.html">scikit-learn: Ensembles</a></li></ul>
+<nav class="next" aria-label="Previous and next lesson" data-still><a class="next-link back" href="../decision-trees/"><small>Back</small>Decision trees</a><a class="next-link on" href="../boosting/"><small>Next</small>Gradient boosting</a></nav>
+</main>
+</div>
+<dialog id="search-dialog" class="palette" aria-label="Search"></dialog>
+<dialog id="settings-dialog" class="settings" aria-labelledby="settings-title"></dialog>
+<dialog id="help-dialog" aria-labelledby="help-title"></dialog>
+<div id="toast" class="toast-area" role="status"></div>
+<noscript><style>.top-middle,.top-end,#menu{display:none}step-diagram,live-chart,try-code{display:block;padding:4px 20px}.frame{display:block}</style></noscript>
+<script type="module" src="../app.js"></script>
+</body>
+</html>

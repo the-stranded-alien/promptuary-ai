@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en" data-facet="amber">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Temperature and sampling · AI</title>
+<meta name="description" content="The model gives probabilities. Drawing one of the tokens is a separate step, and you can set how bold it should be.">
+<meta name="application-name" content="AI">
+<meta name="apple-mobile-web-app-title" content="AI">
+<meta property="og:site_name" content="Promptuary AI">
+<meta property="og:title" content="Temperature and sampling · Promptuary AI">
+<meta property="og:description" content="The model gives probabilities. Drawing one of the tokens is a separate step, and you can set how bold it should be.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ai.promptuary.in/sampling-text/">
+<meta property="og:image" content="https://ai.promptuary.in/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Promptuary AI: logo and address">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ai.promptuary.in/sampling-text/">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<script>try{var t=localStorage.getItem('ai-theme')||'system',c=localStorage.getItem('ai-contrast'),e=document.documentElement,d=e.classList;d.add('js');
+if(t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches))d.add('dark');
+if(t==='sepia')d.add('theme-sepia');
+if(localStorage.getItem('ai-look')==='bold')e.dataset.look='bold';
+if(c?c==='high':matchMedia('(prefers-contrast: more)').matches)d.add('high-contrast');
+var r=JSON.parse(localStorage.getItem('ai-reading')||'{}');for(var k in r)if(/^(text|code|size|spacing|width|justify)$/.test(k))e.dataset[k]=r[k]}catch(e){}</script>
+<link rel="stylesheet" href="../promptuary.css">
+<link rel="stylesheet" href="../kit/kit.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../kit/calm.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Temperature and sampling","description":"The model gives probabilities. Drawing one of the tokens is a separate step, and you can set how bold it should be.","url":"https://ai.promptuary.in/sampling-text/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Lesson","educationalLevel":"Beginner","timeRequired":"PT7M","dateModified":"2026-12-23","isPartOf":{"@type":"Course","@id":"https://ai.promptuary.in/#course","name":"Promptuary AI","url":"https://ai.promptuary.in/","description":"A free course on AI and data science, from the first line of Python to agents. Lessons with drawings, charts you can move, code that was really run, and quizzes.","provider":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}},"publisher":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}}</script>
+</head>
+<body>
+<a class="skip" href="#page">Skip to content</a>
+<header class="top">
+  <div class="top-start">
+    <button id="menu-button" class="pr-icon-btn" aria-label="Lessons" data-tooltip="Lessons" aria-expanded="false" aria-controls="menu"></button>
+    <a class="lockup" href="../"><img src="../favicon.svg" alt="" width="28" height="28"><b>Promptuary</b><span>AI</span></a>
+  </div>
+  <div class="top-middle"><button id="search-button" class="search-button" aria-haspopup="dialog"></button></div>
+  <div class="top-end">
+    <button id="search-icon" class="pr-icon-btn" aria-label="Search" data-tooltip="Search" aria-haspopup="dialog"></button>
+    <button id="theme-button" class="pr-icon-btn"></button>
+    <button id="settings-button" class="pr-icon-btn" aria-label="Settings" data-tooltip="Settings" aria-haspopup="dialog"></button>
+    <button id="help-button" class="pr-icon-btn" aria-label="Help" data-tooltip="Help" aria-haspopup="dialog"></button>
+  </div>
+</header>
+<div class="frame">
+  <nav id="menu" aria-label="Lessons"></nav>
+  <main id="page" tabindex="-1" class="guide" data-at="sampling-text">
+<p class="facts" data-still><span>Building with language models</span><span>Beginner</span><span>7 min</span></p>
+<h1>Temperature and sampling</h1>
+<p class="lead">The model gives probabilities. <em>Drawing</em> one of the tokens is a separate step, and you can set how bold it should be.</p>
+<h2 id="temperature">Temperature</h2>
+<p>Divide the scores by <span class="m"><math><mi>T</mi></math></span> before the softmax:</p>
+<div class="maths" tabindex="0" role="region" aria-label="Formula 1"><math display="block" class="tml-display" style="display:block math;"><mrow><msub><mi>p</mi><mi>i</mi></msub><mo>=</mo><mfrac><msup><mi>e</mi><mrow class="tml-sml-pad"><msub><mi>z</mi><mi>i</mi></msub><mi>/</mi><mi>T</mi></mrow></msup><mrow><msub><mo movablelimits="false">∑</mo><mi>j</mi></msub><msup><mi>e</mi><mrow class="tml-sml-pad"><msub><mi>z</mi><mi>j</mi></msub><mi>/</mi><mi>T</mi></mrow></msup></mrow></mfrac></mrow></math></div>
+<live-chart name="temperature" heading="From strict to wild"><noscript><p>From strict to wild: this chart needs JavaScript.</p></noscript></live-chart>
+<ul>
+<li><span class="m"><math><mrow><mi>T</mi><mo>→</mo><mn>0</mn></mrow></math></span>: always the most likely token.</li>
+<li><span class="m"><math><mrow><mi>T</mi><mo>=</mo><mn>1</mn></mrow></math></span>: as learned.</li>
+<li><span class="m"><math><mrow><mi>T</mi><mo>&gt;</mo><mn>1</mn></mrow></math></span>: rare ones get a chance, up to nonsense.</li>
+</ul>
+<h2 id="cut-off-the-tail">Cut off the tail</h2>
+<p>The vocabulary has 100,000 tokens. Even if each absurd one is very unlikely, together they are not.</p>
+<ul>
+<li><strong>top-k:</strong> only the <span class="m"><math><mi>k</mi></math></span> most likely.</li>
+<li><strong>top-p (nucleus):</strong> the smallest group that together has probability <span class="m"><math><mi>p</mi></math></span>. It adapts: few when things are clear, many when they’re open.</li>
+<li><strong>min-p:</strong> everything that has at least, say, 5% of the probability of the best.</li>
+</ul>
+<figure class="example"><figcaption><b>The same scores, three settings</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: The same scores, three settings"><span class="k">import</span> numpy <span class="k">as</span> np
+words = [<span class="s">&#34;sofa&#34;</span>, <span class="s">&#34;bed&#34;</span>, <span class="s">&#34;roof&#34;</span>, <span class="s">&#34;table&#34;</span>, <span class="s">&#34;moon&#34;</span>, <span class="s">&#34;tax&#34;</span>]
+z = np.array([<span class="n">3.2</span>, <span class="n">2.9</span>, <span class="n">2.0</span>, <span class="n">1.5</span>, -<span class="n">0.5</span>, -<span class="n">2.0</span>])
+<span class="k">def</span> chances(z, T=<span class="n">1.0</span>, top_p=<span class="n">1.0</span>):
+    p = np.exp(z / T) / np.exp(z / T).sum(); order = np.argsort(-p)
+    keep = order[: np.searchsorted(np.cumsum(p[order]), top_p) + <span class="n">1</span>]
+    q = np.zeros_like(p); q[keep] = p[keep]; <span class="k">return</span> q / q.sum()
+print(<span class="s">&#34;The cat sleeps on the …&#34;</span>)
+<span class="k">for</span> name, kw <span class="k">in</span> ((<span class="s">&#34;T = 0.3&#34;</span>, dict(T=.<span class="n">3</span>)), (<span class="s">&#34;T = 1&#34;</span>, {}), (<span class="s">&#34;T = 1, top-p 0.8&#34;</span>, dict(top_p=.<span class="n">8</span>)), (<span class="s">&#34;T = 2&#34;</span>, dict(T=<span class="n">2</span>))):
+    print(<span class="s">f&#34;{name:&#60;17}&#34;</span>, <span class="s">&#34;  &#34;</span>.join(<span class="s">f&#34;{w} {c:.0%}&#34;</span> <span class="k">for</span> w, c <span class="k">in</span> zip(words, chances(z, **kw)) <span class="k">if</span> c &#62; .<span class="n">005</span>))</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: The same scores, three settings">The cat sleeps on the …
+T = 0.3           sofa 72%  bed 26%  roof 1%
+T = 1             sofa 44%  bed 33%  roof 13%  table 8%  moon 1%
+T = 1, top-p 0.8  sofa 49%  bed 36%  roof 15%
+T = 2             sofa 33%  bed 28%  roof 18%  table 14%  moon 5%  tax 2%</pre></figure>
+<h2 id="what-to-choose">What to choose?</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Task</th>
+<th>Setting</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Extract, classify, code</td>
+<td>0 to 0.3</td>
+</tr>
+<tr>
+<td>Conversation</td>
+<td>0.7 to 1</td>
+</tr>
+<tr>
+<td>Ideas, stories</td>
+<td>1, and several attempts</td>
+</tr>
+</tbody>
+</table></div>
+<p>Change temperature <strong>or</strong> top-p, not both. Some reasoning models don’t let you set these at all. Then you steer with words and effort.</p>
+<h2 id="is-0-always-the-same">Is 0 always the same?</h2>
+<p>Not quite. Requests are processed in changing groups, and computers add numbers in a different order, with tiny differences in rounding. If two tokens are nearly equal, that can tip the balance. Don’t build tests that demand identical texts.</p>
+<p>And 0 doesn’t make anything <em>truer</em>. The most likely answer can be wrong, every time.</p>
+<h2 id="several-attempts">Several attempts</h2>
+<p>Let it answer five times and take the majority, or have the best one chosen. It costs five times as much and helps with tasks that have one short, checkable answer.</p>
+<quick-check><p>What does a top-p of 0.9 do?</p><ul><li>It takes the 90 most likely tokens</li><li right>It keeps the smallest group of tokens that together have at least 90%</li><li>It makes the answer 90% certain</li></ul><div>With a clear continuation, that may be a single token. With an open one, hundreds.</div></quick-check>
+<h2 id="sources-and-further-reading">Sources and further reading</h2>
+<ul class="links"><li><a href="https://arxiv.org/abs/1904.09751">Holtzman and others: The curious case of neural text degeneration</a></li><li><a href="https://huggingface.co/docs/transformers/generation_strategies">Hugging Face: Generation strategies</a></li><li><a href="https://thinkingmachines.ai/blog/defeating-nondeterminism-in-llm-inference/">Thinking Machines: Defeating nondeterminism in LLM inference</a></li></ul>
+<nav class="next" aria-label="Previous and next lesson" data-still><a class="next-link back" href="../llm-api/"><small>Back</small>Talk to a model from code</a><a class="next-link on" href="../prompting/"><small>Next</small>Write good prompts</a></nav>
+</main>
+</div>
+<dialog id="search-dialog" class="palette" aria-label="Search"></dialog>
+<dialog id="settings-dialog" class="settings" aria-labelledby="settings-title"></dialog>
+<dialog id="help-dialog" aria-labelledby="help-title"></dialog>
+<div id="toast" class="toast-area" role="status"></div>
+<noscript><style>.top-middle,.top-end,#menu{display:none}step-diagram,live-chart,try-code{display:block;padding:4px 20px}.frame{display:block}</style></noscript>
+<script type="module" src="../app.js"></script>
+</body>
+</html>

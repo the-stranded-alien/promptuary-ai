@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en" data-facet="amber">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When one class is rare · AI</title>
+<meta name="description" content="Fraud, illness, broken machines: the interesting cases are rare. A model that ignores them has high accuracy and no use.">
+<meta name="application-name" content="AI">
+<meta name="apple-mobile-web-app-title" content="AI">
+<meta property="og:site_name" content="Promptuary AI">
+<meta property="og:title" content="When one class is rare · Promptuary AI">
+<meta property="og:description" content="Fraud, illness, broken machines: the interesting cases are rare. A model that ignores them has high accuracy and no use.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ai.promptuary.in/imbalance/">
+<meta property="og:image" content="https://ai.promptuary.in/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Promptuary AI: logo and address">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ai.promptuary.in/imbalance/">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<script>try{var t=localStorage.getItem('ai-theme')||'system',c=localStorage.getItem('ai-contrast'),e=document.documentElement,d=e.classList;d.add('js');
+if(t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches))d.add('dark');
+if(t==='sepia')d.add('theme-sepia');
+if(localStorage.getItem('ai-look')==='bold')e.dataset.look='bold';
+if(c?c==='high':matchMedia('(prefers-contrast: more)').matches)d.add('high-contrast');
+var r=JSON.parse(localStorage.getItem('ai-reading')||'{}');for(var k in r)if(/^(text|code|size|spacing|width|justify)$/.test(k))e.dataset[k]=r[k]}catch(e){}</script>
+<link rel="stylesheet" href="../promptuary.css">
+<link rel="stylesheet" href="../kit/kit.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../kit/calm.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"When one class is rare","description":"Fraud, illness, broken machines: the interesting cases are rare. A model that ignores them has high accuracy and no use.","url":"https://ai.promptuary.in/imbalance/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Lesson","educationalLevel":"Intermediate","timeRequired":"PT5M","dateModified":"2026-12-23","isPartOf":{"@type":"Course","@id":"https://ai.promptuary.in/#course","name":"Promptuary AI","url":"https://ai.promptuary.in/","description":"A free course on AI and data science, from the first line of Python to agents. Lessons with drawings, charts you can move, code that was really run, and quizzes.","provider":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}},"publisher":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}}</script>
+</head>
+<body>
+<a class="skip" href="#page">Skip to content</a>
+<header class="top">
+  <div class="top-start">
+    <button id="menu-button" class="pr-icon-btn" aria-label="Lessons" data-tooltip="Lessons" aria-expanded="false" aria-controls="menu"></button>
+    <a class="lockup" href="../"><img src="../favicon.svg" alt="" width="28" height="28"><b>Promptuary</b><span>AI</span></a>
+  </div>
+  <div class="top-middle"><button id="search-button" class="search-button" aria-haspopup="dialog"></button></div>
+  <div class="top-end">
+    <button id="search-icon" class="pr-icon-btn" aria-label="Search" data-tooltip="Search" aria-haspopup="dialog"></button>
+    <button id="theme-button" class="pr-icon-btn"></button>
+    <button id="settings-button" class="pr-icon-btn" aria-label="Settings" data-tooltip="Settings" aria-haspopup="dialog"></button>
+    <button id="help-button" class="pr-icon-btn" aria-label="Help" data-tooltip="Help" aria-haspopup="dialog"></button>
+  </div>
+</header>
+<div class="frame">
+  <nav id="menu" aria-label="Lessons"></nav>
+  <main id="page" tabindex="-1" class="guide" data-at="imbalance">
+<p class="facts" data-still><span>Machine learning</span><span>Intermediate</span><span>5 min</span></p>
+<h1>When one class is rare</h1>
+<p class="lead">Fraud, illness, broken machines: the interesting cases are rare. A model that ignores them has high accuracy and no use.</p>
+<h2 id="first-measure-properly">First, measure properly</h2>
+<p>Forget accuracy. Use precision, recall, and the average precision. Split with <code>stratify</code>, so that each part has some rare cases.</p>
+<h2 id="then-try-the-simple-things">Then try the simple things</h2>
+<ol>
+<li><strong>Move the threshold.</strong> Often this is all you need. With 1% positives, few probabilities are above 0.5, even if the model ranks them perfectly.</li>
+<li><strong>Class weights.</strong> Make a mistake on a rare case cost more: <code>class_weight=&quot;balanced&quot;</code>.</li>
+<li><strong>Collect more rare cases.</strong> Worth more than any trick.</li>
+</ol>
+<figure class="example"><figcaption><b>Threshold or weights?</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: Threshold or weights?"><span class="k">from</span> sklearn.datasets <span class="k">import</span> make_classification
+<span class="k">from</span> sklearn.linear_model <span class="k">import</span> LogisticRegression
+<span class="k">from</span> sklearn.metrics <span class="k">import</span> average_precision_score, precision_score, recall_score
+<span class="k">from</span> sklearn.model_selection <span class="k">import</span> train_test_split
+X, y = make_classification(40_000, <span class="n">12</span>, n_informative=<span class="n">5</span>, weights=[<span class="n">0.98</span>], flip_y=<span class="n">0.002</span>, class_sep=<span class="n">0.9</span>, random_state=<span class="n">2</span>)
+a, b, c, d = train_test_split(X, y, stratify=y, random_state=<span class="n">0</span>)
+plain = LogisticRegression(max_iter=<span class="n">1000</span>).fit(a, c).predict_proba(b)[:, <span class="n">1</span>]
+weighted = LogisticRegression(max_iter=<span class="n">1000</span>, class_weight=<span class="s">&#34;balanced&#34;</span>).fit(a, c).predict_proba(b)[:, <span class="n">1</span>]
+<span class="k">for</span> name, p, limit <span class="k">in</span> ((<span class="s">&#34;plain, limit 0.5&#34;</span>, plain, <span class="n">0.5</span>), (<span class="s">&#34;plain, limit 0.05&#34;</span>, plain, <span class="n">0.05</span>), (<span class="s">&#34;weighted, limit 0.5&#34;</span>, weighted, <span class="n">0.5</span>)):
+    print(<span class="s">f&#34;{name:&#60;21} precision {precision_score(d, p &#62; limit):.2f}  recall {recall_score(d, p &#62; limit):.2f}  average precision {average_precision_score(d, p):.2f}&#34;</span>)</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: Threshold or weights?">plain, limit 0.5      precision 0.89  recall 0.56  average precision 0.77
+plain, limit 0.05     precision 0.30  recall 0.86  average precision 0.77
+weighted, limit 0.5   precision 0.16  recall 0.89  average precision 0.73</pre></figure>
+<p>Look at the last column: the weights did not make the model <strong>rank</strong> any better, here even a little worse. Mostly, they do the same as moving the threshold.</p>
+<h2 id="changing-the-data">Changing the data</h2>
+<ul>
+<li><strong>Undersampling:</strong> throw away some of the common cases. Good when you have millions.</li>
+<li><strong>Oversampling:</strong> repeat rare cases.</li>
+<li><strong>SMOTE:</strong> invent new rare cases between existing ones. Popular in courses. In careful comparisons it rarely beats a strong model with a good threshold.</li>
+</ul>
+<p>Do this only to the <strong>training</strong> part, inside each fold. Never to the test set.</p>
+<p>After any of these, the probabilities no longer match reality: the model believes the rare thing is common. If you need real probabilities, correct them or <a href="../calibration/">calibrate</a>.</p>
+<h2 id="extremely-rare">Extremely rare</h2>
+<p>With only a handful of examples, don’t classify. Describe what is normal, and look for what doesn’t fit: <a href="../anomalies/">anomaly detection</a>.</p>
+<quick-check><p>A model ranks frauds well, but finds almost none at the threshold 0.5. What do you do first?</p><ul><li>SMOTE</li><li right>Lower the threshold, based on the cost of each mistake</li><li>A larger model</li></ul><div>The ranking is already good. Only the cut is in the wrong place.</div></quick-check>
+<h2 id="sources-and-further-reading">Sources and further reading</h2>
+<ul class="links"><li><a href="https://imbalanced-learn.org/stable/common_pitfalls.html">imbalanced-learn: Common pitfalls</a></li><li><a href="https://arxiv.org/abs/2202.09101">van den Goorbergh and others: The harm of class imbalance corrections</a></li><li><a href="https://developers.google.com/machine-learning/crash-course/overfitting/imbalanced-datasets">Google ML Crash Course: Imbalanced datasets</a></li></ul>
+<nav class="next" aria-label="Previous and next lesson" data-still><a class="next-link back" href="../ensembles/"><small>Back</small>Combine models</a><a class="next-link on" href="../calibration/"><small>Next</small>Probabilities you can trust</a></nav>
+</main>
+</div>
+<dialog id="search-dialog" class="palette" aria-label="Search"></dialog>
+<dialog id="settings-dialog" class="settings" aria-labelledby="settings-title"></dialog>
+<dialog id="help-dialog" aria-labelledby="help-title"></dialog>
+<div id="toast" class="toast-area" role="status"></div>
+<noscript><style>.top-middle,.top-end,#menu{display:none}step-diagram,live-chart,try-code{display:block;padding:4px 20px}.frame{display:block}</style></noscript>
+<script type="module" src="../app.js"></script>
+</body>
+</html>

@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en" data-facet="amber">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pipelines that run by themselves · AI</title>
+<meta name="description" content="Fetch at 2 am, clean, compute features, train on Sundays, check, publish. What if step 3 fails? Whoever does that by hand will soon do nothing else.">
+<meta name="application-name" content="AI">
+<meta name="apple-mobile-web-app-title" content="AI">
+<meta property="og:site_name" content="Promptuary AI">
+<meta property="og:title" content="Pipelines that run by themselves · Promptuary AI">
+<meta property="og:description" content="Fetch at 2 am, clean, compute features, train on Sundays, check, publish. What if step 3 fails? Whoever does that by hand will soon do nothing else.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ai.promptuary.in/orchestration/">
+<meta property="og:image" content="https://ai.promptuary.in/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Promptuary AI: logo and address">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ai.promptuary.in/orchestration/">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<script>try{var t=localStorage.getItem('ai-theme')||'system',c=localStorage.getItem('ai-contrast'),e=document.documentElement,d=e.classList;d.add('js');
+if(t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches))d.add('dark');
+if(t==='sepia')d.add('theme-sepia');
+if(localStorage.getItem('ai-look')==='bold')e.dataset.look='bold';
+if(c?c==='high':matchMedia('(prefers-contrast: more)').matches)d.add('high-contrast');
+var r=JSON.parse(localStorage.getItem('ai-reading')||'{}');for(var k in r)if(/^(text|code|size|spacing|width|justify)$/.test(k))e.dataset[k]=r[k]}catch(e){}</script>
+<link rel="stylesheet" href="../promptuary.css">
+<link rel="stylesheet" href="../kit/kit.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../kit/calm.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Pipelines that run by themselves","description":"Fetch at 2 am, clean, compute features, train on Sundays, check, publish. What if step 3 fails? Whoever does that by hand will soon do nothing else.","url":"https://ai.promptuary.in/orchestration/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Lesson","educationalLevel":"Intermediate","timeRequired":"PT7M","dateModified":"2026-12-23","isPartOf":{"@type":"Course","@id":"https://ai.promptuary.in/#course","name":"Promptuary AI","url":"https://ai.promptuary.in/","description":"A free course on AI and data science, from the first line of Python to agents. Lessons with drawings, charts you can move, code that was really run, and quizzes.","provider":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}},"publisher":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}}</script>
+</head>
+<body>
+<a class="skip" href="#page">Skip to content</a>
+<header class="top">
+  <div class="top-start">
+    <button id="menu-button" class="pr-icon-btn" aria-label="Lessons" data-tooltip="Lessons" aria-expanded="false" aria-controls="menu"></button>
+    <a class="lockup" href="../"><img src="../favicon.svg" alt="" width="28" height="28"><b>Promptuary</b><span>AI</span></a>
+  </div>
+  <div class="top-middle"><button id="search-button" class="search-button" aria-haspopup="dialog"></button></div>
+  <div class="top-end">
+    <button id="search-icon" class="pr-icon-btn" aria-label="Search" data-tooltip="Search" aria-haspopup="dialog"></button>
+    <button id="theme-button" class="pr-icon-btn"></button>
+    <button id="settings-button" class="pr-icon-btn" aria-label="Settings" data-tooltip="Settings" aria-haspopup="dialog"></button>
+    <button id="help-button" class="pr-icon-btn" aria-label="Help" data-tooltip="Help" aria-haspopup="dialog"></button>
+  </div>
+</header>
+<div class="frame">
+  <nav id="menu" aria-label="Lessons"></nav>
+  <main id="page" tabindex="-1" class="guide" data-at="orchestration">
+<p class="facts" data-still><span>Running models in the real world</span><span>Intermediate</span><span>7 min</span></p>
+<h1>Pipelines that run by themselves</h1>
+<p class="lead">Fetch at 2 am, clean, compute features, train on Sundays, check, publish. What if step 3 fails? Whoever does that by hand will soon do nothing else.</p>
+<h2 id="a-graph-of-tasks">A graph of tasks</h2>
+<step-diagram name="pipeline" heading="What waits for what?"><noscript><p><b>What waits for what?</b></p><ol><li>These two depend on nothing, so they run at the same time.</li><li>Loading is finished. Cleaning may begin.</li><li>The rates service is down.</li><li>Second attempt: it works. Only this step was repeated.</li><li>Joining waited for <b>both</b>.</li><li>If it breaks here, the next run starts here, not at the beginning.</li></ol></noscript></step-diagram>
+<p>An <strong>orchestrator</strong> knows the tasks and what depends on what (a <strong>DAG</strong>: a graph without circles). It starts them on time, repeats failures, runs independent parts at the same time, and tells you when something is stuck.</p>
+<h2 id="four-habits">Four habits</h2>
+<ol>
+<li><strong>Can be repeated safely:</strong> running it twice gives the same as once. Write “replace the partition of 3 March”, not “append”.</li>
+<li><strong>The date is a parameter.</strong> Then you can catch up on last month (<strong>backfill</strong>).</li>
+<li><strong>Small steps</strong> with stored results in between. Carry on from step 4, not from the start.</li>
+<li><strong>Check at the entrance</strong>, before computing for three hours.</li>
+</ol>
+<figure class="example"><figcaption><b>A mini orchestrator</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: A mini orchestrator"><span class="k">from</span> concurrent.futures <span class="k">import</span> ThreadPoolExecutor
+store, tries = {}, {}
+<span class="k">def</span> load(day): <span class="k">return</span> [<span class="n">3</span>, <span class="n">1</span>, <span class="k">None</span>, <span class="n">4</span>]
+<span class="k">def</span> clean(day): <span class="k">return</span> [x <span class="k">for</span> x <span class="k">in</span> store[<span class="s">&#34;load&#34;</span>, day] <span class="k">if</span> x <span class="k">is</span> <span class="k">not</span> <span class="k">None</span>]
+<span class="k">def</span> rates(day):
+    tries[day] = tries.get(day, <span class="n">0</span>) + <span class="n">1</span>
+    <span class="k">if</span> tries[day] == <span class="n">1</span>: <span class="k">raise</span> ConnectionError(<span class="s">&#34;exchange rate service is down&#34;</span>)
+    <span class="k">return</span> <span class="n">1.1</span>
+<span class="k">def</span> report(day): <span class="k">return</span> round(sum(store[<span class="s">&#34;clean&#34;</span>, day]) * store[<span class="s">&#34;rates&#34;</span>, day], <span class="n">2</span>)
+DAG = {load: [], rates: [], clean: [load], report: [clean, rates]}
+<span class="k">def</span> run(day, retries=<span class="n">2</span>):
+    todo = {t <span class="k">for</span> t <span class="k">in</span> DAG <span class="k">if</span> (t.__name__, day) <span class="k">not</span> <span class="k">in</span> store}                 <span class="m"># what is done stays done</span>
+    <span class="k">while</span> todo:
+        ready = [t <span class="k">for</span> t <span class="k">in</span> DAG <span class="k">if</span> t <span class="k">in</span> todo <span class="k">and</span> <span class="k">not</span> any(d <span class="k">in</span> todo <span class="k">for</span> d <span class="k">in</span> DAG[t])]
+        <span class="k">def</span> attempt(t):
+            <span class="k">for</span> n <span class="k">in</span> range(retries + <span class="n">1</span>):
+                <span class="k">try</span>: store[t.__name__, day] = t(day); <span class="k">return</span> <span class="s">f&#34;{t.__name__} ✔&#34;</span> + (<span class="s">f&#34; (attempt {n + 1})&#34;</span> <span class="k">if</span> n <span class="k">else</span> <span class="s">&#34;&#34;</span>)
+                <span class="k">except</span> ConnectionError <span class="k">as</span> e: last = e
+            <span class="k">raise</span> last
+        <span class="k">with</span> ThreadPoolExecutor() <span class="k">as</span> pool: print(<span class="s">&#34;  &#34;</span>.join(pool.map(attempt, ready)))
+        todo -= set(ready)
+run(<span class="s">&#34;2026-03-03&#34;</span>); print(<span class="s">&#34;report:&#34;</span>, store[<span class="s">&#34;report&#34;</span>, <span class="s">&#34;2026-03-03&#34;</span>]); run(<span class="s">&#34;2026-03-03&#34;</span>); print(<span class="s">&#34;second run: nothing left to do&#34;</span>)</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: A mini orchestrator">load ✔  rates ✔ (attempt 2)
+clean ✔
+report ✔
+report: 8.8
+second run: nothing left to do</pre></figure>
+<h2 id="tools">Tools</h2>
+<ul>
+<li><strong>cron, GitHub Actions:</strong> for one or two jobs.</li>
+<li><strong>Airflow:</strong> the widespread classic.</li>
+<li><strong>Dagster, Prefect:</strong> newer, and pleasant to test on your own computer.</li>
+<li><strong>dbt:</strong> for transformations in SQL.</li>
+<li><strong>Kubeflow, Metaflow, cloud services:</strong> when training needs many machines.</li>
+</ul>
+<p>Don’t begin with the largest. Move when the simple one hurts.</p>
+<quick-check><p>Your nightly job appends rows and is started twice by mistake. What was missing?</p><ul><li>An alarm</li><li right>Repeatability: replace the day’s partition instead of appending</li><li>A faster database</li></ul><div>Every job will run twice some day. Then it must do no harm.</div></quick-check>
+<h2 id="sources-and-further-reading">Sources and further reading</h2>
+<ul class="links"><li><a href="https://airflow.apache.org/docs/apache-airflow/stable/best-practices.html">Airflow: Best practices</a></li><li><a href="https://docs.dagster.io/">Dagster documentation</a></li><li><a href="https://github.com/DataTalksClub/data-engineering-zoomcamp">DataTalks.Club: Data Engineering Zoomcamp</a></li></ul>
+<nav class="next" aria-label="Previous and next lesson" data-still><a class="next-link back" href="../monitoring/"><small>Back</small>Watch for change: drift</a><a class="next-link on" href="../llmops/"><small>Next</small>Operate language model systems</a></nav>
+</main>
+</div>
+<dialog id="search-dialog" class="palette" aria-label="Search"></dialog>
+<dialog id="settings-dialog" class="settings" aria-labelledby="settings-title"></dialog>
+<dialog id="help-dialog" aria-labelledby="help-title"></dialog>
+<div id="toast" class="toast-area" role="status"></div>
+<noscript><style>.top-middle,.top-end,#menu{display:none}step-diagram,live-chart,try-code{display:block;padding:4px 20px}.frame{display:block}</style></noscript>
+<script type="module" src="../app.js"></script>
+</body>
+</html>

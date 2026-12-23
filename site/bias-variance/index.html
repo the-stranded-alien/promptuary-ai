@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en" data-facet="amber">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Overfitting, bias and variance · AI</title>
+<meta name="description" content="A student who learns last year’s exam by heart gets every old question right and fails the new one. Models do the same. Avoiding it is the central problem of…">
+<meta name="application-name" content="AI">
+<meta name="apple-mobile-web-app-title" content="AI">
+<meta property="og:site_name" content="Promptuary AI">
+<meta property="og:title" content="Overfitting, bias and variance · Promptuary AI">
+<meta property="og:description" content="A student who learns last year’s exam by heart gets every old question right and fails the new one. Models do the same. Avoiding it is the central problem of…">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ai.promptuary.in/bias-variance/">
+<meta property="og:image" content="https://ai.promptuary.in/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Promptuary AI: logo and address">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ai.promptuary.in/bias-variance/">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<script>try{var t=localStorage.getItem('ai-theme')||'system',c=localStorage.getItem('ai-contrast'),e=document.documentElement,d=e.classList;d.add('js');
+if(t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches))d.add('dark');
+if(t==='sepia')d.add('theme-sepia');
+if(localStorage.getItem('ai-look')==='bold')e.dataset.look='bold';
+if(c?c==='high':matchMedia('(prefers-contrast: more)').matches)d.add('high-contrast');
+var r=JSON.parse(localStorage.getItem('ai-reading')||'{}');for(var k in r)if(/^(text|code|size|spacing|width|justify)$/.test(k))e.dataset[k]=r[k]}catch(e){}</script>
+<link rel="stylesheet" href="../promptuary.css">
+<link rel="stylesheet" href="../kit/kit.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../kit/calm.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Overfitting, bias and variance","description":"A student who learns last year’s exam by heart gets every old question right and fails the new one. Models do the same. Avoiding it is the central problem of machine learning.","url":"https://ai.promptuary.in/bias-variance/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Lesson","educationalLevel":"Beginner","timeRequired":"PT7M","dateModified":"2026-12-23","isPartOf":{"@type":"Course","@id":"https://ai.promptuary.in/#course","name":"Promptuary AI","url":"https://ai.promptuary.in/","description":"A free course on AI and data science, from the first line of Python to agents. Lessons with drawings, charts you can move, code that was really run, and quizzes.","provider":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}},"publisher":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}}</script>
+</head>
+<body>
+<a class="skip" href="#page">Skip to content</a>
+<header class="top">
+  <div class="top-start">
+    <button id="menu-button" class="pr-icon-btn" aria-label="Lessons" data-tooltip="Lessons" aria-expanded="false" aria-controls="menu"></button>
+    <a class="lockup" href="../"><img src="../favicon.svg" alt="" width="28" height="28"><b>Promptuary</b><span>AI</span></a>
+  </div>
+  <div class="top-middle"><button id="search-button" class="search-button" aria-haspopup="dialog"></button></div>
+  <div class="top-end">
+    <button id="search-icon" class="pr-icon-btn" aria-label="Search" data-tooltip="Search" aria-haspopup="dialog"></button>
+    <button id="theme-button" class="pr-icon-btn"></button>
+    <button id="settings-button" class="pr-icon-btn" aria-label="Settings" data-tooltip="Settings" aria-haspopup="dialog"></button>
+    <button id="help-button" class="pr-icon-btn" aria-label="Help" data-tooltip="Help" aria-haspopup="dialog"></button>
+  </div>
+</header>
+<div class="frame">
+  <nav id="menu" aria-label="Lessons"></nav>
+  <main id="page" tabindex="-1" class="guide" data-at="bias-variance">
+<p class="facts" data-still><span>Machine learning</span><span>Beginner</span><span>7 min</span></p>
+<h1>Overfitting, bias and variance</h1>
+<p class="lead">A student who learns last year’s exam by heart gets every old question right and fails the new one. Models do the same. Avoiding it is the central problem of machine learning.</p>
+<h2 id="two-ways-to-fail">Two ways to fail</h2>
+<ul>
+<li><strong>Underfitting:</strong> the model is too simple. It is bad even on the examples it has seen.</li>
+<li><strong>Overfitting:</strong> the model is too flexible. It learns the noise too. It is perfect on seen examples and bad on new ones.</li>
+</ul>
+<p>What counts is the error on <strong>new</strong> data, the <strong>generalisation error</strong>.</p>
+<live-chart name="overfit" heading="Training error and test error"><noscript><p>Training error and test error: this chart needs JavaScript.</p></noscript></live-chart>
+<p>The training error always falls as the model grows. The test error falls first, then rises again. You want the bottom of that curve.</p>
+<h2 id="where-the-error-comes-from">Where the error comes from</h2>
+<p>Imagine training the same kind of model on many different samples:</p>
+<div class="maths" tabindex="0" role="region" aria-label="Formula 1"><math display="block" class="tml-display" style="display:block math;"><mrow><mtext>error</mtext><mrow><mspace width="0.2778em"></mspace><mo>=</mo><mspace width="0.2778em"></mspace></mrow><msup><mtext>bias</mtext><mn>2</mn></msup><mrow><mspace width="0.222em"></mspace><mo>+</mo><mspace width="0.222em"></mspace></mrow><mtext>variance</mtext><mrow><mspace width="0.222em"></mspace><mo>+</mo><mspace width="0.222em"></mspace></mrow><mtext>noise</mtext></mrow></math></div>
+<ul>
+<li><strong>Bias:</strong> how far off are they <em>on average</em>? High for models that are too simple.</li>
+<li><strong>Variance:</strong> how much do they differ <em>from each other</em>? High for models that are too flexible.</li>
+<li><strong>Noise:</strong> what nobody can predict.</li>
+</ul>
+<figure class="example"><figcaption><b>Measure bias and variance</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: Measure bias and variance"><span class="k">import</span> numpy <span class="k">as</span> np
+rng = np.random.default_rng(<span class="n">0</span>)
+truth = <span class="k">lambda</span> x: np.sin(<span class="n">2</span> * np.pi * x)
+grid = np.linspace(<span class="n">0.05</span>, <span class="n">0.95</span>, <span class="n">50</span>)
+<span class="k">for</span> degree <span class="k">in</span> (<span class="n">1</span>, <span class="n">4</span>, <span class="n">12</span>):
+    guesses = []
+    <span class="k">for</span> _ <span class="k">in</span> range(<span class="n">300</span>):                                   <span class="m"># 300 samples: the same 25 places, new noise</span>
+        x = np.linspace(<span class="n">0</span>, <span class="n">1</span>, <span class="n">25</span>)
+        y = truth(x) + rng.normal(<span class="n">0</span>, <span class="n">0.3</span>, <span class="n">25</span>)
+        guesses.append(np.polynomial.Polynomial.fit(x, y, degree)(grid))
+    guesses = np.array(guesses)
+    bias2, variance = ((guesses.mean(<span class="n">0</span>) - truth(grid)) ** <span class="n">2</span>).mean(), guesses.var(<span class="n">0</span>).mean()
+    print(<span class="s">f&#34;degree {degree:&#62;2}: bias² {bias2:.3f}  variance {variance:.3f}&#34;</span>)</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: Measure bias and variance">degree  1: bias² 0.177  variance 0.006
+degree  4: bias² 0.005  variance 0.014
+degree 12: bias² 0.000  variance 0.039</pre></figure>
+<h2 id="what-to-do-about-it">What to do about it</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>You see</th>
+<th>Name</th>
+<th>Try</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bad on training data, bad on new data</td>
+<td>Underfitting</td>
+<td>A larger model, better features, less regularisation, longer training</td>
+</tr>
+<tr>
+<td>Good on training data, bad on new data</td>
+<td>Overfitting</td>
+<td><strong>More data</strong>, a simpler model, <a href="../regularisation/">regularisation</a>, stopping earlier</td>
+</tr>
+<tr>
+<td>Good on both</td>
+<td>Done</td>
+<td>Check for leaks, then move on</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="a-learning-curve">A learning curve</h2>
+<p>Draw both errors against the <strong>amount of data</strong>. If the two curves have met and both are high, more data won’t help: you need a better model. If there is a wide gap, more data will help.</p>
+<h2 id="the-strange-case-of-very-large-models">The strange case of very large models</h2>
+<p>Make a network so large that it fits every training example exactly, and then make it even larger. The test error can fall <strong>again</strong>. This is called <strong>double descent</strong>. Among the many solutions that fit, training tends to find a smooth one. The classic picture is still a good guide for ordinary models, but it isn’t the whole story.</p>
+<quick-check><p>Training error 1%, test error 18%. What is this, and what helps?</p><ul><li>Underfitting. Use a larger model</li><li right>Overfitting. More data or regularisation</li><li>Noise. Nothing helps</li></ul><div>The gap between the two errors is the sign of overfitting.</div></quick-check>
+<h2 id="sources-and-further-reading">Sources and further reading</h2>
+<ul class="links"><li><a href="https://arxiv.org/abs/1812.11118">Belkin and others: Reconciling modern machine learning and the bias-variance trade-off</a></li><li><a href="https://mlu-explain.github.io/bias-variance/">MLU-Explain: The bias-variance tradeoff</a></li><li><a href="https://www.statlearning.com/">An Introduction to Statistical Learning, chapter 2</a></li></ul>
+<nav class="next" aria-label="Previous and next lesson" data-still><a class="next-link back" href="../logistic-regression/"><small>Back</small>Logistic regression</a><a class="next-link on" href="../validation/"><small>Next</small>Split your data, avoid leaks</a></nav>
+</main>
+</div>
+<dialog id="search-dialog" class="palette" aria-label="Search"></dialog>
+<dialog id="settings-dialog" class="settings" aria-labelledby="settings-title"></dialog>
+<dialog id="help-dialog" aria-labelledby="help-title"></dialog>
+<div id="toast" class="toast-area" role="status"></div>
+<noscript><style>.top-middle,.top-end,#menu{display:none}step-diagram,live-chart,try-code{display:block;padding:4px 20px}.frame{display:block}</style></noscript>
+<script type="module" src="../app.js"></script>
+</body>
+</html>

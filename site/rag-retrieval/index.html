@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en" data-facet="amber">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Find the right passage · AI</title>
+<meta name="description" content="The gap between a demo and a product is almost always the search. These steps bring the most, in this order.">
+<meta name="application-name" content="AI">
+<meta name="apple-mobile-web-app-title" content="AI">
+<meta property="og:site_name" content="Promptuary AI">
+<meta property="og:title" content="Find the right passage · Promptuary AI">
+<meta property="og:description" content="The gap between a demo and a product is almost always the search. These steps bring the most, in this order.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ai.promptuary.in/rag-retrieval/">
+<meta property="og:image" content="https://ai.promptuary.in/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Promptuary AI: logo and address">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ai.promptuary.in/rag-retrieval/">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<script>try{var t=localStorage.getItem('ai-theme')||'system',c=localStorage.getItem('ai-contrast'),e=document.documentElement,d=e.classList;d.add('js');
+if(t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches))d.add('dark');
+if(t==='sepia')d.add('theme-sepia');
+if(localStorage.getItem('ai-look')==='bold')e.dataset.look='bold';
+if(c?c==='high':matchMedia('(prefers-contrast: more)').matches)d.add('high-contrast');
+var r=JSON.parse(localStorage.getItem('ai-reading')||'{}');for(var k in r)if(/^(text|code|size|spacing|width|justify)$/.test(k))e.dataset[k]=r[k]}catch(e){}</script>
+<link rel="stylesheet" href="../promptuary.css">
+<link rel="stylesheet" href="../kit/kit.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../kit/calm.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Find the right passage","description":"The gap between a demo and a product is almost always the search. These steps bring the most, in this order.","url":"https://ai.promptuary.in/rag-retrieval/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Lesson","educationalLevel":"Intermediate","timeRequired":"PT8M","dateModified":"2026-12-23","isPartOf":{"@type":"Course","@id":"https://ai.promptuary.in/#course","name":"Promptuary AI","url":"https://ai.promptuary.in/","description":"A free course on AI and data science, from the first line of Python to agents. Lessons with drawings, charts you can move, code that was really run, and quizzes.","provider":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}},"publisher":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}}</script>
+</head>
+<body>
+<a class="skip" href="#page">Skip to content</a>
+<header class="top">
+  <div class="top-start">
+    <button id="menu-button" class="pr-icon-btn" aria-label="Lessons" data-tooltip="Lessons" aria-expanded="false" aria-controls="menu"></button>
+    <a class="lockup" href="../"><img src="../favicon.svg" alt="" width="28" height="28"><b>Promptuary</b><span>AI</span></a>
+  </div>
+  <div class="top-middle"><button id="search-button" class="search-button" aria-haspopup="dialog"></button></div>
+  <div class="top-end">
+    <button id="search-icon" class="pr-icon-btn" aria-label="Search" data-tooltip="Search" aria-haspopup="dialog"></button>
+    <button id="theme-button" class="pr-icon-btn"></button>
+    <button id="settings-button" class="pr-icon-btn" aria-label="Settings" data-tooltip="Settings" aria-haspopup="dialog"></button>
+    <button id="help-button" class="pr-icon-btn" aria-label="Help" data-tooltip="Help" aria-haspopup="dialog"></button>
+  </div>
+</header>
+<div class="frame">
+  <nav id="menu" aria-label="Lessons"></nav>
+  <main id="page" tabindex="-1" class="guide" data-at="rag-retrieval">
+<p class="facts" data-still><span>Building with language models</span><span>Intermediate</span><span>8 min</span></p>
+<h1>Find the right passage</h1>
+<p class="lead">The gap between a demo and a product is almost always the search. These steps bring the most, in this order.</p>
+<h2 id="1-two-searches-together">1. Two searches together</h2>
+<p>Words find codes and names (<strong>BM25</strong>), vectors find meaning. <strong>Reciprocal rank fusion</strong> joins the two lists, using only the ranks:</p>
+<div class="maths" tabindex="0" role="region" aria-label="Formula 1"><math display="block" class="tml-display" style="display:block math;"><mrow><mtext>score</mtext><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>d</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><mrow><munder><mo movablelimits="false">∑</mo><mtext>lists</mtext></munder></mrow><mfrac><mn>1</mn><mrow><mn>60</mn><mo>+</mo><mtext>rank</mtext><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>d</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></mfrac></mrow></math></div>
+<figure class="example"><figcaption><b>Join two lists</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: Join two lists"><span class="k">def</span> fuse(*lists, k=<span class="n">60</span>):
+    score = {}
+    <span class="k">for</span> ranking <span class="k">in</span> lists:
+        <span class="k">for</span> rank, d <span class="k">in</span> enumerate(ranking, <span class="n">1</span>): score[d] = score.get(d, <span class="n">0</span>) + <span class="n">1</span> / (k + rank)
+    <span class="k">return</span> sorted(score, key=score.get, reverse=<span class="k">True</span>)
+words = [<span class="s">&#34;error-codes&#34;</span>, <span class="s">&#34;manual-p7&#34;</span>, <span class="s">&#34;faq&#34;</span>, <span class="s">&#34;returns&#34;</span>]
+meaning = [<span class="s">&#34;brakes-guide&#34;</span>, <span class="s">&#34;manual-p7&#34;</span>, <span class="s">&#34;error-codes&#34;</span>, <span class="s">&#34;tubes&#34;</span>]
+print(fuse(words, meaning))</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: Join two lists">['error-codes', 'manual-p7', 'brakes-guide', 'faq', 'returns', 'tubes']</pre></figure>
+<p>What both find rises to the top.</p>
+<h2 id="2-rank-again">2. Rank again</h2>
+<p>The first search is quick and coarse, since question and passage are turned into vectors separately. A <strong>reranker</strong> (cross-encoder) reads both <strong>together</strong> and judges more exactly. It’s too slow for a million passages, but fine for the best 50 to 100.</p>
+<step-diagram name="rerank" heading="Coarse net, fine sieve"><noscript><p><b>Coarse net, fine sieve</b></p><ol><li>A quick search by words finds names and numbers.</li><li>A second one by meaning finds what’s worded differently.</li><li>Joined by rank. High in both lists means at the top.</li><li>The reranker reads question <b>and</b> passage together. Slow, but only 80 times.</li><li>Only the best go to the model.</li></ol></noscript></step-diagram>
+<h2 id="3-give-passages-their-context">3. Give passages their context</h2>
+<p>“It rose by 3% in the last quarter.” Whose? When? Before computing vectors, have a small model write one sentence in front of each passage: <em>“From the annual report 2025 of Acme, chapter on sales in India.”</em> This prevents many misses.</p>
+<p>Or search in <strong>small</strong> pieces and give the model the <strong>larger</strong> section around the hit.</p>
+<h2 id="4-improve-the-question">4. Improve the question</h2>
+<ul>
+<li><strong>Rewrite:</strong> in a chat, “And how much does that cost?” becomes “How much does an inspection cost?”.</li>
+<li><strong>Split:</strong> “Who earns more, A or B?” needs two searches.</li>
+<li><strong>Several wordings,</strong> joined with fusion.</li>
+<li><strong>HyDE:</strong> write an <em>invented</em> answer and search with it. It looks more like the passages than the question does.</li>
+</ul>
+<h2 id="5-filter">5. Filter</h2>
+<p>Year, product, language, permission. A filter is exact, where a vector is only similar.</p>
+<h2 id="how-many-passages">How many passages?</h2>
+<live-chart name="retrieved" heading="More isn’t always better"><noscript><p>More isn’t always better: this chart needs JavaScript.</p></noscript></live-chart>
+<p>Too few: the right one is missing. Too many: distraction, cost, and things <a href="../context-engineering/">in the middle get overlooked</a>. 5 to 20 after reranking is a good start. Put the best at the beginning or the end.</p>
+<h2 id="measure-each-step">Measure each step</h2>
+<p>50 questions with the right passage noted: <strong>recall@k</strong> for the first search, <strong>NDCG or MRR</strong> after reranking. Add a step only when the number improves. Otherwise you collect complexity.</p>
+<quick-check><p>Your search finds the right passage among the first 50 in 95% of cases, but among the first 5 in only 60%. What helps most?</p><ul><li>A new embedding model</li><li right>A reranker</li><li>Larger passages</li></ul><div>The passage is in the net already. It only has to be moved up.</div></quick-check>
+<h2 id="sources-and-further-reading">Sources and further reading</h2>
+<ul class="links"><li><a href="https://www.staff.city.ac.uk/~sbrp622/papers/foundations_bm25_review.pdf">Robertson and Zaragoza: BM25 and beyond</a></li><li><a href="https://cormack.uwaterloo.ca/cormacksigir09-rrf.pdf">Cormack and others: Reciprocal rank fusion</a></li><li><a href="https://arxiv.org/abs/2212.10496">Gao and others: HyDE</a></li><li><a href="https://sbert.net/examples/sentence_transformer/applications/retrieve_rerank/README.html">Sentence Transformers: Retrieve and re-rank</a></li></ul>
+<nav class="next" aria-label="Previous and next lesson" data-still><a class="next-link back" href="../rag/"><small>Back</small>RAG: answer from your own documents</a><a class="next-link on" href="../advanced-rag/"><small>Next</small>When one search isn’t enough</a></nav>
+</main>
+</div>
+<dialog id="search-dialog" class="palette" aria-label="Search"></dialog>
+<dialog id="settings-dialog" class="settings" aria-labelledby="settings-title"></dialog>
+<dialog id="help-dialog" aria-labelledby="help-title"></dialog>
+<div id="toast" class="toast-area" role="status"></div>
+<noscript><style>.top-middle,.top-end,#menu{display:none}step-diagram,live-chart,try-code{display:block;padding:4px 20px}.frame{display:block}</style></noscript>
+<script type="module" src="../app.js"></script>
+</body>
+</html>

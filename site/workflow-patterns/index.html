@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en" data-facet="amber">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Six patterns that are often enough · AI</title>
+<meta name="description" content="Most successful systems aren’t free agents, but a handful of simple patterns. Know them, and you’ll build smaller and steadier things.">
+<meta name="application-name" content="AI">
+<meta name="apple-mobile-web-app-title" content="AI">
+<meta property="og:site_name" content="Promptuary AI">
+<meta property="og:title" content="Six patterns that are often enough · Promptuary AI">
+<meta property="og:description" content="Most successful systems aren’t free agents, but a handful of simple patterns. Know them, and you’ll build smaller and steadier things.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ai.promptuary.in/workflow-patterns/">
+<meta property="og:image" content="https://ai.promptuary.in/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Promptuary AI: logo and address">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ai.promptuary.in/workflow-patterns/">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<script>try{var t=localStorage.getItem('ai-theme')||'system',c=localStorage.getItem('ai-contrast'),e=document.documentElement,d=e.classList;d.add('js');
+if(t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches))d.add('dark');
+if(t==='sepia')d.add('theme-sepia');
+if(localStorage.getItem('ai-look')==='bold')e.dataset.look='bold';
+if(c?c==='high':matchMedia('(prefers-contrast: more)').matches)d.add('high-contrast');
+var r=JSON.parse(localStorage.getItem('ai-reading')||'{}');for(var k in r)if(/^(text|code|size|spacing|width|justify)$/.test(k))e.dataset[k]=r[k]}catch(e){}</script>
+<link rel="stylesheet" href="../promptuary.css">
+<link rel="stylesheet" href="../kit/kit.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../kit/calm.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Six patterns that are often enough","description":"Most successful systems aren’t free agents, but a handful of simple patterns. Know them, and you’ll build smaller and steadier things.","url":"https://ai.promptuary.in/workflow-patterns/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Lesson","educationalLevel":"Beginner","timeRequired":"PT7M","dateModified":"2026-12-23","isPartOf":{"@type":"Course","@id":"https://ai.promptuary.in/#course","name":"Promptuary AI","url":"https://ai.promptuary.in/","description":"A free course on AI and data science, from the first line of Python to agents. Lessons with drawings, charts you can move, code that was really run, and quizzes.","provider":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}},"publisher":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}}</script>
+</head>
+<body>
+<a class="skip" href="#page">Skip to content</a>
+<header class="top">
+  <div class="top-start">
+    <button id="menu-button" class="pr-icon-btn" aria-label="Lessons" data-tooltip="Lessons" aria-expanded="false" aria-controls="menu"></button>
+    <a class="lockup" href="../"><img src="../favicon.svg" alt="" width="28" height="28"><b>Promptuary</b><span>AI</span></a>
+  </div>
+  <div class="top-middle"><button id="search-button" class="search-button" aria-haspopup="dialog"></button></div>
+  <div class="top-end">
+    <button id="search-icon" class="pr-icon-btn" aria-label="Search" data-tooltip="Search" aria-haspopup="dialog"></button>
+    <button id="theme-button" class="pr-icon-btn"></button>
+    <button id="settings-button" class="pr-icon-btn" aria-label="Settings" data-tooltip="Settings" aria-haspopup="dialog"></button>
+    <button id="help-button" class="pr-icon-btn" aria-label="Help" data-tooltip="Help" aria-haspopup="dialog"></button>
+  </div>
+</header>
+<div class="frame">
+  <nav id="menu" aria-label="Lessons"></nav>
+  <main id="page" tabindex="-1" class="guide" data-at="workflow-patterns">
+<p class="facts" data-still><span>Agentic AI</span><span>Beginner</span><span>7 min</span></p>
+<h1>Six patterns that are often enough</h1>
+<p class="lead">Most successful systems aren’t free agents, but a handful of simple patterns. Know them, and you’ll build smaller and steadier things.</p>
+<step-diagram name="patterns" heading="Six patterns to combine"><noscript><p><b>Six patterns to combine</b></p><ol><li><b>Chain:</b> fixed steps, with a check in between.</li><li><b>Router:</b> recognise the kind of request, then take the right path.</li><li><b>Parallel:</b> independent parts at the same time, or several votes.</li><li><b>Orchestrator:</b> a model decides which parts there are.</li><li><b>Writer and critic:</b> improve until the criteria are met.</li><li><b>Agent:</b> the model decides each step. The freest and the hardest to control.</li></ol></noscript></step-diagram>
+<h2 id="1-chain">1. Chain</h2>
+<p>One step after another, with a <strong>check</strong> in between. Outline → is it complete? → text → translation.</p>
+<h2 id="2-router">2. Router</h2>
+<p>Recognise what kind of request it is, and choose the path. Easy questions go to a small model, difficult ones to a large one, complaints to a person.</p>
+<h2 id="3-parallel">3. Parallel</h2>
+<p>Split it up: check security, style and speed at the same time. Or vote: ask five times and take the majority.</p>
+<h2 id="4-orchestrator-and-workers">4. Orchestrator and workers</h2>
+<p>A model breaks the task down, <em>depending on the task</em>, gives out the pieces, and joins the results. Research, or changes in many files.</p>
+<h2 id="5-writer-and-critic">5. Writer and critic</h2>
+<p>One writes, one judges by fixed criteria, until it’s good or the limit is reached.</p>
+<h2 id="6-agent">6. Agent</h2>
+<p>The free loop. Only here does the model decide the whole way.</p>
+<figure class="example"><figcaption><b>Router, parallel and critic with stand-ins</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: Router, parallel and critic with stand-ins"><span class="k">import</span> asyncio
+<span class="k">async</span> <span class="k">def</span> model(role, text):                                 <span class="m"># each “call” takes a moment</span>
+    <span class="k">await</span> asyncio.sleep(<span class="n">0.05</span>)
+    <span class="k">if</span> role == <span class="s">&#34;router&#34;</span>: <span class="k">return</span> <span class="s">&#34;bug&#34;</span> <span class="k">if</span> <span class="s">&#34;crash&#34;</span> <span class="k">in</span> text <span class="k">else</span> <span class="s">&#34;question&#34;</span>
+    <span class="k">if</span> role == <span class="s">&#34;critic&#34;</span>: <span class="k">return</span> <span class="s">&#34;ok&#34;</span> <span class="k">if</span> <span class="s">&#34;thank you&#34;</span> <span class="k">in</span> text <span class="k">else</span> <span class="s">&#34;too cold: thank them first&#34;</span>
+    <span class="k">if</span> role == <span class="s">&#34;writer&#34;</span>: <span class="k">return</span> (<span class="s">&#34;Hello and thank you! &#34;</span> <span class="k">if</span> <span class="s">&#34;thank&#34;</span> <span class="k">in</span> text <span class="k">else</span> <span class="s">&#34;&#34;</span>) + <span class="s">&#34;We are looking into the crash.&#34;</span>
+    <span class="k">return</span> <span class="s">f&#34;{role}: nothing found&#34;</span>
+<span class="k">async</span> <span class="k">def</span> handle(request):
+    kind = <span class="k">await</span> model(<span class="s">&#34;router&#34;</span>, request)
+    print(<span class="s">&#34;router →&#34;</span>, kind)
+    <span class="k">if</span> kind != <span class="s">&#34;bug&#34;</span>: <span class="k">return</span> <span class="s">&#34;→ knowledge base&#34;</span>
+    print(<span class="s">&#34;in parallel →&#34;</span>, <span class="k">await</span> asyncio.gather(*(model(r, request) <span class="k">for</span> r <span class="k">in</span> (<span class="s">&#34;security&#34;</span>, <span class="s">&#34;data loss&#34;</span>, <span class="s">&#34;known bugs&#34;</span>))))
+    hint = <span class="s">&#34;&#34;</span>
+    <span class="k">for</span> round_ <span class="k">in</span> range(<span class="n">1</span>, <span class="n">4</span>):
+        draft = <span class="k">await</span> model(<span class="s">&#34;writer&#34;</span>, request + hint); verdict = <span class="k">await</span> model(<span class="s">&#34;critic&#34;</span>, draft)
+        print(<span class="s">f&#34;round {round_}: {draft!r} → {verdict}&#34;</span>)
+        <span class="k">if</span> verdict == <span class="s">&#34;ok&#34;</span>: <span class="k">return</span> draft
+        hint = verdict
+    <span class="k">return</span> draft
+print(asyncio.run(handle(<span class="s">&#34;The app has a crash when I save.&#34;</span>)))</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: Router, parallel and critic with stand-ins">router → bug
+in parallel → ['security: nothing found', 'data loss: nothing found', 'known bugs: nothing found']
+round 1: 'We are looking into the crash.' → too cold: thank them first
+round 2: 'Hello and thank you! We are looking into the crash.' → ok
+Hello and thank you! We are looking into the crash.</pre></figure>
+<h2 id="choose">Choose</h2>
+<ol>
+<li>Does one good request with good context do it? Then stop here.</li>
+<li>Are the steps fixed? Chain.</li>
+<li>Different kinds? Router in front.</li>
+<li>Independent parts? Parallel.</li>
+<li>Can quality be judged clearly? Writer and critic.</li>
+<li>Only then: an agent.</li>
+</ol>
+<div class="remember"><p>Add complexity only if a measurement shows that it helps.</p></div>
+<quick-check><p>You want to check a contract against 12 rules that have nothing to do with one another. Which pattern?</p><ul><li>An agent</li><li right>Parallel: one request for each rule</li><li>A chain of 12 steps</li></ul><div>Each check gets full attention, and it takes only as long as the slowest one.</div></quick-check>
+<h2 id="sources-and-further-reading">Sources and further reading</h2>
+<ul class="links"><li><a href="https://www.anthropic.com/engineering/building-effective-agents">Anthropic: Building effective agents</a></li><li><a href="https://docs.langchain.com/oss/python/langgraph/workflows-agents">LangGraph: Workflows and agents</a></li><li><a href="https://ai-frameworks.promptuary.in">AI Frameworks: our course</a></li></ul>
+<nav class="next" aria-label="Previous and next lesson" data-still><a class="next-link back" href="../planning/"><small>Back</small>Plan, check, improve</a><a class="next-link on" href="../multi-agent-systems/"><small>Next</small>Several agents</a></nav>
+</main>
+</div>
+<dialog id="search-dialog" class="palette" aria-label="Search"></dialog>
+<dialog id="settings-dialog" class="settings" aria-labelledby="settings-title"></dialog>
+<dialog id="help-dialog" aria-labelledby="help-title"></dialog>
+<div id="toast" class="toast-area" role="status"></div>
+<noscript><style>.top-middle,.top-end,#menu{display:none}step-diagram,live-chart,try-code{display:block;padding:4px 20px}.frame{display:block}</style></noscript>
+<script type="module" src="../app.js"></script>
+</body>
+</html>

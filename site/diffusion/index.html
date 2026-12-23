@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en" data-facet="amber">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diffusion models · AI</title>
+<meta name="description" content="Destroying a picture is easy: add noise until nothing is left. Learn to undo one small step of it, and you can make pictures from pure noise.">
+<meta name="application-name" content="AI">
+<meta name="apple-mobile-web-app-title" content="AI">
+<meta property="og:site_name" content="Promptuary AI">
+<meta property="og:title" content="Diffusion models · Promptuary AI">
+<meta property="og:description" content="Destroying a picture is easy: add noise until nothing is left. Learn to undo one small step of it, and you can make pictures from pure noise.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ai.promptuary.in/diffusion/">
+<meta property="og:image" content="https://ai.promptuary.in/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Promptuary AI: logo and address">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ai.promptuary.in/diffusion/">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<script>try{var t=localStorage.getItem('ai-theme')||'system',c=localStorage.getItem('ai-contrast'),e=document.documentElement,d=e.classList;d.add('js');
+if(t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches))d.add('dark');
+if(t==='sepia')d.add('theme-sepia');
+if(localStorage.getItem('ai-look')==='bold')e.dataset.look='bold';
+if(c?c==='high':matchMedia('(prefers-contrast: more)').matches)d.add('high-contrast');
+var r=JSON.parse(localStorage.getItem('ai-reading')||'{}');for(var k in r)if(/^(text|code|size|spacing|width|justify)$/.test(k))e.dataset[k]=r[k]}catch(e){}</script>
+<link rel="stylesheet" href="../promptuary.css">
+<link rel="stylesheet" href="../kit/kit.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../kit/calm.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Diffusion models","description":"Destroying a picture is easy: add noise until nothing is left. Learn to undo one small step of it, and you can make pictures from pure noise.","url":"https://ai.promptuary.in/diffusion/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Lesson","educationalLevel":"Intermediate","timeRequired":"PT9M","dateModified":"2026-12-23","isPartOf":{"@type":"Course","@id":"https://ai.promptuary.in/#course","name":"Promptuary AI","url":"https://ai.promptuary.in/","description":"A free course on AI and data science, from the first line of Python to agents. Lessons with drawings, charts you can move, code that was really run, and quizzes.","provider":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}},"publisher":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}}</script>
+</head>
+<body>
+<a class="skip" href="#page">Skip to content</a>
+<header class="top">
+  <div class="top-start">
+    <button id="menu-button" class="pr-icon-btn" aria-label="Lessons" data-tooltip="Lessons" aria-expanded="false" aria-controls="menu"></button>
+    <a class="lockup" href="../"><img src="../favicon.svg" alt="" width="28" height="28"><b>Promptuary</b><span>AI</span></a>
+  </div>
+  <div class="top-middle"><button id="search-button" class="search-button" aria-haspopup="dialog"></button></div>
+  <div class="top-end">
+    <button id="search-icon" class="pr-icon-btn" aria-label="Search" data-tooltip="Search" aria-haspopup="dialog"></button>
+    <button id="theme-button" class="pr-icon-btn"></button>
+    <button id="settings-button" class="pr-icon-btn" aria-label="Settings" data-tooltip="Settings" aria-haspopup="dialog"></button>
+    <button id="help-button" class="pr-icon-btn" aria-label="Help" data-tooltip="Help" aria-haspopup="dialog"></button>
+  </div>
+</header>
+<div class="frame">
+  <nav id="menu" aria-label="Lessons"></nav>
+  <main id="page" tabindex="-1" class="guide" data-at="diffusion">
+<p class="facts" data-still><span>Generative models</span><span>Intermediate</span><span>9 min</span></p>
+<h1>Diffusion models</h1>
+<p class="lead">Destroying a picture is easy: add noise until nothing is left. Learn to undo one small step of it, and you can make pictures from pure noise.</p>
+<h2 id="forward-add-noise">Forward: add noise</h2>
+<p>Mix the picture with random noise, a bit more each time. Nicely, you can jump straight to any step <span class="m"><math><mi>t</mi></math></span>:</p>
+<div class="maths" tabindex="0" role="region" aria-label="Formula 1"><math display="block" class="tml-display" style="display:block math;"><mrow><msub><mi>𝐱</mi><mi>t</mi></msub><mo>=</mo><msqrt><msub><mover><mi>α</mi><mo stretchy="false" class="wbk-acc" style="math-depth:0;">‾</mo></mover><mi>t</mi></msub></msqrt><mspace width="0.1667em"></mspace><msub><mi>𝐱</mi><mn>0</mn></msub><mo>+</mo><msqrt><mrow><mn>1</mn><mo>−</mo><msub><mover><mi>α</mi><mo stretchy="false" class="wbk-acc" style="math-depth:0;">‾</mo></mover><mi>t</mi></msub></mrow></msqrt><mspace width="0.1667em"></mspace><mi>𝝐</mi></mrow></math></div>
+<p><span class="m"><math><msub><mover><mi>α</mi><mo stretchy="false" class="wbk-acc" style="math-depth:0;">‾</mo></mover><mi>t</mi></msub></math></span> falls from 1 (all picture) to nearly 0 (all noise). The noise schedule decides how fast.</p>
+<live-chart name="noise-schedule" heading="How much picture is left?"><noscript><p>How much picture is left?: this chart needs JavaScript.</p></noscript></live-chart>
+<h2 id="backward-remove-it">Backward: remove it</h2>
+<p>A network gets the noisy picture and the step <span class="m"><math><mi>t</mi></math></span>, and guesses the noise that was added. The loss could hardly be simpler:</p>
+<div class="maths" tabindex="0" role="region" aria-label="Formula 2"><math display="block" class="tml-display" style="display:block math;"><mrow><mi>L</mi><mo>=</mo><mi>‖</mi><mi>𝝐</mi><mo>−</mo><msub><mi>𝝐</mi><mi>θ</mi></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msub><mi>𝐱</mi><mi>t</mi></msub><mo separator="true">,</mo><mi>t</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><msup><mi>‖</mi><mn>2</mn></msup></mrow></math></div>
+<step-diagram name="diffusion" heading="From noise to a picture"><noscript><p><b>From noise to a picture</b></p><ol><li><b>Forward:</b> add a little noise. This needs no learning.</li><li>After many steps, nothing is left of the picture.</li><li><b>Training:</b> show the network a noisy picture. Which noise was added? We know the answer.</li><li><b>Create:</b> begin with pure noise, and remove a little of the guessed noise.</li><li>Shapes appear first …</li><li>… then details. A picture that never existed.</li></ol></noscript></step-diagram>
+<p>To create: start with pure noise, guess the noise, remove a little of it, add a pinch of new noise, repeat.</p>
+<figure class="example"><figcaption><b>A complete diffusion model for points on a ring</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: A complete diffusion model for points on a ring"><span class="k">import</span> torch
+<span class="k">from</span> torch <span class="k">import</span> nn
+torch.manual_seed(<span class="n">0</span>)
+T = <span class="n">60</span>
+beta = torch.linspace(1e-<span class="n">3</span>, <span class="n">0.15</span>, T); alpha = <span class="n">1</span> - beta; left = alpha.cumprod(<span class="n">0</span>)
+<span class="k">def</span> ring(n): a = torch.rand(n) * <span class="n">2</span> * torch.pi; <span class="k">return</span> torch.stack([a.cos(), a.sin()], <span class="n">1</span>) * <span class="n">2</span>
+net = nn.Sequential(nn.Linear(<span class="n">3</span>, <span class="n">128</span>), nn.SiLU(), nn.Linear(<span class="n">128</span>, <span class="n">128</span>), nn.SiLU(), nn.Linear(<span class="n">128</span>, <span class="n">2</span>))
+opt = torch.optim.Adam(net.parameters(), 2e-<span class="n">3</span>)
+<span class="k">for</span> step <span class="k">in</span> range(<span class="n">3000</span>):
+    x, t, noise = ring(<span class="n">256</span>), torch.randint(<span class="n">0</span>, T, (<span class="n">256</span>,)), torch.randn(<span class="n">256</span>, <span class="n">2</span>)
+    noisy = left[t, <span class="k">None</span>].sqrt() * x + (<span class="n">1</span> - left[t, <span class="k">None</span>]).sqrt() * noise
+    loss = ((net(torch.cat([noisy, t[:, <span class="k">None</span>] / T], <span class="n">1</span>)) - noise) ** <span class="n">2</span>).mean()
+    opt.zero_grad(); loss.backward(); opt.step()
+x = torch.randn(<span class="n">2000</span>, <span class="n">2</span>)                                                   <span class="m"># pure noise</span>
+print(<span class="s">f&#34;before: distance from the centre {x.norm(dim=1).mean():.2f} ± {x.norm(dim=1).std():.2f}&#34;</span>)
+<span class="k">with</span> torch.inference_mode():
+    <span class="k">for</span> t <span class="k">in</span> reversed(range(T)):
+        guess = net(torch.cat([x, torch.full((<span class="n">2000</span>, <span class="n">1</span>), t / T)], <span class="n">1</span>))
+        x = (x - beta[t] / (<span class="n">1</span> - left[t]).sqrt() * guess) / alpha[t].sqrt()
+        <span class="k">if</span> t: x += beta[t].sqrt() * torch.randn_like(x)
+print(<span class="s">f&#34;after:  distance from the centre {x.norm(dim=1).mean():.2f} ± {x.norm(dim=1).std():.2f}  (the ring is at 2)&#34;</span>)</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: A complete diffusion model for points on a ring">before: distance from the centre 1.28 ± 0.65
+after:  distance from the centre 2.02 ± 0.11  (the ring is at 2)</pre></figure>
+<h2 id="why-does-it-work-so-well">Why does it work so well?</h2>
+<ul>
+<li><strong>Many easy steps</strong> instead of one impossible one.</li>
+<li><strong>A stable loss.</strong> No opponent as in a GAN.</li>
+<li><strong>Coarse to fine.</strong> Early steps decide the layout, late ones the details.</li>
+</ul>
+<p>Guessing the noise, guessing the clean picture, and estimating the <a href="../flows/">score</a> are the same thing in different clothes.</p>
+<h2 id="faster">Faster</h2>
+<p>A thousand steps were normal at first. <strong>DDIM</strong> removes the randomness and skips steps. Better solvers (DPM-Solver) need about 20. <strong>Distillation</strong> trains a student that does it in one to four.</p>
+<p>The network used to be a <a href="../segmentation/">U-Net</a>. Today, it’s mostly a transformer (<strong>DiT</strong>).</p>
+<quick-check><p>What exactly does the network of a diffusion model learn?</p><ul><li>To add noise</li><li right>To guess the noise in a noisy picture</li><li>To say whether a picture is real</li></ul><div>If you know the noise, you can remove it. The rest is repetition.</div></quick-check>
+<h2 id="sources-and-further-reading">Sources and further reading</h2>
+<ul class="links"><li><a href="https://arxiv.org/abs/2006.11239">Ho and others: Denoising diffusion probabilistic models</a></li><li><a href="https://lilianweng.github.io/posts/2021-07-11-diffusion-models/">Lilian Weng: What are diffusion models?</a></li><li><a href="https://huggingface.co/learn/diffusion-course/unit0/1">Hugging Face: Diffusion models course</a></li><li><a href="https://poloclub.github.io/diffusion-explainer/">Diffusion Explainer</a></li></ul>
+<nav class="next" aria-label="Previous and next lesson" data-still><a class="next-link back" href="../flows/"><small>Back</small>Normalising flows and energy models</a><a class="next-link on" href="../text-to-image/"><small>Next</small>From words to pictures</a></nav>
+</main>
+</div>
+<dialog id="search-dialog" class="palette" aria-label="Search"></dialog>
+<dialog id="settings-dialog" class="settings" aria-labelledby="settings-title"></dialog>
+<dialog id="help-dialog" aria-labelledby="help-title"></dialog>
+<div id="toast" class="toast-area" role="status"></div>
+<noscript><style>.top-middle,.top-end,#menu{display:none}step-diagram,live-chart,try-code{display:block;padding:4px 20px}.frame{display:block}</style></noscript>
+<script type="module" src="../app.js"></script>
+</body>
+</html>

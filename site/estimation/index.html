@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en" data-facet="amber">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Estimating: likelihood and MAP · AI</title>
+<meta name="description" content="You toss a coin 10 times and get 7 heads. What is your best guess for the chance of heads? The way you answer is the same way most models are trained.">
+<meta name="application-name" content="AI">
+<meta name="apple-mobile-web-app-title" content="AI">
+<meta property="og:site_name" content="Promptuary AI">
+<meta property="og:title" content="Estimating: likelihood and MAP · Promptuary AI">
+<meta property="og:description" content="You toss a coin 10 times and get 7 heads. What is your best guess for the chance of heads? The way you answer is the same way most models are trained.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ai.promptuary.in/estimation/">
+<meta property="og:image" content="https://ai.promptuary.in/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Promptuary AI: logo and address">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ai.promptuary.in/estimation/">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<script>try{var t=localStorage.getItem('ai-theme')||'system',c=localStorage.getItem('ai-contrast'),e=document.documentElement,d=e.classList;d.add('js');
+if(t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches))d.add('dark');
+if(t==='sepia')d.add('theme-sepia');
+if(localStorage.getItem('ai-look')==='bold')e.dataset.look='bold';
+if(c?c==='high':matchMedia('(prefers-contrast: more)').matches)d.add('high-contrast');
+var r=JSON.parse(localStorage.getItem('ai-reading')||'{}');for(var k in r)if(/^(text|code|size|spacing|width|justify)$/.test(k))e.dataset[k]=r[k]}catch(e){}</script>
+<link rel="stylesheet" href="../promptuary.css">
+<link rel="stylesheet" href="../kit/kit.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../kit/calm.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Estimating: likelihood and MAP","description":"You toss a coin 10 times and get 7 heads. What is your best guess for the chance of heads? The way you answer is the same way most models are trained.","url":"https://ai.promptuary.in/estimation/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Lesson","educationalLevel":"Intermediate","timeRequired":"PT7M","dateModified":"2026-12-23","isPartOf":{"@type":"Course","@id":"https://ai.promptuary.in/#course","name":"Promptuary AI","url":"https://ai.promptuary.in/","description":"A free course on AI and data science, from the first line of Python to agents. Lessons with drawings, charts you can move, code that was really run, and quizzes.","provider":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}},"publisher":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}}</script>
+</head>
+<body>
+<a class="skip" href="#page">Skip to content</a>
+<header class="top">
+  <div class="top-start">
+    <button id="menu-button" class="pr-icon-btn" aria-label="Lessons" data-tooltip="Lessons" aria-expanded="false" aria-controls="menu"></button>
+    <a class="lockup" href="../"><img src="../favicon.svg" alt="" width="28" height="28"><b>Promptuary</b><span>AI</span></a>
+  </div>
+  <div class="top-middle"><button id="search-button" class="search-button" aria-haspopup="dialog"></button></div>
+  <div class="top-end">
+    <button id="search-icon" class="pr-icon-btn" aria-label="Search" data-tooltip="Search" aria-haspopup="dialog"></button>
+    <button id="theme-button" class="pr-icon-btn"></button>
+    <button id="settings-button" class="pr-icon-btn" aria-label="Settings" data-tooltip="Settings" aria-haspopup="dialog"></button>
+    <button id="help-button" class="pr-icon-btn" aria-label="Help" data-tooltip="Help" aria-haspopup="dialog"></button>
+  </div>
+</header>
+<div class="frame">
+  <nav id="menu" aria-label="Lessons"></nav>
+  <main id="page" tabindex="-1" class="guide" data-at="estimation">
+<p class="facts" data-still><span>Statistics</span><span>Intermediate</span><span>7 min</span></p>
+<h1>Estimating: likelihood and MAP</h1>
+<p class="lead">You toss a coin 10 times and get 7 heads. What is your best guess for the chance of heads? The way you answer is the same way most models are trained.</p>
+<h2 id="maximum-likelihood">Maximum likelihood</h2>
+<p>Ask of every possible value: <em>if this were true, how likely is the data I saw?</em> Take the value with the highest answer.</p>
+<div class="maths" tabindex="0" role="region" aria-label="Formula 1"><math display="block" class="tml-display" style="display:block math;"><mrow><mover><mi>θ</mi><mo stretchy="false" class="wbk-acc" style="math-depth:0;">ˆ</mo></mover><mo>=</mo><mrow><mi>arg</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><munder><mi>max</mi><mi>θ</mi></munder><mo>⁡</mo><mspace width="0.1667em"></mspace><mspace width="0.2778em"></mspace><mi>p</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mtext>data</mtext><mo lspace="0.22em" rspace="0.22em" stretchy="false">|</mo><mi>θ</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><mrow><mi>arg</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><munder><mi>max</mi><mi>θ</mi></munder><mo>⁡</mo><mspace width="0.1667em"></mspace><mrow><munder><mo movablelimits="false">∑</mo><mi>i</mi></munder></mrow><mrow><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mi>p</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo lspace="0.22em" rspace="0.22em" stretchy="false">|</mo><mi>θ</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math></div>
+<p>We use the logarithm because a product of thousands of small numbers becomes zero in a computer. A sum of logs doesn’t, and its maximum is in the same place.</p>
+<p>For the coin: <span class="m"><math><mrow><mover><mi>p</mi><mo stretchy="false" class="chr-med wbk-med-acc" style="math-depth:0;">ˆ</mo></mover><mo>=</mo><mn>7</mn><mi>/</mi><mn>10</mn></mrow></math></span>. As expected, but now we have a method that works for any model.</p>
+<live-chart name="likelihood" heading="Which coin explains the data best?"><noscript><p>Which coin explains the data best?: this chart needs JavaScript.</p></noscript></live-chart>
+<h2 id="where-the-loss-functions-come-from">Where the loss functions come from</h2>
+<p>Suppose the errors of your model are normally distributed. Then maximum likelihood <strong>is</strong> the same as minimising the squared error. For yes-or-no data, it is the same as minimising <a href="../information/">cross-entropy</a>. The well-known losses are not a matter of taste. Each contains an assumption about the noise.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Assumption about the noise</th>
+<th>Loss</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Normal</td>
+<td>Squared error</td>
+</tr>
+<tr>
+<td>Laplace (more extremes)</td>
+<td>Absolute error</td>
+</tr>
+<tr>
+<td>Bernoulli or categorical</td>
+<td>Cross-entropy</td>
+</tr>
+<tr>
+<td>Poisson</td>
+<td>Poisson loss, for counts</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="map-add-what-you-knew-before">MAP: add what you knew before</h2>
+<p>Three tosses, three heads. Maximum likelihood says: the coin <em>always</em> lands on heads. That is silly, because you know something about coins.</p>
+<p><strong>Maximum a posteriori</strong> includes this knowledge as a <strong>prior</strong>:</p>
+<div class="maths" tabindex="0" role="region" aria-label="Formula 2"><math display="block" class="tml-display" style="display:block math;"><mrow><mover><mi>θ</mi><mo stretchy="false" class="wbk-acc" style="math-depth:0;">ˆ</mo></mover><mo>=</mo><mrow><mi>arg</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><munder><mi>max</mi><mi>θ</mi></munder><mo>⁡</mo><mspace width="0.1667em"></mspace><mspace width="0.2778em"></mspace><mrow><mspace width="0.1667em"></mspace><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mi>p</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mtext>data</mtext><mo lspace="0.22em" rspace="0.22em" stretchy="false">|</mo><mi>θ</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>+</mo><mrow><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mi>p</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>θ</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math></div>
+<p>The extra term is exactly what machine learning calls <a href="../regularisation/">regularisation</a>. A normal prior on the weights gives ridge regression, and a Laplace prior gives the lasso.</p>
+<figure class="example"><figcaption><b>Three heads in a row</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: Three heads in a row">heads, tosses = <span class="n">3</span>, <span class="n">3</span>
+<span class="m"># A prior worth ten earlier tosses: 5 heads, 5 tails</span>
+print(<span class="s">&#34;likelihood only:&#34;</span>, heads / tosses)
+print(<span class="s">&#34;with the prior: &#34;</span>, (heads + <span class="n">5</span>) / (tosses + <span class="n">10</span>))
+heads, tosses = <span class="n">3000</span>, <span class="n">3000</span>
+print(<span class="s">&#34;with much data: &#34;</span>, round((heads + <span class="n">5</span>) / (tosses + <span class="n">10</span>), <span class="n">3</span>))</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: Three heads in a row">likelihood only: 1.0
+with the prior:  0.6153846153846154
+with much data:  0.998</pre></figure>
+<p>With much data, the prior hardly matters. With little, it saves you.</p>
+<h2 id="good-estimates">Good estimates</h2>
+<ul>
+<li><strong>Bias:</strong> is it right on average?</li>
+<li><strong>Variance:</strong> how much does it change from sample to sample?</li>
+<li><strong>Consistent:</strong> does it get closer to the truth with more data?</li>
+</ul>
+<p>A small bias is often worth it if the variance falls a lot. That trade is the topic of <a href="../bias-variance/">bias and variance</a>.</p>
+<quick-check><p>Why do we maximise the <em>log</em> of the likelihood?</p><ul><li>It gives a better answer</li><li right>Sums are easier and safer to compute than products, and the maximum stays in the same place</li><li>Probabilities can’t be multiplied</li></ul><div>The logarithm always rises, so it moves no maximum. It only makes the numbers manageable.</div></quick-check>
+<h2 id="sources-and-further-reading">Sources and further reading</h2>
+<ul class="links"><li><a href="https://cs229.stanford.edu/main_notes.pdf">Stanford CS229: main notes, chapters 1 and 2</a></li><li><a href="https://probml.github.io/pml-book/book1.html">Murphy: Probabilistic Machine Learning, free online</a></li><li><a href="https://d2l.ai/chapter_appendix-mathematics-for-deep-learning/maximum-likelihood.html">Dive into Deep Learning: Maximum likelihood</a></li></ul>
+<nav class="next" aria-label="Previous and next lesson" data-still><a class="next-link back" href="../sampling/"><small>Back</small>Samples and the central limit theorem</a><a class="next-link on" href="../confidence/"><small>Next</small>Confidence intervals</a></nav>
+</main>
+</div>
+<dialog id="search-dialog" class="palette" aria-label="Search"></dialog>
+<dialog id="settings-dialog" class="settings" aria-labelledby="settings-title"></dialog>
+<dialog id="help-dialog" aria-labelledby="help-title"></dialog>
+<div id="toast" class="toast-area" role="status"></div>
+<noscript><style>.top-middle,.top-end,#menu{display:none}step-diagram,live-chart,try-code{display:block;padding:4px 20px}.frame{display:block}</style></noscript>
+<script type="module" src="../app.js"></script>
+</body>
+</html>

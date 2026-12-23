@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en" data-facet="amber">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Models that create · AI</title>
+<meta name="description" content="A classifier learns the border between cats and dogs. A generative model learns what cats look like, well enough to draw a new one. That is a much harder…">
+<meta name="application-name" content="AI">
+<meta name="apple-mobile-web-app-title" content="AI">
+<meta property="og:site_name" content="Promptuary AI">
+<meta property="og:title" content="Models that create · Promptuary AI">
+<meta property="og:description" content="A classifier learns the border between cats and dogs. A generative model learns what cats look like, well enough to draw a new one. That is a much harder…">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ai.promptuary.in/generative-overview/">
+<meta property="og:image" content="https://ai.promptuary.in/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Promptuary AI: logo and address">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ai.promptuary.in/generative-overview/">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<script>try{var t=localStorage.getItem('ai-theme')||'system',c=localStorage.getItem('ai-contrast'),e=document.documentElement,d=e.classList;d.add('js');
+if(t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches))d.add('dark');
+if(t==='sepia')d.add('theme-sepia');
+if(localStorage.getItem('ai-look')==='bold')e.dataset.look='bold';
+if(c?c==='high':matchMedia('(prefers-contrast: more)').matches)d.add('high-contrast');
+var r=JSON.parse(localStorage.getItem('ai-reading')||'{}');for(var k in r)if(/^(text|code|size|spacing|width|justify)$/.test(k))e.dataset[k]=r[k]}catch(e){}</script>
+<link rel="stylesheet" href="../promptuary.css">
+<link rel="stylesheet" href="../kit/kit.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../kit/calm.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Models that create","description":"A classifier learns the border between cats and dogs. A generative model learns what cats look like, well enough to draw a new one. That is a much harder question.","url":"https://ai.promptuary.in/generative-overview/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Lesson","educationalLevel":"Beginner","timeRequired":"PT7M","dateModified":"2026-12-23","isPartOf":{"@type":"Course","@id":"https://ai.promptuary.in/#course","name":"Promptuary AI","url":"https://ai.promptuary.in/","description":"A free course on AI and data science, from the first line of Python to agents. Lessons with drawings, charts you can move, code that was really run, and quizzes.","provider":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}},"publisher":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}}</script>
+</head>
+<body>
+<a class="skip" href="#page">Skip to content</a>
+<header class="top">
+  <div class="top-start">
+    <button id="menu-button" class="pr-icon-btn" aria-label="Lessons" data-tooltip="Lessons" aria-expanded="false" aria-controls="menu"></button>
+    <a class="lockup" href="../"><img src="../favicon.svg" alt="" width="28" height="28"><b>Promptuary</b><span>AI</span></a>
+  </div>
+  <div class="top-middle"><button id="search-button" class="search-button" aria-haspopup="dialog"></button></div>
+  <div class="top-end">
+    <button id="search-icon" class="pr-icon-btn" aria-label="Search" data-tooltip="Search" aria-haspopup="dialog"></button>
+    <button id="theme-button" class="pr-icon-btn"></button>
+    <button id="settings-button" class="pr-icon-btn" aria-label="Settings" data-tooltip="Settings" aria-haspopup="dialog"></button>
+    <button id="help-button" class="pr-icon-btn" aria-label="Help" data-tooltip="Help" aria-haspopup="dialog"></button>
+  </div>
+</header>
+<div class="frame">
+  <nav id="menu" aria-label="Lessons"></nav>
+  <main id="page" tabindex="-1" class="guide" data-at="generative-overview">
+<p class="facts" data-still><span>Generative models</span><span>Beginner</span><span>7 min</span></p>
+<h1>Models that create</h1>
+<p class="lead">A classifier learns the border between cats and dogs. A generative model learns what cats look like, well enough to draw a new one. That is a much harder question.</p>
+<h2 id="learning-a-distribution">Learning a distribution</h2>
+<p>Think of all possible images of 256 × 256 pixels. Nearly all are noise. The photos of cats form a tiny, thin region. A generative model learns where this region is, <span class="m"><math><mrow><mi>p</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>𝐱</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math></span>, and how to draw a point from it. Often you also want to steer it with a wish: <span class="m"><math><mrow><mi>p</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>𝐱</mi><mo lspace="0.22em" rspace="0.22em" stretchy="false">|</mo><mtext>“a cat on a sofa”</mtext><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math></span>.</p>
+<h2 id="the-families">The families</h2>
+<live-chart name="generative-families" heading="Quality, speed and variety"><noscript><p>Quality, speed and variety: this chart needs JavaScript.</p></noscript></live-chart>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Family</th>
+<th>The idea</th>
+<th>Strong</th>
+<th>Weak</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Autoregressive</strong></td>
+<td>one piece after another</td>
+<td>exact probabilities, text</td>
+<td>slow for images</td>
+</tr>
+<tr>
+<td><strong><a href="../vae/">VAE</a></strong></td>
+<td>squeeze through a bottleneck of random numbers</td>
+<td>fast, orderly space</td>
+<td>blurry</td>
+</tr>
+<tr>
+<td><strong><a href="../gans/">GAN</a></strong></td>
+<td>a forger against a detective</td>
+<td>sharp, fast</td>
+<td>unstable, forgets variety</td>
+</tr>
+<tr>
+<td><strong><a href="../flows/">Flow</a></strong></td>
+<td>reversible steps</td>
+<td>exact probabilities</td>
+<td>restricted networks</td>
+</tr>
+<tr>
+<td><strong><a href="../diffusion/">Diffusion</a></strong></td>
+<td>remove noise step by step</td>
+<td>best quality, steerable</td>
+<td>many steps</td>
+</tr>
+</tbody>
+</table></div>
+<p>People speak of a triangle: quality, speed, variety. Each family is good at two. Newer methods narrow the gap.</p>
+<h2 id="maximum-likelihood-again">Maximum likelihood again</h2>
+<p>Most of them do the same as in <a href="../estimation/">estimation</a>: choose the weights that make the training data as probable as possible. They differ in how they get around the part that can’t be computed.</p>
+<figure class="example"><figcaption><b>The smallest generative model</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: The smallest generative model"><span class="k">import</span> numpy <span class="k">as</span> np
+rng = np.random.default_rng(<span class="n">0</span>)
+heights = np.concatenate([rng.normal(<span class="n">165</span>, <span class="n">6</span>, <span class="n">500</span>), rng.normal(<span class="n">178</span>, <span class="n">7</span>, <span class="n">500</span>)])
+mean, spread = heights.mean(), heights.std()                      <span class="m"># learn</span>
+new = rng.normal(mean, spread, <span class="n">5</span>)                                 <span class="m"># create</span>
+print(<span class="s">&#34;learned:&#34;</span>, mean.round(<span class="n">1</span>), spread.round(<span class="n">1</span>), <span class="s">&#34;| new people:&#34;</span>, new.round(<span class="n">0</span>))</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: The smallest generative model">learned: 171.2 9.0 | new people: [182. 174. 173. 174. 159.]</pre></figure>
+<p>It learned <em>one</em> hill where there are two. A model can only create what its form allows. The next lessons are all about richer forms.</p>
+<h2 id="what-are-they-good-for">What are they good for?</h2>
+<p>Pictures, music and video, of course. But also: new molecules and proteins, filling in missing parts, cleaning noise, compressing, making training data, forecasting many possible futures, and spotting the unusual.</p>
+<quick-check><p>What must a generative model learn that a classifier needn’t?</p><ul><li>The names of the classes</li><li right>What the data itself looks like, not just what separates the classes</li><li>How to use a graphics card</li></ul><div>To tell cats from dogs, the ears may be enough. To draw a cat, you need everything.</div></quick-check>
+<h2 id="sources-and-further-reading">Sources and further reading</h2>
+<ul class="links"><li><a href="https://deepgenerativemodels.github.io/notes/index.html">Stanford CS236: Deep generative models, notes</a></li><li><a href="https://github.com/jmtomczak/intro_dgm">Tomczak: Introduction to deep generative modeling</a></li><li><a href="https://lilianweng.github.io/posts/2017-08-20-gan/">Lilian Weng: From GAN to WGAN</a></li></ul>
+<nav class="next" aria-label="Previous and next lesson" data-still><a class="next-link back" href="../state-space/"><small>Back</small>Beyond the transformer</a><a class="next-link on" href="../vae/"><small>Next</small>Autoencoders and VAEs</a></nav>
+</main>
+</div>
+<dialog id="search-dialog" class="palette" aria-label="Search"></dialog>
+<dialog id="settings-dialog" class="settings" aria-labelledby="settings-title"></dialog>
+<dialog id="help-dialog" aria-labelledby="help-title"></dialog>
+<div id="toast" class="toast-area" role="status"></div>
+<noscript><style>.top-middle,.top-end,#menu{display:none}step-diagram,live-chart,try-code{display:block;padding:4px 20px}.frame{display:block}</style></noscript>
+<script type="module" src="../app.js"></script>
+</body>
+</html>

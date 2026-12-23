@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en" data-facet="amber">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Optimisers: from SGD to Adam · AI</title>
+<meta name="description" content="The gradient says which way is down. The optimiser decides how to walk: how far, with how much swing, and whether each weight gets its own step size.">
+<meta name="application-name" content="AI">
+<meta name="apple-mobile-web-app-title" content="AI">
+<meta property="og:site_name" content="Promptuary AI">
+<meta property="og:title" content="Optimisers: from SGD to Adam · Promptuary AI">
+<meta property="og:description" content="The gradient says which way is down. The optimiser decides how to walk: how far, with how much swing, and whether each weight gets its own step size.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ai.promptuary.in/optimisers/">
+<meta property="og:image" content="https://ai.promptuary.in/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Promptuary AI: logo and address">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ai.promptuary.in/optimisers/">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<script>try{var t=localStorage.getItem('ai-theme')||'system',c=localStorage.getItem('ai-contrast'),e=document.documentElement,d=e.classList;d.add('js');
+if(t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches))d.add('dark');
+if(t==='sepia')d.add('theme-sepia');
+if(localStorage.getItem('ai-look')==='bold')e.dataset.look='bold';
+if(c?c==='high':matchMedia('(prefers-contrast: more)').matches)d.add('high-contrast');
+var r=JSON.parse(localStorage.getItem('ai-reading')||'{}');for(var k in r)if(/^(text|code|size|spacing|width|justify)$/.test(k))e.dataset[k]=r[k]}catch(e){}</script>
+<link rel="stylesheet" href="../promptuary.css">
+<link rel="stylesheet" href="../kit/kit.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../kit/calm.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Optimisers: from SGD to Adam","description":"The gradient says which way is down. The optimiser decides how to walk: how far, with how much swing, and whether each weight gets its own step size.","url":"https://ai.promptuary.in/optimisers/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Lesson","educationalLevel":"Intermediate","timeRequired":"PT7M","dateModified":"2026-12-23","isPartOf":{"@type":"Course","@id":"https://ai.promptuary.in/#course","name":"Promptuary AI","url":"https://ai.promptuary.in/","description":"A free course on AI and data science, from the first line of Python to agents. Lessons with drawings, charts you can move, code that was really run, and quizzes.","provider":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}},"publisher":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}}</script>
+</head>
+<body>
+<a class="skip" href="#page">Skip to content</a>
+<header class="top">
+  <div class="top-start">
+    <button id="menu-button" class="pr-icon-btn" aria-label="Lessons" data-tooltip="Lessons" aria-expanded="false" aria-controls="menu"></button>
+    <a class="lockup" href="../"><img src="../favicon.svg" alt="" width="28" height="28"><b>Promptuary</b><span>AI</span></a>
+  </div>
+  <div class="top-middle"><button id="search-button" class="search-button" aria-haspopup="dialog"></button></div>
+  <div class="top-end">
+    <button id="search-icon" class="pr-icon-btn" aria-label="Search" data-tooltip="Search" aria-haspopup="dialog"></button>
+    <button id="theme-button" class="pr-icon-btn"></button>
+    <button id="settings-button" class="pr-icon-btn" aria-label="Settings" data-tooltip="Settings" aria-haspopup="dialog"></button>
+    <button id="help-button" class="pr-icon-btn" aria-label="Help" data-tooltip="Help" aria-haspopup="dialog"></button>
+  </div>
+</header>
+<div class="frame">
+  <nav id="menu" aria-label="Lessons"></nav>
+  <main id="page" tabindex="-1" class="guide" data-at="optimisers">
+<p class="facts" data-still><span>Deep learning foundations</span><span>Intermediate</span><span>7 min</span></p>
+<h1>Optimisers: from SGD to Adam</h1>
+<p class="lead">The gradient says which way is down. The optimiser decides how to walk: how far, with how much swing, and whether each weight gets its own step size.</p>
+<h2 id="momentum">Momentum</h2>
+<p>A ball that rolls downhill picks up speed. In a narrow valley, the zigzags cancel out, and the way along the valley adds up.</p>
+<div class="maths" tabindex="0" role="region" aria-label="Formula 1"><math display="block" class="tml-display" style="display:block math;"><mrow><mi>𝐯</mi><mo stretchy="false">←</mo><mi>β</mi><mi>𝐯</mi><mo>+</mo><mi>𝐠</mi><mspace width="2em"></mspace><mi>𝐰</mi><mo stretchy="false">←</mo><mi>𝐰</mi><mo>−</mo><mi>η</mi><mi>𝐯</mi></mrow></math></div>
+<h2 id="adam">Adam</h2>
+<p>Some weights get large gradients, others tiny ones. Adam keeps two running averages for each weight: of the gradient, <span class="m"><math><mi>m</mi></math></span>, and of its square, <span class="m"><math><mi>v</mi></math></span>.</p>
+<div class="maths" tabindex="0" role="region" aria-label="Formula 2"><math display="block" class="tml-display" style="display:block math;"><mrow><mi>m</mi><mo stretchy="false">←</mo><msub><mi>β</mi><mn>1</mn></msub><mi>m</mi><mo>+</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>1</mn><mo>−</mo><msub><mi>β</mi><mn>1</mn></msub><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mi>g</mi><mspace width="2em"></mspace><mi>v</mi><mo stretchy="false">←</mo><msub><mi>β</mi><mn>2</mn></msub><mi>v</mi><mo>+</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>1</mn><mo>−</mo><msub><mi>β</mi><mn>2</mn></msub><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><msup><mi>g</mi><mn class="tml-sml-pad">2</mn></msup><mspace width="2em"></mspace><mi>w</mi><mo stretchy="false">←</mo><mi>w</mi><mo>−</mo><mi>η</mi><mspace width="0.1667em"></mspace><mfrac><mover><mi>m</mi><mo stretchy="false" class="wbk-acc" style="math-depth:0;">ˆ</mo></mover><mrow><msqrt><mover><mi>v</mi><mo stretchy="false" class="chr-sml wbk-sml-acc" style="math-depth:0;">ˆ</mo></mover></msqrt><mo>+</mo><mi>ϵ</mi></mrow></mfrac></mrow></math></div>
+<p>The division gives each weight its own step size. The hats correct for the start, when both averages are still near zero.</p>
+<live-chart name="optimisers" heading="Four ways through the same valley"><noscript><p>Four ways through the same valley: this chart needs JavaScript.</p></noscript></live-chart>
+<h2 id="adamw">AdamW</h2>
+<p><strong>Weight decay</strong> pulls all weights a little towards zero at each step. In the original Adam it was mixed into the gradient, and then divided by <span class="m"><math><msqrt><mrow><mi>v</mi><mspace width="0pt" height="0.5em"></mspace></mrow></msqrt></math></span>, which spoils it. <strong>AdamW</strong> applies it separately. It’s the default for transformers, and a good default for nearly everything.</p>
+<figure class="example"><figcaption><b>Adam in eight lines</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: Adam in eight lines"><span class="k">import</span> torch
+torch.manual_seed(<span class="n">0</span>)
+<span class="k">def</span> adam(w, grad, state, lr=<span class="n">0.1</span>, b1=<span class="n">0.9</span>, b2=<span class="n">0.999</span>, eps=1e-<span class="n">8</span>):
+    state[<span class="s">&#34;t&#34;</span>] += <span class="n">1</span>
+    state[<span class="s">&#34;m&#34;</span>] = b1 * state[<span class="s">&#34;m&#34;</span>] + (<span class="n">1</span> - b1) * grad
+    state[<span class="s">&#34;v&#34;</span>] = b2 * state[<span class="s">&#34;v&#34;</span>] + (<span class="n">1</span> - b2) * grad ** <span class="n">2</span>
+    m = state[<span class="s">&#34;m&#34;</span>] / (<span class="n">1</span> - b1 ** state[<span class="s">&#34;t&#34;</span>])
+    v = state[<span class="s">&#34;v&#34;</span>] / (<span class="n">1</span> - b2 ** state[<span class="s">&#34;t&#34;</span>])
+    <span class="k">return</span> w - lr * m / (v.sqrt() + eps)
+
+loss = <span class="k">lambda</span> w: w[<span class="n">0</span>] ** <span class="n">2</span> + <span class="n">100</span> * w[<span class="n">1</span>] ** <span class="n">2</span>                 <span class="m"># a narrow valley</span>
+mine, state = torch.tensor([<span class="n">3.0</span>, <span class="n">2.0</span>]), {<span class="s">&#34;t&#34;</span>: <span class="n">0</span>, <span class="s">&#34;m&#34;</span>: <span class="n">0</span>, <span class="s">&#34;v&#34;</span>: <span class="n">0</span>}
+theirs = torch.tensor([<span class="n">3.0</span>, <span class="n">2.0</span>], requires_grad=<span class="k">True</span>)
+optimiser = torch.optim.Adam([theirs], lr=<span class="n">0.1</span>)
+<span class="k">for</span> _ <span class="k">in</span> range(<span class="n">100</span>):
+    w = mine.clone().requires_grad_(); loss(w).backward(); mine = adam(mine, w.grad, state)
+    optimiser.zero_grad(); loss(theirs).backward(); optimiser.step()
+print(<span class="s">&#34;mine &#34;</span>, mine.numpy().round(<span class="n">4</span>), <span class="s">&#34;\ntorch&#34;</span>, theirs.detach().numpy().round(<span class="n">4</span>))</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: Adam in eight lines">mine  [ 0.0193 -0.0084] 
+torch [ 0.0193 -0.0084]</pre></figure>
+<h2 id="which-one">Which one?</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>Choose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>You don’t know</td>
+<td>AdamW, learning rate 3e-4 for large models, 1e-3 for small</td>
+</tr>
+<tr>
+<td>Image classifiers with time to tune</td>
+<td>SGD with momentum 0.9 can be a little better</td>
+</tr>
+<tr>
+<td>Memory is short</td>
+<td>8-bit Adam, Adafactor</td>
+</tr>
+<tr>
+<td>Very large language models</td>
+<td>AdamW. Newer ones such as <strong>Muon</strong> are in use as well</td>
+</tr>
+</tbody>
+</table></div>
+<p>Adam keeps two extra numbers for each weight. A model with 7 billion weights needs 56 GB for them, at 32 bits. That’s why memory is a topic.</p>
+<h2 id="clip-the-gradient">Clip the gradient</h2>
+<p>Sometimes one odd batch gives an enormous gradient and throws the model out of its valley. <strong>Gradient clipping</strong> shortens any gradient that is too long: <code>torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)</code>. It is standard for transformers and recurrent networks.</p>
+<quick-check><p>What does Adam add to momentum?</p><ul><li>A smaller batch</li><li right>A step size of its own for each weight, from the size of its past gradients</li><li>Second derivatives</li></ul><div>Weights with large gradients take shorter steps, and those with small ones take longer steps.</div></quick-check>
+<h2 id="sources-and-further-reading">Sources and further reading</h2>
+<ul class="links"><li><a href="https://arxiv.org/abs/1412.6980">Kingma and Ba: Adam</a></li><li><a href="https://arxiv.org/abs/1711.05101">Loshchilov and Hutter: Decoupled weight decay (AdamW)</a></li><li><a href="https://distill.pub/2017/momentum/">Why Momentum Really Works</a></li><li><a href="https://kellerjordan.github.io/posts/muon/">Keller Jordan: Muon</a></li></ul>
+<nav class="next" aria-label="Previous and next lesson" data-still><a class="next-link back" href="../training-loop/"><small>Back</small>The training loop</a><a class="next-link on" href="../lr-schedules/"><small>Next</small>Learning rate schedules</a></nav>
+</main>
+</div>
+<dialog id="search-dialog" class="palette" aria-label="Search"></dialog>
+<dialog id="settings-dialog" class="settings" aria-labelledby="settings-title"></dialog>
+<dialog id="help-dialog" aria-labelledby="help-title"></dialog>
+<div id="toast" class="toast-area" role="status"></div>
+<noscript><style>.top-middle,.top-end,#menu{display:none}step-diagram,live-chart,try-code{display:block;padding:4px 20px}.frame{display:block}</style></noscript>
+<script type="module" src="../app.js"></script>
+</body>
+</html>

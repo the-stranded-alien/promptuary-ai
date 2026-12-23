@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en" data-facet="amber">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forecasts with machine learning · AI</title>
+<meta name="description" content="One shop with ten products: classical models are fine. A thousand shops with ten thousand products each: you want one model that learns from all of them.">
+<meta name="application-name" content="AI">
+<meta name="apple-mobile-web-app-title" content="AI">
+<meta property="og:site_name" content="Promptuary AI">
+<meta property="og:title" content="Forecasts with machine learning · Promptuary AI">
+<meta property="og:description" content="One shop with ten products: classical models are fine. A thousand shops with ten thousand products each: you want one model that learns from all of them.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ai.promptuary.in/forecasting-ml/">
+<meta property="og:image" content="https://ai.promptuary.in/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Promptuary AI: logo and address">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ai.promptuary.in/forecasting-ml/">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<script>try{var t=localStorage.getItem('ai-theme')||'system',c=localStorage.getItem('ai-contrast'),e=document.documentElement,d=e.classList;d.add('js');
+if(t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches))d.add('dark');
+if(t==='sepia')d.add('theme-sepia');
+if(localStorage.getItem('ai-look')==='bold')e.dataset.look='bold';
+if(c?c==='high':matchMedia('(prefers-contrast: more)').matches)d.add('high-contrast');
+var r=JSON.parse(localStorage.getItem('ai-reading')||'{}');for(var k in r)if(/^(text|code|size|spacing|width|justify)$/.test(k))e.dataset[k]=r[k]}catch(e){}</script>
+<link rel="stylesheet" href="../promptuary.css">
+<link rel="stylesheet" href="../kit/kit.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../kit/calm.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Forecasts with machine learning","description":"One shop with ten products: classical models are fine. A thousand shops with ten thousand products each: you want one model that learns from all of them.","url":"https://ai.promptuary.in/forecasting-ml/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Lesson","educationalLevel":"Intermediate","timeRequired":"PT6M","dateModified":"2026-12-23","isPartOf":{"@type":"Course","@id":"https://ai.promptuary.in/#course","name":"Promptuary AI","url":"https://ai.promptuary.in/","description":"A free course on AI and data science, from the first line of Python to agents. Lessons with drawings, charts you can move, code that was really run, and quizzes.","provider":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}},"publisher":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}}</script>
+</head>
+<body>
+<a class="skip" href="#page">Skip to content</a>
+<header class="top">
+  <div class="top-start">
+    <button id="menu-button" class="pr-icon-btn" aria-label="Lessons" data-tooltip="Lessons" aria-expanded="false" aria-controls="menu"></button>
+    <a class="lockup" href="../"><img src="../favicon.svg" alt="" width="28" height="28"><b>Promptuary</b><span>AI</span></a>
+  </div>
+  <div class="top-middle"><button id="search-button" class="search-button" aria-haspopup="dialog"></button></div>
+  <div class="top-end">
+    <button id="search-icon" class="pr-icon-btn" aria-label="Search" data-tooltip="Search" aria-haspopup="dialog"></button>
+    <button id="theme-button" class="pr-icon-btn"></button>
+    <button id="settings-button" class="pr-icon-btn" aria-label="Settings" data-tooltip="Settings" aria-haspopup="dialog"></button>
+    <button id="help-button" class="pr-icon-btn" aria-label="Help" data-tooltip="Help" aria-haspopup="dialog"></button>
+  </div>
+</header>
+<div class="frame">
+  <nav id="menu" aria-label="Lessons"></nav>
+  <main id="page" tabindex="-1" class="guide" data-at="forecasting-ml">
+<p class="facts" data-still><span>Machine learning at work</span><span>Intermediate</span><span>6 min</span></p>
+<h1>Forecasts with machine learning</h1>
+<p class="lead">One shop with ten products: classical models are fine. A thousand shops with ten thousand products each: you want one model that learns from all of them.</p>
+<h2 id="turn-time-into-a-table">Turn time into a table</h2>
+<p>Make one row for each moment, with everything you know <strong>at that moment</strong>, and the future value as the answer.</p>
+<figure class="example"><figcaption><b>Features from the past</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: Features from the past"><span class="k">import</span> numpy <span class="k">as</span> np, pandas <span class="k">as</span> pd
+<span class="k">from</span> sklearn.ensemble <span class="k">import</span> HistGradientBoostingRegressor
+rng = np.random.default_rng(<span class="n">0</span>)
+day = pd.date_range(<span class="s">&#34;2024-01-01&#34;</span>, periods=<span class="n">900</span>)
+promo = rng.random(<span class="n">900</span>) &#60; <span class="n">0.1</span>
+level = <span class="n">100</span> + <span class="n">25</span> * np.isin(day.dayofweek, [<span class="n">5</span>, <span class="n">6</span>]) + <span class="n">15</span> * np.sin(<span class="n">2</span> * np.pi * day.dayofyear / <span class="n">365</span>) + <span class="n">40</span> * promo
+t = pd.DataFrame({<span class="s">&#34;sold&#34;</span>: rng.poisson(level), <span class="s">&#34;promo&#34;</span>: promo}, index=day)
+
+H = <span class="n">7</span>                                                       <span class="m"># we predict 7 days ahead</span>
+t[<span class="s">&#34;week_ago&#34;</span>] = t.sold.shift(H)
+t[<span class="s">&#34;average&#34;</span>] = t.sold.shift(H).rolling(<span class="n">28</span>).mean()           <span class="m"># only values known 7 days before</span>
+t[<span class="s">&#34;weekday&#34;</span>], t[<span class="s">&#34;yearday&#34;</span>] = t.index.dayofweek, t.index.dayofyear
+t = t.dropna()
+train, test = t[:<span class="s">&#34;2026-02-28&#34;</span>], t[<span class="s">&#34;2026-03-01&#34;</span>:]
+X = [<span class="s">&#34;promo&#34;</span>, <span class="s">&#34;week_ago&#34;</span>, <span class="s">&#34;average&#34;</span>, <span class="s">&#34;weekday&#34;</span>, <span class="s">&#34;yearday&#34;</span>]
+model = HistGradientBoostingRegressor(random_state=<span class="n">0</span>, max_iter=<span class="n">150</span>, learning_rate=<span class="n">0.05</span>).fit(train[X], train.sold)
+print(<span class="s">&#34;same day last week:&#34;</span>, (test.week_ago - test.sold).abs().mean().round(<span class="n">1</span>))
+print(<span class="s">&#34;boosted trees:     &#34;</span>, (model.predict(test[X]) - test.sold).abs().mean().round(<span class="n">1</span>))</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: Features from the past">same day last week: 16.1
+boosted trees:      9.7</pre></figure>
+<p>The <code>shift(H)</code> is essential. Without it, the model uses values you won’t have when you need the forecast.</p>
+<h2 id="several-steps-ahead">Several steps ahead</h2>
+<ul>
+<li><strong>Recursive:</strong> predict tomorrow, use it as input for the day after. Errors pile up.</li>
+<li><strong>Direct:</strong> one model for each distance.</li>
+<li><strong>All at once:</strong> one model with several outputs, common with neural networks.</li>
+</ul>
+<p>Trees can’t follow a trend beyond what they have seen. Predict the <strong>change</strong> instead of the level, or remove the trend first.</p>
+<h2 id="neural-networks-and-foundation-models">Neural networks and foundation models</h2>
+<p>Networks such as <strong>N-BEATS</strong>, <strong>TFT</strong> and <strong>PatchTST</strong> learn across many series. Newer <strong>foundation models</strong> (Chronos, TimesFM, Moirai) are trained on huge collections of series, and forecast a new one without any training. They are worth a try as a strong baseline.</p>
+<h2 id="forecasts-are-ranges">Forecasts are ranges</h2>
+<p>“We’ll sell 120” is nearly always wrong. “Between 100 and 145, nine times out of ten” is useful: it tells you how much to keep in stock. Use <a href="../regression-metrics/">quantile loss</a> or conformal intervals.</p>
+<p>Measure with <strong>MASE</strong>: your error divided by the error of the naive forecast. Below 1 means you beat it.</p>
+<h2 id="totals-should-add-up">Totals should add up</h2>
+<p>The forecasts of all shops should sum to the forecast for the country. Making them agree is called <strong>reconciliation</strong>, and it often improves all of them.</p>
+<quick-check><p>You predict 7 days ahead and use “sales of yesterday” as a feature. What’s wrong?</p><ul><li>Nothing, it’s the best feature</li><li right>When you make the forecast, yesterday (seen from the target day) hasn’t happened yet</li><li>Trees can’t use it</li></ul><div>On the day of the forecast, the latest known value lies at least 7 days before the target. This leak makes tests look wonderful.</div></quick-check>
+<h2 id="sources-and-further-reading">Sources and further reading</h2>
+<ul class="links"><li><a href="https://nixtlaverse.nixtla.io/">Nixtla: open source forecasting libraries</a></li><li><a href="https://otexts.com/fpp3/">Forecasting: Principles and Practice, free online</a></li><li><a href="https://arxiv.org/abs/2403.07815">Ansari and others: Chronos</a></li></ul>
+<nav class="next" aria-label="Previous and next lesson" data-still><a class="next-link back" href="../time-series/"><small>Back</small>Time series</a><a class="next-link on" href="../recommenders/"><small>Next</small>Recommendations</a></nav>
+</main>
+</div>
+<dialog id="search-dialog" class="palette" aria-label="Search"></dialog>
+<dialog id="settings-dialog" class="settings" aria-labelledby="settings-title"></dialog>
+<dialog id="help-dialog" aria-labelledby="help-title"></dialog>
+<div id="toast" class="toast-area" role="status"></div>
+<noscript><style>.top-middle,.top-end,#menu{display:none}step-diagram,live-chart,try-code{display:block;padding:4px 20px}.frame{display:block}</style></noscript>
+<script type="module" src="../app.js"></script>
+</body>
+</html>

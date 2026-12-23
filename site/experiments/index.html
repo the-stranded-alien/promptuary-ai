@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en" data-facet="amber">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Track experiments and versions · AI</title>
+<meta name="description" content="“Which settings gave the 91%?” If you’ve ever searched for model_final_v3_really.pkl, you know why experiments need a record.">
+<meta name="application-name" content="AI">
+<meta name="apple-mobile-web-app-title" content="AI">
+<meta property="og:site_name" content="Promptuary AI">
+<meta property="og:title" content="Track experiments and versions · Promptuary AI">
+<meta property="og:description" content="“Which settings gave the 91%?” If you’ve ever searched for model_final_v3_really.pkl, you know why experiments need a record.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ai.promptuary.in/experiments/">
+<meta property="og:image" content="https://ai.promptuary.in/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Promptuary AI: logo and address">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ai.promptuary.in/experiments/">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<script>try{var t=localStorage.getItem('ai-theme')||'system',c=localStorage.getItem('ai-contrast'),e=document.documentElement,d=e.classList;d.add('js');
+if(t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches))d.add('dark');
+if(t==='sepia')d.add('theme-sepia');
+if(localStorage.getItem('ai-look')==='bold')e.dataset.look='bold';
+if(c?c==='high':matchMedia('(prefers-contrast: more)').matches)d.add('high-contrast');
+var r=JSON.parse(localStorage.getItem('ai-reading')||'{}');for(var k in r)if(/^(text|code|size|spacing|width|justify)$/.test(k))e.dataset[k]=r[k]}catch(e){}</script>
+<link rel="stylesheet" href="../promptuary.css">
+<link rel="stylesheet" href="../kit/kit.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../kit/calm.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Track experiments and versions","description":"“Which settings gave the 91%?” If you’ve ever searched for model_final_v3_really.pkl, you know why experiments need a record.","url":"https://ai.promptuary.in/experiments/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Lesson","educationalLevel":"Beginner","timeRequired":"PT5M","dateModified":"2026-12-23","isPartOf":{"@type":"Course","@id":"https://ai.promptuary.in/#course","name":"Promptuary AI","url":"https://ai.promptuary.in/","description":"A free course on AI and data science, from the first line of Python to agents. Lessons with drawings, charts you can move, code that was really run, and quizzes.","provider":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}},"publisher":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}}</script>
+</head>
+<body>
+<a class="skip" href="#page">Skip to content</a>
+<header class="top">
+  <div class="top-start">
+    <button id="menu-button" class="pr-icon-btn" aria-label="Lessons" data-tooltip="Lessons" aria-expanded="false" aria-controls="menu"></button>
+    <a class="lockup" href="../"><img src="../favicon.svg" alt="" width="28" height="28"><b>Promptuary</b><span>AI</span></a>
+  </div>
+  <div class="top-middle"><button id="search-button" class="search-button" aria-haspopup="dialog"></button></div>
+  <div class="top-end">
+    <button id="search-icon" class="pr-icon-btn" aria-label="Search" data-tooltip="Search" aria-haspopup="dialog"></button>
+    <button id="theme-button" class="pr-icon-btn"></button>
+    <button id="settings-button" class="pr-icon-btn" aria-label="Settings" data-tooltip="Settings" aria-haspopup="dialog"></button>
+    <button id="help-button" class="pr-icon-btn" aria-label="Help" data-tooltip="Help" aria-haspopup="dialog"></button>
+  </div>
+</header>
+<div class="frame">
+  <nav id="menu" aria-label="Lessons"></nav>
+  <main id="page" tabindex="-1" class="guide" data-at="experiments">
+<p class="facts" data-still><span>Running models in the real world</span><span>Beginner</span><span>5 min</span></p>
+<h1>Track experiments and versions</h1>
+<p class="lead">“Which settings gave the 91%?” If you’ve ever searched for <code>model_final_v3_really.pkl</code>, you know why experiments need a record.</p>
+<h2 id="what-to-store-for-each-run">What to store for each run</h2>
+<ul>
+<li>Settings and seed</li>
+<li>Version of the <strong>code</strong> (commit)</li>
+<li>Version of the <strong>data</strong></li>
+<li>Measures, curves, examples of mistakes</li>
+<li>The model itself, and its environment</li>
+</ul>
+<figure class="example"><figcaption><b>A logbook in 15 lines</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: A logbook in 15 lines"><span class="k">import</span> hashlib, json, pathlib, tempfile
+log = pathlib.Path(tempfile.mkdtemp()) / <span class="s">&#34;runs.jsonl&#34;</span>
+<span class="k">def</span> fingerprint(data): <span class="k">return</span> hashlib.sha256(json.dumps(data, sort_keys=<span class="k">True</span>).encode()).hexdigest()[:<span class="n">8</span>]
+<span class="k">def</span> track(settings, data, **measures):
+    <span class="k">with</span> log.open(<span class="s">&#34;a&#34;</span>) <span class="k">as</span> f: f.write(json.dumps(dict(settings=settings, data=fingerprint(data), **measures)) + <span class="s">&#34;\n&#34;</span>)
+data = [[<span class="n">1</span>, <span class="n">2</span>], [<span class="n">3</span>, <span class="n">4</span>]]
+track(dict(depth=<span class="n">4</span>, seed=<span class="n">0</span>), data, f1=.<span class="n">81</span>); track(dict(depth=<span class="n">8</span>, seed=<span class="n">0</span>), data, f1=.<span class="n">86</span>)
+data[<span class="n">0</span>][<span class="n">0</span>] = <span class="n">9</span>                                                <span class="m"># somebody changes the data</span>
+track(dict(depth=<span class="n">8</span>, seed=<span class="n">0</span>), data, f1=.<span class="n">79</span>)
+<span class="k">for</span> run <span class="k">in</span> map(json.loads, log.read_text().splitlines()): print(run)</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: A logbook in 15 lines">{'settings': {'depth': 4, 'seed': 0}, 'data': '1e258794', 'f1': 0.81}
+{'settings': {'depth': 8, 'seed': 0}, 'data': '1e258794', 'f1': 0.86}
+{'settings': {'depth': 8, 'seed': 0}, 'data': '4d423122', 'f1': 0.79}</pre></figure>
+<p>The third run has the same settings but a different fingerprint. So it wasn’t the model.</p>
+<p>Tools: <strong>MLflow</strong> (open source, runs on your own computer), <strong>Weights &amp; Biases</strong>, or simply such a file.</p>
+<h2 id="versions-of-data">Versions of data</h2>
+<p>Git isn’t made for gigabytes. <strong>DVC</strong> keeps a small file with a fingerprint in Git, and the data somewhere else. Table formats such as <strong>Iceberg</strong> and <strong>Delta</strong> can “travel back in time”. The simplest form: never overwrite, but write a new folder with a date.</p>
+<h2 id="model-registry">Model registry</h2>
+<p>A list of all models with version, origin and status: <em>test → production → retired</em>. The service asks for “the current production version”. To go back, you only change the pointer.</p>
+<h2 id="repeat-exactly">Repeat exactly?</h2>
+<p>Fix the seed, the libraries (lock file) and the data. On graphics cards, tiny differences may remain. The aim: <strong>the same conclusion</strong>, not the same last digit.</p>
+<h2 id="notebooks">Notebooks</h2>
+<p>Good for looking around, poor for production: cells run in any order, and old values stay in memory. Move finished parts into ordinary files with tests. And run a notebook from top to bottom once before you trust it.</p>
+<quick-check><p>Two runs with the same settings and seed give different results. What do you compare first?</p><ul><li>The names of the runs</li><li right>The version of the data and the libraries</li><li>The time of day</li></ul><div>With a fingerprint of the data, that takes a second.</div></quick-check>
+<h2 id="sources-and-further-reading">Sources and further reading</h2>
+<ul class="links"><li><a href="https://mlflow.org/docs/latest/">MLflow documentation</a></li><li><a href="https://dvc.org/doc">DVC documentation</a></li><li><a href="https://fullstackdeeplearning.com/course/2022/lecture-2-development-infrastructure-and-tooling/">Full Stack Deep Learning: Development infrastructure and tooling</a></li></ul>
+<nav class="next" aria-label="Previous and next lesson" data-still><a class="next-link back" href="../mlops-intro/"><small>Back</small>From notebook to product</a><a class="next-link on" href="../feature-stores/"><small>Next</small>Features without surprises</a></nav>
+</main>
+</div>
+<dialog id="search-dialog" class="palette" aria-label="Search"></dialog>
+<dialog id="settings-dialog" class="settings" aria-labelledby="settings-title"></dialog>
+<dialog id="help-dialog" aria-labelledby="help-title"></dialog>
+<div id="toast" class="toast-area" role="status"></div>
+<noscript><style>.top-middle,.top-end,#menu{display:none}step-diagram,live-chart,try-code{display:block;padding:4px 20px}.frame{display:block}</style></noscript>
+<script type="module" src="../app.js"></script>
+</body>
+</html>

@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en" data-facet="amber">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Models that see and hear · AI</title>
+<meta name="description" content="A photo of the fridge, and the question “What can I cook?”. Multimodal models read text, images, sound and video together. The recipe is surprisingly simple.">
+<meta name="application-name" content="AI">
+<meta name="apple-mobile-web-app-title" content="AI">
+<meta property="og:site_name" content="Promptuary AI">
+<meta property="og:title" content="Models that see and hear · Promptuary AI">
+<meta property="og:description" content="A photo of the fridge, and the question “What can I cook?”. Multimodal models read text, images, sound and video together. The recipe is surprisingly simple.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ai.promptuary.in/multimodal/">
+<meta property="og:image" content="https://ai.promptuary.in/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Promptuary AI: logo and address">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ai.promptuary.in/multimodal/">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<script>try{var t=localStorage.getItem('ai-theme')||'system',c=localStorage.getItem('ai-contrast'),e=document.documentElement,d=e.classList;d.add('js');
+if(t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches))d.add('dark');
+if(t==='sepia')d.add('theme-sepia');
+if(localStorage.getItem('ai-look')==='bold')e.dataset.look='bold';
+if(c?c==='high':matchMedia('(prefers-contrast: more)').matches)d.add('high-contrast');
+var r=JSON.parse(localStorage.getItem('ai-reading')||'{}');for(var k in r)if(/^(text|code|size|spacing|width|justify)$/.test(k))e.dataset[k]=r[k]}catch(e){}</script>
+<link rel="stylesheet" href="../promptuary.css">
+<link rel="stylesheet" href="../kit/kit.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../kit/calm.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Models that see and hear","description":"A photo of the fridge, and the question “What can I cook?”. Multimodal models read text, images, sound and video together. The recipe is surprisingly simple.","url":"https://ai.promptuary.in/multimodal/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Lesson","educationalLevel":"Intermediate","timeRequired":"PT7M","dateModified":"2026-12-23","isPartOf":{"@type":"Course","@id":"https://ai.promptuary.in/#course","name":"Promptuary AI","url":"https://ai.promptuary.in/","description":"A free course on AI and data science, from the first line of Python to agents. Lessons with drawings, charts you can move, code that was really run, and quizzes.","provider":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}},"publisher":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}}</script>
+</head>
+<body>
+<a class="skip" href="#page">Skip to content</a>
+<header class="top">
+  <div class="top-start">
+    <button id="menu-button" class="pr-icon-btn" aria-label="Lessons" data-tooltip="Lessons" aria-expanded="false" aria-controls="menu"></button>
+    <a class="lockup" href="../"><img src="../favicon.svg" alt="" width="28" height="28"><b>Promptuary</b><span>AI</span></a>
+  </div>
+  <div class="top-middle"><button id="search-button" class="search-button" aria-haspopup="dialog"></button></div>
+  <div class="top-end">
+    <button id="search-icon" class="pr-icon-btn" aria-label="Search" data-tooltip="Search" aria-haspopup="dialog"></button>
+    <button id="theme-button" class="pr-icon-btn"></button>
+    <button id="settings-button" class="pr-icon-btn" aria-label="Settings" data-tooltip="Settings" aria-haspopup="dialog"></button>
+    <button id="help-button" class="pr-icon-btn" aria-label="Help" data-tooltip="Help" aria-haspopup="dialog"></button>
+  </div>
+</header>
+<div class="frame">
+  <nav id="menu" aria-label="Lessons"></nav>
+  <main id="page" tabindex="-1" class="guide" data-at="multimodal">
+<p class="facts" data-still><span>How language models are made</span><span>Intermediate</span><span>7 min</span></p>
+<h1>Models that see and hear</h1>
+<p class="lead">A photo of the fridge, and the question “What can I cook?”. Multimodal models read text, images, sound and video together. The recipe is surprisingly simple.</p>
+<h2 id="images-become-tokens">Images become tokens</h2>
+<step-diagram name="multimodal" heading="A photo joins the sentence"><noscript><p><b>A photo joins the sentence</b></p><ol><li>A vision network turns the photo into a few hundred vectors.</li><li>They’re in the wrong “language”. The projector translates them.</li><li>For the language model, they are now simply more tokens …</li><li>… next to the tokens of the question.</li><li>It answers as always: token by token.</li></ol></noscript></step-diagram>
+<ol>
+<li>A <a href="../vit/">vision transformer</a> turns the photo into vectors, one for each patch.</li>
+<li>A small network, the <strong>projector</strong>, translates them into the language model’s space.</li>
+<li>The vectors take their place between the words. For the language model, they are just more tokens.</li>
+</ol>
+<p>Training often takes two steps: first only the projector on images with captions, then everything together on questions about images. <strong>LLaVA</strong> showed that this can be done with modest means.</p>
+<h2 id="two-styles">Two styles</h2>
+<ul>
+<li><strong>Joined later:</strong> a finished vision part and a finished language model are connected. Cheap and modular.</li>
+<li><strong>From the start:</strong> one model trained on everything. More expensive, more tightly woven, and some of these can also <em>create</em> pictures and speech.</li>
+</ul>
+<h2 id="what-it-costs">What it costs</h2>
+<p>A picture isn’t “one token” but several hundred to several thousand, depending on its size.</p>
+<figure class="example"><figcaption><b>How many tokens is a picture?</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: How many tokens is a picture?"><span class="k">def</span> tokens(width, height, patch=<span class="n">14</span>, merge=<span class="n">2</span>):                 <span class="m"># an example: 14-pixel patches, 2 × 2 are merged</span>
+    cell = patch * merge
+    <span class="k">return</span> -(-width // cell) * -(-height // cell)
+<span class="k">for</span> name, size <span class="k">in</span> ((<span class="s">&#34;icon&#34;</span>, (<span class="n">224</span>, <span class="n">224</span>)), (<span class="s">&#34;photo&#34;</span>, (<span class="n">1024</span>, <span class="n">768</span>)), (<span class="s">&#34;scanned page&#34;</span>, (<span class="n">1654</span>, <span class="n">2339</span>)), (<span class="s">&#34;10 s of video, 1 frame per s&#34;</span>, (<span class="n">448</span>, <span class="n">448</span>))):
+    n = tokens(*size) * (<span class="n">10</span> <span class="k">if</span> <span class="s">&#34;video&#34;</span> <span class="k">in</span> name <span class="k">else</span> <span class="n">1</span>); print(<span class="s">f&#34;{name:&#60;29} {n:&#62;6,} tokens&#34;</span>)</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: How many tokens is a picture?">icon                              64 tokens
+photo                          1,036 tokens
+scanned page                   5,040 tokens
+10 s of video, 1 frame per s   2,560 tokens</pre></figure>
+<p>The exact formula differs between models. Reduce pictures as far as the task allows, but if the text gets too small to read, the model guesses.</p>
+<h2 id="strong-and-weak">Strong and weak</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Good at</th>
+<th>Careful with</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Describing, reading text and tables</td>
+<td>Exact counting</td>
+</tr>
+<tr>
+<td>Explaining diagrams and screenshots</td>
+<td>Precise positions, left and right</td>
+</tr>
+<tr>
+<td>Comparing pictures</td>
+<td>Tiny details in large pictures</td>
+</tr>
+<tr>
+<td>Documents with a mixed layout</td>
+<td>Medical images without a specialist</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="documents">Documents</h2>
+<p>For PDFs with tables, columns and stamps, giving the model the <strong>page as a picture</strong> often works better than extracting the text. With clean text, the text is cheaper and more exact. For important numbers, use both and compare.</p>
+<h2 id="sound-and-video">Sound and video</h2>
+<p>Sound goes in as a <a href="../speech/">spectrogram</a> or as sound tokens. Video is mostly a few frames per second with time stamps, so very quick events get lost.</p>
+<p><strong>Careful:</strong> text inside a picture can contain instructions to the model. This is a way in for <a href="../prompt-injection/">prompt injection</a>.</p>
+<quick-check><p>What does the projector do in a multimodal model?</p><ul><li>It makes the picture smaller</li><li right>It translates the vision vectors into the space of the language model</li><li>It recognises text</li></ul><div>Both parts have their own “language” of vectors. The projector is the interpreter between them.</div></quick-check>
+<h2 id="sources-and-further-reading">Sources and further reading</h2>
+<ul class="links"><li><a href="https://arxiv.org/abs/2304.08485">Liu and others: Visual instruction tuning (LLaVA)</a></li><li><a href="https://huggingface.co/blog/vlms">Hugging Face: Vision language models explained</a></li><li><a href="https://arxiv.org/abs/2204.14198">Alayrac and others: Flamingo</a></li></ul>
+<nav class="next" aria-label="Previous and next lesson" data-still><a class="next-link back" href="../hallucination/"><small>Back</small>Why models make things up</a><a class="next-link on" href="../llm-api/"><small>Next</small>Talk to a model from code</a></nav>
+</main>
+</div>
+<dialog id="search-dialog" class="palette" aria-label="Search"></dialog>
+<dialog id="settings-dialog" class="settings" aria-labelledby="settings-title"></dialog>
+<dialog id="help-dialog" aria-labelledby="help-title"></dialog>
+<div id="toast" class="toast-area" role="status"></div>
+<noscript><style>.top-middle,.top-end,#menu{display:none}step-diagram,live-chart,try-code{display:block;padding:4px 20px}.frame{display:block}</style></noscript>
+<script type="module" src="../app.js"></script>
+</body>
+</html>

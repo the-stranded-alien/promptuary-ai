@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en" data-facet="amber">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interview questions · AI</title>
+<meta name="description" content="Interviews test whether you can explain something simply, and whether you’ve really done it. Here are the questions that keep coming up, with the core of a…">
+<meta name="application-name" content="AI">
+<meta name="apple-mobile-web-app-title" content="AI">
+<meta property="og:site_name" content="Promptuary AI">
+<meta property="og:title" content="Interview questions · Promptuary AI">
+<meta property="og:description" content="Interviews test whether you can explain something simply, and whether you’ve really done it. Here are the questions that keep coming up, with the core of a…">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ai.promptuary.in/interviews/">
+<meta property="og:image" content="https://ai.promptuary.in/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Promptuary AI: logo and address">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ai.promptuary.in/interviews/">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<script>try{var t=localStorage.getItem('ai-theme')||'system',c=localStorage.getItem('ai-contrast'),e=document.documentElement,d=e.classList;d.add('js');
+if(t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches))d.add('dark');
+if(t==='sepia')d.add('theme-sepia');
+if(localStorage.getItem('ai-look')==='bold')e.dataset.look='bold';
+if(c?c==='high':matchMedia('(prefers-contrast: more)').matches)d.add('high-contrast');
+var r=JSON.parse(localStorage.getItem('ai-reading')||'{}');for(var k in r)if(/^(text|code|size|spacing|width|justify)$/.test(k))e.dataset[k]=r[k]}catch(e){}</script>
+<link rel="stylesheet" href="../promptuary.css">
+<link rel="stylesheet" href="../kit/kit.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../kit/calm.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Interview questions","description":"Interviews test whether you can explain something simply, and whether you’ve really done it. Here are the questions that keep coming up, with the core of a good answer.","url":"https://ai.promptuary.in/interviews/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Lesson","educationalLevel":"Intermediate","timeRequired":"PT6M","dateModified":"2026-12-23","isPartOf":{"@type":"Course","@id":"https://ai.promptuary.in/#course","name":"Promptuary AI","url":"https://ai.promptuary.in/","description":"A free course on AI and data science, from the first line of Python to agents. Lessons with drawings, charts you can move, code that was really run, and quizzes.","provider":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}},"publisher":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}}</script>
+</head>
+<body>
+<a class="skip" href="#page">Skip to content</a>
+<header class="top">
+  <div class="top-start">
+    <button id="menu-button" class="pr-icon-btn" aria-label="Lessons" data-tooltip="Lessons" aria-expanded="false" aria-controls="menu"></button>
+    <a class="lockup" href="../"><img src="../favicon.svg" alt="" width="28" height="28"><b>Promptuary</b><span>AI</span></a>
+  </div>
+  <div class="top-middle"><button id="search-button" class="search-button" aria-haspopup="dialog"></button></div>
+  <div class="top-end">
+    <button id="search-icon" class="pr-icon-btn" aria-label="Search" data-tooltip="Search" aria-haspopup="dialog"></button>
+    <button id="theme-button" class="pr-icon-btn"></button>
+    <button id="settings-button" class="pr-icon-btn" aria-label="Settings" data-tooltip="Settings" aria-haspopup="dialog"></button>
+    <button id="help-button" class="pr-icon-btn" aria-label="Help" data-tooltip="Help" aria-haspopup="dialog"></button>
+  </div>
+</header>
+<div class="frame">
+  <nav id="menu" aria-label="Lessons"></nav>
+  <main id="page" tabindex="-1" class="guide" data-at="interviews">
+<p class="facts" data-still><span>Projects and career</span><span>Intermediate</span><span>6 min</span></p>
+<h1>Interview questions</h1>
+<p class="lead">Interviews test whether you can explain something simply, and whether you’ve really done it. Here are the questions that keep coming up, with the core of a good answer.</p>
+<h2 id="basics">Basics</h2>
+<p><strong>Why do we need a test set <em>and</em> a validation set?</strong> Choosing the best of many models on the validation set makes its result too good. The test set is touched only once. → <a href="../validation/">Validation</a></p>
+<p><strong>Bias or variance? How do you tell?</strong> High training error: bias. Large gap between training and validation: variance. → <a href="../bias-variance/">Bias and variance</a></p>
+<p><strong>Precision or recall?</strong> Ask which mistake is more expensive. Cancer screening: recall. Spam filter: precision. → <a href="../classification-metrics/">Measures</a></p>
+<p><strong>L1 or L2?</strong> L1 makes weights exactly zero and selects. L2 makes all of them small. → <a href="../regularisation/">Regularisation</a></p>
+<p><strong>Random forest or boosting?</strong> Independent trees reduce variance. Trees in sequence reduce bias, and need more tuning. → <a href="../boosting/">Boosting</a></p>
+<p><strong>What’s a p-value?</strong> The chance of data at least this extreme if there’s no effect. <em>Not</em> the chance that there’s no effect. → <a href="../hypothesis-tests/">Tests</a></p>
+<h2 id="deep-learning">Deep learning</h2>
+<p><strong>Why ReLU and not sigmoid?</strong> No vanishing gradient in the positive part. → <a href="../activations/">Activations</a></p>
+<p><strong>What does a residual connection do?</strong> The gradient has a free path, and “do nothing” is easy to learn. → <a href="../cnn-architectures/">Architectures</a></p>
+<p><strong>Batch norm or layer norm?</strong> Over the batch or over the features. In transformers, layer norm, since it doesn’t depend on the batch or the length. → <a href="../init-norm/">Normalisation</a></p>
+<p><strong>Explain attention.</strong> Each word asks (query), compares with all the others (key), and takes a weighted mixture (value). Divide by <span class="m"><math><msqrt><msub><mi>d</mi><mi>k</mi></msub></msqrt></math></span> so the softmax doesn’t saturate. → <a href="../self-attention/">Self-attention</a></p>
+<h2 id="language-models-and-agents">Language models and agents</h2>
+<p><strong>RAG or fine-tuning?</strong> Knowledge: RAG. Behaviour and form: fine-tuning. → <a href="../rag/">RAG</a></p>
+<p><strong>Your RAG gives wrong answers. What do you do?</strong> First look whether the right passage was found. Then separate search and writing. → <a href="../rag-evaluation/">Testing RAG</a></p>
+<p><strong>What’s the KV cache?</strong> Stored keys and values of earlier tokens, so that each new one costs only one row. It saves computing and costs memory. → <a href="../efficient-attention/">Faster attention</a></p>
+<p><strong>How do you protect an agent from prompt injection?</strong> Not with a prompt. Limit rights, take away one of the lethal three, ask before serious actions. → <a href="../prompt-injection/">Attacks</a></p>
+<h2 id="write-by-hand">Write by hand</h2>
+<p>Practise until it goes smoothly: k-means, logistic regression with gradient descent, a softmax that doesn’t overflow, precision and recall, self-attention, the training loop.</p>
+<figure class="example"><figcaption><b>A softmax that doesn’t overflow</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: A softmax that doesn’t overflow"><span class="k">import</span> numpy <span class="k">as</span> np
+<span class="k">def</span> softmax(z, axis=-<span class="n">1</span>):
+    z = z - z.max(axis=axis, keepdims=<span class="k">True</span>)                    <span class="m"># the largest becomes 0, so nothing explodes</span>
+    e = np.exp(z); <span class="k">return</span> e / e.sum(axis=axis, keepdims=<span class="k">True</span>)
+print(softmax(np.array([[<span class="n">1000.0</span>, <span class="n">1001.0</span>, <span class="n">999.0</span>], [<span class="n">0.0</span>, <span class="n">0.0</span>, <span class="n">0.0</span>]])).round(<span class="n">3</span>))</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: A softmax that doesn’t overflow">[[0.245 0.665 0.09 ]
+ [0.333 0.333 0.333]]</pre></figure>
+<h2 id="talk-about-your-project">Talk about your project</h2>
+<p>Problem → what you did yourself → a difficult decision and <em>why</em> → the result as a number → what you’d do differently today. Two minutes. Expect to be asked about every detail.</p>
+<h2 id="i-don-t-know">“I don’t know”</h2>
+<p>…followed by “but I’d find out like this” is a good answer. Guessing with confidence is a poor one, from people as from <a href="../hallucination/">models</a>.</p>
+<quick-check><p>How do you explain a p-value of 0.03 correctly?</p><ul><li>There’s a 3% chance that there is no effect</li><li right>If there were no effect, data this extreme or more would appear in about 3% of cases</li><li>The effect is 3% in size</li></ul><div>The first answer is the most common mistake in interviews.</div></quick-check>
+<h2 id="sources-and-further-reading">Sources and further reading</h2>
+<ul class="links"><li><a href="https://huyenchip.com/ml-interviews-book/">Chip Huyen: Machine learning interviews book</a></li><li><a href="https://www.deep-ml.com/">Deep-ML: practice problems</a></li></ul>
+<nav class="next" aria-label="Previous and next lesson" data-still><a class="next-link back" href="../system-design/"><small>Back</small>Design a machine learning system</a><a class="next-link on" href="../portfolio/"><small>Next</small>Show what you can do</a></nav>
+</main>
+</div>
+<dialog id="search-dialog" class="palette" aria-label="Search"></dialog>
+<dialog id="settings-dialog" class="settings" aria-labelledby="settings-title"></dialog>
+<dialog id="help-dialog" aria-labelledby="help-title"></dialog>
+<div id="toast" class="toast-area" role="status"></div>
+<noscript><style>.top-middle,.top-end,#menu{display:none}step-diagram,live-chart,try-code{display:block;padding:4px 20px}.frame{display:block}</style></noscript>
+<script type="module" src="../app.js"></script>
+</body>
+</html>

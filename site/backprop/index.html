@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en" data-facet="amber">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Backpropagation · AI</title>
+<meta name="description" content="A network has a million weights, and the answer was wrong. Which weight is to blame, and by how much? Backpropagation finds out for all of them in one sweep.">
+<meta name="application-name" content="AI">
+<meta name="apple-mobile-web-app-title" content="AI">
+<meta property="og:site_name" content="Promptuary AI">
+<meta property="og:title" content="Backpropagation · Promptuary AI">
+<meta property="og:description" content="A network has a million weights, and the answer was wrong. Which weight is to blame, and by how much? Backpropagation finds out for all of them in one sweep.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ai.promptuary.in/backprop/">
+<meta property="og:image" content="https://ai.promptuary.in/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Promptuary AI: logo and address">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ai.promptuary.in/backprop/">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<script>try{var t=localStorage.getItem('ai-theme')||'system',c=localStorage.getItem('ai-contrast'),e=document.documentElement,d=e.classList;d.add('js');
+if(t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches))d.add('dark');
+if(t==='sepia')d.add('theme-sepia');
+if(localStorage.getItem('ai-look')==='bold')e.dataset.look='bold';
+if(c?c==='high':matchMedia('(prefers-contrast: more)').matches)d.add('high-contrast');
+var r=JSON.parse(localStorage.getItem('ai-reading')||'{}');for(var k in r)if(/^(text|code|size|spacing|width|justify)$/.test(k))e.dataset[k]=r[k]}catch(e){}</script>
+<link rel="stylesheet" href="../promptuary.css">
+<link rel="stylesheet" href="../kit/kit.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../kit/calm.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Backpropagation","description":"A network has a million weights, and the answer was wrong. Which weight is to blame, and by how much? Backpropagation finds out for all of them in one sweep.","url":"https://ai.promptuary.in/backprop/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Lesson","educationalLevel":"Intermediate","timeRequired":"PT7M","dateModified":"2026-12-23","isPartOf":{"@type":"Course","@id":"https://ai.promptuary.in/#course","name":"Promptuary AI","url":"https://ai.promptuary.in/","description":"A free course on AI and data science, from the first line of Python to agents. Lessons with drawings, charts you can move, code that was really run, and quizzes.","provider":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}},"publisher":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}}</script>
+</head>
+<body>
+<a class="skip" href="#page">Skip to content</a>
+<header class="top">
+  <div class="top-start">
+    <button id="menu-button" class="pr-icon-btn" aria-label="Lessons" data-tooltip="Lessons" aria-expanded="false" aria-controls="menu"></button>
+    <a class="lockup" href="../"><img src="../favicon.svg" alt="" width="28" height="28"><b>Promptuary</b><span>AI</span></a>
+  </div>
+  <div class="top-middle"><button id="search-button" class="search-button" aria-haspopup="dialog"></button></div>
+  <div class="top-end">
+    <button id="search-icon" class="pr-icon-btn" aria-label="Search" data-tooltip="Search" aria-haspopup="dialog"></button>
+    <button id="theme-button" class="pr-icon-btn"></button>
+    <button id="settings-button" class="pr-icon-btn" aria-label="Settings" data-tooltip="Settings" aria-haspopup="dialog"></button>
+    <button id="help-button" class="pr-icon-btn" aria-label="Help" data-tooltip="Help" aria-haspopup="dialog"></button>
+  </div>
+</header>
+<div class="frame">
+  <nav id="menu" aria-label="Lessons"></nav>
+  <main id="page" tabindex="-1" class="guide" data-at="backprop">
+<p class="facts" data-still><span>Deep learning foundations</span><span>Intermediate</span><span>7 min</span></p>
+<h1>Backpropagation</h1>
+<p class="lead">A network has a million weights, and the answer was wrong. Which weight is to blame, and by how much? Backpropagation finds out for all of them in one sweep.</p>
+<h2 id="forward-then-backward">Forward, then backward</h2>
+<p><strong>Forward:</strong> put the input in, compute layer by layer, keep the values in between, get the loss.</p>
+<p><strong>Backward:</strong> start at the loss with the number 1. Walk back. At each step, multiply by the local slope. That is the <a href="../gradients/">chain rule</a>, and nothing more.</p>
+<step-diagram name="backprop" heading="Follow the blame through a small network"><noscript><p><b>Follow the blame through a small network</b></p><ol><li><b>Forward:</b> the input goes through the first layer.</li><li>The output adds up what the neurons say.</li><li>The answer was 0.3 and should be 1. That is the loss.</li><li><b>Backward:</b> “a larger output would have been better, by this much.”</li><li>The blame is shared out by weight. The connection with weight 2.0 gets a large part …</li><li>… and the one with 0.5 a small part. Now every weight knows its slope.</li></ol></noscript></step-diagram>
+<p>The clever part is the direction. Going backwards, all the gradients together cost only about two to three times as much as one forward pass. Testing each weight on its own would need a million passes.</p>
+<h2 id="local-rules">Local rules</h2>
+<p>Each operation only needs to know its own slope:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>What it does with the incoming gradient</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="m"><math><mrow><mi>a</mi><mo>+</mo><mi>b</mi></mrow></math></span></td>
+<td>passes it on unchanged to both</td>
+</tr>
+<tr>
+<td><span class="m"><math><mrow><mi>a</mi><mo>×</mo><mi>b</mi></mrow></math></span></td>
+<td>gives <span class="m"><math><mi>a</mi></math></span> the gradient times <span class="m"><math><mi>b</mi></math></span>, and <span class="m"><math><mi>b</mi></math></span> the gradient times <span class="m"><math><mi>a</mi></math></span></td>
+</tr>
+<tr>
+<td><span class="m"><math><mrow><mrow><mi>max</mi><mo>⁡</mo></mrow><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>0</mn><mo separator="true">,</mo><mi>a</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math></span></td>
+<td>passes it on if <span class="m"><math><mrow><mi>a</mi><mo>&gt;</mo><mn>0</mn></mrow></math></span>, else nothing</td>
+</tr>
+<tr>
+<td>used twice</td>
+<td>adds up what comes back</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="an-autograd-engine-in-25-lines">An autograd engine in 25 lines</h2>
+<p>PyTorch does the same, for tensors. This toy version does it for single numbers. It follows Andrej Karpathy’s <em>micrograd</em>.</p>
+<figure class="example"><figcaption><b>Backpropagation from scratch</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: Backpropagation from scratch"><span class="k">class</span> Value:
+    <span class="k">def</span> __init__(self, data, parents=(), back=<span class="k">lambda</span>: <span class="k">None</span>):
+        self.data, self.grad, self.parents, self.back = data, <span class="n">0.0</span>, parents, back
+    <span class="k">def</span> __add__(self, other):
+        out = Value(self.data + other.data, (self, other))
+        <span class="k">def</span> back(): self.grad += out.grad; other.grad += out.grad
+        out.back = back; <span class="k">return</span> out
+    <span class="k">def</span> __mul__(self, other):
+        out = Value(self.data * other.data, (self, other))
+        <span class="k">def</span> back(): self.grad += other.data * out.grad; other.grad += self.data * out.grad
+        out.back = back; <span class="k">return</span> out
+    <span class="k">def</span> relu(self):
+        out = Value(max(<span class="n">0</span>, self.data), (self,))
+        <span class="k">def</span> back(): self.grad += (out.data &#62; <span class="n">0</span>) * out.grad
+        out.back = back; <span class="k">return</span> out
+    <span class="k">def</span> backward(self):
+        order, seen = [], set()
+        <span class="k">def</span> visit(v):
+            <span class="k">if</span> v <span class="k">not</span> <span class="k">in</span> seen:
+                seen.add(v); [visit(p) <span class="k">for</span> p <span class="k">in</span> v.parents]; order.append(v)
+        visit(self); self.grad = <span class="n">1.0</span>
+        <span class="k">for</span> v <span class="k">in</span> reversed(order): v.back()
+
+w, x, b, v = Value(<span class="n">2.0</span>), Value(<span class="n">3.0</span>), Value(-<span class="n">1.0</span>), Value(<span class="n">0.5</span>)
+out = (w * x + b).relu() * v
+out.backward()
+print(<span class="s">&#34;result&#34;</span>, out.data, <span class="s">&#34;| gradients: w&#34;</span>, w.grad, <span class="s">&#34; b&#34;</span>, b.grad, <span class="s">&#34; v&#34;</span>, v.grad)
+
+<span class="k">import</span> torch
+W, B, V = (torch.tensor(n, requires_grad=<span class="k">True</span>) <span class="k">for</span> n <span class="k">in</span> (<span class="n">2.0</span>, -<span class="n">1.0</span>, <span class="n">0.5</span>))
+(torch.relu(W * <span class="n">3.0</span> + B) * V).backward()
+print(<span class="s">&#34;PyTorch agrees:&#34;</span>, W.grad.item(), B.grad.item(), V.grad.item())</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: Backpropagation from scratch">result 2.5 | gradients: w 1.5  b 0.5  v 5.0
+PyTorch agrees: 1.5 0.5 5.0</pre></figure>
+<p>Note the <code>+=</code>. Forgetting it is the classic mistake: a value that is used twice would lose half of its gradient.</p>
+<h2 id="what-it-costs">What it costs</h2>
+<p>The values in between must stay in memory until the backward pass. That’s why training needs far more memory than using a model. <strong>Gradient checkpointing</strong> saves memory: it throws some of them away and computes them again when needed.</p>
+<quick-check><p>Why does backpropagation go from the end to the beginning?</p><ul><li>Because the loss is at the end by tradition</li><li right>There is one loss and many weights, so going backwards computes all gradients in one sweep</li><li>It could go forwards at the same cost</li></ul><div>Forward mode needs one sweep for each weight. Backward mode needs one for each output, and there is only one.</div></quick-check>
+<h2 id="sources-and-further-reading">Sources and further reading</h2>
+<ul class="links"><li><a href="https://karpathy.ai/zero-to-hero.html">Karpathy: The spelled-out intro to neural networks and backpropagation</a></li><li><a href="https://github.com/karpathy/micrograd">Karpathy: micrograd</a></li><li><a href="https://colah.github.io/posts/2015-08-Backprop/">Christopher Olah: Calculus on computational graphs</a></li><li><a href="https://www.3blue1brown.com/lessons/backpropagation">3Blue1Brown: Backpropagation</a></li></ul>
+<nav class="next" aria-label="Previous and next lesson" data-still><a class="next-link back" href="../loss-functions/"><small>Back</small>Loss functions</a><a class="next-link on" href="../pytorch/"><small>Next</small>PyTorch</a></nav>
+</main>
+</div>
+<dialog id="search-dialog" class="palette" aria-label="Search"></dialog>
+<dialog id="settings-dialog" class="settings" aria-labelledby="settings-title"></dialog>
+<dialog id="help-dialog" aria-labelledby="help-title"></dialog>
+<div id="toast" class="toast-area" role="status"></div>
+<noscript><style>.top-middle,.top-end,#menu{display:none}step-diagram,live-chart,try-code{display:block;padding:4px 20px}.frame{display:block}</style></noscript>
+<script type="module" src="../app.js"></script>
+</body>
+</html>

@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en" data-facet="amber">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vision transformers · AI</title>
+<meta name="description" content="Cut a photo into squares, treat each as a word, and give them to a transformer. It sounds too simple. With enough data, it beats convolutions.">
+<meta name="application-name" content="AI">
+<meta name="apple-mobile-web-app-title" content="AI">
+<meta property="og:site_name" content="Promptuary AI">
+<meta property="og:title" content="Vision transformers · Promptuary AI">
+<meta property="og:description" content="Cut a photo into squares, treat each as a word, and give them to a transformer. It sounds too simple. With enough data, it beats convolutions.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ai.promptuary.in/vit/">
+<meta property="og:image" content="https://ai.promptuary.in/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Promptuary AI: logo and address">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ai.promptuary.in/vit/">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<script>try{var t=localStorage.getItem('ai-theme')||'system',c=localStorage.getItem('ai-contrast'),e=document.documentElement,d=e.classList;d.add('js');
+if(t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches))d.add('dark');
+if(t==='sepia')d.add('theme-sepia');
+if(localStorage.getItem('ai-look')==='bold')e.dataset.look='bold';
+if(c?c==='high':matchMedia('(prefers-contrast: more)').matches)d.add('high-contrast');
+var r=JSON.parse(localStorage.getItem('ai-reading')||'{}');for(var k in r)if(/^(text|code|size|spacing|width|justify)$/.test(k))e.dataset[k]=r[k]}catch(e){}</script>
+<link rel="stylesheet" href="../promptuary.css">
+<link rel="stylesheet" href="../kit/kit.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../kit/calm.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Vision transformers","description":"Cut a photo into squares, treat each as a word, and give them to a transformer. It sounds too simple. With enough data, it beats convolutions.","url":"https://ai.promptuary.in/vit/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Lesson","educationalLevel":"Intermediate","timeRequired":"PT6M","dateModified":"2026-12-23","isPartOf":{"@type":"Course","@id":"https://ai.promptuary.in/#course","name":"Promptuary AI","url":"https://ai.promptuary.in/","description":"A free course on AI and data science, from the first line of Python to agents. Lessons with drawings, charts you can move, code that was really run, and quizzes.","provider":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}},"publisher":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}}</script>
+</head>
+<body>
+<a class="skip" href="#page">Skip to content</a>
+<header class="top">
+  <div class="top-start">
+    <button id="menu-button" class="pr-icon-btn" aria-label="Lessons" data-tooltip="Lessons" aria-expanded="false" aria-controls="menu"></button>
+    <a class="lockup" href="../"><img src="../favicon.svg" alt="" width="28" height="28"><b>Promptuary</b><span>AI</span></a>
+  </div>
+  <div class="top-middle"><button id="search-button" class="search-button" aria-haspopup="dialog"></button></div>
+  <div class="top-end">
+    <button id="search-icon" class="pr-icon-btn" aria-label="Search" data-tooltip="Search" aria-haspopup="dialog"></button>
+    <button id="theme-button" class="pr-icon-btn"></button>
+    <button id="settings-button" class="pr-icon-btn" aria-label="Settings" data-tooltip="Settings" aria-haspopup="dialog"></button>
+    <button id="help-button" class="pr-icon-btn" aria-label="Help" data-tooltip="Help" aria-haspopup="dialog"></button>
+  </div>
+</header>
+<div class="frame">
+  <nav id="menu" aria-label="Lessons"></nav>
+  <main id="page" tabindex="-1" class="guide" data-at="vit">
+<p class="facts" data-still><span>Computer vision</span><span>Intermediate</span><span>6 min</span></p>
+<h1>Vision transformers</h1>
+<p class="lead">Cut a photo into squares, treat each as a word, and give them to a transformer. It sounds too simple. With enough data, it beats convolutions.</p>
+<h2 id="how-it-works">How it works</h2>
+<step-diagram name="vit" heading="A photo becomes a sentence"><noscript><p><b>A photo becomes a sentence</b></p><ol><li>Cut the photo into squares, like a jigsaw puzzle.</li><li>Turn each square into a vector. Now it’s like a word.</li><li>Add where it was, since a transformer doesn’t know the order.</li><li>An ordinary transformer reads the “sentence”.</li><li>The average of all patches says what’s in the picture.</li></ol></noscript></step-diagram>
+<ol>
+<li>Cut the image into patches, say 16 × 16 pixels. 224 × 224 gives 196 patches.</li>
+<li>Flatten each patch and multiply it with a matrix. Now it is a vector, a “visual word”.</li>
+<li>Add a position, or the transformer won’t know where each patch was.</li>
+<li>Run an ordinary <a href="../transformer-block/">transformer</a>.</li>
+<li>Take the average, or a special extra token, and classify.</li>
+</ol>
+<figure class="example"><figcaption><b>Patches in three lines</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: Patches in three lines"><span class="k">import</span> torch
+<span class="k">from</span> torch <span class="k">import</span> nn
+image = torch.randn(<span class="n">1</span>, <span class="n">3</span>, <span class="n">224</span>, <span class="n">224</span>)
+to_patches = nn.Conv2d(<span class="n">3</span>, <span class="n">768</span>, kernel_size=<span class="n">16</span>, stride=<span class="n">16</span>)       <span class="m"># cut and multiply in one step</span>
+words = to_patches(image).flatten(<span class="n">2</span>).transpose(<span class="n">1</span>, <span class="n">2</span>)
+print(tuple(words.shape), <span class="s">&#34;→ batch, patches, size of a vector&#34;</span>)</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: Patches in three lines">(1, 196, 768) → batch, patches, size of a vector</pre></figure>
+<h2 id="convolution-or-attention">Convolution or attention?</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<td></td>
+<th>CNN</th>
+<th>Vision transformer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Built-in knowledge</td>
+<td>neighbours matter, position doesn’t</td>
+<td>almost none</td>
+</tr>
+<tr>
+<td>Little data</td>
+<td>better</td>
+<td>worse, unless pretrained</td>
+</tr>
+<tr>
+<td>Very much data</td>
+<td>good</td>
+<td>better</td>
+</tr>
+<tr>
+<td>Looks at the whole image</td>
+<td>only in deep layers</td>
+<td>from the first layer</td>
+</tr>
+<tr>
+<td>Cost of larger images</td>
+<td>grows with the pixels</td>
+<td>grows with the square of the patches</td>
+</tr>
+</tbody>
+</table></div>
+<p>A CNN knows from birth how images work. A transformer has to learn it, but isn’t limited by it either.</p>
+<h2 id="better-versions">Better versions</h2>
+<ul>
+<li><strong>DeiT:</strong> trains with ImageNet alone, thanks to strong augmentation and a teacher.</li>
+<li><strong>Swin:</strong> attention only inside small windows that shift from layer to layer. Good for large images and detection.</li>
+<li><strong>Hybrids:</strong> convolution at the start, attention later.</li>
+</ul>
+<p>Since transformers now read images, text and sound in the same way, they can be mixed in one model. That is the way to <a href="../multimodal/">multimodal models</a>.</p>
+<quick-check><p>An image of 384 × 384 is cut into 16 × 16 patches. How many are there?</p><ul><li>196</li><li right>576</li><li>1,024</li></ul><div>384 / 16 = 24, and 24 × 24 = 576. Attention then compares 576 × 576 pairs.</div></quick-check>
+<h2 id="sources-and-further-reading">Sources and further reading</h2>
+<ul class="links"><li><a href="https://arxiv.org/abs/2010.11929">Dosovitskiy and others: An image is worth 16x16 words</a></li><li><a href="https://arxiv.org/abs/2103.14030">Liu and others: Swin transformer</a></li><li><a href="https://huggingface.co/learn/computer-vision-course">Hugging Face: Community computer vision course</a></li></ul>
+<nav class="next" aria-label="Previous and next lesson" data-still><a class="next-link back" href="../segmentation/"><small>Back</small>Outline objects</a><a class="next-link on" href="../self-supervised-vision/"><small>Next</small>Seeing without labels</a></nav>
+</main>
+</div>
+<dialog id="search-dialog" class="palette" aria-label="Search"></dialog>
+<dialog id="settings-dialog" class="settings" aria-labelledby="settings-title"></dialog>
+<dialog id="help-dialog" aria-labelledby="help-title"></dialog>
+<div id="toast" class="toast-area" role="status"></div>
+<noscript><style>.top-middle,.top-end,#menu{display:none}step-diagram,live-chart,try-code{display:block;padding:4px 20px}.frame{display:block}</style></noscript>
+<script type="module" src="../app.js"></script>
+</body>
+</html>

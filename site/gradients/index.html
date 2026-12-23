@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en" data-facet="amber">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gradients and the chain rule · AI</title>
+<meta name="description" content="A model has many numbers, not one. The gradient collects the slope for each of them. The chain rule tells you how to get it through many steps.">
+<meta name="application-name" content="AI">
+<meta name="apple-mobile-web-app-title" content="AI">
+<meta property="og:site_name" content="Promptuary AI">
+<meta property="og:title" content="Gradients and the chain rule · Promptuary AI">
+<meta property="og:description" content="A model has many numbers, not one. The gradient collects the slope for each of them. The chain rule tells you how to get it through many steps.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ai.promptuary.in/gradients/">
+<meta property="og:image" content="https://ai.promptuary.in/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Promptuary AI: logo and address">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ai.promptuary.in/gradients/">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<script>try{var t=localStorage.getItem('ai-theme')||'system',c=localStorage.getItem('ai-contrast'),e=document.documentElement,d=e.classList;d.add('js');
+if(t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches))d.add('dark');
+if(t==='sepia')d.add('theme-sepia');
+if(localStorage.getItem('ai-look')==='bold')e.dataset.look='bold';
+if(c?c==='high':matchMedia('(prefers-contrast: more)').matches)d.add('high-contrast');
+var r=JSON.parse(localStorage.getItem('ai-reading')||'{}');for(var k in r)if(/^(text|code|size|spacing|width|justify)$/.test(k))e.dataset[k]=r[k]}catch(e){}</script>
+<link rel="stylesheet" href="../promptuary.css">
+<link rel="stylesheet" href="../kit/kit.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../kit/calm.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Gradients and the chain rule","description":"A model has many numbers, not one. The gradient collects the slope for each of them. The chain rule tells you how to get it through many steps.","url":"https://ai.promptuary.in/gradients/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Lesson","educationalLevel":"Intermediate","timeRequired":"PT7M","dateModified":"2026-12-23","isPartOf":{"@type":"Course","@id":"https://ai.promptuary.in/#course","name":"Promptuary AI","url":"https://ai.promptuary.in/","description":"A free course on AI and data science, from the first line of Python to agents. Lessons with drawings, charts you can move, code that was really run, and quizzes.","provider":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}},"publisher":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}}</script>
+</head>
+<body>
+<a class="skip" href="#page">Skip to content</a>
+<header class="top">
+  <div class="top-start">
+    <button id="menu-button" class="pr-icon-btn" aria-label="Lessons" data-tooltip="Lessons" aria-expanded="false" aria-controls="menu"></button>
+    <a class="lockup" href="../"><img src="../favicon.svg" alt="" width="28" height="28"><b>Promptuary</b><span>AI</span></a>
+  </div>
+  <div class="top-middle"><button id="search-button" class="search-button" aria-haspopup="dialog"></button></div>
+  <div class="top-end">
+    <button id="search-icon" class="pr-icon-btn" aria-label="Search" data-tooltip="Search" aria-haspopup="dialog"></button>
+    <button id="theme-button" class="pr-icon-btn"></button>
+    <button id="settings-button" class="pr-icon-btn" aria-label="Settings" data-tooltip="Settings" aria-haspopup="dialog"></button>
+    <button id="help-button" class="pr-icon-btn" aria-label="Help" data-tooltip="Help" aria-haspopup="dialog"></button>
+  </div>
+</header>
+<div class="frame">
+  <nav id="menu" aria-label="Lessons"></nav>
+  <main id="page" tabindex="-1" class="guide" data-at="gradients">
+<p class="facts" data-still><span>Maths you will use</span><span>Intermediate</span><span>7 min</span></p>
+<h1>Gradients and the chain rule</h1>
+<p class="lead">A model has many numbers, not one. The gradient collects the slope for each of them. The chain rule tells you how to get it through many steps.</p>
+<h2 id="partial-derivatives-and-the-gradient">Partial derivatives and the gradient</h2>
+<p>A partial derivative <span class="m"><math><mfrac><mrow><mi>∂</mi><mi>f</mi></mrow><mrow><mi>∂</mi><mi>x</mi></mrow></mfrac></math></span> is the slope when only <span class="m"><math><mi>x</mi></math></span> moves and everything else stands still. Put all of them in one vector and you have the <strong>gradient</strong>:</p>
+<div class="maths" tabindex="0" role="region" aria-label="Formula 1"><math display="block" class="tml-display" style="display:block math;"><mrow><mo form="prefix" stretchy="false">∇</mo><mi>f</mi><mo>=</mo><mrow><mo fence="true" form="prefix" stretchy="true">(</mo><mfrac><mrow><mi>∂</mi><mi>f</mi></mrow><mrow><mi>∂</mi><msub><mi>x</mi><mn>1</mn></msub></mrow></mfrac><mo separator="true">,</mo><mi>…</mi><mo separator="true">,</mo><mfrac><mrow><mi>∂</mi><mi>f</mi></mrow><mrow><mi>∂</mi><msub><mi>x</mi><mi>n</mi></msub></mrow></mfrac><mo fence="true" form="postfix" stretchy="true">)</mo></mrow></mrow></math></div>
+<p>It points in the direction in which <span class="m"><math><mi>f</mi></math></span> grows <strong>fastest</strong>. Go the opposite way and <span class="m"><math><mi>f</mi></math></span> shrinks fastest. Picture a hiker in fog: the gradient is the direction in which the ground under your feet rises most steeply.</p>
+<h2 id="the-chain-rule">The chain rule</h2>
+<p>If <span class="m"><math><mi>y</mi></math></span> depends on <span class="m"><math><mi>u</mi></math></span>, and <span class="m"><math><mi>u</mi></math></span> depends on <span class="m"><math><mi>x</mi></math></span>, the effects multiply:</p>
+<div class="maths" tabindex="0" role="region" aria-label="Formula 2"><math display="block" class="tml-display" style="display:block math;"><mrow><mfrac><mrow><mi>d</mi><mi>y</mi></mrow><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mi>d</mi><mi>y</mi></mrow><mrow><mi>d</mi><mi>u</mi></mrow></mfrac><mo>⋅</mo><mfrac><mrow><mi>d</mi><mi>u</mi></mrow><mrow><mi>d</mi><mi>x</mi></mrow></mfrac></mrow></math></div>
+<p>Three gears: if the first turns the second twice as fast, and the second turns the third three times as fast, the first turns the third six times as fast.</p>
+<p>A neural network is a long chain of simple steps. <strong>Backpropagation</strong> is the chain rule, worked out from the end to the beginning. If something is used twice, its effects from both paths are <strong>added</strong>.</p>
+<step-diagram name="chain-rule" heading="Work backwards through a small calculation"><noscript><p><b>Work backwards through a small calculation</b></p><ol><li><b>Forward:</b> 2 times 3 is 6.</li><li>Plus 1 is 7. Squared, that is a loss of 49.</li><li><b>Backward:</b> the slope of a square is 2 · 7 = 14.</li><li>A plus passes the slope on unchanged.</li><li>So the other input gets 14 as well.</li><li>A product passes on the slope times the <b>other</b> input: 14 · 2.</li><li>And for x: 14 · 3.</li></ol></noscript></step-diagram>
+<figure class="example"><figcaption><b>By hand, and by PyTorch</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: By hand, and by PyTorch"><span class="k">import</span> torch
+
+w = torch.tensor(<span class="n">2.0</span>, requires_grad=<span class="k">True</span>)
+b = torch.tensor(<span class="n">1.0</span>, requires_grad=<span class="k">True</span>)
+x, target = <span class="n">3.0</span>, <span class="n">10.0</span>
+
+guess = w * x + b                  <span class="m"># 7</span>
+loss = (guess - target) ** <span class="n">2</span>       <span class="m"># 9</span>
+loss.backward()                    <span class="m"># the chain rule, for every number at once</span>
+
+print(<span class="s">&#34;PyTorch:&#34;</span>, w.grad.item(), b.grad.item())
+print(<span class="s">&#34;By hand:&#34;</span>, <span class="n">2</span> * (<span class="n">7</span> - <span class="n">10</span>) * <span class="n">3</span>, <span class="n">2</span> * (<span class="n">7</span> - <span class="n">10</span>) * <span class="n">1</span>)</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: By hand, and by PyTorch">PyTorch: -18.0 -6.0
+By hand: -18 -6</pre></figure>
+<h2 id="jacobian-and-hessian">Jacobian and Hessian</h2>
+<ul>
+<li>If a function has many inputs <strong>and</strong> many outputs, its derivatives form a matrix, the <strong>Jacobian</strong>. The chain rule becomes a product of matrices.</li>
+<li>The second derivatives of a function with one output form the <strong>Hessian</strong>. It describes how the ground curves. For a model with a million parameters it would have <span class="m"><math><msup><mn>10</mn><mn>12</mn></msup></math></span> numbers, so deep learning works around it.</li>
+</ul>
+<h2 id="rules-for-vectors">Rules for vectors</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Gradient by <span class="m"><math><mi>𝐱</mi></math></span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="m"><math><mrow><msup><mi>𝐚</mi><mi>⊤</mi></msup><mi>𝐱</mi></mrow></math></span></td>
+<td><span class="m"><math><mi>𝐚</mi></math></span></td>
+</tr>
+<tr>
+<td><span class="m"><math><mrow><msup><mi>𝐱</mi><mi>⊤</mi></msup><mi>𝐱</mi></mrow></math></span></td>
+<td><span class="m"><math><mrow><mn>2</mn><mi>𝐱</mi></mrow></math></span></td>
+</tr>
+<tr>
+<td><span class="m"><math><mrow><mi>‖</mi><mi>A</mi><mi>𝐱</mi><mo>−</mo><mi>𝐛</mi><msup><mi>‖</mi><mn>2</mn></msup></mrow></math></span></td>
+<td><span class="m"><math><mrow><mn>2</mn><msup><mi>A</mi><mi class="tml-lrg-pad">⊤</mi></msup><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>A</mi><mi>𝐱</mi><mo>−</mo><mi>𝐛</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math></span></td>
+</tr>
+</tbody>
+</table></div>
+<p>A gradient always has the shape of the thing you take it by. That check finds most mistakes.</p>
+<quick-check><p>A weight influences the loss through two different paths. What is its gradient?</p><ul><li>The larger of the two</li><li>The product of both</li><li right>The sum of both</li></ul><div>Along one path you multiply. Different paths you add.</div></quick-check>
+<h2 id="sources-and-further-reading">Sources and further reading</h2>
+<ul class="links"><li><a href="https://explained.ai/matrix-calculus/">The Matrix Calculus You Need For Deep Learning</a></li><li><a href="https://cs231n.github.io/optimization-2/">Stanford CS231n: Backpropagation, intuitions</a></li><li><a href="https://d2l.ai/chapter_preliminaries/autograd.html">Dive into Deep Learning: Automatic differentiation</a></li></ul>
+<nav class="next" aria-label="Previous and next lesson" data-still><a class="next-link back" href="../derivatives/"><small>Back</small>Derivatives</a><a class="next-link on" href="../optimisation/"><small>Next</small>Optimisation</a></nav>
+</main>
+</div>
+<dialog id="search-dialog" class="palette" aria-label="Search"></dialog>
+<dialog id="settings-dialog" class="settings" aria-labelledby="settings-title"></dialog>
+<dialog id="help-dialog" aria-labelledby="help-title"></dialog>
+<div id="toast" class="toast-area" role="status"></div>
+<noscript><style>.top-middle,.top-end,#menu{display:none}step-diagram,live-chart,try-code{display:block;padding:4px 20px}.frame{display:block}</style></noscript>
+<script type="module" src="../app.js"></script>
+</body>
+</html>

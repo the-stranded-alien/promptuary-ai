@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en" data-facet="amber">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clean data · AI</title>
+<meta name="description" content="Real data has typing errors, gaps, duplicates and three spellings of the same city. Cleaning is not the boring part before the work. It is much of the work.">
+<meta name="application-name" content="AI">
+<meta name="apple-mobile-web-app-title" content="AI">
+<meta property="og:site_name" content="Promptuary AI">
+<meta property="og:title" content="Clean data · Promptuary AI">
+<meta property="og:description" content="Real data has typing errors, gaps, duplicates and three spellings of the same city. Cleaning is not the boring part before the work. It is much of the work.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ai.promptuary.in/cleaning/">
+<meta property="og:image" content="https://ai.promptuary.in/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Promptuary AI: logo and address">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ai.promptuary.in/cleaning/">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<script>try{var t=localStorage.getItem('ai-theme')||'system',c=localStorage.getItem('ai-contrast'),e=document.documentElement,d=e.classList;d.add('js');
+if(t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches))d.add('dark');
+if(t==='sepia')d.add('theme-sepia');
+if(localStorage.getItem('ai-look')==='bold')e.dataset.look='bold';
+if(c?c==='high':matchMedia('(prefers-contrast: more)').matches)d.add('high-contrast');
+var r=JSON.parse(localStorage.getItem('ai-reading')||'{}');for(var k in r)if(/^(text|code|size|spacing|width|justify)$/.test(k))e.dataset[k]=r[k]}catch(e){}</script>
+<link rel="stylesheet" href="../promptuary.css">
+<link rel="stylesheet" href="../kit/kit.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../kit/calm.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Clean data","description":"Real data has typing errors, gaps, duplicates and three spellings of the same city. Cleaning is not the boring part before the work. It is much of the work.","url":"https://ai.promptuary.in/cleaning/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Lesson","educationalLevel":"Beginner","timeRequired":"PT7M","dateModified":"2026-12-23","isPartOf":{"@type":"Course","@id":"https://ai.promptuary.in/#course","name":"Promptuary AI","url":"https://ai.promptuary.in/","description":"A free course on AI and data science, from the first line of Python to agents. Lessons with drawings, charts you can move, code that was really run, and quizzes.","provider":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}},"publisher":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}}</script>
+</head>
+<body>
+<a class="skip" href="#page">Skip to content</a>
+<header class="top">
+  <div class="top-start">
+    <button id="menu-button" class="pr-icon-btn" aria-label="Lessons" data-tooltip="Lessons" aria-expanded="false" aria-controls="menu"></button>
+    <a class="lockup" href="../"><img src="../favicon.svg" alt="" width="28" height="28"><b>Promptuary</b><span>AI</span></a>
+  </div>
+  <div class="top-middle"><button id="search-button" class="search-button" aria-haspopup="dialog"></button></div>
+  <div class="top-end">
+    <button id="search-icon" class="pr-icon-btn" aria-label="Search" data-tooltip="Search" aria-haspopup="dialog"></button>
+    <button id="theme-button" class="pr-icon-btn"></button>
+    <button id="settings-button" class="pr-icon-btn" aria-label="Settings" data-tooltip="Settings" aria-haspopup="dialog"></button>
+    <button id="help-button" class="pr-icon-btn" aria-label="Help" data-tooltip="Help" aria-haspopup="dialog"></button>
+  </div>
+</header>
+<div class="frame">
+  <nav id="menu" aria-label="Lessons"></nav>
+  <main id="page" tabindex="-1" class="guide" data-at="cleaning">
+<p class="facts" data-still><span>Working with data</span><span>Beginner</span><span>7 min</span></p>
+<h1>Clean data</h1>
+<p class="lead">Real data has typing errors, gaps, duplicates and three spellings of the same city. Cleaning is not the boring part before the work. It <em>is</em> much of the work.</p>
+<h2 id="a-messy-table">A messy table</h2>
+<figure class="example"><figcaption><b>Clean it step by step</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: Clean it step by step"><span class="k">import</span> pandas <span class="k">as</span> pd
+
+raw = pd.DataFrame({
+    <span class="s">&#34;City&#34;</span>: [<span class="s">&#34; oslo&#34;</span>, <span class="s">&#34;Oslo &#34;</span>, <span class="s">&#34;OSLO&#34;</span>, <span class="s">&#34;Pune&#34;</span>, <span class="k">None</span>, <span class="s">&#34;Pune&#34;</span>],
+    <span class="s">&#34;Price&#34;</span>: [<span class="s">&#34;12,5&#34;</span>, <span class="s">&#34;8.0&#34;</span>, <span class="s">&#34;8.0&#34;</span>, <span class="s">&#34;-3&#34;</span>, <span class="s">&#34;15&#34;</span>, <span class="s">&#34;15&#34;</span>],
+    <span class="s">&#34;Day&#34;</span>: [<span class="s">&#34;2026-03-01&#34;</span>, <span class="s">&#34;2026-03-02&#34;</span>, <span class="s">&#34;2026-03-02&#34;</span>, <span class="s">&#34;2026-02-30&#34;</span>, <span class="s">&#34;2026-03-05&#34;</span>, <span class="s">&#34;2026-03-06&#34;</span>],
+})
+clean = (raw.rename(columns=str.lower)
+    .assign(city=<span class="k">lambda</span> t: t.city.str.strip().str.title(),
+            price=<span class="k">lambda</span> t: pd.to_numeric(t.price.str.replace(<span class="s">&#34;,&#34;</span>, <span class="s">&#34;.&#34;</span>), errors=<span class="s">&#34;coerce&#34;</span>),
+            day=<span class="k">lambda</span> t: pd.to_datetime(t.day, errors=<span class="s">&#34;coerce&#34;</span>))
+    .drop_duplicates())
+clean.loc[clean.price &#60; <span class="n">0</span>, <span class="s">&#34;price&#34;</span>] = <span class="k">None</span>
+print(clean)
+print(<span class="s">&#34;missing:&#34;</span>, clean.isna().sum().to_dict())</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: Clean it step by step">   city  price        day
+0  Oslo   12.5 2026-03-01
+1  Oslo    8.0 2026-03-02
+3  Pune    NaN        NaT
+4   NaN   15.0 2026-03-05
+5  Pune   15.0 2026-03-06
+missing: {'city': 1, 'price': 1, 'day': 1}</pre></figure>
+<p><code>errors=&quot;coerce&quot;</code> turns what can’t be read into a missing value instead of stopping. Then <strong>count</strong> how many there are. If half a column disappears, your reading rule is wrong, not the data.</p>
+<h2 id="why-is-a-value-missing">Why is a value missing?</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Reason</th>
+<th>Example</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pure chance</td>
+<td>A sensor lost a packet</td>
+<td>Dropping or filling is fine</td>
+</tr>
+<tr>
+<td>It depends on something you know</td>
+<td>Young people skip the income question</td>
+<td>Fill it using the other columns</td>
+</tr>
+<tr>
+<td>It depends on the value itself</td>
+<td>People with high incomes skip it</td>
+<td>No easy cure. Add a column “was missing”, and say so</td>
+</tr>
+<tr>
+<td>It doesn’t apply</td>
+<td>“Date of cancellation” for active customers</td>
+<td>Not missing at all: this is information</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="filling-gaps">Filling gaps</h2>
+<figure class="example"><figcaption><b>Fill, and remember that you filled</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: Fill, and remember that you filled"><span class="k">import</span> numpy <span class="k">as</span> np
+<span class="k">from</span> sklearn.impute <span class="k">import</span> KNNImputer, SimpleImputer
+X = np.array([[<span class="n">1.0</span>, <span class="n">10</span>], [<span class="n">2</span>, <span class="n">20</span>], [<span class="n">3</span>, np.nan], [<span class="n">4</span>, <span class="n">40</span>], [<span class="n">5</span>, <span class="n">50</span>]])
+print(SimpleImputer(strategy=<span class="s">&#34;median&#34;</span>, add_indicator=<span class="k">True</span>).fit_transform(X)[<span class="n">2</span>])
+print(KNNImputer(n_neighbors=<span class="n">2</span>).fit_transform(X)[<span class="n">2</span>])</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: Fill, and remember that you filled">[ 3. 30.  1.]
+[ 3. 30.]</pre></figure>
+<p>The first one fills with the median and adds a column that says “this was missing”. The second looks at the most similar rows. Learn the filling values from the <strong>training data only</strong>, or information leaks from the test set. <a href="../pipelines/">Pipelines</a> do that for you.</p>
+<h2 id="extreme-values">Extreme values</h2>
+<p>An outlier can be a mistake (an age of 999), or the most interesting row in the table (a fraud). Find out before you delete.</p>
+<ul>
+<li>A common rule marks values more than 1.5 interquartile ranges outside the middle half. It’s a reason to look, not a reason to delete.</li>
+<li>Use robust measures: the median instead of the mean.</li>
+<li>A logarithm tames long tails such as prices and incomes.</li>
+</ul>
+<h2 id="keep-the-original">Keep the original</h2>
+<p>Never change the raw file. Write every step as code, so that you can repeat it next month and explain it to others. Then test the result: no negative prices, no duplicate IDs, dates within the right years.</p>
+<quick-check><p>30% of the values in “date of last purchase” are missing. What do you check first?</p><ul><li>Fill in the median date</li><li right>Whether these people have ever bought anything</li><li>Delete those rows</li></ul><div>Here “missing” probably means “never bought”. That is information, and deleting or filling it would destroy it.</div></quick-check>
+<h2 id="sources-and-further-reading">Sources and further reading</h2>
+<ul class="links"><li><a href="https://pandas.pydata.org/docs/user_guide/missing_data.html">pandas: Working with missing data</a></li><li><a href="https://scikit-learn.org/stable/modules/impute.html">scikit-learn: Imputation of missing values</a></li><li><a href="https://www.kaggle.com/learn/data-cleaning">Kaggle Learn: Data Cleaning</a></li></ul>
+<nav class="next" aria-label="Previous and next lesson" data-still><a class="next-link back" href="../sql-windows/"><small>Back</small>SQL window functions</a><a class="next-link on" href="../eda/"><small>Next</small>Explore data</a></nav>
+</main>
+</div>
+<dialog id="search-dialog" class="palette" aria-label="Search"></dialog>
+<dialog id="settings-dialog" class="settings" aria-labelledby="settings-title"></dialog>
+<dialog id="help-dialog" aria-labelledby="help-title"></dialog>
+<div id="toast" class="toast-area" role="status"></div>
+<noscript><style>.top-middle,.top-end,#menu{display:none}step-diagram,live-chart,try-code{display:block;padding:4px 20px}.frame{display:block}</style></noscript>
+<script type="module" src="../app.js"></script>
+</body>
+</html>

@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en" data-facet="amber">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Search millions of vectors · AI</title>
+<meta name="description" content="Comparing a question with ten thousand vectors takes a millisecond. With a hundred million, it takes too long. The trick: almost always finding the nearest…">
+<meta name="application-name" content="AI">
+<meta name="apple-mobile-web-app-title" content="AI">
+<meta property="og:site_name" content="Promptuary AI">
+<meta property="og:title" content="Search millions of vectors · Promptuary AI">
+<meta property="og:description" content="Comparing a question with ten thousand vectors takes a millisecond. With a hundred million, it takes too long. The trick: almost always finding the nearest…">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ai.promptuary.in/vector-search/">
+<meta property="og:image" content="https://ai.promptuary.in/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Promptuary AI: logo and address">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ai.promptuary.in/vector-search/">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<script>try{var t=localStorage.getItem('ai-theme')||'system',c=localStorage.getItem('ai-contrast'),e=document.documentElement,d=e.classList;d.add('js');
+if(t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches))d.add('dark');
+if(t==='sepia')d.add('theme-sepia');
+if(localStorage.getItem('ai-look')==='bold')e.dataset.look='bold';
+if(c?c==='high':matchMedia('(prefers-contrast: more)').matches)d.add('high-contrast');
+var r=JSON.parse(localStorage.getItem('ai-reading')||'{}');for(var k in r)if(/^(text|code|size|spacing|width|justify)$/.test(k))e.dataset[k]=r[k]}catch(e){}</script>
+<link rel="stylesheet" href="../promptuary.css">
+<link rel="stylesheet" href="../kit/kit.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../kit/calm.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Search millions of vectors","description":"Comparing a question with ten thousand vectors takes a millisecond. With a hundred million, it takes too long. The trick: almost always finding the nearest is enough.","url":"https://ai.promptuary.in/vector-search/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Lesson","educationalLevel":"Intermediate","timeRequired":"PT9M","dateModified":"2026-12-23","isPartOf":{"@type":"Course","@id":"https://ai.promptuary.in/#course","name":"Promptuary AI","url":"https://ai.promptuary.in/","description":"A free course on AI and data science, from the first line of Python to agents. Lessons with drawings, charts you can move, code that was really run, and quizzes.","provider":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}},"publisher":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}}</script>
+</head>
+<body>
+<a class="skip" href="#page">Skip to content</a>
+<header class="top">
+  <div class="top-start">
+    <button id="menu-button" class="pr-icon-btn" aria-label="Lessons" data-tooltip="Lessons" aria-expanded="false" aria-controls="menu"></button>
+    <a class="lockup" href="../"><img src="../favicon.svg" alt="" width="28" height="28"><b>Promptuary</b><span>AI</span></a>
+  </div>
+  <div class="top-middle"><button id="search-button" class="search-button" aria-haspopup="dialog"></button></div>
+  <div class="top-end">
+    <button id="search-icon" class="pr-icon-btn" aria-label="Search" data-tooltip="Search" aria-haspopup="dialog"></button>
+    <button id="theme-button" class="pr-icon-btn"></button>
+    <button id="settings-button" class="pr-icon-btn" aria-label="Settings" data-tooltip="Settings" aria-haspopup="dialog"></button>
+    <button id="help-button" class="pr-icon-btn" aria-label="Help" data-tooltip="Help" aria-haspopup="dialog"></button>
+  </div>
+</header>
+<div class="frame">
+  <nav id="menu" aria-label="Lessons"></nav>
+  <main id="page" tabindex="-1" class="guide" data-at="vector-search">
+<p class="facts" data-still><span>Building with language models</span><span>Intermediate</span><span>9 min</span></p>
+<h1>Search millions of vectors</h1>
+<p class="lead">Comparing a question with ten thousand vectors takes a millisecond. With a hundred million, it takes too long. The trick: almost always finding the nearest is enough.</p>
+<h2 id="approximate-but-fast">Approximate, but fast</h2>
+<p><strong>ANN</strong> (approximate nearest neighbours) looks at a small part. <strong>Recall@10</strong> says how many of the true ten nearest it finds. 95 to 99% is usual.</p>
+<h2 id="hnsw-motorways-and-side-streets">HNSW: motorways and side streets</h2>
+<p>A graph in several layers. The top one has few points and long connections, the bottom one has all of them. Search from top to bottom, always towards the nearest neighbour.</p>
+<step-diagram name="hnsw" heading="From the motorway to the front door"><noscript><p><b>From the motorway to the front door</b></p><ol><li>Compare with everyone? No. Begin at a fixed point at the top.</li><li>In the top layer there are few points and long hops. Like a motorway.</li><li>Nobody closer here? Go down a layer.</li><li>Shorter hops, always towards the question.</li><li>At the bottom are all points. A few last steps …</li><li>… and you’re there, after some hundred comparisons instead of millions.</li></ol></noscript></step-diagram>
+<p>Very fast and accurate, but it needs a lot of memory. <code>ef_search</code> sets how thoroughly it looks.</p>
+<h2 id="ivf-districts">IVF: districts</h2>
+<p><a href="../kmeans/">Cluster</a> the vectors into districts. For a question, look only in the nearest few (<code>nprobe</code>).</p>
+<figure class="example"><figcaption><b>Look in a few districts only</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: Look in a few districts only"><span class="k">import</span> numpy <span class="k">as</span> np
+<span class="k">from</span> sklearn.cluster <span class="k">import</span> KMeans
+rng = np.random.default_rng(<span class="n">0</span>)
+centres = rng.normal(size=(<span class="n">300</span>, <span class="n">32</span>)); X = centres[rng.integers(<span class="n">0</span>, <span class="n">300</span>, 30_000)] + rng.normal(<span class="n">0</span>, .<span class="n">7</span>, (30_000, <span class="n">32</span>))
+X /= np.linalg.norm(X, axis=<span class="n">1</span>, keepdims=<span class="k">True</span>); Q = X[rng.integers(<span class="n">0</span>, 30_000, <span class="n">200</span>)] + rng.normal(<span class="n">0</span>, .<span class="n">05</span>, (<span class="n">200</span>, <span class="n">32</span>))
+km = KMeans(<span class="n">100</span>, n_init=<span class="n">1</span>, max_iter=<span class="n">15</span>, random_state=<span class="n">0</span>).fit(X); district = km.labels_
+truth = np.argsort(-(Q @ X.T), <span class="n">1</span>)[:, :<span class="n">10</span>]
+<span class="k">for</span> probe <span class="k">in</span> (<span class="n">1</span>, <span class="n">3</span>, <span class="n">10</span>, <span class="n">30</span>):
+    hits = looked = <span class="n">0</span>
+    <span class="k">for</span> q, t <span class="k">in</span> zip(Q, truth):
+        near = np.argsort(((km.cluster_centers_ - q) ** <span class="n">2</span>).sum(<span class="n">1</span>))[:probe]
+        idx = np.flatnonzero(np.isin(district, near)); looked += len(idx)
+        hits += len(set(idx[np.argsort(-(X[idx] @ q))[:<span class="n">10</span>]]) &#38; set(t))
+    print(<span class="s">f&#34;{probe:&#62;2} of 100 districts: recall {hits / 2000:.0%}, compared {looked / 200 / 30_000:.0%} of the vectors&#34;</span>)</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: Look in a few districts only"> 1 of 100 districts: recall 91%, compared 1% of the vectors
+ 3 of 100 districts: recall 97%, compared 3% of the vectors
+10 of 100 districts: recall 100%, compared 11% of the vectors
+30 of 100 districts: recall 100%, compared 32% of the vectors</pre></figure>
+<live-chart name="ann" heading="Accuracy against speed"><noscript><p>Accuracy against speed: this chart needs JavaScript.</p></noscript></live-chart>
+<h2 id="smaller-vectors">Smaller vectors</h2>
+<ul>
+<li><strong>int8:</strong> a quarter of the memory with almost no loss.</li>
+<li><strong>Product quantisation (PQ):</strong> cut the vector into pieces, and store for each piece only the number of the nearest pattern. 10 to 50 times smaller.</li>
+<li><strong>Binary:</strong> 1 bit for each number. Search roughly with it, then recheck the best 100 exactly.</li>
+</ul>
+<h2 id="which-database">Which database?</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>Choose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Up to some 100,000 vectors</td>
+<td>an array in memory. Really</td>
+</tr>
+<tr>
+<td>You already have Postgres</td>
+<td>the <code>pgvector</code> extension</td>
+</tr>
+<tr>
+<td>Search by words matters as well</td>
+<td>Elasticsearch, OpenSearch</td>
+</tr>
+<tr>
+<td>Very many vectors, many filters</td>
+<td>Qdrant, Milvus, Weaviate, LanceDB, or a service</td>
+</tr>
+</tbody>
+</table></div>
+<p>A database that you already run is usually worth more than a slightly faster new one.</p>
+<h2 id="watch-out-for-filters">Watch out for filters</h2>
+<p>“Only documents that <em>this user</em> may see.” If you filter <strong>after</strong> the search, perhaps nothing remains of the best 10. So filter during the search. And never forget permissions: otherwise the search reveals secrets.</p>
+<quick-check><p>You have 20,000 passages. Which index do you need?</p><ul><li>HNSW with product quantisation</li><li right>None: compare with all of them</li><li>IVF with 1,000 districts</li></ul><div>20,000 comparisons take about a millisecond, and the result is exact.</div></quick-check>
+<h2 id="sources-and-further-reading">Sources and further reading</h2>
+<ul class="links"><li><a href="https://arxiv.org/abs/1603.09320">Malkov and Yashunin: HNSW</a></li><li><a href="https://github.com/facebookresearch/faiss/wiki/Guidelines-to-choose-an-index">Faiss: Guidelines to choose an index</a></li><li><a href="https://github.com/pgvector/pgvector">pgvector</a></li></ul>
+<nav class="next" aria-label="Previous and next lesson" data-still><a class="next-link back" href="../embeddings-search/"><small>Back</small>Search by meaning</a><a class="next-link on" href="../rag/"><small>Next</small>RAG: answer from your own documents</a></nav>
+</main>
+</div>
+<dialog id="search-dialog" class="palette" aria-label="Search"></dialog>
+<dialog id="settings-dialog" class="settings" aria-labelledby="settings-title"></dialog>
+<dialog id="help-dialog" aria-labelledby="help-title"></dialog>
+<div id="toast" class="toast-area" role="status"></div>
+<noscript><style>.top-middle,.top-end,#menu{display:none}step-diagram,live-chart,try-code{display:block;padding:4px 20px}.frame{display:block}</style></noscript>
+<script type="module" src="../app.js"></script>
+</body>
+</html>

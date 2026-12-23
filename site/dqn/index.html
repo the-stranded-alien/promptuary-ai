@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en" data-facet="amber">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deep Q-networks · AI</title>
+<meta name="description" content="A table works for 48 states. A screen has more states than there are atoms in the universe. So replace the table with a network that guesses the value of…">
+<meta name="application-name" content="AI">
+<meta name="apple-mobile-web-app-title" content="AI">
+<meta property="og:site_name" content="Promptuary AI">
+<meta property="og:title" content="Deep Q-networks · Promptuary AI">
+<meta property="og:description" content="A table works for 48 states. A screen has more states than there are atoms in the universe. So replace the table with a network that guesses the value of…">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ai.promptuary.in/dqn/">
+<meta property="og:image" content="https://ai.promptuary.in/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Promptuary AI: logo and address">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ai.promptuary.in/dqn/">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<script>try{var t=localStorage.getItem('ai-theme')||'system',c=localStorage.getItem('ai-contrast'),e=document.documentElement,d=e.classList;d.add('js');
+if(t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches))d.add('dark');
+if(t==='sepia')d.add('theme-sepia');
+if(localStorage.getItem('ai-look')==='bold')e.dataset.look='bold';
+if(c?c==='high':matchMedia('(prefers-contrast: more)').matches)d.add('high-contrast');
+var r=JSON.parse(localStorage.getItem('ai-reading')||'{}');for(var k in r)if(/^(text|code|size|spacing|width|justify)$/.test(k))e.dataset[k]=r[k]}catch(e){}</script>
+<link rel="stylesheet" href="../promptuary.css">
+<link rel="stylesheet" href="../kit/kit.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../kit/calm.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Deep Q-networks","description":"A table works for 48 states. A screen has more states than there are atoms in the universe. So replace the table with a network that guesses the value of states it has never seen.","url":"https://ai.promptuary.in/dqn/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Lesson","educationalLevel":"Intermediate","timeRequired":"PT7M","dateModified":"2026-12-23","isPartOf":{"@type":"Course","@id":"https://ai.promptuary.in/#course","name":"Promptuary AI","url":"https://ai.promptuary.in/","description":"A free course on AI and data science, from the first line of Python to agents. Lessons with drawings, charts you can move, code that was really run, and quizzes.","provider":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}},"publisher":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}}</script>
+</head>
+<body>
+<a class="skip" href="#page">Skip to content</a>
+<header class="top">
+  <div class="top-start">
+    <button id="menu-button" class="pr-icon-btn" aria-label="Lessons" data-tooltip="Lessons" aria-expanded="false" aria-controls="menu"></button>
+    <a class="lockup" href="../"><img src="../favicon.svg" alt="" width="28" height="28"><b>Promptuary</b><span>AI</span></a>
+  </div>
+  <div class="top-middle"><button id="search-button" class="search-button" aria-haspopup="dialog"></button></div>
+  <div class="top-end">
+    <button id="search-icon" class="pr-icon-btn" aria-label="Search" data-tooltip="Search" aria-haspopup="dialog"></button>
+    <button id="theme-button" class="pr-icon-btn"></button>
+    <button id="settings-button" class="pr-icon-btn" aria-label="Settings" data-tooltip="Settings" aria-haspopup="dialog"></button>
+    <button id="help-button" class="pr-icon-btn" aria-label="Help" data-tooltip="Help" aria-haspopup="dialog"></button>
+  </div>
+</header>
+<div class="frame">
+  <nav id="menu" aria-label="Lessons"></nav>
+  <main id="page" tabindex="-1" class="guide" data-at="dqn">
+<p class="facts" data-still><span>Reinforcement learning</span><span>Intermediate</span><span>7 min</span></p>
+<h1>Deep Q-networks</h1>
+<p class="lead">A table works for 48 states. A screen has more states than there are atoms in the universe. So replace the table with a network that guesses the value of states it has never seen.</p>
+<h2 id="the-idea">The idea</h2>
+<p>The network gets the state and returns one value for each action. The loss is the squared TD error:</p>
+<div class="maths" tabindex="0" role="region" aria-label="Formula 1"><math display="block" class="tml-display" style="display:block math;"><mrow><mi>L</mi><mo>=</mo><msup><mrow><mo fence="true" form="prefix" stretchy="true">(</mo><mi>r</mi><mo>+</mo><mi>γ</mi><mspace width="0.1667em"></mspace><munder><mi>max</mi><msup><mi>a</mi><mo lspace="0em" rspace="0em" class="tml-prime">′</mo></msup></munder><mo>⁡</mo><mspace width="0.1667em"></mspace><msub><mi>Q</mi><mtext>target</mtext></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msup><mi>s</mi><mo lspace="0em" rspace="0em" class="tml-prime tml-sml-pad">′</mo></msup><mo separator="true">,</mo><msup><mi>a</mi><mo lspace="0em" rspace="0em" class="tml-prime">′</mo></msup><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>−</mo><msub><mi>Q</mi><mi>θ</mi></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>s</mi><mo separator="true">,</mo><mi>a</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo fence="true" form="postfix" stretchy="true">)</mo></mrow><mn>2</mn></msup></mrow></math></div>
+<p>In 2013, DeepMind learned Atari games from pixels in this way, with one method for all games.</p>
+<h2 id="why-it-breaks-and-two-repairs">Why it breaks, and two repairs</h2>
+<p>Approximating + bootstrapping + off-policy: this <strong>deadly triad</strong> can make values explode.</p>
+<ol>
+<li><strong>Replay memory.</strong> Successive steps resemble each other, and a network needs mixed data. So store the experience and train with random samples.</li>
+<li><strong>Target network.</strong> The goal moves with every update, like a dog that chases its own tail. Use a copy that is renewed only now and then.</li>
+</ol>
+<step-diagram name="dqn" heading="Memory and a slow copy"><noscript><p><b>Memory and a slow copy</b></p><ol><li>The network plays, sometimes at random.</li><li>Each move is stored: state, action, reward, next state.</li><li>Learn from a random mixture, not from the last moves in a row.</li><li>Compare the guess …</li><li>… with the goal, which a <b>frozen</b> copy calculates.</li><li>Only now and then does the copy get the new weights. So the goal holds still.</li></ol></noscript></step-diagram>
+<figure class="example"><figcaption><b>Learn to balance the pole</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: Learn to balance the pole"><span class="k">import</span> random, numpy <span class="k">as</span> np, torch, gymnasium <span class="k">as</span> gym
+<span class="k">from</span> collections <span class="k">import</span> deque
+<span class="k">from</span> torch <span class="k">import</span> nn
+random.seed(<span class="n">1</span>); np.random.seed(<span class="n">1</span>); torch.manual_seed(<span class="n">1</span>)
+env = gym.make(<span class="s">&#34;CartPole-v1&#34;</span>); memory = deque(maxlen=20_000)
+make = <span class="k">lambda</span>: nn.Sequential(nn.Linear(<span class="n">4</span>, <span class="n">128</span>), nn.ReLU(), nn.Linear(<span class="n">128</span>, <span class="n">128</span>), nn.ReLU(), nn.Linear(<span class="n">128</span>, <span class="n">2</span>))
+net, target = make(), make(); target.load_state_dict(net.state_dict())
+opt = torch.optim.Adam(net.parameters(), 1e-<span class="n">3</span>); steps, scores = <span class="n">0</span>, []
+<span class="k">for</span> game <span class="k">in</span> range(<span class="n">250</span>):
+    s, _ = env.reset(seed=game); score, over = <span class="n">0</span>, <span class="k">False</span>
+    <span class="k">while</span> <span class="k">not</span> over:
+        eps = max(<span class="n">0.02</span>, <span class="n">1</span> - steps / <span class="n">4000</span>); steps += <span class="n">1</span>
+        a = random.randrange(<span class="n">2</span>) <span class="k">if</span> random.random() &#60; eps <span class="k">else</span> int(net(torch.tensor(s)).argmax())
+        t, r, fallen, time_up, _ = env.step(a); over = fallen <span class="k">or</span> time_up
+        memory.append((s, a, r, t, fallen)); s = t; score += r
+        <span class="k">if</span> len(memory) &#62; <span class="n">500</span> <span class="k">and</span> steps % <span class="n">2</span> == <span class="n">0</span>:
+            S, A, R, T, F = (torch.tensor(np.array(c), dtype=torch.float32) <span class="k">for</span> c <span class="k">in</span> zip(*random.sample(memory, <span class="n">64</span>)))
+            <span class="k">with</span> torch.no_grad():                                                   <span class="m"># double DQN: one chooses, one judges</span>
+                goal = R + <span class="n">0.99</span> * (<span class="n">1</span> - F) * target(T).gather(<span class="n">1</span>, net(T).argmax(<span class="n">1</span>, keepdim=<span class="k">True</span>))[:, <span class="n">0</span>]
+            loss = nn.functional.smooth_l1_loss(net(S).gather(<span class="n">1</span>, A.long()[:, <span class="k">None</span>])[:, <span class="n">0</span>], goal)
+            opt.zero_grad(); loss.backward(); opt.step()
+        <span class="k">if</span> steps % <span class="n">250</span> == <span class="n">0</span>: target.load_state_dict(net.state_dict())
+    scores.append(score)
+    <span class="k">if</span> steps &#62; 25_000: <span class="k">break</span>
+<span class="k">for</span> i <span class="k">in</span> range(<span class="n">0</span>, len(scores), <span class="n">40</span>): print(<span class="s">f&#34;games {i:&#62;3}–{min(i + 40, len(scores)) - 1:&#60;3} mean {np.mean(scores[i:i + 40]):5.0f}&#34;</span>)</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: Learn to balance the pole">games   0–39  mean    20
+games  40–79  mean    32
+games  80–119 mean   140
+games 120–159 mean   195
+games 160–199 mean   209
+games 200–204 mean   253</pre></figure>
+<p>Progress isn’t smooth. Runs that collapse in between are normal, and another seed gives another curve. In this field, <strong>always</strong> report several seeds.</p>
+<h2 id="improvements">Improvements</h2>
+<ul>
+<li><strong>Double DQN:</strong> the maximum of noisy guesses is too high on average. One network chooses, the other judges.</li>
+<li><strong>Prioritised replay:</strong> practise more often what surprised you.</li>
+<li><strong>Dueling:</strong> separate “how good is this place?” from “how much better is this action?”.</li>
+<li><strong>Distributional:</strong> learn the whole distribution of returns, not just its mean.</li>
+<li><strong>Rainbow:</strong> all of them together.</li>
+</ul>
+<h2 id="limits">Limits</h2>
+<p>One output for each action. Fine with 4 buttons, not with the angles of 20 joints. For those, there are <a href="../policy-gradients/">policy gradients</a>.</p>
+<quick-check><p>What is the target network for?</p><ul><li>To play faster</li><li right>To keep the learning goal still for a while</li><li>To store old games</li></ul><div>If the goal changed with every step, the network would be chasing itself.</div></quick-check>
+<h2 id="sources-and-further-reading">Sources and further reading</h2>
+<ul class="links"><li><a href="https://arxiv.org/abs/1312.5602">Mnih and others: Playing Atari with deep reinforcement learning</a></li><li><a href="https://arxiv.org/abs/1710.02298">Hessel and others: Rainbow</a></li><li><a href="https://docs.pytorch.org/tutorials/intermediate/reinforcement_q_learning.html">PyTorch: DQN tutorial</a></li></ul>
+<nav class="next" aria-label="Previous and next lesson" data-still><a class="next-link back" href="../td-learning/"><small>Back</small>Learn from experience</a><a class="next-link on" href="../policy-gradients/"><small>Next</small>Policy gradients</a></nav>
+</main>
+</div>
+<dialog id="search-dialog" class="palette" aria-label="Search"></dialog>
+<dialog id="settings-dialog" class="settings" aria-labelledby="settings-title"></dialog>
+<dialog id="help-dialog" aria-labelledby="help-title"></dialog>
+<div id="toast" class="toast-area" role="status"></div>
+<noscript><style>.top-middle,.top-end,#menu{display:none}step-diagram,live-chart,try-code{display:block;padding:4px 20px}.frame{display:block}</style></noscript>
+<script type="module" src="../app.js"></script>
+</body>
+</html>

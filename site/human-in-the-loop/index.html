@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en" data-facet="amber">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>People keep the say · AI</title>
+<meta name="description" content="An agent that asks about everything is useless. One that never asks is dangerous. The art is to stop at the right places.">
+<meta name="application-name" content="AI">
+<meta name="apple-mobile-web-app-title" content="AI">
+<meta property="og:site_name" content="Promptuary AI">
+<meta property="og:title" content="People keep the say · Promptuary AI">
+<meta property="og:description" content="An agent that asks about everything is useless. One that never asks is dangerous. The art is to stop at the right places.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ai.promptuary.in/human-in-the-loop/">
+<meta property="og:image" content="https://ai.promptuary.in/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Promptuary AI: logo and address">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ai.promptuary.in/human-in-the-loop/">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<script>try{var t=localStorage.getItem('ai-theme')||'system',c=localStorage.getItem('ai-contrast'),e=document.documentElement,d=e.classList;d.add('js');
+if(t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches))d.add('dark');
+if(t==='sepia')d.add('theme-sepia');
+if(localStorage.getItem('ai-look')==='bold')e.dataset.look='bold';
+if(c?c==='high':matchMedia('(prefers-contrast: more)').matches)d.add('high-contrast');
+var r=JSON.parse(localStorage.getItem('ai-reading')||'{}');for(var k in r)if(/^(text|code|size|spacing|width|justify)$/.test(k))e.dataset[k]=r[k]}catch(e){}</script>
+<link rel="stylesheet" href="../promptuary.css">
+<link rel="stylesheet" href="../kit/kit.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../kit/calm.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"People keep the say","description":"An agent that asks about everything is useless. One that never asks is dangerous. The art is to stop at the right places.","url":"https://ai.promptuary.in/human-in-the-loop/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Lesson","educationalLevel":"Intermediate","timeRequired":"PT8M","dateModified":"2026-12-23","isPartOf":{"@type":"Course","@id":"https://ai.promptuary.in/#course","name":"Promptuary AI","url":"https://ai.promptuary.in/","description":"A free course on AI and data science, from the first line of Python to agents. Lessons with drawings, charts you can move, code that was really run, and quizzes.","provider":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}},"publisher":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}}</script>
+</head>
+<body>
+<a class="skip" href="#page">Skip to content</a>
+<header class="top">
+  <div class="top-start">
+    <button id="menu-button" class="pr-icon-btn" aria-label="Lessons" data-tooltip="Lessons" aria-expanded="false" aria-controls="menu"></button>
+    <a class="lockup" href="../"><img src="../favicon.svg" alt="" width="28" height="28"><b>Promptuary</b><span>AI</span></a>
+  </div>
+  <div class="top-middle"><button id="search-button" class="search-button" aria-haspopup="dialog"></button></div>
+  <div class="top-end">
+    <button id="search-icon" class="pr-icon-btn" aria-label="Search" data-tooltip="Search" aria-haspopup="dialog"></button>
+    <button id="theme-button" class="pr-icon-btn"></button>
+    <button id="settings-button" class="pr-icon-btn" aria-label="Settings" data-tooltip="Settings" aria-haspopup="dialog"></button>
+    <button id="help-button" class="pr-icon-btn" aria-label="Help" data-tooltip="Help" aria-haspopup="dialog"></button>
+  </div>
+</header>
+<div class="frame">
+  <nav id="menu" aria-label="Lessons"></nav>
+  <main id="page" tabindex="-1" class="guide" data-at="human-in-the-loop">
+<p class="facts" data-still><span>Agentic AI</span><span>Intermediate</span><span>8 min</span></p>
+<h1>People keep the say</h1>
+<p class="lead">An agent that asks about everything is useless. One that never asks is dangerous. The art is to stop at the right places.</p>
+<h2 id="weigh-two-things">Weigh two things</h2>
+<live-chart name="approval-map" heading="When should it ask?"><noscript><p>When should it ask?: this chart needs JavaScript.</p></noscript></live-chart>
+<ul>
+<li><strong>How bad would a mistake be?</strong></li>
+<li><strong>Can it be undone?</strong></li>
+</ul>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Action</th>
+<th>Rule</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Read, search, write a draft</td>
+<td>do it</td>
+</tr>
+<tr>
+<td>Change something that can be undone</td>
+<td>do it and report</td>
+</tr>
+<tr>
+<td>Send, publish, pay</td>
+<td>ask first</td>
+</tr>
+<tr>
+<td>Delete, change rights</td>
+<td>ask first, with details</td>
+</tr>
+<tr>
+<td>Never allowed</td>
+<td>not even offered as a tool</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="ask-well">Ask well</h2>
+<p>Poor: “Allow <code>send_mail</code>? Yes / No.”</p>
+<p>Good: who gets it, what does it say <strong>in full</strong>, why, and what happens after a no. Let the person change it, not only agree or refuse.</p>
+<p><strong>Too many questions</strong> make people click “yes” without reading. This is called <strong>approval fatigue</strong>. Ten well-chosen questions protect better than a hundred.</p>
+<step-diagram name="approval" heading="Pause, ask, continue"><noscript><p><b>Pause, ask, continue</b></p><ol><li>The agent wants to do something that can’t be undone.</li><li>It stops, and its state is stored. The computer may be switched off.</li><li>You see <b>exactly</b> what would happen: to whom, and the full text.</li><li>You agree, refuse or change it.</li><li>It carries on where it stopped, without repeating anything.</li></ol></noscript></step-diagram>
+<h2 id="technically-pause-and-resume">Technically: pause and resume</h2>
+<p>The answer may come after three days. So the state must be saved, and the program must be able to go on from there, <em>without</em> repeating what is done.</p>
+<figure class="example"><figcaption><b>Pause, save, continue</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: Pause, save, continue"><span class="k">import</span> json
+<span class="k">def</span> run(state, answer=<span class="k">None</span>):
+    <span class="k">while</span> state[<span class="s">&#34;step&#34;</span>] &#60; len(state[<span class="s">&#34;plan&#34;</span>]):
+        action = state[<span class="s">&#34;plan&#34;</span>][state[<span class="s">&#34;step&#34;</span>]]
+        <span class="k">if</span> action[<span class="s">&#34;risky&#34;</span>] <span class="k">and</span> answer <span class="k">is</span> <span class="k">None</span>: <span class="k">return</span> <span class="s">&#34;waiting&#34;</span>, json.dumps(state)           <span class="m"># goes into the database</span>
+        <span class="k">if</span> action[<span class="s">&#34;risky&#34;</span>] <span class="k">and</span> answer != <span class="s">&#34;yes&#34;</span>: state[<span class="s">&#34;log&#34;</span>].append(<span class="s">f&#34;left out: {action[&#39;do&#39;]} ({answer})&#34;</span>)
+        <span class="k">else</span>: state[<span class="s">&#34;log&#34;</span>].append(<span class="s">f&#34;done: {action[&#39;do&#39;]}&#34;</span>)
+        state[<span class="s">&#34;step&#34;</span>] += <span class="n">1</span>; answer = <span class="k">None</span>
+    <span class="k">return</span> <span class="s">&#34;finished&#34;</span>, state[<span class="s">&#34;log&#34;</span>]
+plan = [dict(do=<span class="s">&#34;write draft&#34;</span>, risky=<span class="k">False</span>), dict(do=<span class="s">&#34;send to 1,200 customers&#34;</span>, risky=<span class="k">True</span>), dict(do=<span class="s">&#34;file it&#34;</span>, risky=<span class="k">False</span>)]
+status, saved = run({<span class="s">&#34;plan&#34;</span>: plan, <span class="s">&#34;step&#34;</span>: <span class="n">0</span>, <span class="s">&#34;log&#34;</span>: []}); print(status, <span class="s">&#34;at step&#34;</span>, json.loads(saved)[<span class="s">&#34;step&#34;</span>] + <span class="n">1</span>)
+print(run(json.loads(saved), <span class="s">&#34;no, only to the test group&#34;</span>))          <span class="m"># days later, perhaps on another server</span></pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: Pause, save, continue">waiting at step 2
+('finished', ['done: write draft', 'left out: send to 1,200 customers (no, only to the test group)', 'done: file it'])</pre></figure>
+<h2 id="give-trust-step-by-step">Give trust step by step</h2>
+<ol>
+<li>It only suggests, and a person does it.</li>
+<li>It acts after approval.</li>
+<li>It acts and reports, with spot checks.</li>
+<li>It acts alone within clear limits.</li>
+</ol>
+<p>Move up when the <strong>measured</strong> error rate allows it, for each kind of action. And keep an emergency stop.</p>
+<h2 id="the-person-must-be-able-to-judge">The person must be able to judge</h2>
+<p>Someone who has to approve 300 decisions an hour doesn’t supervise anything. They only carry the blame. Give people time, information, and the right to say no.</p>
+<quick-check><p>Which is the best reason to ask before an action?</p><ul><li>The action needs many tokens</li><li right>A mistake would be serious and couldn’t be undone</li><li>The model is unsure</li></ul><div>A model’s confidence says little. Decide by consequences.</div></quick-check>
+<h2 id="sources-and-further-reading">Sources and further reading</h2>
+<ul class="links"><li><a href="https://docs.langchain.com/oss/python/langgraph/interrupts">LangGraph: Interrupts</a></li><li><a href="https://dl.acm.org/doi/10.1145/3290605.3300233">Amershi and others: Guidelines for human-AI interaction</a></li><li><a href="https://pair.withgoogle.com/guidebook/">Google: People + AI Guidebook</a></li></ul>
+<nav class="next" aria-label="Previous and next lesson" data-still><a class="next-link back" href="../coding-agents/"><small>Back</small>Agents that write code and use computers</a><a class="next-link on" href="../agent-evaluation/"><small>Next</small>Test agents</a></nav>
+</main>
+</div>
+<dialog id="search-dialog" class="palette" aria-label="Search"></dialog>
+<dialog id="settings-dialog" class="settings" aria-labelledby="settings-title"></dialog>
+<dialog id="help-dialog" aria-labelledby="help-title"></dialog>
+<div id="toast" class="toast-area" role="status"></div>
+<noscript><style>.top-middle,.top-end,#menu{display:none}step-diagram,live-chart,try-code{display:block;padding:4px 20px}.frame{display:block}</style></noscript>
+<script type="module" src="../app.js"></script>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en" data-facet="amber">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Outline objects · AI</title>
+<meta name="description" content="A box around a tumour is not enough for a surgeon. Segmentation gives every single pixel a label.">
+<meta name="application-name" content="AI">
+<meta name="apple-mobile-web-app-title" content="AI">
+<meta property="og:site_name" content="Promptuary AI">
+<meta property="og:title" content="Outline objects · Promptuary AI">
+<meta property="og:description" content="A box around a tumour is not enough for a surgeon. Segmentation gives every single pixel a label.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ai.promptuary.in/segmentation/">
+<meta property="og:image" content="https://ai.promptuary.in/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Promptuary AI: logo and address">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ai.promptuary.in/segmentation/">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<script>try{var t=localStorage.getItem('ai-theme')||'system',c=localStorage.getItem('ai-contrast'),e=document.documentElement,d=e.classList;d.add('js');
+if(t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches))d.add('dark');
+if(t==='sepia')d.add('theme-sepia');
+if(localStorage.getItem('ai-look')==='bold')e.dataset.look='bold';
+if(c?c==='high':matchMedia('(prefers-contrast: more)').matches)d.add('high-contrast');
+var r=JSON.parse(localStorage.getItem('ai-reading')||'{}');for(var k in r)if(/^(text|code|size|spacing|width|justify)$/.test(k))e.dataset[k]=r[k]}catch(e){}</script>
+<link rel="stylesheet" href="../promptuary.css">
+<link rel="stylesheet" href="../kit/kit.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../kit/calm.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Outline objects","description":"A box around a tumour is not enough for a surgeon. Segmentation gives every single pixel a label.","url":"https://ai.promptuary.in/segmentation/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Lesson","educationalLevel":"Intermediate","timeRequired":"PT7M","dateModified":"2026-12-23","isPartOf":{"@type":"Course","@id":"https://ai.promptuary.in/#course","name":"Promptuary AI","url":"https://ai.promptuary.in/","description":"A free course on AI and data science, from the first line of Python to agents. Lessons with drawings, charts you can move, code that was really run, and quizzes.","provider":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}},"publisher":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}}</script>
+</head>
+<body>
+<a class="skip" href="#page">Skip to content</a>
+<header class="top">
+  <div class="top-start">
+    <button id="menu-button" class="pr-icon-btn" aria-label="Lessons" data-tooltip="Lessons" aria-expanded="false" aria-controls="menu"></button>
+    <a class="lockup" href="../"><img src="../favicon.svg" alt="" width="28" height="28"><b>Promptuary</b><span>AI</span></a>
+  </div>
+  <div class="top-middle"><button id="search-button" class="search-button" aria-haspopup="dialog"></button></div>
+  <div class="top-end">
+    <button id="search-icon" class="pr-icon-btn" aria-label="Search" data-tooltip="Search" aria-haspopup="dialog"></button>
+    <button id="theme-button" class="pr-icon-btn"></button>
+    <button id="settings-button" class="pr-icon-btn" aria-label="Settings" data-tooltip="Settings" aria-haspopup="dialog"></button>
+    <button id="help-button" class="pr-icon-btn" aria-label="Help" data-tooltip="Help" aria-haspopup="dialog"></button>
+  </div>
+</header>
+<div class="frame">
+  <nav id="menu" aria-label="Lessons"></nav>
+  <main id="page" tabindex="-1" class="guide" data-at="segmentation">
+<p class="facts" data-still><span>Computer vision</span><span>Intermediate</span><span>7 min</span></p>
+<h1>Outline objects</h1>
+<p class="lead">A box around a tumour is not enough for a surgeon. Segmentation gives every single pixel a label.</p>
+<h2 id="three-kinds">Three kinds</h2>
+<ul>
+<li><strong>Semantic:</strong> every pixel gets a class. All sheep are “sheep”.</li>
+<li><strong>Instance:</strong> each sheep has its own outline.</li>
+<li><strong>Panoptic:</strong> both. Countable things get instances, and sky and grass get a class.</li>
+</ul>
+<h2 id="u-net-down-up-and-across">U-Net: down, up, and across</h2>
+<p>A classifier shrinks the image to see the whole. But for exact borders you need the details. <strong>U-Net</strong> shrinks, then grows again, with bridges that bring the details from the way down to the way up.</p>
+<step-diagram name="unet" heading="The U with its bridges"><noscript><p><b>The U with its bridges</b></p><ol><li>The image comes in at full size.</li><li>It shrinks: fewer pixels, more meaning.</li><li>At the bottom, the network knows <b>what</b> is there, but no longer exactly <b>where</b>.</li><li>Now it grows again.</li><li>A bridge brings the details from the way down.</li><li>Growing further …</li><li>… with a second bridge for the finest edges. Each pixel gets its label.</li></ol></noscript></step-diagram>
+<p>It was made for microscope images with few examples and is still the standard in medicine. You will meet it again in <a href="../diffusion/">image generators</a>.</p>
+<p><strong>Mask R-CNN</strong> is the classic for instances: a detector that also draws a mask inside each box.</p>
+<h2 id="the-loss">The loss</h2>
+<p>If a tumour covers 1% of the pixels, a network that says “nothing” is 99% right. So combine cross-entropy with the <strong>Dice</strong> loss, which measures overlap:</p>
+<div class="maths" tabindex="0" role="region" aria-label="Formula 1"><math display="block" class="tml-display" style="display:block math;"><mrow><mtext>Dice</mtext><mo>=</mo><mfrac><mrow><mn>2</mn><mspace width="0.1667em"></mspace><mi>|</mi><mi>A</mi><mo>∩</mo><mi>B</mi><mi>|</mi></mrow><mrow><mi>|</mi><mi>A</mi><mi>|</mi><mo>+</mo><mi>|</mi><mi>B</mi><mi>|</mi></mrow></mfrac></mrow></math></div>
+<figure class="example"><figcaption><b>Why accuracy misleads here</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: Why accuracy misleads here"><span class="k">import</span> numpy <span class="k">as</span> np
+real = np.zeros((<span class="n">100</span>, <span class="n">100</span>), bool); real[<span class="n">40</span>:<span class="n">50</span>, <span class="n">40</span>:<span class="n">50</span>] = <span class="k">True</span>
+lazy, shifted = np.zeros_like(real), np.roll(real, <span class="n">3</span>, axis=<span class="n">1</span>)
+dice = <span class="k">lambda</span> a, b: <span class="n">2</span> * (a &#38; b).sum() / (a.sum() + b.sum())
+<span class="k">for</span> name, guess <span class="k">in</span> ((<span class="s">&#34;finds nothing&#34;</span>, lazy), (<span class="s">&#34;3 pixels off&#34;</span>, shifted)):
+    print(<span class="s">f&#34;{name:&#60;14} accuracy {(guess == real).mean():.1%}   Dice {dice(guess, real):.2f}&#34;</span>)</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: Why accuracy misleads here">finds nothing  accuracy 99.0%   Dice 0.00
+3 pixels off   accuracy 99.4%   Dice 0.70</pre></figure>
+<h2 id="segment-anything">Segment anything</h2>
+<p><strong>SAM</strong> (Meta, 2023) was trained on over a billion masks. Click on something, and it returns the outline, for objects it was never taught. SAM 2 follows them through a video, and SAM 3 finds everything that matches a short description. The masks have no names at first, so it’s often used to label data quickly, or combined with a detector.</p>
+<h2 id="in-practice">In practice</h2>
+<ul>
+<li>Labelling pixels is slow and expensive. Let a model propose and people correct.</li>
+<li>Do people agree on the border? Measure it. That is the best your model can reach.</li>
+<li>Split by <strong>patient</strong>, not by image.</li>
+</ul>
+<quick-check><p>What do the bridges in a U-Net do?</p><ul><li>They make training parallel</li><li right>They bring exact positions from the early layers to the output</li><li>They reduce the number of classes</li></ul><div>Shrinking loses the details. The bridges carry them around the narrow middle.</div></quick-check>
+<h2 id="sources-and-further-reading">Sources and further reading</h2>
+<ul class="links"><li><a href="https://arxiv.org/abs/1505.04597">Ronneberger and others: U-Net</a></li><li><a href="https://arxiv.org/abs/2304.02643">Kirillov and others: Segment Anything</a></li><li><a href="https://arxiv.org/abs/1703.06870">He and others: Mask R-CNN</a></li></ul>
+<nav class="next" aria-label="Previous and next lesson" data-still><a class="next-link back" href="../object-detection/"><small>Back</small>Find objects in images</a><a class="next-link on" href="../vit/"><small>Next</small>Vision transformers</a></nav>
+</main>
+</div>
+<dialog id="search-dialog" class="palette" aria-label="Search"></dialog>
+<dialog id="settings-dialog" class="settings" aria-labelledby="settings-title"></dialog>
+<dialog id="help-dialog" aria-labelledby="help-title"></dialog>
+<div id="toast" class="toast-area" role="status"></div>
+<noscript><style>.top-middle,.top-end,#menu{display:none}step-diagram,live-chart,try-code{display:block;padding:4px 20px}.frame{display:block}</style></noscript>
+<script type="module" src="../app.js"></script>
+</body>
+</html>

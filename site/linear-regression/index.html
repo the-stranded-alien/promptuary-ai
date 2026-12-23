@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en" data-facet="amber">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Linear regression · AI</title>
+<meta name="description" content="Draw a straight line through a cloud of points and use it to predict. It is the oldest model in this course, still one of the most used, and the best place…">
+<meta name="application-name" content="AI">
+<meta name="apple-mobile-web-app-title" content="AI">
+<meta property="og:site_name" content="Promptuary AI">
+<meta property="og:title" content="Linear regression · Promptuary AI">
+<meta property="og:description" content="Draw a straight line through a cloud of points and use it to predict. It is the oldest model in this course, still one of the most used, and the best place…">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ai.promptuary.in/linear-regression/">
+<meta property="og:image" content="https://ai.promptuary.in/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Promptuary AI: logo and address">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ai.promptuary.in/linear-regression/">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<script>try{var t=localStorage.getItem('ai-theme')||'system',c=localStorage.getItem('ai-contrast'),e=document.documentElement,d=e.classList;d.add('js');
+if(t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches))d.add('dark');
+if(t==='sepia')d.add('theme-sepia');
+if(localStorage.getItem('ai-look')==='bold')e.dataset.look='bold';
+if(c?c==='high':matchMedia('(prefers-contrast: more)').matches)d.add('high-contrast');
+var r=JSON.parse(localStorage.getItem('ai-reading')||'{}');for(var k in r)if(/^(text|code|size|spacing|width|justify)$/.test(k))e.dataset[k]=r[k]}catch(e){}</script>
+<link rel="stylesheet" href="../promptuary.css">
+<link rel="stylesheet" href="../kit/kit.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../kit/calm.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Linear regression","description":"Draw a straight line through a cloud of points and use it to predict. It is the oldest model in this course, still one of the most used, and the best place to understand all the others.","url":"https://ai.promptuary.in/linear-regression/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Lesson","educationalLevel":"Beginner","timeRequired":"PT8M","dateModified":"2026-12-23","isPartOf":{"@type":"Course","@id":"https://ai.promptuary.in/#course","name":"Promptuary AI","url":"https://ai.promptuary.in/","description":"A free course on AI and data science, from the first line of Python to agents. Lessons with drawings, charts you can move, code that was really run, and quizzes.","provider":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}},"publisher":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}}</script>
+</head>
+<body>
+<a class="skip" href="#page">Skip to content</a>
+<header class="top">
+  <div class="top-start">
+    <button id="menu-button" class="pr-icon-btn" aria-label="Lessons" data-tooltip="Lessons" aria-expanded="false" aria-controls="menu"></button>
+    <a class="lockup" href="../"><img src="../favicon.svg" alt="" width="28" height="28"><b>Promptuary</b><span>AI</span></a>
+  </div>
+  <div class="top-middle"><button id="search-button" class="search-button" aria-haspopup="dialog"></button></div>
+  <div class="top-end">
+    <button id="search-icon" class="pr-icon-btn" aria-label="Search" data-tooltip="Search" aria-haspopup="dialog"></button>
+    <button id="theme-button" class="pr-icon-btn"></button>
+    <button id="settings-button" class="pr-icon-btn" aria-label="Settings" data-tooltip="Settings" aria-haspopup="dialog"></button>
+    <button id="help-button" class="pr-icon-btn" aria-label="Help" data-tooltip="Help" aria-haspopup="dialog"></button>
+  </div>
+</header>
+<div class="frame">
+  <nav id="menu" aria-label="Lessons"></nav>
+  <main id="page" tabindex="-1" class="guide" data-at="linear-regression">
+<p class="facts" data-still><span>Machine learning</span><span>Beginner</span><span>8 min</span></p>
+<h1>Linear regression</h1>
+<p class="lead">Draw a straight line through a cloud of points and use it to predict. It is the oldest model in this course, still one of the most used, and the best place to understand all the others.</p>
+<h2 id="the-model">The model</h2>
+<div class="maths" tabindex="0" role="region" aria-label="Formula 1"><math display="block" class="tml-display" style="display:block math;"><mrow><mover><mi>y</mi><mo stretchy="false" class="chr-sml wbk-sml-acc" style="math-depth:0;">ˆ</mo></mover><mo>=</mo><msub><mi>w</mi><mn>0</mn></msub><mo>+</mo><msub><mi>w</mi><mn>1</mn></msub><msub><mi>x</mi><mn>1</mn></msub><mo>+</mo><msub><mi>w</mi><mn>2</mn></msub><msub><mi>x</mi><mn>2</mn></msub><mo>+</mo><mi>⋯</mi><mo>=</mo><msup><mi>𝐰</mi><mi>⊤</mi></msup><mi>𝐱</mi></mrow></math></div>
+<p>Each feature gets a <strong>weight</strong>. <span class="m"><math><msub><mi>w</mi><mn>0</mn></msub></math></span> is the starting value, called the <strong>intercept</strong> or bias.</p>
+<p>The weights are easy to read: <em>with everything else the same, one more square metre adds <span class="m"><math><msub><mi>w</mi><mn>1</mn></msub></math></span> euros.</em> The words “with everything else the same” matter. If size and number of rooms rise together, the model has to share the effect between them, and single weights can look strange.</p>
+<h2 id="which-line-is-best">Which line is best?</h2>
+<p>For each point, the <strong>residual</strong> is the distance between the real and the predicted value. Least squares picks the line with the smallest sum of squared residuals:</p>
+<div class="maths" tabindex="0" role="region" aria-label="Formula 2"><math display="block" class="tml-display" style="display:block math;"><mrow><mi>L</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>𝐰</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><mfrac><mn>1</mn><mi>n</mi></mfrac><mrow><munderover><mo movablelimits="false">∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover></mrow><msup><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msub><mi>y</mi><mi>i</mi></msub><mo>−</mo><msup><mi>𝐰</mi><mi>⊤</mi></msup><msub><mi>𝐱</mi><mi>i</mi></msub><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mn>2</mn></msup></mrow></math></div>
+<live-chart name="fit-line" heading="Find the best line by hand"><noscript><p>Find the best line by hand: this chart needs JavaScript.</p></noscript></live-chart>
+<p>Why squares? They treat errors in both directions alike, they have a neat formula, and they are the <a href="../estimation/">right choice</a> if the noise is normal. The price: a point twice as far away counts four times. A single extreme value can turn the line.</p>
+<figure class="example"><figcaption><b>Fit, read, predict</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: Fit, read, predict"><span class="k">import</span> numpy <span class="k">as</span> np
+<span class="k">from</span> sklearn.linear_model <span class="k">import</span> LinearRegression
+rng = np.random.default_rng(<span class="n">0</span>)
+size, age = rng.uniform(<span class="n">30</span>, <span class="n">130</span>, <span class="n">200</span>), rng.uniform(<span class="n">0</span>, <span class="n">60</span>, <span class="n">200</span>)
+price = <span class="n">40</span> + <span class="n">3.2</span> * size - <span class="n">0.8</span> * age + rng.normal(<span class="n">0</span>, <span class="n">25</span>, <span class="n">200</span>)     <span class="m"># thousand euros</span>
+
+X = np.c_[size, age]
+model = LinearRegression().fit(X, price)
+print(<span class="s">&#34;base&#34;</span>, model.intercept_.round(<span class="n">1</span>), <span class="s">&#34;| per square metre, per year:&#34;</span>, model.coef_.round(<span class="n">2</span>))
+print(<span class="s">&#34;80 m², 10 years old:&#34;</span>, model.predict([[<span class="n">80</span>, <span class="n">10</span>]]).round(<span class="n">0</span>))
+print(<span class="s">&#34;R²:&#34;</span>, round(model.score(X, price), <span class="n">3</span>))</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: Fit, read, predict">base 38.8 | per square metre, per year: [ 3.19 -0.71]
+80 m², 10 years old: [287.]
+R²: 0.94</pre></figure>
+<p><span class="m"><math><msup><mi>R</mi><mn class="tml-med-pad">2</mn></msup></math></span> is the share of the ups and downs that the model explains: 1 is perfect, 0 is no better than always guessing the mean.</p>
+<h2 id="curves-with-a-straight-line-model">Curves with a straight-line model</h2>
+<p>“Linear” means linear in the <strong>weights</strong>. You may add <span class="m"><math><msup><mi>x</mi><mn class="tml-sml-pad">2</mn></msup></math></span>, <span class="m"><math><mrow><mrow><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mi>x</mi></mrow></math></span> or <span class="m"><math><mrow><msub><mi>x</mi><mn>1</mn></msub><msub><mi>x</mi><mn>2</mn></msub></mrow></math></span> as new columns and get curves.</p>
+<live-chart name="polynomial" heading="Add powers of x, and watch what happens"><noscript><p>Add powers of x, and watch what happens: this chart needs JavaScript.</p></noscript></live-chart>
+<p>With many powers the curve touches every point and is useless in between. That is <strong>overfitting</strong>, the topic of <a href="../bias-variance/">bias and variance</a>.</p>
+<h2 id="look-at-the-residuals">Look at the residuals</h2>
+<p>Draw residuals against predictions. You want a shapeless cloud.</p>
+<ul>
+<li><strong>A curve:</strong> something is missing, perhaps <span class="m"><math><msup><mi>x</mi><mn class="tml-sml-pad">2</mn></msup></math></span>.</li>
+<li><strong>A funnel:</strong> the errors grow with the value. Try predicting <span class="m"><math><mrow><mrow><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mi>y</mi></mrow></math></span>.</li>
+<li><strong>Groups:</strong> a category is missing.</li>
+</ul>
+<quick-check><p>A model says: price = 50 + 3 × size. What does the 3 mean?</p><ul><li>A flat costs 3</li><li right>Each extra unit of size adds 3 to the predicted price</li><li>The model is right in 3 of 10 cases</li></ul><div>A weight is the change in the prediction for one more unit of that feature.</div></quick-check>
+<h2 id="sources-and-further-reading">Sources and further reading</h2>
+<ul class="links"><li><a href="https://www.statlearning.com/">An Introduction to Statistical Learning, chapter 3</a></li><li><a href="https://scikit-learn.org/stable/modules/linear_model.html">scikit-learn: Linear models</a></li><li><a href="https://developers.google.com/machine-learning/crash-course/linear-regression">Google ML Crash Course: Linear regression</a></li><li><a href="https://mlu-explain.github.io/linear-regression/">MLU-Explain: Linear regression</a></li></ul>
+<nav class="next" aria-label="Previous and next lesson" data-still><a class="next-link back" href="../big-data/"><small>Back</small>Data that doesn’t fit</a><a class="next-link on" href="../gradient-descent/"><small>Next</small>Gradient descent</a></nav>
+</main>
+</div>
+<dialog id="search-dialog" class="palette" aria-label="Search"></dialog>
+<dialog id="settings-dialog" class="settings" aria-labelledby="settings-title"></dialog>
+<dialog id="help-dialog" aria-labelledby="help-title"></dialog>
+<div id="toast" class="toast-area" role="status"></div>
+<noscript><style>.top-middle,.top-end,#menu{display:none}step-diagram,live-chart,try-code{display:block;padding:4px 20px}.frame{display:block}</style></noscript>
+<script type="module" src="../app.js"></script>
+</body>
+</html>

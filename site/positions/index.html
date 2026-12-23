@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en" data-facet="amber">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where is each word? · AI</title>
+<meta name="description" content="Without help, “dog bites man” and “man bites dog” are the same to a transformer. Positions tell it the order, and they decide how long a text it can handle.">
+<meta name="application-name" content="AI">
+<meta name="apple-mobile-web-app-title" content="AI">
+<meta property="og:site_name" content="Promptuary AI">
+<meta property="og:title" content="Where is each word? · Promptuary AI">
+<meta property="og:description" content="Without help, “dog bites man” and “man bites dog” are the same to a transformer. Positions tell it the order, and they decide how long a text it can handle.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ai.promptuary.in/positions/">
+<meta property="og:image" content="https://ai.promptuary.in/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Promptuary AI: logo and address">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ai.promptuary.in/positions/">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<script>try{var t=localStorage.getItem('ai-theme')||'system',c=localStorage.getItem('ai-contrast'),e=document.documentElement,d=e.classList;d.add('js');
+if(t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches))d.add('dark');
+if(t==='sepia')d.add('theme-sepia');
+if(localStorage.getItem('ai-look')==='bold')e.dataset.look='bold';
+if(c?c==='high':matchMedia('(prefers-contrast: more)').matches)d.add('high-contrast');
+var r=JSON.parse(localStorage.getItem('ai-reading')||'{}');for(var k in r)if(/^(text|code|size|spacing|width|justify)$/.test(k))e.dataset[k]=r[k]}catch(e){}</script>
+<link rel="stylesheet" href="../promptuary.css">
+<link rel="stylesheet" href="../kit/kit.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../kit/calm.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Where is each word?","description":"Without help, “dog bites man” and “man bites dog” are the same to a transformer. Positions tell it the order, and they decide how long a text it can handle.","url":"https://ai.promptuary.in/positions/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Lesson","educationalLevel":"Advanced","timeRequired":"PT7M","dateModified":"2026-12-23","isPartOf":{"@type":"Course","@id":"https://ai.promptuary.in/#course","name":"Promptuary AI","url":"https://ai.promptuary.in/","description":"A free course on AI and data science, from the first line of Python to agents. Lessons with drawings, charts you can move, code that was really run, and quizzes.","provider":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}},"publisher":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}}</script>
+</head>
+<body>
+<a class="skip" href="#page">Skip to content</a>
+<header class="top">
+  <div class="top-start">
+    <button id="menu-button" class="pr-icon-btn" aria-label="Lessons" data-tooltip="Lessons" aria-expanded="false" aria-controls="menu"></button>
+    <a class="lockup" href="../"><img src="../favicon.svg" alt="" width="28" height="28"><b>Promptuary</b><span>AI</span></a>
+  </div>
+  <div class="top-middle"><button id="search-button" class="search-button" aria-haspopup="dialog"></button></div>
+  <div class="top-end">
+    <button id="search-icon" class="pr-icon-btn" aria-label="Search" data-tooltip="Search" aria-haspopup="dialog"></button>
+    <button id="theme-button" class="pr-icon-btn"></button>
+    <button id="settings-button" class="pr-icon-btn" aria-label="Settings" data-tooltip="Settings" aria-haspopup="dialog"></button>
+    <button id="help-button" class="pr-icon-btn" aria-label="Help" data-tooltip="Help" aria-haspopup="dialog"></button>
+  </div>
+</header>
+<div class="frame">
+  <nav id="menu" aria-label="Lessons"></nav>
+  <main id="page" tabindex="-1" class="guide" data-at="positions">
+<p class="facts" data-still><span>Transformers</span><span>Advanced</span><span>7 min</span></p>
+<h1>Where is each word?</h1>
+<p class="lead">Without help, “dog bites man” and “man bites dog” are the same to a transformer. Positions tell it the order, and they decide how long a text it can handle.</p>
+<h2 id="add-a-pattern">Add a pattern</h2>
+<p>The first transformer added a fixed pattern of sine waves of different speeds to each word. Think of clock hands: the second hand tells near positions apart, and the hour hand far ones.</p>
+<div class="maths" tabindex="0" role="region" aria-label="Formula 1"><math display="block" class="tml-display" style="display:block math;"><mrow><mi>P</mi><msub><mi>E</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>p</mi><mo separator="true">,</mo><mn>2</mn><mi>i</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></msub><mo>=</mo><mrow><mi>sin</mi><mo>⁡</mo></mrow><mrow><mo fence="true" form="prefix" stretchy="true">(</mo><mi>p</mi><mi>/</mi><msup><mn>10000</mn><mrow><mn>2</mn><mi>i</mi><mi>/</mi><mi>d</mi></mrow></msup><mo fence="true" form="postfix" stretchy="true">)</mo></mrow><mspace width="2em"></mspace><mi>P</mi><msub><mi>E</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>p</mi><mo separator="true">,</mo><mn>2</mn><mi>i</mi><mo>+</mo><mn>1</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></msub><mo>=</mo><mrow><mi>cos</mi><mo>⁡</mo></mrow><mrow><mo fence="true" form="prefix" stretchy="true">(</mo><mi>p</mi><mi>/</mi><msup><mn>10000</mn><mrow><mn>2</mn><mi>i</mi><mi>/</mi><mi>d</mi></mrow></msup><mo fence="true" form="postfix" stretchy="true">)</mo></mrow></mrow></math></div>
+<live-chart name="positions-wave" heading="Each position gets its own fingerprint"><noscript><p>Each position gets its own fingerprint: this chart needs JavaScript.</p></noscript></live-chart>
+<p><strong>Learned positions</strong> (GPT-2, BERT) store one vector for each place. Simple, but place 1,025 doesn’t exist if you trained on 1,024.</p>
+<h2 id="turn-instead-rope">Turn instead: RoPE</h2>
+<p>What matters is usually the <strong>distance</strong> between two words, not their absolute place. <strong>Rotary position embedding</strong> turns query and key by an angle that grows with the position. The dot product of two turned vectors depends only on the <em>difference</em> of the angles, so only on the distance.</p>
+<figure class="example"><figcaption><b>Only the distance counts</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: Only the distance counts"><span class="k">import</span> numpy <span class="k">as</span> np
+<span class="k">def</span> turn(v, position, base=10_000):
+    pairs = v.reshape(-<span class="n">1</span>, <span class="n">2</span>)
+    angle = position / base ** (np.arange(len(pairs)) / len(pairs))
+    c, s = np.cos(angle), np.sin(angle)
+    <span class="k">return</span> np.c_[pairs[:, <span class="n">0</span>] * c - pairs[:, <span class="n">1</span>] * s, pairs[:, <span class="n">0</span>] * s + pairs[:, <span class="n">1</span>] * c].ravel()
+rng = np.random.default_rng(<span class="n">0</span>); q, k = rng.normal(size=(<span class="n">2</span>, <span class="n">8</span>))
+<span class="k">for</span> a, b <span class="k">in</span> ((<span class="n">3</span>, <span class="n">1</span>), (<span class="n">103</span>, <span class="n">101</span>), (<span class="n">3</span>, <span class="n">2</span>)):
+    print(<span class="s">f&#34;positions {a} and {b}: {turn(q, a) @ turn(k, b):.4f}&#34;</span>)</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: Only the distance counts">positions 3 and 1: -1.7631
+positions 103 and 101: -1.7631
+positions 3 and 2: -1.6954</pre></figure>
+<p>Nearly all current language models use RoPE.</p>
+<h2 id="longer-than-in-training">Longer than in training</h2>
+<p>A model trained on 8,000 tokens fails at 100,000, because it meets angles it has never seen. Ways out:</p>
+<ul>
+<li><strong>Stretch the angles</strong> (position interpolation, YaRN), then train a little on long texts.</li>
+<li><strong>ALiBi:</strong> subtract a penalty from the score that grows with the distance. No angles at all.</li>
+</ul>
+<p>A long window doesn’t mean that the model <em>uses</em> everything in it well. Things in the middle of a very long text are often missed. See <a href="../context-engineering/">context engineering</a>.</p>
+<h2 id="images-and-video">Images and video</h2>
+<p>Patches have two coordinates, and videos three. One gives each part of the vector its own direction: some numbers for the row, some for the column, some for the time.</p>
+<quick-check><p>What makes RoPE special?</p><ul><li>It needs learned weights for each position</li><li right>The score between two words depends on their distance, not on their absolute position</li><li>It works without a softmax</li></ul><div>Both vectors are turned. In the dot product, only the difference of the two angles remains.</div></quick-check>
+<h2 id="sources-and-further-reading">Sources and further reading</h2>
+<ul class="links"><li><a href="https://arxiv.org/abs/2104.09864">Su and others: RoFormer (RoPE)</a></li><li><a href="https://arxiv.org/abs/2108.12409">Press and others: ALiBi</a></li><li><a href="https://arxiv.org/abs/2309.00071">Peng and others: YaRN</a></li></ul>
+<nav class="next" aria-label="Previous and next lesson" data-still><a class="next-link back" href="../multi-head/"><small>Back</small>Multi-head attention</a><a class="next-link on" href="../transformer-block/"><small>Next</small>The transformer block</a></nav>
+</main>
+</div>
+<dialog id="search-dialog" class="palette" aria-label="Search"></dialog>
+<dialog id="settings-dialog" class="settings" aria-labelledby="settings-title"></dialog>
+<dialog id="help-dialog" aria-labelledby="help-title"></dialog>
+<div id="toast" class="toast-area" role="status"></div>
+<noscript><style>.top-middle,.top-end,#menu{display:none}step-diagram,live-chart,try-code{display:block;padding:4px 20px}.frame{display:block}</style></noscript>
+<script type="module" src="../app.js"></script>
+</body>
+</html>

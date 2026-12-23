@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en" data-facet="amber">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Distributions · AI</title>
+<meta name="description" content="A distribution says which values are possible and how likely each is. A handful of them describe a surprising amount of the world.">
+<meta name="application-name" content="AI">
+<meta name="apple-mobile-web-app-title" content="AI">
+<meta property="og:site_name" content="Promptuary AI">
+<meta property="og:title" content="Distributions · Promptuary AI">
+<meta property="og:description" content="A distribution says which values are possible and how likely each is. A handful of them describe a surprising amount of the world.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ai.promptuary.in/distributions/">
+<meta property="og:image" content="https://ai.promptuary.in/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Promptuary AI: logo and address">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ai.promptuary.in/distributions/">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<script>try{var t=localStorage.getItem('ai-theme')||'system',c=localStorage.getItem('ai-contrast'),e=document.documentElement,d=e.classList;d.add('js');
+if(t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches))d.add('dark');
+if(t==='sepia')d.add('theme-sepia');
+if(localStorage.getItem('ai-look')==='bold')e.dataset.look='bold';
+if(c?c==='high':matchMedia('(prefers-contrast: more)').matches)d.add('high-contrast');
+var r=JSON.parse(localStorage.getItem('ai-reading')||'{}');for(var k in r)if(/^(text|code|size|spacing|width|justify)$/.test(k))e.dataset[k]=r[k]}catch(e){}</script>
+<link rel="stylesheet" href="../promptuary.css">
+<link rel="stylesheet" href="../kit/kit.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../kit/calm.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Distributions","description":"A distribution says which values are possible and how likely each is. A handful of them describe a surprising amount of the world.","url":"https://ai.promptuary.in/distributions/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Lesson","educationalLevel":"Beginner","timeRequired":"PT7M","dateModified":"2026-12-23","isPartOf":{"@type":"Course","@id":"https://ai.promptuary.in/#course","name":"Promptuary AI","url":"https://ai.promptuary.in/","description":"A free course on AI and data science, from the first line of Python to agents. Lessons with drawings, charts you can move, code that was really run, and quizzes.","provider":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}},"publisher":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}}</script>
+</head>
+<body>
+<a class="skip" href="#page">Skip to content</a>
+<header class="top">
+  <div class="top-start">
+    <button id="menu-button" class="pr-icon-btn" aria-label="Lessons" data-tooltip="Lessons" aria-expanded="false" aria-controls="menu"></button>
+    <a class="lockup" href="../"><img src="../favicon.svg" alt="" width="28" height="28"><b>Promptuary</b><span>AI</span></a>
+  </div>
+  <div class="top-middle"><button id="search-button" class="search-button" aria-haspopup="dialog"></button></div>
+  <div class="top-end">
+    <button id="search-icon" class="pr-icon-btn" aria-label="Search" data-tooltip="Search" aria-haspopup="dialog"></button>
+    <button id="theme-button" class="pr-icon-btn"></button>
+    <button id="settings-button" class="pr-icon-btn" aria-label="Settings" data-tooltip="Settings" aria-haspopup="dialog"></button>
+    <button id="help-button" class="pr-icon-btn" aria-label="Help" data-tooltip="Help" aria-haspopup="dialog"></button>
+  </div>
+</header>
+<div class="frame">
+  <nav id="menu" aria-label="Lessons"></nav>
+  <main id="page" tabindex="-1" class="guide" data-at="distributions">
+<p class="facts" data-still><span>Maths you will use</span><span>Beginner</span><span>7 min</span></p>
+<h1>Distributions</h1>
+<p class="lead">A distribution says which values are possible and how likely each is. A handful of them describe a surprising amount of the world.</p>
+<h2 id="the-ones-you-will-meet">The ones you will meet</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Distribution</th>
+<th>Describes</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Bernoulli</strong></td>
+<td>one yes or no</td>
+<td>a click</td>
+</tr>
+<tr>
+<td><strong>Binomial</strong></td>
+<td>how many yes in <span class="m"><math><mi>n</mi></math></span> tries</td>
+<td>clicks among 100 visitors</td>
+</tr>
+<tr>
+<td><strong>Categorical</strong></td>
+<td>one of several options</td>
+<td>the next word</td>
+</tr>
+<tr>
+<td><strong>Poisson</strong></td>
+<td>how many events in a period</td>
+<td>calls in an hour</td>
+</tr>
+<tr>
+<td><strong>Uniform</strong></td>
+<td>everything equally likely</td>
+<td>a fair die</td>
+</tr>
+<tr>
+<td><strong>Normal (Gaussian)</strong></td>
+<td>many small effects added up</td>
+<td>measurement errors, heights</td>
+</tr>
+<tr>
+<td><strong>Log-normal</strong></td>
+<td>many small effects multiplied</td>
+<td>incomes, file sizes</td>
+</tr>
+<tr>
+<td><strong>Exponential</strong></td>
+<td>waiting time until the next event</td>
+<td>time between calls</td>
+</tr>
+<tr>
+<td><strong>Beta</strong></td>
+<td>an unknown probability</td>
+<td>how good a new advert may be</td>
+</tr>
+<tr>
+<td><strong>Heavy-tailed (Pareto, Student’s t)</strong></td>
+<td>extremes are not so rare</td>
+<td>wealth, stock prices</td>
+</tr>
+</tbody>
+</table></div>
+<live-chart name="distributions" heading="Change the parameters"><noscript><p>Change the parameters: this chart needs JavaScript.</p></noscript></live-chart>
+<h2 id="the-normal-distribution">The normal distribution</h2>
+<div class="maths" tabindex="0" role="region" aria-label="Formula 1"><math display="block" class="tml-display" style="display:block math;"><mrow><mi>p</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><mfrac><mn>1</mn><mrow><mi>σ</mi><msqrt><mrow><mn>2</mn><mi>π</mi></mrow></msqrt></mrow></mfrac><mrow><mspace width="0.1667em"></mspace><mi>exp</mi><mo>⁡</mo></mrow><mrow><mo fence="true" form="prefix" stretchy="true">(</mo><mo form="prefix" stretchy="false">−</mo><mfrac><msup><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo>−</mo><mi>μ</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mn>2</mn></msup><mrow><mn>2</mn><msup><mi>σ</mi><mn>2</mn></msup></mrow></mfrac><mo fence="true" form="postfix" stretchy="true">)</mo></mrow></mrow></math></div>
+<p><span class="m"><math><mi>μ</mi></math></span> is the centre and <span class="m"><math><mi>σ</mi></math></span> the spread. About 68% of values lie within one <span class="m"><math><mi>σ</mi></math></span>, 95% within two, and 99.7% within three.</p>
+<p>It is so common because of the <strong>central limit theorem</strong>: add up many independent things, whatever their own shape, and the sum looks more and more normal. The <a href="../sampling/">lesson on sampling</a> shows it.</p>
+<p><strong>Careful:</strong> many real numbers are <em>not</em> normal. Incomes, city sizes and the length of phone calls have a long tail. With those, the average is misleading, and “five sigma events” happen every year.</p>
+<h2 id="density-is-not-probability">Density is not probability</h2>
+<p>For numbers with decimals, the curve <span class="m"><math><mrow><mi>p</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math></span> is a <strong>density</strong>. It can be larger than 1. Probability is the <em>area</em> under the curve between two points.</p>
+<h2 id="several-variables">Several variables</h2>
+<ul>
+<li>The <strong>joint</strong> distribution <span class="m"><math><mrow><mi>p</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo separator="true">,</mo><mi>y</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math></span> describes both together.</li>
+<li>The <strong>marginal</strong> <span class="m"><math><mrow><mi>p</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math></span> forgets about <span class="m"><math><mi>y</mi></math></span>.</li>
+<li>The <strong>conditional</strong> <span class="m"><math><mrow><mi>p</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>y</mi><mo lspace="0.22em" rspace="0.22em" stretchy="false">|</mo><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math></span> is what a model learns.</li>
+<li><strong>Covariance</strong> and <strong>correlation</strong> say whether two variables rise together. Correlation only sees straight lines: for <span class="m"><math><mrow><mi>y</mi><mo>=</mo><msup><mi>x</mi><mn class="tml-sml-pad">2</mn></msup></mrow></math></span> around 0, it is zero, though <span class="m"><math><mi>y</mi></math></span> is completely determined by <span class="m"><math><mi>x</mi></math></span>.</li>
+</ul>
+<figure class="example"><figcaption><b>Normal, or a heavy tail?</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: Normal, or a heavy tail?"><span class="k">import</span> numpy <span class="k">as</span> np
+rng = np.random.default_rng(<span class="n">0</span>)
+heights = rng.normal(<span class="n">170</span>, <span class="n">10</span>, 100_000)
+incomes = rng.lognormal(<span class="n">10</span>, <span class="n">1</span>, 100_000)
+<span class="k">for</span> name, v <span class="k">in</span> ((<span class="s">&#34;heights&#34;</span>, heights), (<span class="s">&#34;incomes&#34;</span>, incomes)):
+    print(<span class="s">f&#34;{name}: mean {v.mean():&#62;9,.0f}  median {np.median(v):&#62;9,.0f}  share of the top 1%: {np.sort(v)[-1000:].sum() / v.sum():.1%}&#34;</span>)</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: Normal, or a heavy tail?">heights: mean       170  median       170  share of the top 1%: 1.2%
+incomes: mean    36,410  median    22,117  share of the top 1%: 9.2%</pre></figure>
+<quick-check><p>You record how many customers enter a shop in each hour. Which distribution do you try first?</p><ul><li>Normal</li><li right>Poisson</li><li>Bernoulli</li></ul><div>Poisson describes the number of independent events in a fixed time.</div></quick-check>
+<h2 id="sources-and-further-reading">Sources and further reading</h2>
+<ul class="links"><li><a href="https://seeing-theory.brown.edu/probability-distributions/index.html">Seeing Theory: Probability distributions</a></li><li><a href="https://docs.scipy.org/doc/scipy/reference/stats.html">SciPy: Statistical functions</a></li><li><a href="https://www.probabilitycourse.com/">Probability Course, free online</a></li></ul>
+<nav class="next" aria-label="Previous and next lesson" data-still><a class="next-link back" href="../probability/"><small>Back</small>Probability</a><a class="next-link on" href="../information/"><small>Next</small>Entropy and information</a></nav>
+</main>
+</div>
+<dialog id="search-dialog" class="palette" aria-label="Search"></dialog>
+<dialog id="settings-dialog" class="settings" aria-labelledby="settings-title"></dialog>
+<dialog id="help-dialog" aria-labelledby="help-title"></dialog>
+<div id="toast" class="toast-area" role="status"></div>
+<noscript><style>.top-middle,.top-end,#menu{display:none}step-diagram,live-chart,try-code{display:block;padding:4px 20px}.frame{display:block}</style></noscript>
+<script type="module" src="../app.js"></script>
+</body>
+</html>

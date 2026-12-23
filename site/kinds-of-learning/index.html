@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en" data-facet="amber">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The kinds of machine learning · AI</title>
+<meta name="description" content="Which kind you need depends on one question: what do you have to learn from? Answers, no answers, or rewards.">
+<meta name="application-name" content="AI">
+<meta name="apple-mobile-web-app-title" content="AI">
+<meta property="og:site_name" content="Promptuary AI">
+<meta property="og:title" content="The kinds of machine learning · Promptuary AI">
+<meta property="og:description" content="Which kind you need depends on one question: what do you have to learn from? Answers, no answers, or rewards.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ai.promptuary.in/kinds-of-learning/">
+<meta property="og:image" content="https://ai.promptuary.in/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Promptuary AI: logo and address">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ai.promptuary.in/kinds-of-learning/">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<script>try{var t=localStorage.getItem('ai-theme')||'system',c=localStorage.getItem('ai-contrast'),e=document.documentElement,d=e.classList;d.add('js');
+if(t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches))d.add('dark');
+if(t==='sepia')d.add('theme-sepia');
+if(localStorage.getItem('ai-look')==='bold')e.dataset.look='bold';
+if(c?c==='high':matchMedia('(prefers-contrast: more)').matches)d.add('high-contrast');
+var r=JSON.parse(localStorage.getItem('ai-reading')||'{}');for(var k in r)if(/^(text|code|size|spacing|width|justify)$/.test(k))e.dataset[k]=r[k]}catch(e){}</script>
+<link rel="stylesheet" href="../promptuary.css">
+<link rel="stylesheet" href="../kit/kit.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../kit/calm.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"The kinds of machine learning","description":"Which kind you need depends on one question: what do you have to learn from? Answers, no answers, or rewards.","url":"https://ai.promptuary.in/kinds-of-learning/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Lesson","educationalLevel":"Beginner","timeRequired":"PT7M","dateModified":"2026-12-23","isPartOf":{"@type":"Course","@id":"https://ai.promptuary.in/#course","name":"Promptuary AI","url":"https://ai.promptuary.in/","description":"A free course on AI and data science, from the first line of Python to agents. Lessons with drawings, charts you can move, code that was really run, and quizzes.","provider":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}},"publisher":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}}</script>
+</head>
+<body>
+<a class="skip" href="#page">Skip to content</a>
+<header class="top">
+  <div class="top-start">
+    <button id="menu-button" class="pr-icon-btn" aria-label="Lessons" data-tooltip="Lessons" aria-expanded="false" aria-controls="menu"></button>
+    <a class="lockup" href="../"><img src="../favicon.svg" alt="" width="28" height="28"><b>Promptuary</b><span>AI</span></a>
+  </div>
+  <div class="top-middle"><button id="search-button" class="search-button" aria-haspopup="dialog"></button></div>
+  <div class="top-end">
+    <button id="search-icon" class="pr-icon-btn" aria-label="Search" data-tooltip="Search" aria-haspopup="dialog"></button>
+    <button id="theme-button" class="pr-icon-btn"></button>
+    <button id="settings-button" class="pr-icon-btn" aria-label="Settings" data-tooltip="Settings" aria-haspopup="dialog"></button>
+    <button id="help-button" class="pr-icon-btn" aria-label="Help" data-tooltip="Help" aria-haspopup="dialog"></button>
+  </div>
+</header>
+<div class="frame">
+  <nav id="menu" aria-label="Lessons"></nav>
+  <main id="page" tabindex="-1" class="guide" data-at="kinds-of-learning">
+<p class="facts" data-still><span>The big picture</span><span>Beginner</span><span>7 min</span></p>
+<h1>The kinds of machine learning</h1>
+<p class="lead">Which kind you need depends on one question: what do you have to learn from? Answers, no answers, or rewards.</p>
+<h2 id="supervised-learning-examples-with-answers">Supervised learning: examples with answers</h2>
+<p>You have inputs and the right answer for each. The model learns to go from one to the other.</p>
+<ul>
+<li><strong>Regression:</strong> the answer is a number. <em>What will this flat cost?</em></li>
+<li><strong>Classification:</strong> the answer is a category. <em>Is this mail spam?</em></li>
+</ul>
+<p>Most machine learning in companies is supervised. Its price is the <strong>labels</strong>: somebody has to provide the right answers.</p>
+<h2 id="unsupervised-learning-examples-without-answers">Unsupervised learning: examples without answers</h2>
+<p>You only have inputs, and look for structure.</p>
+<ul>
+<li><strong>Clustering:</strong> which customers are alike?</li>
+<li><strong>Dimensionality reduction:</strong> can 200 columns be summed up in 3?</li>
+<li><strong>Anomaly detection:</strong> which of these payments looks like none of the others?</li>
+</ul>
+<p>There is no answer sheet, so judging the result is harder.</p>
+<h2 id="self-supervised-learning-the-data-is-its-own-answer">Self-supervised learning: the data is its own answer</h2>
+<p>Hide a part of the data and let the model guess it. Cover a word in a sentence, or the next word. The answer is already there, so no person has to label anything. This is how large language models learn from trillions of words.</p>
+<h2 id="reinforcement-learning-rewards">Reinforcement learning: rewards</h2>
+<p>An <strong>agent</strong> acts, sees what happens, and receives a reward or a penalty. Nobody tells it the right move. It has to find out by trying. This suits games, robots and, more recently, teaching language models to reason.</p>
+<step-diagram name="kinds-of-learning" heading="What each kind learns from"><noscript><p><b>What each kind learns from</b></p><ol><li><b>Supervised:</b> each example comes with the right answer.</li><li>From many pairs, it learns to answer for cases it hasn’t seen.</li><li><b>Unsupervised:</b> there are only the examples. Nobody says what to look for.</li><li>It finds structure by itself, such as groups of similar customers.</li><li><b>Reinforcement:</b> the agent acts, and only learns how well it went.</li><li>After many games, it prefers the moves that led to a win.</li></ol></noscript></step-diagram>
+<h2 id="in-between">In between</h2>
+<ul>
+<li><strong>Semi-supervised:</strong> few labels, many examples without. Common in medicine, where a label costs a doctor’s time.</li>
+<li><strong>Transfer learning:</strong> take a model trained on one task and adapt it to another. This is why you rarely start from zero.</li>
+<li><strong>Online learning:</strong> the model is updated with every new example, instead of once.</li>
+</ul>
+<h2 id="a-quick-guide">A quick guide</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>You have</th>
+<th>You want</th>
+<th>Kind</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>5,000 flats with prices</td>
+<td>the price of a new one</td>
+<td>Supervised, regression</td>
+</tr>
+<tr>
+<td>Photos labelled “healthy” or “ill”</td>
+<td>a label for a new photo</td>
+<td>Supervised, classification</td>
+</tr>
+<tr>
+<td>Purchase histories, no labels</td>
+<td>groups of similar customers</td>
+<td>Unsupervised, clustering</td>
+</tr>
+<tr>
+<td>All of Wikipedia</td>
+<td>a model that knows language</td>
+<td>Self-supervised</td>
+</tr>
+<tr>
+<td>A simulator of a warehouse robot</td>
+<td>a robot that finds its way</td>
+<td>Reinforcement</td>
+</tr>
+</tbody>
+</table></div>
+<quick-check><p>A shop has a list of customers who cancelled and customers who stayed. It wants to know who will cancel next. What is this?</p><ul><li right>Classification</li><li>Clustering</li><li>Regression</li></ul><div>There are known answers (cancelled or stayed) and they are categories, so it is supervised classification.</div></quick-check>
+<quick-check><p>A language model learns to guess the next word of a text. Where do the labels come from?</p><ul><li>People write them</li><li>There are none, so it is reinforcement learning</li><li right>From the text itself</li></ul><div>The next word is already in the text. That is why this is called self-supervised, and why it can use so much data.</div></quick-check>
+<h2 id="sources-and-further-reading">Sources and further reading</h2>
+<ul class="links"><li><a href="https://scikit-learn.org/stable/machine_learning_map.html">scikit-learn: Choosing the right estimator</a></li><li><a href="https://cs229.stanford.edu/">Stanford CS229: Machine Learning</a></li><li><a href="https://www.statlearning.com/">An Introduction to Statistical Learning, chapter 2</a></li></ul>
+<nav class="next" aria-label="Previous and next lesson" data-still><a class="next-link back" href="../history-of-ai/"><small>Back</small>A short history of AI</a><a class="next-link on" href="../ml-lifecycle/"><small>Next</small>How an AI project goes</a></nav>
+</main>
+</div>
+<dialog id="search-dialog" class="palette" aria-label="Search"></dialog>
+<dialog id="settings-dialog" class="settings" aria-labelledby="settings-title"></dialog>
+<dialog id="help-dialog" aria-labelledby="help-title"></dialog>
+<div id="toast" class="toast-area" role="status"></div>
+<noscript><style>.top-middle,.top-end,#menu{display:none}step-diagram,live-chart,try-code{display:block;padding:4px 20px}.frame{display:block}</style></noscript>
+<script type="module" src="../app.js"></script>
+</body>
+</html>

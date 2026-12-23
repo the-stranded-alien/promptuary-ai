@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en" data-facet="amber">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bandits: try or trust · AI</title>
+<meta name="description" content="Ten slot machines, each with its own unknown chance. You have 1,000 coins. How do you find the best machine without wasting your money on the others?">
+<meta name="application-name" content="AI">
+<meta name="apple-mobile-web-app-title" content="AI">
+<meta property="og:site_name" content="Promptuary AI">
+<meta property="og:title" content="Bandits: try or trust · Promptuary AI">
+<meta property="og:description" content="Ten slot machines, each with its own unknown chance. You have 1,000 coins. How do you find the best machine without wasting your money on the others?">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ai.promptuary.in/bandits/">
+<meta property="og:image" content="https://ai.promptuary.in/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Promptuary AI: logo and address">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ai.promptuary.in/bandits/">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<script>try{var t=localStorage.getItem('ai-theme')||'system',c=localStorage.getItem('ai-contrast'),e=document.documentElement,d=e.classList;d.add('js');
+if(t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches))d.add('dark');
+if(t==='sepia')d.add('theme-sepia');
+if(localStorage.getItem('ai-look')==='bold')e.dataset.look='bold';
+if(c?c==='high':matchMedia('(prefers-contrast: more)').matches)d.add('high-contrast');
+var r=JSON.parse(localStorage.getItem('ai-reading')||'{}');for(var k in r)if(/^(text|code|size|spacing|width|justify)$/.test(k))e.dataset[k]=r[k]}catch(e){}</script>
+<link rel="stylesheet" href="../promptuary.css">
+<link rel="stylesheet" href="../kit/kit.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../kit/calm.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Bandits: try or trust","description":"Ten slot machines, each with its own unknown chance. You have 1,000 coins. How do you find the best machine without wasting your money on the others?","url":"https://ai.promptuary.in/bandits/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Lesson","educationalLevel":"Beginner","timeRequired":"PT6M","dateModified":"2026-12-23","isPartOf":{"@type":"Course","@id":"https://ai.promptuary.in/#course","name":"Promptuary AI","url":"https://ai.promptuary.in/","description":"A free course on AI and data science, from the first line of Python to agents. Lessons with drawings, charts you can move, code that was really run, and quizzes.","provider":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}},"publisher":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}}</script>
+</head>
+<body>
+<a class="skip" href="#page">Skip to content</a>
+<header class="top">
+  <div class="top-start">
+    <button id="menu-button" class="pr-icon-btn" aria-label="Lessons" data-tooltip="Lessons" aria-expanded="false" aria-controls="menu"></button>
+    <a class="lockup" href="../"><img src="../favicon.svg" alt="" width="28" height="28"><b>Promptuary</b><span>AI</span></a>
+  </div>
+  <div class="top-middle"><button id="search-button" class="search-button" aria-haspopup="dialog"></button></div>
+  <div class="top-end">
+    <button id="search-icon" class="pr-icon-btn" aria-label="Search" data-tooltip="Search" aria-haspopup="dialog"></button>
+    <button id="theme-button" class="pr-icon-btn"></button>
+    <button id="settings-button" class="pr-icon-btn" aria-label="Settings" data-tooltip="Settings" aria-haspopup="dialog"></button>
+    <button id="help-button" class="pr-icon-btn" aria-label="Help" data-tooltip="Help" aria-haspopup="dialog"></button>
+  </div>
+</header>
+<div class="frame">
+  <nav id="menu" aria-label="Lessons"></nav>
+  <main id="page" tabindex="-1" class="guide" data-at="bandits">
+<p class="facts" data-still><span>Reinforcement learning</span><span>Beginner</span><span>6 min</span></p>
+<h1>Bandits: try or trust</h1>
+<p class="lead">Ten slot machines, each with its own unknown chance. You have 1,000 coins. How do you find the best machine without wasting your money on the others?</p>
+<h2 id="only-one-state">Only one state</h2>
+<p>Bandits are the simplest kind of reinforcement learning: your action doesn’t change the situation. This is the case for headlines, ads, and versions of a page.</p>
+<p>The measure is <strong>regret</strong>: how much less you won than if you had known the best one from the start.</p>
+<h2 id="four-strategies">Four strategies</h2>
+<ul>
+<li><strong>Greedy:</strong> always the best so far. Easily gets stuck on a lucky start.</li>
+<li><strong>Epsilon-greedy:</strong> try a random one in 10% of cases. Simple and solid.</li>
+<li><strong>UCB</strong> (upper confidence bound): add a bonus for what you know little about. “Optimism in the face of uncertainty.”</li>
+</ul>
+<div class="maths" tabindex="0" role="region" aria-label="Formula 1"><math display="block" class="tml-display" style="display:block math;"><mrow><mi>a</mi><mo>=</mo><mrow><mi>arg</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><munder><mi>max</mi><mi>a</mi></munder><mo>⁡</mo><mrow><mo fence="true" form="prefix" stretchy="true">(</mo><msub><mover><mi>x</mi><mo stretchy="false" class="chr-sml wbk-sml-acc" style="math-depth:0;">‾</mo></mover><mi>a</mi></msub><mo>+</mo><msqrt><mfrac><mrow><mn>2</mn><mrow><mspace width="0.1667em"></mspace><mi>ln</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mi>t</mi></mrow><msub><mi>n</mi><mi>a</mi></msub></mfrac></msqrt><mo fence="true" form="postfix" stretchy="true">)</mo></mrow></mrow></math></div>
+<ul>
+<li><strong>Thompson sampling:</strong> keep a <a href="../bayesian/">Beta curve</a> for each machine. Draw a number from each, and play the highest. Uncertain machines sometimes draw high, and so get their chance.</li>
+</ul>
+<figure class="example"><figcaption><b>Four strategies, 200 evenings</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: Four strategies, 200 evenings"><span class="k">import</span> numpy <span class="k">as</span> np
+chances = np.array([.<span class="n">04</span>, .<span class="n">05</span>, .<span class="n">06</span>, .<span class="n">09</span>]); rounds, evenings = <span class="n">3000</span>, <span class="n">200</span>
+<span class="k">def</span> evening(strategy, rng):
+    won, played = np.zeros(<span class="n">4</span>), np.zeros(<span class="n">4</span>); regret = <span class="n">0</span>
+    <span class="k">for</span> t <span class="k">in</span> range(rounds):
+        mean = won / np.maximum(played, <span class="n">1</span>)
+        <span class="k">if</span> strategy == <span class="s">&#34;greedy&#34;</span>: a = t <span class="k">if</span> t &#60; <span class="n">4</span> <span class="k">else</span> mean.argmax()
+        <span class="k">elif</span> strategy == <span class="s">&#34;epsilon&#34;</span>: a = rng.integers(<span class="n">4</span>) <span class="k">if</span> rng.random() &#60; .<span class="n">1</span> <span class="k">else</span> mean.argmax()
+        <span class="k">elif</span> strategy == <span class="s">&#34;UCB&#34;</span>: a = t <span class="k">if</span> t &#60; <span class="n">4</span> <span class="k">else</span> (mean + np.sqrt(<span class="n">2</span> * np.log(t) / played)).argmax()
+        <span class="k">else</span>: a = rng.beta(<span class="n">1</span> + won, <span class="n">1</span> + played - won).argmax()
+        won[a] += rng.random() &#60; chances[a]; played[a] += <span class="n">1</span>; regret += chances.max() - chances[a]
+    <span class="k">return</span> regret
+<span class="k">for</span> s <span class="k">in</span> (<span class="s">&#34;greedy&#34;</span>, <span class="s">&#34;epsilon&#34;</span>, <span class="s">&#34;UCB&#34;</span>, <span class="s">&#34;Thompson&#34;</span>):
+    print(<span class="s">f&#34;{s:&#60;9} lost {np.mean([evening(s, np.random.default_rng(i)) for i in range(evenings)]):5.0f} wins&#34;</span>)</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: Four strategies, 200 evenings">greedy    lost   133 wins
+epsilon   lost    44 wins
+UCB       lost    73 wins
+Thompson  lost    28 wins</pre></figure>
+<p>UCB does poorly here. Its bonus is made for the worst case, and is far too large for chances of a few percent. Theory gives guarantees, practice asks for tuning.</p>
+<h2 id="bandit-or-a-b-test">Bandit or A/B test?</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>A/B test</th>
+<th>Bandit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Equal shares until the end</td>
+<td>Shifts visitors to the better version</td>
+</tr>
+<tr>
+<td>You want to <em>know</em> how large the effect is</td>
+<td>You want to <em>earn</em> on the way</td>
+</tr>
+<tr>
+<td>Clean numbers</td>
+<td>Biased estimates for the losers</td>
+</tr>
+</tbody>
+</table></div>
+<p>Take a bandit when decisions are short-lived (today’s headline) or there are very many options.</p>
+<h2 id="with-context">With context</h2>
+<p>Different people like different things. A <strong>contextual bandit</strong> also sees who is there, and learns which option fits. <strong>LinUCB</strong> is the classic. Many recommendation systems are built on this.</p>
+<quick-check><p>How does Thompson sampling explore?</p><ul><li>Every tenth time at random</li><li right>It draws from what is still possible, so uncertain options sometimes win</li><li>It never explores</li></ul><div>The more it knows about a machine, the narrower the curve, and the less it is tried if it’s poor.</div></quick-check>
+<h2 id="sources-and-further-reading">Sources and further reading</h2>
+<ul class="links"><li><a href="http://incompleteideas.net/book/the-book-2nd.html">Sutton and Barto, chapter 2</a></li><li><a href="https://arxiv.org/abs/1707.02038">Russo and others: A tutorial on Thompson sampling</a></li><li><a href="https://tor-lattimore.com/downloads/book/book.pdf">Lattimore and Szepesvári: Bandit Algorithms, free online</a></li></ul>
+<nav class="next" aria-label="Previous and next lesson" data-still><a class="next-link back" href="../rl-intro/"><small>Back</small>Learn from rewards</a><a class="next-link on" href="../mdp/"><small>Next</small>States, values and the Bellman equation</a></nav>
+</main>
+</div>
+<dialog id="search-dialog" class="palette" aria-label="Search"></dialog>
+<dialog id="settings-dialog" class="settings" aria-labelledby="settings-title"></dialog>
+<dialog id="help-dialog" aria-labelledby="help-title"></dialog>
+<div id="toast" class="toast-area" role="status"></div>
+<noscript><style>.top-middle,.top-end,#menu{display:none}step-diagram,live-chart,try-code{display:block;padding:4px 20px}.frame{display:block}</style></noscript>
+<script type="module" src="../app.js"></script>
+</body>
+</html>

@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en" data-facet="amber">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smaller numbers: quantisation · AI</title>
+<meta name="description" content="A model with 8 billion weights needs 16 GB. With four bits for each weight, 4 to 5 GB are enough, and it runs on a laptop. What do you lose? Less than you’d…">
+<meta name="application-name" content="AI">
+<meta name="apple-mobile-web-app-title" content="AI">
+<meta property="og:site_name" content="Promptuary AI">
+<meta property="og:title" content="Smaller numbers: quantisation · Promptuary AI">
+<meta property="og:description" content="A model with 8 billion weights needs 16 GB. With four bits for each weight, 4 to 5 GB are enough, and it runs on a laptop. What do you lose? Less than you’d…">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ai.promptuary.in/quantisation/">
+<meta property="og:image" content="https://ai.promptuary.in/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Promptuary AI: logo and address">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ai.promptuary.in/quantisation/">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<script>try{var t=localStorage.getItem('ai-theme')||'system',c=localStorage.getItem('ai-contrast'),e=document.documentElement,d=e.classList;d.add('js');
+if(t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches))d.add('dark');
+if(t==='sepia')d.add('theme-sepia');
+if(localStorage.getItem('ai-look')==='bold')e.dataset.look='bold';
+if(c?c==='high':matchMedia('(prefers-contrast: more)').matches)d.add('high-contrast');
+var r=JSON.parse(localStorage.getItem('ai-reading')||'{}');for(var k in r)if(/^(text|code|size|spacing|width|justify)$/.test(k))e.dataset[k]=r[k]}catch(e){}</script>
+<link rel="stylesheet" href="../promptuary.css">
+<link rel="stylesheet" href="../kit/kit.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../kit/calm.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Smaller numbers: quantisation","description":"A model with 8 billion weights needs 16 GB. With four bits for each weight, 4 to 5 GB are enough, and it runs on a laptop. What do you lose? Less than you’d think.","url":"https://ai.promptuary.in/quantisation/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Lesson","educationalLevel":"Intermediate","timeRequired":"PT7M","dateModified":"2026-12-23","isPartOf":{"@type":"Course","@id":"https://ai.promptuary.in/#course","name":"Promptuary AI","url":"https://ai.promptuary.in/","description":"A free course on AI and data science, from the first line of Python to agents. Lessons with drawings, charts you can move, code that was really run, and quizzes.","provider":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}},"publisher":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}}</script>
+</head>
+<body>
+<a class="skip" href="#page">Skip to content</a>
+<header class="top">
+  <div class="top-start">
+    <button id="menu-button" class="pr-icon-btn" aria-label="Lessons" data-tooltip="Lessons" aria-expanded="false" aria-controls="menu"></button>
+    <a class="lockup" href="../"><img src="../favicon.svg" alt="" width="28" height="28"><b>Promptuary</b><span>AI</span></a>
+  </div>
+  <div class="top-middle"><button id="search-button" class="search-button" aria-haspopup="dialog"></button></div>
+  <div class="top-end">
+    <button id="search-icon" class="pr-icon-btn" aria-label="Search" data-tooltip="Search" aria-haspopup="dialog"></button>
+    <button id="theme-button" class="pr-icon-btn"></button>
+    <button id="settings-button" class="pr-icon-btn" aria-label="Settings" data-tooltip="Settings" aria-haspopup="dialog"></button>
+    <button id="help-button" class="pr-icon-btn" aria-label="Help" data-tooltip="Help" aria-haspopup="dialog"></button>
+  </div>
+</header>
+<div class="frame">
+  <nav id="menu" aria-label="Lessons"></nav>
+  <main id="page" tabindex="-1" class="guide" data-at="quantisation">
+<p class="facts" data-still><span>How language models are made</span><span>Intermediate</span><span>7 min</span></p>
+<h1>Smaller numbers: quantisation</h1>
+<p class="lead">A model with 8 billion weights needs 16 GB. With four bits for each weight, 4 to 5 GB are enough, and it runs on a laptop. What do you lose? Less than you’d think.</p>
+<h2 id="the-idea">The idea</h2>
+<p>Replace exact numbers with a coarse scale. Four bits give 16 steps. For each small group of weights, store one <strong>scale</strong>, and for each weight the nearest step.</p>
+<div class="maths" tabindex="0" role="region" aria-label="Formula 1"><math display="block" class="tml-display" style="display:block math;"><mrow><mi>q</mi><mo>=</mo><mtext>round</mtext><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>w</mi><mi>/</mi><mi>s</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mspace width="2em"></mspace><mover><mi>w</mi><mo stretchy="false" class="chr-med wbk-med-acc" style="math-depth:0;">ˆ</mo></mover><mo>=</mo><mi>q</mi><mo>⋅</mo><mi>s</mi></mrow></math></div>
+<live-chart name="quantise" heading="How coarse may it be?"><noscript><p>How coarse may it be?: this chart needs JavaScript.</p></noscript></live-chart>
+<figure class="example"><figcaption><b>Outliers are the problem</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: Outliers are the problem"><span class="k">import</span> numpy <span class="k">as</span> np
+rng = np.random.default_rng(<span class="n">0</span>)
+w = rng.normal(<span class="n">0</span>, <span class="n">0.02</span>, <span class="n">4096</span> * <span class="n">32</span>); w[rng.integers(<span class="n">0</span>, w.size, <span class="n">40</span>)] *= <span class="n">25</span>          <span class="m"># a few very large ones</span>
+<span class="k">def</span> error(w, bits, group):
+    g = w.reshape(-<span class="n">1</span>, group); top = <span class="n">2</span> ** (bits - <span class="n">1</span>) - <span class="n">1</span>
+    s = np.abs(g).max(<span class="n">1</span>, keepdims=<span class="k">True</span>) / top
+    <span class="k">return</span> np.sqrt(((np.round(g / s) * s - g) ** <span class="n">2</span>).mean() / (g ** <span class="n">2</span>).mean())
+<span class="k">for</span> bits <span class="k">in</span> (<span class="n">8</span>, <span class="n">4</span>, <span class="n">2</span>):
+    print(<span class="s">f&#34;{bits} bits: one scale for all {error(w, bits, w.size):6.1%} error | one for each group of 32 {error(w, bits, 32):6.1%}&#34;</span>)</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: Outliers are the problem">8 bits: one scale for all  13.6% error | one for each group of 32   0.7%
+4 bits: one scale for all  91.2% error | one for each group of 32  10.7%
+2 bits: one scale for all  95.6% error | one for each group of 32  60.3%</pre></figure>
+<p>One extreme value stretches the scale, and all others fall on the same step. Small groups limit the damage.</p>
+<h2 id="methods">Methods</h2>
+<ul>
+<li><strong>GPTQ:</strong> rounds weight by weight, and lets the rest make up for the error.</li>
+<li><strong>AWQ:</strong> protects the weights that matter most for typical inputs.</li>
+<li><strong>GGUF</strong> (<code>Q4_K_M</code> and so on): the format of llama.cpp and Ollama, for ordinary computers.</li>
+<li><strong>NF4:</strong> steps placed to fit a bell curve. Used in <a href="../lora/">QLoRA</a>.</li>
+<li><strong>Quantisation-aware training:</strong> feel the rounding already in training. The best quality.</li>
+<li><strong>FP8, FP4:</strong> short floating-point numbers that new cards calculate with directly.</li>
+</ul>
+<h2 id="rules-of-thumb">Rules of thumb</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Bits</th>
+<th>Quality</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>8</td>
+<td>practically the same</td>
+</tr>
+<tr>
+<td>4 to 5</td>
+<td>slightly worse. The usual choice for your own computer</td>
+</tr>
+<tr>
+<td>3</td>
+<td>noticeable</td>
+</tr>
+<tr>
+<td>2</td>
+<td>mostly only with special training</td>
+</tr>
+</tbody>
+</table></div>
+<p>A larger model in 4 bits is usually better than a smaller one in 16 of the same size on disk.</p>
+<p>Test on <strong>your</strong> task. Long reasoning, rare languages and code suffer first, while a short chat seems unchanged.</p>
+<h2 id="not-only-weights">Not only weights</h2>
+<p>The <a href="../efficient-attention/">KV cache</a> can be shortened too, which helps with long texts. And less data to move also means faster writing, since <a href="../gpus/">memory speed</a> is what limits it.</p>
+<quick-check><p>You have 24 GB. Which is probably better: an 8-billion model in 16 bits (16 GB), or a 27-billion one in 4 bits (about 16 GB)?</p><ul><li>The small one, because it’s exact</li><li right>The large one in 4 bits</li><li>Both the same</li></ul><div>Four bits cost a little quality. Three times as many weights bring much more.</div></quick-check>
+<h2 id="sources-and-further-reading">Sources and further reading</h2>
+<ul class="links"><li><a href="https://arxiv.org/abs/2210.17323">Frantar and others: GPTQ</a></li><li><a href="https://arxiv.org/abs/2306.00978">Lin and others: AWQ</a></li><li><a href="https://newsletter.maartengrootendorst.com/p/a-visual-guide-to-quantization">Maarten Grootendorst: A visual guide to quantization</a></li><li><a href="https://github.com/ggml-org/llama.cpp">llama.cpp</a></li></ul>
+<nav class="next" aria-label="Previous and next lesson" data-still><a class="next-link back" href="../reasoning-models/"><small>Back</small>Reasoning models</a><a class="next-link on" href="../distillation/"><small>Next</small>Distillation and pruning</a></nav>
+</main>
+</div>
+<dialog id="search-dialog" class="palette" aria-label="Search"></dialog>
+<dialog id="settings-dialog" class="settings" aria-labelledby="settings-title"></dialog>
+<dialog id="help-dialog" aria-labelledby="help-title"></dialog>
+<div id="toast" class="toast-area" role="status"></div>
+<noscript><style>.top-middle,.top-end,#menu{display:none}step-diagram,live-chart,try-code{display:block;padding:4px 20px}.frame{display:block}</style></noscript>
+<script type="module" src="../app.js"></script>
+</body>
+</html>

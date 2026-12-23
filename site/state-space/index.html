@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en" data-facet="amber">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beyond the transformer · AI</title>
+<meta name="description" content="Attention keeps everything and compares everything. Recurrent networks keep one memory of fixed size. Is there something in between? Several teams think so.">
+<meta name="application-name" content="AI">
+<meta name="apple-mobile-web-app-title" content="AI">
+<meta property="og:site_name" content="Promptuary AI">
+<meta property="og:title" content="Beyond the transformer · Promptuary AI">
+<meta property="og:description" content="Attention keeps everything and compares everything. Recurrent networks keep one memory of fixed size. Is there something in between? Several teams think so.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ai.promptuary.in/state-space/">
+<meta property="og:image" content="https://ai.promptuary.in/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Promptuary AI: logo and address">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ai.promptuary.in/state-space/">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<script>try{var t=localStorage.getItem('ai-theme')||'system',c=localStorage.getItem('ai-contrast'),e=document.documentElement,d=e.classList;d.add('js');
+if(t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches))d.add('dark');
+if(t==='sepia')d.add('theme-sepia');
+if(localStorage.getItem('ai-look')==='bold')e.dataset.look='bold';
+if(c?c==='high':matchMedia('(prefers-contrast: more)').matches)d.add('high-contrast');
+var r=JSON.parse(localStorage.getItem('ai-reading')||'{}');for(var k in r)if(/^(text|code|size|spacing|width|justify)$/.test(k))e.dataset[k]=r[k]}catch(e){}</script>
+<link rel="stylesheet" href="../promptuary.css">
+<link rel="stylesheet" href="../kit/kit.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../kit/calm.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Beyond the transformer","description":"Attention keeps everything and compares everything. Recurrent networks keep one memory of fixed size. Is there something in between? Several teams think so.","url":"https://ai.promptuary.in/state-space/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Lesson","educationalLevel":"Advanced","timeRequired":"PT5M","dateModified":"2026-12-23","isPartOf":{"@type":"Course","@id":"https://ai.promptuary.in/#course","name":"Promptuary AI","url":"https://ai.promptuary.in/","description":"A free course on AI and data science, from the first line of Python to agents. Lessons with drawings, charts you can move, code that was really run, and quizzes.","provider":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}},"publisher":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}}</script>
+</head>
+<body>
+<a class="skip" href="#page">Skip to content</a>
+<header class="top">
+  <div class="top-start">
+    <button id="menu-button" class="pr-icon-btn" aria-label="Lessons" data-tooltip="Lessons" aria-expanded="false" aria-controls="menu"></button>
+    <a class="lockup" href="../"><img src="../favicon.svg" alt="" width="28" height="28"><b>Promptuary</b><span>AI</span></a>
+  </div>
+  <div class="top-middle"><button id="search-button" class="search-button" aria-haspopup="dialog"></button></div>
+  <div class="top-end">
+    <button id="search-icon" class="pr-icon-btn" aria-label="Search" data-tooltip="Search" aria-haspopup="dialog"></button>
+    <button id="theme-button" class="pr-icon-btn"></button>
+    <button id="settings-button" class="pr-icon-btn" aria-label="Settings" data-tooltip="Settings" aria-haspopup="dialog"></button>
+    <button id="help-button" class="pr-icon-btn" aria-label="Help" data-tooltip="Help" aria-haspopup="dialog"></button>
+  </div>
+</header>
+<div class="frame">
+  <nav id="menu" aria-label="Lessons"></nav>
+  <main id="page" tabindex="-1" class="guide" data-at="state-space">
+<p class="facts" data-still><span>Transformers</span><span>Advanced</span><span>5 min</span></p>
+<h1>Beyond the transformer</h1>
+<p class="lead">Attention keeps everything and compares everything. Recurrent networks keep one memory of fixed size. Is there something in between? Several teams think so.</p>
+<h2 id="state-space-models">State space models</h2>
+<p>A state space model updates a memory step by step, like a recurrent network, but <strong>without a bend</strong> in that step:</p>
+<div class="maths" tabindex="0" role="region" aria-label="Formula 1"><math display="block" class="tml-display" style="display:block math;"><mrow><msub><mi>𝐡</mi><mi>t</mi></msub><mo>=</mo><mi>A</mi><msub><mi>𝐡</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>+</mo><mi>B</mi><msub><mi>𝐱</mi><mi>t</mi></msub><mspace width="2em"></mspace><msub><mi>𝐲</mi><mi>t</mi></msub><mo>=</mo><mi>C</mi><msub><mi>𝐡</mi><mi>t</mi></msub></mrow></math></div>
+<p>Because it’s linear, the whole sequence can be computed in parallel during training, and step by step when writing. The best of both worlds.</p>
+<p><strong>Mamba</strong> (2023) added the missing part: <span class="m"><math><mi>B</mi></math></span>, <span class="m"><math><mi>C</mi></math></span> and the step size depend on the input. So the model can decide what to remember and what to ignore.</p>
+<figure class="example"><figcaption><b>The same result in a loop and all at once</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: The same result in a loop and all at once"><span class="k">import</span> numpy <span class="k">as</span> np
+rng = np.random.default_rng(<span class="n">0</span>)
+a, b, c, x = <span class="n">0.9</span>, <span class="n">0.5</span>, <span class="n">2.0</span>, rng.normal(size=<span class="n">1000</span>)
+h, loop = <span class="n">0.0</span>, []
+<span class="k">for</span> value <span class="k">in</span> x:                                             <span class="m"># like an RNN</span>
+    h = a * h + b * value; loop.append(c * h)
+kernel = c * b * a ** np.arange(<span class="n">1000</span>)                       <span class="m"># the same thing as one long filter</span>
+at_once = np.convolve(x, kernel)[:<span class="n">1000</span>]
+print(<span class="s">&#34;largest difference:&#34;</span>, <span class="s">f&#34;{np.abs(np.array(loop) - at_once).max():.1e}&#34;</span>)</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: The same result in a loop and all at once">largest difference: 2.7e-15</pre></figure>
+<h2 id="compare">Compare</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<td></td>
+<th>Transformer</th>
+<th>State space or linear attention</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Work for <span class="m"><math><mi>n</mi></math></span> tokens</td>
+<td><span class="m"><math><msup><mi>n</mi><mn>2</mn></msup></math></span></td>
+<td><span class="m"><math><mi>n</mi></math></span></td>
+</tr>
+<tr>
+<td>Memory while writing</td>
+<td>grows with the text</td>
+<td>stays the same</td>
+</tr>
+<tr>
+<td>Finds an exact detail from far back</td>
+<td>very well</td>
+<td>worse: the memory is full at some point</td>
+</tr>
+<tr>
+<td>Learns from examples in the prompt</td>
+<td>very well</td>
+<td>often weaker</td>
+</tr>
+</tbody>
+</table></div>
+<p>A memory of fixed size can’t hold everything from an endless text. That’s arithmetic, not a question of better training.</p>
+<h2 id="the-mixture-wins">The mixture wins</h2>
+<p>Most practical models combine both: many cheap layers and, every few layers, one with full attention for exact lookups. Several strong open models use such <strong>hybrids</strong>. For very long signals such as sound, DNA or sensor data, the new layers can be a good choice on their own.</p>
+<h2 id="text-by-diffusion">Text by diffusion</h2>
+<p>Another direction: don’t write from left to right. Start with noise or empty places, and refine <strong>all words at once</strong> over a few rounds. <strong>Diffusion language models</strong> can be very fast. Whether they can match the best left-to-right models in quality is still open.</p>
+<h2 id="how-to-read-news-about-transformer-killers">How to read news about “transformer killers”</h2>
+<p>Ask: how large was the comparison? Was it measured on finding details in long texts? Was the transformer tuned with the same care? Many ideas shine when small and fade when large. So far, the transformer has absorbed the good ones.</p>
+<quick-check><p>A document has a phone number on page 2, and you ask for it on page 500. Which model is better suited?</p><ul><li right>One with full attention, at least in some layers</li><li>A pure state space model</li><li>Both the same</li></ul><div>Attention can look directly at page 2. A fixed memory may have overwritten it long ago.</div></quick-check>
+<h2 id="sources-and-further-reading">Sources and further reading</h2>
+<ul class="links"><li><a href="https://arxiv.org/abs/2312.00752">Gu and Dao: Mamba</a></li><li><a href="https://newsletter.maartengrootendorst.com/p/a-visual-guide-to-mamba-and-state">Maarten Grootendorst: A visual guide to Mamba and state space models</a></li><li><a href="https://arxiv.org/abs/2502.09992">Nie and others: Large language diffusion models</a></li></ul>
+<nav class="next" aria-label="Previous and next lesson" data-still><a class="next-link back" href="../moe/"><small>Back</small>Mixture of experts</a><a class="next-link on" href="../generative-overview/"><small>Next</small>Models that create</a></nav>
+</main>
+</div>
+<dialog id="search-dialog" class="palette" aria-label="Search"></dialog>
+<dialog id="settings-dialog" class="settings" aria-labelledby="settings-title"></dialog>
+<dialog id="help-dialog" aria-labelledby="help-title"></dialog>
+<div id="toast" class="toast-area" role="status"></div>
+<noscript><style>.top-middle,.top-end,#menu{display:none}step-diagram,live-chart,try-code{display:block;padding:4px 20px}.frame{display:block}</style></noscript>
+<script type="module" src="../app.js"></script>
+</body>
+</html>

@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en" data-facet="amber">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Imitation and offline learning · AI</title>
+<meta name="description" content="Often you may not experiment: with patients, with cars, with customers’ money. But there are records of what others did. How much can be learned from them?">
+<meta name="application-name" content="AI">
+<meta name="apple-mobile-web-app-title" content="AI">
+<meta property="og:site_name" content="Promptuary AI">
+<meta property="og:title" content="Imitation and offline learning · Promptuary AI">
+<meta property="og:description" content="Often you may not experiment: with patients, with cars, with customers’ money. But there are records of what others did. How much can be learned from them?">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ai.promptuary.in/offline-rl/">
+<meta property="og:image" content="https://ai.promptuary.in/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Promptuary AI: logo and address">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ai.promptuary.in/offline-rl/">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<script>try{var t=localStorage.getItem('ai-theme')||'system',c=localStorage.getItem('ai-contrast'),e=document.documentElement,d=e.classList;d.add('js');
+if(t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches))d.add('dark');
+if(t==='sepia')d.add('theme-sepia');
+if(localStorage.getItem('ai-look')==='bold')e.dataset.look='bold';
+if(c?c==='high':matchMedia('(prefers-contrast: more)').matches)d.add('high-contrast');
+var r=JSON.parse(localStorage.getItem('ai-reading')||'{}');for(var k in r)if(/^(text|code|size|spacing|width|justify)$/.test(k))e.dataset[k]=r[k]}catch(e){}</script>
+<link rel="stylesheet" href="../promptuary.css">
+<link rel="stylesheet" href="../kit/kit.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../kit/calm.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Imitation and offline learning","description":"Often you may not experiment: with patients, with cars, with customers’ money. But there are records of what others did. How much can be learned from them?","url":"https://ai.promptuary.in/offline-rl/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Lesson","educationalLevel":"Advanced","timeRequired":"PT7M","dateModified":"2026-12-23","isPartOf":{"@type":"Course","@id":"https://ai.promptuary.in/#course","name":"Promptuary AI","url":"https://ai.promptuary.in/","description":"A free course on AI and data science, from the first line of Python to agents. Lessons with drawings, charts you can move, code that was really run, and quizzes.","provider":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}},"publisher":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}}</script>
+</head>
+<body>
+<a class="skip" href="#page">Skip to content</a>
+<header class="top">
+  <div class="top-start">
+    <button id="menu-button" class="pr-icon-btn" aria-label="Lessons" data-tooltip="Lessons" aria-expanded="false" aria-controls="menu"></button>
+    <a class="lockup" href="../"><img src="../favicon.svg" alt="" width="28" height="28"><b>Promptuary</b><span>AI</span></a>
+  </div>
+  <div class="top-middle"><button id="search-button" class="search-button" aria-haspopup="dialog"></button></div>
+  <div class="top-end">
+    <button id="search-icon" class="pr-icon-btn" aria-label="Search" data-tooltip="Search" aria-haspopup="dialog"></button>
+    <button id="theme-button" class="pr-icon-btn"></button>
+    <button id="settings-button" class="pr-icon-btn" aria-label="Settings" data-tooltip="Settings" aria-haspopup="dialog"></button>
+    <button id="help-button" class="pr-icon-btn" aria-label="Help" data-tooltip="Help" aria-haspopup="dialog"></button>
+  </div>
+</header>
+<div class="frame">
+  <nav id="menu" aria-label="Lessons"></nav>
+  <main id="page" tabindex="-1" class="guide" data-at="offline-rl">
+<p class="facts" data-still><span>Reinforcement learning</span><span>Advanced</span><span>7 min</span></p>
+<h1>Imitation and offline learning</h1>
+<p class="lead">Often you may not experiment: with patients, with cars, with customers’ money. But there are records of what others did. How much can be learned from them?</p>
+<h2 id="imitation-copy-the-expert">Imitation: copy the expert</h2>
+<p><strong>Behaviour cloning</strong> is plain supervised learning: situation in, the expert’s action out. Simple, and often surprisingly good.</p>
+<p>Its weak point: small mistakes add up. The learner drifts a little off the road, into a situation that the expert never showed, and makes a larger mistake there.</p>
+<step-diagram name="drift" heading="One small error leads to the next"><noscript><p><b>One small error leads to the next</b></p><ol><li>The expert always drives in the middle.</li><li>So the data shows only good situations.</li><li>The learner copies it well, almost …</li><li>… but a small error puts it into a slightly unusual place …</li><li>… where it errs more. No example shows how to get back.</li><li><b>DAgger:</b> the expert says what to do in exactly these places.</li></ol></noscript></step-diagram>
+<p><strong>DAgger</strong> repairs it: let the learner drive, have the expert say what they <em>would</em> have done there, add that to the data, and repeat. In robotics, predicting a whole <strong>chunk</strong> of actions at once helps too, and so do <a href="../diffusion/">diffusion</a> policies, which can represent several good ways.</p>
+<h2 id="learn-the-goal-not-the-action">Learn the goal, not the action</h2>
+<p><strong>Inverse reinforcement learning</strong> asks: which reward would explain this behaviour? A goal can be carried over to new situations, while copied movements can’t. The preference models in <a href="../rlhf/">RLHF</a> are related.</p>
+<h2 id="offline-reinforcement-learning">Offline reinforcement learning</h2>
+<p>Can you become <em>better</em> than the records? Yes, by putting together good parts of different attempts.</p>
+<p>The trap: Q-learning takes the maximum over all actions, including those that nobody ever tried. Their values are pure guesses, and the maximum picks out the most overrated.</p>
+<figure class="example"><figcaption><b>The trap of actions nobody tried</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: The trap of actions nobody tried"><span class="k">import</span> numpy <span class="k">as</span> np
+rng = np.random.default_rng(<span class="n">0</span>)
+true = np.zeros(<span class="n">20</span>)                                           <span class="m"># 20 actions, all worth exactly 0</span>
+tried = np.array([<span class="n">400</span>] * <span class="n">5</span> + [<span class="n">2</span>] * <span class="n">15</span>)                        <span class="m"># five are common, fifteen very rare</span>
+guess = np.array([rng.normal(<span class="n">0</span>, <span class="n">1</span>, n).mean() <span class="k">for</span> n <span class="k">in</span> tried])
+best = guess.argmax()
+print(<span class="s">f&#34;plain maximum: action {best}, tried {tried[best]} times, expected {guess[best]:.2f}, really {true[best]:.0f}&#34;</span>)
+careful = guess - <span class="n">3</span> / np.sqrt(tried); best = careful.argmax()
+print(<span class="s">f&#34;with caution:  action {best}, tried {tried[best]} times, expected {guess[best]:.2f}, really {true[best]:.0f}&#34;</span>)</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: The trap of actions nobody tried">plain maximum: action 18, tried 2 times, expected 1.45, really 0
+with caution:  action 3, tried 400 times, expected 0.06, really 0</pre></figure>
+<p>So all methods share one thought: <strong>stay near the data.</strong></p>
+<ul>
+<li><strong>CQL:</strong> press down the values of unseen actions.</li>
+<li><strong>IQL:</strong> never ask about actions outside the data.</li>
+<li><strong>Decision transformer:</strong> treat it as text. “I want 90 points. State, action, state…” What comes next?</li>
+</ul>
+<h2 id="is-the-new-policy-better-check-before-using-it">Is the new policy better? Check before using it</h2>
+<p><strong>Off-policy evaluation</strong> estimates the value of a new policy from old records. <strong>Importance weighting</strong> counts cases more in which the new policy would have acted like the old one. This becomes very uncertain when the two differ a lot. In the end, only a careful real test decides.</p>
+<quick-check><p>Why does plain Q-learning fail on old records?</p><ul><li>There’s too little memory</li><li right>It overrates actions that hardly occur in the data</li><li>Old records have no rewards</li></ul><div>Normally, the agent would try the overrated action and be corrected. Offline, nobody corrects it.</div></quick-check>
+<h2 id="sources-and-further-reading">Sources and further reading</h2>
+<ul class="links"><li><a href="https://arxiv.org/abs/2005.01643">Levine and others: Offline reinforcement learning tutorial</a></li><li><a href="https://arxiv.org/abs/1011.0686">Ross and others: DAgger</a></li><li><a href="https://arxiv.org/abs/2006.04779">Kumar and others: Conservative Q-learning</a></li><li><a href="https://arxiv.org/abs/2106.01345">Chen and others: Decision transformer</a></li></ul>
+<nav class="next" aria-label="Previous and next lesson" data-still><a class="next-link back" href="../model-based-rl/"><small>Back</small>Planning and world models</a><a class="next-link on" href="../multi-agent-rl/"><small>Next</small>Several learners</a></nav>
+</main>
+</div>
+<dialog id="search-dialog" class="palette" aria-label="Search"></dialog>
+<dialog id="settings-dialog" class="settings" aria-labelledby="settings-title"></dialog>
+<dialog id="help-dialog" aria-labelledby="help-title"></dialog>
+<div id="toast" class="toast-area" role="status"></div>
+<noscript><style>.top-middle,.top-end,#menu{display:none}step-diagram,live-chart,try-code{display:block;padding:4px 20px}.frame{display:block}</style></noscript>
+<script type="module" src="../app.js"></script>
+</body>
+</html>

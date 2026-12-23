@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en" data-facet="amber">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GPUs and mixed precision · AI</title>
+<meta name="description" content="A processor has a few fast, clever cores. A graphics card has thousands of simple ones. Matrix multiplication is a mountain of simple work, and so graphics…">
+<meta name="application-name" content="AI">
+<meta name="apple-mobile-web-app-title" content="AI">
+<meta property="og:site_name" content="Promptuary AI">
+<meta property="og:title" content="GPUs and mixed precision · Promptuary AI">
+<meta property="og:description" content="A processor has a few fast, clever cores. A graphics card has thousands of simple ones. Matrix multiplication is a mountain of simple work, and so graphics…">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ai.promptuary.in/gpus/">
+<meta property="og:image" content="https://ai.promptuary.in/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Promptuary AI: logo and address">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ai.promptuary.in/gpus/">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<script>try{var t=localStorage.getItem('ai-theme')||'system',c=localStorage.getItem('ai-contrast'),e=document.documentElement,d=e.classList;d.add('js');
+if(t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches))d.add('dark');
+if(t==='sepia')d.add('theme-sepia');
+if(localStorage.getItem('ai-look')==='bold')e.dataset.look='bold';
+if(c?c==='high':matchMedia('(prefers-contrast: more)').matches)d.add('high-contrast');
+var r=JSON.parse(localStorage.getItem('ai-reading')||'{}');for(var k in r)if(/^(text|code|size|spacing|width|justify)$/.test(k))e.dataset[k]=r[k]}catch(e){}</script>
+<link rel="stylesheet" href="../promptuary.css">
+<link rel="stylesheet" href="../kit/kit.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../kit/calm.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"GPUs and mixed precision","description":"A processor has a few fast, clever cores. A graphics card has thousands of simple ones. Matrix multiplication is a mountain of simple work, and so graphics cards made deep learning possible.","url":"https://ai.promptuary.in/gpus/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Lesson","educationalLevel":"Intermediate","timeRequired":"PT7M","dateModified":"2026-12-23","isPartOf":{"@type":"Course","@id":"https://ai.promptuary.in/#course","name":"Promptuary AI","url":"https://ai.promptuary.in/","description":"A free course on AI and data science, from the first line of Python to agents. Lessons with drawings, charts you can move, code that was really run, and quizzes.","provider":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}},"publisher":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}}</script>
+</head>
+<body>
+<a class="skip" href="#page">Skip to content</a>
+<header class="top">
+  <div class="top-start">
+    <button id="menu-button" class="pr-icon-btn" aria-label="Lessons" data-tooltip="Lessons" aria-expanded="false" aria-controls="menu"></button>
+    <a class="lockup" href="../"><img src="../favicon.svg" alt="" width="28" height="28"><b>Promptuary</b><span>AI</span></a>
+  </div>
+  <div class="top-middle"><button id="search-button" class="search-button" aria-haspopup="dialog"></button></div>
+  <div class="top-end">
+    <button id="search-icon" class="pr-icon-btn" aria-label="Search" data-tooltip="Search" aria-haspopup="dialog"></button>
+    <button id="theme-button" class="pr-icon-btn"></button>
+    <button id="settings-button" class="pr-icon-btn" aria-label="Settings" data-tooltip="Settings" aria-haspopup="dialog"></button>
+    <button id="help-button" class="pr-icon-btn" aria-label="Help" data-tooltip="Help" aria-haspopup="dialog"></button>
+  </div>
+</header>
+<div class="frame">
+  <nav id="menu" aria-label="Lessons"></nav>
+  <main id="page" tabindex="-1" class="guide" data-at="gpus">
+<p class="facts" data-still><span>Deep learning foundations</span><span>Intermediate</span><span>7 min</span></p>
+<h1>GPUs and mixed precision</h1>
+<p class="lead">A processor has a few fast, clever cores. A graphics card has thousands of simple ones. Matrix multiplication is a mountain of simple work, and so graphics cards made deep learning possible.</p>
+<h2 id="two-limits">Two limits</h2>
+<ul>
+<li><strong>Computing speed:</strong> operations per second (FLOP/s).</li>
+<li><strong>Memory speed:</strong> how fast numbers travel from the card’s memory to its cores.</li>
+</ul>
+<p>Today, cores often <strong>wait for data</strong>. Training with large batches is mostly limited by computing. Writing text word by word is mostly limited by memory.</p>
+<p>And then there is the <strong>size</strong> of the memory: does the model fit at all?</p>
+<h2 id="how-much-memory">How much memory?</h2>
+<live-chart name="memory" heading="Memory to run and to train a model"><noscript><p>Memory to run and to train a model: this chart needs JavaScript.</p></noscript></live-chart>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Format</th>
+<th>Bytes per number</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>float32</td>
+<td>4</td>
+</tr>
+<tr>
+<td>bfloat16, float16</td>
+<td>2</td>
+</tr>
+<tr>
+<td>int8</td>
+<td>1</td>
+</tr>
+<tr>
+<td>4-bit</td>
+<td>0.5</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>To run</strong> a model: weights × bytes, plus room for the conversation. 7 billion weights at 2 bytes are 14 GB.</p>
+<p><strong>To train</strong> it fully with Adam, count roughly 16 bytes for each weight: weights, gradients, two averages and a precise copy. 7 billion weights need over 100 GB. That’s why <a href="../lora/">LoRA</a> is so popular.</p>
+<h2 id="mixed-precision">Mixed precision</h2>
+<p>Do the large multiplications in 16 bits, and keep sensitive parts, such as sums and the weights themselves, in 32. It is about twice as fast, with half the memory for the values in between.</p>
+<figure class="example"><figcaption><b>Four words change in the loop</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: Four words change in the loop"><span class="k">for</span> x, y <span class="k">in</span> loader:
+    optimiser.zero_grad()
+    <span class="k">with</span> torch.autocast(<span class="s">&#34;cuda&#34;</span>, dtype=torch.bfloat16):   <span class="m"># new</span>
+        loss = loss_of(model(x), y)
+    loss.backward()
+    optimiser.step()</pre></figure>
+<p><strong>bfloat16</strong> has the same range as float32 with fewer digits. <strong>float16</strong> has a small range, so tiny gradients become zero, and you need a <code>GradScaler</code>. Use bfloat16 where you can.</p>
+<h2 id="make-it-faster-in-this-order">Make it faster, in this order</h2>
+<ol>
+<li>Is the card busy? <code>nvidia-smi</code> shows it. If it isn’t, fix the data loading: more workers, <code>pin_memory=True</code>, prepared data.</li>
+<li>Mixed precision.</li>
+<li><code>torch.compile(model)</code>.</li>
+<li>A larger batch, up to the limit of memory.</li>
+<li>Fused optimisers, and <a href="../efficient-attention/">faster attention</a>.</li>
+</ol>
+<p>Don’t call <code>loss.item()</code> in every step. It makes the card stop and wait.</p>
+<h2 id="other-chips">Other chips</h2>
+<p><strong>TPUs</strong> (Google) are built for large matrices. <strong>NPUs</strong> in phones and laptops save energy. Apple’s M chips share memory between processor and graphics, so they can run surprisingly large models, slowly.</p>
+<quick-check><p>A model has 3 billion weights. How much memory do the weights need in bfloat16?</p><ul><li>3 GB</li><li right>6 GB</li><li>12 GB</li></ul><div>3 billion × 2 bytes. Add room for the inputs and the values in between.</div></quick-check>
+<h2 id="sources-and-further-reading">Sources and further reading</h2>
+<ul class="links"><li><a href="https://horace.io/brrr_intro.html">Horace He: Making deep learning go brrrr from first principles</a></li><li><a href="https://docs.pytorch.org/docs/stable/amp.html">PyTorch: Automatic mixed precision</a></li><li><a href="https://huggingface.co/docs/transformers/model_memory_anatomy">Hugging Face: Model training anatomy</a></li></ul>
+<nav class="next" aria-label="Previous and next lesson" data-still><a class="next-link back" href="../debug-training/"><small>Back</small>When training doesn’t work</a><a class="next-link on" href="../distributed/"><small>Next</small>Training on many GPUs</a></nav>
+</main>
+</div>
+<dialog id="search-dialog" class="palette" aria-label="Search"></dialog>
+<dialog id="settings-dialog" class="settings" aria-labelledby="settings-title"></dialog>
+<dialog id="help-dialog" aria-labelledby="help-title"></dialog>
+<div id="toast" class="toast-area" role="status"></div>
+<noscript><style>.top-middle,.top-end,#menu{display:none}step-diagram,live-chart,try-code{display:block;padding:4px 20px}.frame{display:block}</style></noscript>
+<script type="module" src="../app.js"></script>
+</body>
+</html>

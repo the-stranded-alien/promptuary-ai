@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en" data-facet="amber">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Logistic regression · AI</title>
+<meta name="description" content="Will this customer cancel? The answer is yes or no, but a useful model says how likely. Logistic regression turns a straight line into a probability. In…">
+<meta name="application-name" content="AI">
+<meta name="apple-mobile-web-app-title" content="AI">
+<meta property="og:site_name" content="Promptuary AI">
+<meta property="og:title" content="Logistic regression · Promptuary AI">
+<meta property="og:description" content="Will this customer cancel? The answer is yes or no, but a useful model says how likely. Logistic regression turns a straight line into a probability. In…">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ai.promptuary.in/logistic-regression/">
+<meta property="og:image" content="https://ai.promptuary.in/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Promptuary AI: logo and address">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ai.promptuary.in/logistic-regression/">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<script>try{var t=localStorage.getItem('ai-theme')||'system',c=localStorage.getItem('ai-contrast'),e=document.documentElement,d=e.classList;d.add('js');
+if(t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches))d.add('dark');
+if(t==='sepia')d.add('theme-sepia');
+if(localStorage.getItem('ai-look')==='bold')e.dataset.look='bold';
+if(c?c==='high':matchMedia('(prefers-contrast: more)').matches)d.add('high-contrast');
+var r=JSON.parse(localStorage.getItem('ai-reading')||'{}');for(var k in r)if(/^(text|code|size|spacing|width|justify)$/.test(k))e.dataset[k]=r[k]}catch(e){}</script>
+<link rel="stylesheet" href="../promptuary.css">
+<link rel="stylesheet" href="../kit/kit.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../kit/calm.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Logistic regression","description":"Will this customer cancel? The answer is yes or no, but a useful model says how likely. Logistic regression turns a straight line into a probability. In spite of its name, it is for classification.","url":"https://ai.promptuary.in/logistic-regression/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Lesson","educationalLevel":"Beginner","timeRequired":"PT8M","dateModified":"2026-12-23","isPartOf":{"@type":"Course","@id":"https://ai.promptuary.in/#course","name":"Promptuary AI","url":"https://ai.promptuary.in/","description":"A free course on AI and data science, from the first line of Python to agents. Lessons with drawings, charts you can move, code that was really run, and quizzes.","provider":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}},"publisher":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}}</script>
+</head>
+<body>
+<a class="skip" href="#page">Skip to content</a>
+<header class="top">
+  <div class="top-start">
+    <button id="menu-button" class="pr-icon-btn" aria-label="Lessons" data-tooltip="Lessons" aria-expanded="false" aria-controls="menu"></button>
+    <a class="lockup" href="../"><img src="../favicon.svg" alt="" width="28" height="28"><b>Promptuary</b><span>AI</span></a>
+  </div>
+  <div class="top-middle"><button id="search-button" class="search-button" aria-haspopup="dialog"></button></div>
+  <div class="top-end">
+    <button id="search-icon" class="pr-icon-btn" aria-label="Search" data-tooltip="Search" aria-haspopup="dialog"></button>
+    <button id="theme-button" class="pr-icon-btn"></button>
+    <button id="settings-button" class="pr-icon-btn" aria-label="Settings" data-tooltip="Settings" aria-haspopup="dialog"></button>
+    <button id="help-button" class="pr-icon-btn" aria-label="Help" data-tooltip="Help" aria-haspopup="dialog"></button>
+  </div>
+</header>
+<div class="frame">
+  <nav id="menu" aria-label="Lessons"></nav>
+  <main id="page" tabindex="-1" class="guide" data-at="logistic-regression">
+<p class="facts" data-still><span>Machine learning</span><span>Beginner</span><span>8 min</span></p>
+<h1>Logistic regression</h1>
+<p class="lead">Will this customer cancel? The answer is yes or no, but a useful model says <em>how likely</em>. Logistic regression turns a straight line into a probability. In spite of its name, it is for classification.</p>
+<h2 id="from-a-score-to-a-probability">From a score to a probability</h2>
+<p>First a linear score, just as before: <span class="m"><math><mrow><mi>z</mi><mo>=</mo><msup><mi>𝐰</mi><mi>⊤</mi></msup><mi>𝐱</mi><mo>+</mo><mi>b</mi></mrow></math></span>. It can be any number. The <strong>sigmoid</strong> squeezes it between 0 and 1:</p>
+<div class="maths" tabindex="0" role="region" aria-label="Formula 1"><math display="block" class="tml-display" style="display:block math;"><mrow><mi>σ</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>z</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><mfrac><mn>1</mn><mrow><mn>1</mn><mo>+</mo><msup><mi>e</mi><mrow class="tml-sml-pad"><mo form="prefix" stretchy="false" lspace="0em" rspace="0em">−</mo><mi>z</mi></mrow></msup></mrow></mfrac></mrow></math></div>
+<live-chart name="sigmoid" heading="Weight and bias change the curve"><noscript><p>Weight and bias change the curve: this chart needs JavaScript.</p></noscript></live-chart>
+<p>A score of 0 means 50%. The line where the score is 0 is the <strong>decision boundary</strong>, and it is straight.</p>
+<h2 id="reading-the-weights">Reading the weights</h2>
+<p>The score is the logarithm of the <strong>odds</strong>, <span class="m"><math><mrow><mrow><mi>ln</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mfrac><mi>p</mi><mrow><mn>1</mn><mo>−</mo><mi>p</mi></mrow></mfrac></mrow></math></span>. One more unit of a feature multiplies the odds by <span class="m"><math><msup><mi>e</mi><mi class="tml-sml-pad">w</mi></msup></math></span>. With <span class="m"><math><mrow><mi>w</mi><mo>=</mo><mn>0.7</mn></mrow></math></span>, the odds double.</p>
+<figure class="example"><figcaption><b>What a weight of 0.7 does</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: What a weight of 0.7 does"><span class="k">import</span> numpy <span class="k">as</span> np
+sigmoid = <span class="k">lambda</span> z: <span class="n">1</span> / (<span class="n">1</span> + np.exp(-z))
+<span class="k">for</span> z <span class="k">in</span> (-<span class="n">3</span>, <span class="n">0</span>, <span class="n">3</span>):
+    print(<span class="s">f&#34;probability {sigmoid(z):.0%} becomes {sigmoid(z + 0.7):.0%}&#34;</span>)
+print(<span class="s">&#34;odds are multiplied by&#34;</span>, np.exp(<span class="n">0.7</span>).round(<span class="n">2</span>))</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: What a weight of 0.7 does">probability 5% becomes 9%
+probability 50% becomes 67%
+probability 95% becomes 98%
+odds are multiplied by 2.01</pre></figure>
+<p>The same weight has a large effect in the middle and a small one at the ends.</p>
+<h2 id="the-loss">The loss</h2>
+<p>Squared error works badly here. We use the <strong>log loss</strong>, the same as <a href="../information/">cross-entropy</a>:</p>
+<div class="maths" tabindex="0" role="region" aria-label="Formula 2"><math display="block" class="tml-display" style="display:block math;"><mrow><mi>L</mi><mo>=</mo><mo form="prefix" stretchy="false">−</mo><mfrac><mn>1</mn><mi>n</mi></mfrac><mrow><munder><mo movablelimits="false">∑</mo><mi>i</mi></munder></mrow><mrow><mo fence="true" form="prefix" symmetric="true" minsize="1.2em" maxsize="1.2em">[</mo><msub><mi>y</mi><mi>i</mi></msub><mrow><mspace width="0.1667em"></mspace><mi>ln</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><msub><mover><mi>p</mi><mo stretchy="false" class="chr-med wbk-med-acc" style="math-depth:0;">ˆ</mo></mover><mi>i</mi></msub><mo>+</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>1</mn><mo>−</mo><msub><mi>y</mi><mi>i</mi></msub><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mrow><mspace width="0.1667em"></mspace><mi>ln</mi><mo>⁡</mo></mrow><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>1</mn><mo>−</mo><msub><mover><mi>p</mi><mo stretchy="false" class="chr-med wbk-med-acc" style="math-depth:0;">ˆ</mo></mover><mi>i</mi></msub><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo fence="true" form="postfix" symmetric="true" minsize="1.2em" maxsize="1.2em">]</mo></mrow></mrow></math></div>
+<p>Its gradient is beautifully simple, <span class="m"><math><mrow><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mover><mi>p</mi><mo stretchy="false" class="chr-med wbk-med-acc" style="math-depth:0;">ˆ</mo></mover><mo>−</mo><mi>y</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mspace width="0.1667em"></mspace><mi>𝐱</mi></mrow></math></span>: the error times the input. The loss is convex, so there is one best answer.</p>
+<figure class="example"><figcaption><b>Predict breast cancer from cell measurements</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: Predict breast cancer from cell measurements"><span class="k">from</span> sklearn.datasets <span class="k">import</span> load_breast_cancer
+<span class="k">from</span> sklearn.linear_model <span class="k">import</span> LogisticRegression
+<span class="k">from</span> sklearn.model_selection <span class="k">import</span> train_test_split
+<span class="k">from</span> sklearn.pipeline <span class="k">import</span> make_pipeline
+<span class="k">from</span> sklearn.preprocessing <span class="k">import</span> StandardScaler
+
+X, y = load_breast_cancer(return_X_y=<span class="k">True</span>)
+X_train, X_test, y_train, y_test = train_test_split(X, y, random_state=<span class="n">0</span>, stratify=y)
+model = make_pipeline(StandardScaler(), LogisticRegression()).fit(X_train, y_train)
+print(<span class="s">&#34;accuracy on new patients:&#34;</span>, round(model.score(X_test, y_test), <span class="n">3</span>))
+print(<span class="s">&#34;three probabilities:&#34;</span>, model.predict_proba(X_test[:<span class="n">3</span>])[:, <span class="n">1</span>].round(<span class="n">3</span>))</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: Predict breast cancer from cell measurements">accuracy on new patients: 0.958
+three probabilities: [0.996 0.    0.   ]</pre></figure>
+<h2 id="more-than-two-classes">More than two classes</h2>
+<p>Give each class its own score and turn the scores into probabilities with <strong>softmax</strong>:</p>
+<div class="maths" tabindex="0" role="region" aria-label="Formula 3"><math display="block" class="tml-display" style="display:block math;"><mrow><mi>P</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>k</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><mfrac><msup><mi>e</mi><msub class="tml-sml-pad"><mi>z</mi><mi>k</mi></msub></msup><mrow><msub><mo movablelimits="false">∑</mo><mi>j</mi></msub><msup><mi>e</mi><msub class="tml-sml-pad"><mi>z</mi><mi>j</mi></msub></msup></mrow></mfrac></mrow></math></div>
+<p>This is the last layer of almost every neural network that classifies, and of every language model: there the classes are the words.</p>
+<h2 id="where-to-draw-the-line">Where to draw the line</h2>
+<p>The model gives a probability, and you choose the <strong>threshold</strong>. For cancer, 10% may be enough to look again. For blocking a bank account, 99% may be too little. More in <a href="../classification-metrics/">the lesson on metrics</a>.</p>
+<quick-check><p>A logistic regression gives a score of z = 0. What is the probability?</p><ul><li>0%</li><li right>50%</li><li>It depends on the weights</li></ul><div><span class="m"><math><mrow><mi>σ</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>0</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><mn>1</mn><mi>/</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>1</mn><mo>+</mo><mn>1</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><mn>0.5</mn></mrow></math></span>. That’s where the decision boundary runs.</div></quick-check>
+<h2 id="sources-and-further-reading">Sources and further reading</h2>
+<ul class="links"><li><a href="https://cs229.stanford.edu/main_notes.pdf">Stanford CS229: main notes, chapter 2</a></li><li><a href="https://developers.google.com/machine-learning/crash-course/logistic-regression">Google ML Crash Course: Logistic regression</a></li><li><a href="https://mlu-explain.github.io/logistic-regression/">MLU-Explain: Logistic regression</a></li></ul>
+<nav class="next" aria-label="Previous and next lesson" data-still><a class="next-link back" href="../gradient-descent/"><small>Back</small>Gradient descent</a><a class="next-link on" href="../bias-variance/"><small>Next</small>Overfitting, bias and variance</a></nav>
+</main>
+</div>
+<dialog id="search-dialog" class="palette" aria-label="Search"></dialog>
+<dialog id="settings-dialog" class="settings" aria-labelledby="settings-title"></dialog>
+<dialog id="help-dialog" aria-labelledby="help-title"></dialog>
+<div id="toast" class="toast-area" role="status"></div>
+<noscript><style>.top-middle,.top-end,#menu{display:none}step-diagram,live-chart,try-code{display:block;padding:4px 20px}.frame{display:block}</style></noscript>
+<script type="module" src="../app.js"></script>
+</body>
+</html>

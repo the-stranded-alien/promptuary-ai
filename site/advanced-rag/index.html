@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en" data-facet="amber">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When one search isn’t enough · AI</title>
+<meta name="description" content="“Which of our suppliers were also mentioned in the audit reports of the last three years?” No single passage answers that. For such questions, there are…">
+<meta name="application-name" content="AI">
+<meta name="apple-mobile-web-app-title" content="AI">
+<meta property="og:site_name" content="Promptuary AI">
+<meta property="og:title" content="When one search isn’t enough · Promptuary AI">
+<meta property="og:description" content="“Which of our suppliers were also mentioned in the audit reports of the last three years?” No single passage answers that. For such questions, there are…">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ai.promptuary.in/advanced-rag/">
+<meta property="og:image" content="https://ai.promptuary.in/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Promptuary AI: logo and address">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ai.promptuary.in/advanced-rag/">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<script>try{var t=localStorage.getItem('ai-theme')||'system',c=localStorage.getItem('ai-contrast'),e=document.documentElement,d=e.classList;d.add('js');
+if(t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches))d.add('dark');
+if(t==='sepia')d.add('theme-sepia');
+if(localStorage.getItem('ai-look')==='bold')e.dataset.look='bold';
+if(c?c==='high':matchMedia('(prefers-contrast: more)').matches)d.add('high-contrast');
+var r=JSON.parse(localStorage.getItem('ai-reading')||'{}');for(var k in r)if(/^(text|code|size|spacing|width|justify)$/.test(k))e.dataset[k]=r[k]}catch(e){}</script>
+<link rel="stylesheet" href="../promptuary.css">
+<link rel="stylesheet" href="../kit/kit.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../kit/calm.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"When one search isn’t enough","description":"“Which of our suppliers were also mentioned in the audit reports of the last three years?” No single passage answers that. For such questions, there are other designs.","url":"https://ai.promptuary.in/advanced-rag/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Lesson","educationalLevel":"Advanced","timeRequired":"PT5M","dateModified":"2026-12-23","isPartOf":{"@type":"Course","@id":"https://ai.promptuary.in/#course","name":"Promptuary AI","url":"https://ai.promptuary.in/","description":"A free course on AI and data science, from the first line of Python to agents. Lessons with drawings, charts you can move, code that was really run, and quizzes.","provider":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}},"publisher":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}}</script>
+</head>
+<body>
+<a class="skip" href="#page">Skip to content</a>
+<header class="top">
+  <div class="top-start">
+    <button id="menu-button" class="pr-icon-btn" aria-label="Lessons" data-tooltip="Lessons" aria-expanded="false" aria-controls="menu"></button>
+    <a class="lockup" href="../"><img src="../favicon.svg" alt="" width="28" height="28"><b>Promptuary</b><span>AI</span></a>
+  </div>
+  <div class="top-middle"><button id="search-button" class="search-button" aria-haspopup="dialog"></button></div>
+  <div class="top-end">
+    <button id="search-icon" class="pr-icon-btn" aria-label="Search" data-tooltip="Search" aria-haspopup="dialog"></button>
+    <button id="theme-button" class="pr-icon-btn"></button>
+    <button id="settings-button" class="pr-icon-btn" aria-label="Settings" data-tooltip="Settings" aria-haspopup="dialog"></button>
+    <button id="help-button" class="pr-icon-btn" aria-label="Help" data-tooltip="Help" aria-haspopup="dialog"></button>
+  </div>
+</header>
+<div class="frame">
+  <nav id="menu" aria-label="Lessons"></nav>
+  <main id="page" tabindex="-1" class="guide" data-at="advanced-rag">
+<p class="facts" data-still><span>Building with language models</span><span>Advanced</span><span>5 min</span></p>
+<h1>When one search isn’t enough</h1>
+<p class="lead">“Which of our suppliers were also mentioned in the audit reports of the last three years?” No single passage answers that. For such questions, there are other designs.</p>
+<h2 id="let-the-model-search-agentic-rag">Let the model search: agentic RAG</h2>
+<p>Instead of one fixed search, the model gets search as a <a href="../tool-calling/">tool</a>. It searches, reads, notices what is missing, and searches again.</p>
+<step-diagram name="agentic-rag" heading="Search, read, search again"><noscript><p><b>Search, read, search again</b></p><ol><li>No single passage answers this.</li><li>So it first searches for the suppliers.</li><li>It reads the result, and sees what is still missing.</li><li>Now it searches for audits <b>with these names</b>. A fixed search couldn’t have done that.</li><li>Enough? Yes.</li><li>It answers, with evidence.</li></ol></noscript></step-diagram>
+<p>It’s slower and more expensive, and clearly better for questions with several steps. For simple questions, it’s a waste. A small classifier in front can decide the way.</p>
+<p>Interestingly, plain tools often suffice: a word search and “open this file” work very well in code, because names there are exact.</p>
+<h2 id="graph-rag">Graph RAG</h2>
+<p>Have a model extract people, companies and relations from the texts, and build a <a href="../graphs/">graph</a>. Then you can follow <strong>connections</strong> across documents. For broad questions (“What are the main themes?”), one summarises the communities of the graph beforehand.</p>
+<p>It costs a great deal to build and to keep up to date. Worth it with densely linked knowledge: investigations, medicine, law. Try good hybrid search first.</p>
+<h2 id="tables-and-databases">Tables and databases</h2>
+<p>“What was the average order value in May?” isn’t a search question. Here, the model writes <a href="../sql/">SQL</a>:</p>
+<ul>
+<li>Give it the schema, with descriptions and examples of values.</li>
+<li><strong>Read-only</strong> access with a time limit.</li>
+<li>Show the query with the answer.</li>
+<li>For key figures, better a fixed list of tested queries (a <strong>semantic layer</strong>).</li>
+</ul>
+<h2 id="pictures-of-pages">Pictures of pages</h2>
+<p><strong>ColPali</strong> and its successors compute vectors directly from the picture of a page, with one vector for each patch. Tables, diagrams and layout are kept, without text recognition. It needs more memory.</p>
+<h2 id="which-one">Which one?</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Design</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>“How long is the return period?”</td>
+<td>simple RAG</td>
+</tr>
+<tr>
+<td>“Compare the terms of A and B”</td>
+<td>split the question, or agentic</td>
+</tr>
+<tr>
+<td>“How is X connected with Y?”</td>
+<td>graph</td>
+</tr>
+<tr>
+<td>“How many in May?”</td>
+<td>SQL</td>
+</tr>
+<tr>
+<td>“What are these 5,000 comments about?”</td>
+<td>cluster and summarise, no search</td>
+</tr>
+</tbody>
+</table></div>
+<quick-check><p>A user asks: “How many orders did we have yesterday?” What is the right design?</p><ul><li>Search by meaning in the order documents</li><li right>A query to the database</li><li>A larger context window</li></ul><div>Counting is a job for a database. A search returns examples, not totals.</div></quick-check>
+<h2 id="sources-and-further-reading">Sources and further reading</h2>
+<ul class="links"><li><a href="https://arxiv.org/abs/2404.16130">Edge and others: From local to global, a graph RAG approach</a></li><li><a href="https://arxiv.org/abs/2407.01449">Faysse and others: ColPali</a></li><li><a href="https://arxiv.org/abs/2310.11511">Asai and others: Self-RAG</a></li></ul>
+<nav class="next" aria-label="Previous and next lesson" data-still><a class="next-link back" href="../rag-retrieval/"><small>Back</small>Find the right passage</a><a class="next-link on" href="../rag-evaluation/"><small>Next</small>Test a RAG system</a></nav>
+</main>
+</div>
+<dialog id="search-dialog" class="palette" aria-label="Search"></dialog>
+<dialog id="settings-dialog" class="settings" aria-labelledby="settings-title"></dialog>
+<dialog id="help-dialog" aria-labelledby="help-title"></dialog>
+<div id="toast" class="toast-area" role="status"></div>
+<noscript><style>.top-middle,.top-end,#menu{display:none}step-diagram,live-chart,try-code{display:block;padding:4px 20px}.frame{display:block}</style></noscript>
+<script type="module" src="../app.js"></script>
+</body>
+</html>

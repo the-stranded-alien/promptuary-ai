@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en" data-facet="amber">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>pandas: tables · AI</title>
+<meta name="description" content="pandas gives you a table with named columns, called a DataFrame. It is where most data work begins.">
+<meta name="application-name" content="AI">
+<meta name="apple-mobile-web-app-title" content="AI">
+<meta property="og:site_name" content="Promptuary AI">
+<meta property="og:title" content="pandas: tables · Promptuary AI">
+<meta property="og:description" content="pandas gives you a table with named columns, called a DataFrame. It is where most data work begins.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ai.promptuary.in/pandas/">
+<meta property="og:image" content="https://ai.promptuary.in/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Promptuary AI: logo and address">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ai.promptuary.in/pandas/">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<script>try{var t=localStorage.getItem('ai-theme')||'system',c=localStorage.getItem('ai-contrast'),e=document.documentElement,d=e.classList;d.add('js');
+if(t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches))d.add('dark');
+if(t==='sepia')d.add('theme-sepia');
+if(localStorage.getItem('ai-look')==='bold')e.dataset.look='bold';
+if(c?c==='high':matchMedia('(prefers-contrast: more)').matches)d.add('high-contrast');
+var r=JSON.parse(localStorage.getItem('ai-reading')||'{}');for(var k in r)if(/^(text|code|size|spacing|width|justify)$/.test(k))e.dataset[k]=r[k]}catch(e){}</script>
+<link rel="stylesheet" href="../promptuary.css">
+<link rel="stylesheet" href="../kit/kit.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../kit/calm.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"pandas: tables","description":"pandas gives you a table with named columns, called a DataFrame. It is where most data work begins.","url":"https://ai.promptuary.in/pandas/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Lesson","educationalLevel":"Beginner","timeRequired":"PT9M","dateModified":"2026-12-23","isPartOf":{"@type":"Course","@id":"https://ai.promptuary.in/#course","name":"Promptuary AI","url":"https://ai.promptuary.in/","description":"A free course on AI and data science, from the first line of Python to agents. Lessons with drawings, charts you can move, code that was really run, and quizzes.","provider":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}},"publisher":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}}</script>
+</head>
+<body>
+<a class="skip" href="#page">Skip to content</a>
+<header class="top">
+  <div class="top-start">
+    <button id="menu-button" class="pr-icon-btn" aria-label="Lessons" data-tooltip="Lessons" aria-expanded="false" aria-controls="menu"></button>
+    <a class="lockup" href="../"><img src="../favicon.svg" alt="" width="28" height="28"><b>Promptuary</b><span>AI</span></a>
+  </div>
+  <div class="top-middle"><button id="search-button" class="search-button" aria-haspopup="dialog"></button></div>
+  <div class="top-end">
+    <button id="search-icon" class="pr-icon-btn" aria-label="Search" data-tooltip="Search" aria-haspopup="dialog"></button>
+    <button id="theme-button" class="pr-icon-btn"></button>
+    <button id="settings-button" class="pr-icon-btn" aria-label="Settings" data-tooltip="Settings" aria-haspopup="dialog"></button>
+    <button id="help-button" class="pr-icon-btn" aria-label="Help" data-tooltip="Help" aria-haspopup="dialog"></button>
+  </div>
+</header>
+<div class="frame">
+  <nav id="menu" aria-label="Lessons"></nav>
+  <main id="page" tabindex="-1" class="guide" data-at="pandas">
+<p class="facts" data-still><span>Python for data</span><span>Beginner</span><span>9 min</span></p>
+<h1>pandas: tables</h1>
+<p class="lead">pandas gives you a table with named columns, called a DataFrame. It is where most data work begins.</p>
+<h2 id="make-one-look-at-it">Make one, look at it</h2>
+<figure class="example"><figcaption><b>First look at a table</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: First look at a table"><span class="k">import</span> pandas <span class="k">as</span> pd
+
+orders = pd.DataFrame({
+    <span class="s">&#34;customer&#34;</span>: [<span class="s">&#34;Ana&#34;</span>, <span class="s">&#34;Ben&#34;</span>, <span class="s">&#34;Ana&#34;</span>, <span class="s">&#34;Cleo&#34;</span>, <span class="s">&#34;Ben&#34;</span>],
+    <span class="s">&#34;book&#34;</span>: [<span class="s">&#34;Dune&#34;</span>, <span class="s">&#34;Emma&#34;</span>, <span class="s">&#34;Ulysses&#34;</span>, <span class="s">&#34;Dune&#34;</span>, <span class="s">&#34;Dune&#34;</span>],
+    <span class="s">&#34;price&#34;</span>: [<span class="n">12.5</span>, <span class="n">8.0</span>, <span class="n">15.0</span>, <span class="n">12.5</span>, <span class="k">None</span>],
+    <span class="s">&#34;day&#34;</span>: pd.to_datetime([<span class="s">&#34;2026-03-02&#34;</span>, <span class="s">&#34;2026-03-02&#34;</span>, <span class="s">&#34;2026-03-05&#34;</span>, <span class="s">&#34;2026-03-09&#34;</span>, <span class="s">&#34;2026-03-10&#34;</span>]),
+})
+print(orders.head(<span class="n">3</span>))
+print(orders.dtypes)
+print(<span class="s">&#34;missing prices:&#34;</span>, orders[<span class="s">&#34;price&#34;</span>].isna().sum())</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: First look at a table">  customer     book  price        day
+0      Ana     Dune   12.5 2026-03-02
+1      Ben     Emma    8.0 2026-03-02
+2      Ana  Ulysses   15.0 2026-03-05
+customer               str
+book                   str
+price              float64
+day         datetime64[us]
+dtype: object
+missing prices: 1</pre></figure>
+<p>Real data comes from files: <code>pd.read_csv(&quot;orders.csv&quot;)</code>, <code>pd.read_excel(...)</code>, <code>pd.read_parquet(...)</code>. Then always look at <code>head()</code>, <code>info()</code> and <code>describe()</code> before anything else.</p>
+<h2 id="choose-rows-and-columns">Choose rows and columns</h2>
+<figure class="example"><figcaption><b>loc, iloc and conditions</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: loc, iloc and conditions"><span class="k">import</span> pandas <span class="k">as</span> pd
+
+books = pd.DataFrame({<span class="s">&#34;title&#34;</span>: [<span class="s">&#34;Dune&#34;</span>, <span class="s">&#34;Emma&#34;</span>, <span class="s">&#34;Ulysses&#34;</span>], <span class="s">&#34;pages&#34;</span>: [<span class="n">612</span>, <span class="n">474</span>, <span class="n">730</span>], <span class="s">&#34;price&#34;</span>: [<span class="n">12.5</span>, <span class="n">8.0</span>, <span class="n">15.0</span>]})
+print(books[<span class="s">&#34;pages&#34;</span>].tolist())                               <span class="m"># one column</span>
+print(books.loc[books[<span class="s">&#34;pages&#34;</span>] &#62; <span class="n">500</span>, [<span class="s">&#34;title&#34;</span>, <span class="s">&#34;price&#34;</span>]])   <span class="m"># rows by a condition, columns by name</span>
+print(books.iloc[<span class="n">0</span>, <span class="n">1</span>])                                      <span class="m"># by position</span>
+print(books.query(<span class="s">&#34;price &#60; 13 and pages &#62; 500&#34;</span>)[<span class="s">&#34;title&#34;</span>].tolist())</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: loc, iloc and conditions">[612, 474, 730]
+     title  price
+0     Dune   12.5
+2  Ulysses   15.0
+612
+['Dune']</pre></figure>
+<p>Join conditions with <code>&amp;</code> and <code>|</code>, and put each in brackets: <code>(a &gt; 1) &amp; (b &lt; 5)</code>.</p>
+<h2 id="new-columns">New columns</h2>
+<figure class="example"><figcaption><b>Add columns without a loop</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: Add columns without a loop"><span class="k">import</span> pandas <span class="k">as</span> pd
+
+books = pd.DataFrame({<span class="s">&#34;title&#34;</span>: [<span class="s">&#34;Dune&#34;</span>, <span class="s">&#34;Emma&#34;</span>, <span class="s">&#34;Ulysses&#34;</span>], <span class="s">&#34;pages&#34;</span>: [<span class="n">612</span>, <span class="n">474</span>, <span class="n">730</span>], <span class="s">&#34;price&#34;</span>: [<span class="n">12.5</span>, <span class="n">8.0</span>, <span class="n">15.0</span>]})
+books = books.assign(
+    cents_per_page=<span class="k">lambda</span> t: (t[<span class="s">&#34;price&#34;</span>] / t[<span class="s">&#34;pages&#34;</span>] * <span class="n">100</span>).round(<span class="n">2</span>),
+    size=<span class="k">lambda</span> t: pd.cut(t[<span class="s">&#34;pages&#34;</span>], [<span class="n">0</span>, <span class="n">500</span>, <span class="n">700</span>, <span class="n">9999</span>], labels=[<span class="s">&#34;short&#34;</span>, <span class="s">&#34;medium&#34;</span>, <span class="s">&#34;long&#34;</span>]),
+)
+print(books.sort_values(<span class="s">&#34;cents_per_page&#34;</span>))</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: Add columns without a loop">     title  pages  price  cents_per_page    size
+1     Emma    474    8.0            1.69   short
+0     Dune    612   12.5            2.04  medium
+2  Ulysses    730   15.0            2.05    long</pre></figure>
+<h2 id="missing-values">Missing values</h2>
+<p><code>NaN</code> means “no value here”. Most calculations skip it silently, which may or may not be what you want.</p>
+<ul>
+<li><code>df.dropna(subset=[&quot;price&quot;])</code> removes the rows without a price.</li>
+<li><code>df[&quot;price&quot;].fillna(df[&quot;price&quot;].median())</code> fills the gaps.</li>
+</ul>
+<p>Which one is right depends on <em>why</em> the value is missing. The lesson on <a href="../cleaning/">cleaning data</a> goes into that.</p>
+<div class="remember"><p>Look before you compute. <code>head()</code>, <code>info()</code>, <code>describe()</code>, and the number of missing values take one minute and save hours.</p></div>
+<quick-check><p>Why does <code>df[df.price &gt; 5 &amp; df.pages &lt; 300]</code> go wrong?</p><ul><li><code>&amp;</code> doesn’t exist in Python</li><li right><code>&amp;</code> is worked out before <code>&gt;</code>, so each condition needs brackets</li><li>You have to write <code>and</code></li></ul><div>Write <code>df[(df.price &gt; 5) &amp; (df.pages &lt; 300)]</code>. The word <code>and</code> works on single values, not on columns.</div></quick-check>
+<h2 id="sources-and-further-reading">Sources and further reading</h2>
+<ul class="links"><li><a href="https://pandas.pydata.org/docs/getting_started/index.html">pandas: Getting started</a></li><li><a href="https://wesmckinney.com/book/">Python for Data Analysis, free online edition</a></li><li><a href="https://www.kaggle.com/learn/pandas">Kaggle Learn: Pandas</a></li></ul>
+<nav class="next" aria-label="Previous and next lesson" data-still><a class="next-link back" href="../numpy/"><small>Back</small>NumPy: fast numbers</a><a class="next-link on" href="../pandas-groups/"><small>Next</small>Group, join and reshape</a></nav>
+</main>
+</div>
+<dialog id="search-dialog" class="palette" aria-label="Search"></dialog>
+<dialog id="settings-dialog" class="settings" aria-labelledby="settings-title"></dialog>
+<dialog id="help-dialog" aria-labelledby="help-title"></dialog>
+<div id="toast" class="toast-area" role="status"></div>
+<noscript><style>.top-middle,.top-end,#menu{display:none}step-diagram,live-chart,try-code{display:block;padding:4px 20px}.frame{display:block}</style></noscript>
+<script type="module" src="../app.js"></script>
+</body>
+</html>

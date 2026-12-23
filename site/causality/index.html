@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en" data-facet="amber">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cause and effect · AI</title>
+<meta name="description" content="“People who take vitamins live longer.” Because of the vitamins? Or because people who care about their health do both? A model that predicts well can’t tell…">
+<meta name="application-name" content="AI">
+<meta name="apple-mobile-web-app-title" content="AI">
+<meta property="og:site_name" content="Promptuary AI">
+<meta property="og:title" content="Cause and effect · Promptuary AI">
+<meta property="og:description" content="“People who take vitamins live longer.” Because of the vitamins? Or because people who care about their health do both? A model that predicts well can’t tell…">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ai.promptuary.in/causality/">
+<meta property="og:image" content="https://ai.promptuary.in/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Promptuary AI: logo and address">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ai.promptuary.in/causality/">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<script>try{var t=localStorage.getItem('ai-theme')||'system',c=localStorage.getItem('ai-contrast'),e=document.documentElement,d=e.classList;d.add('js');
+if(t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches))d.add('dark');
+if(t==='sepia')d.add('theme-sepia');
+if(localStorage.getItem('ai-look')==='bold')e.dataset.look='bold';
+if(c?c==='high':matchMedia('(prefers-contrast: more)').matches)d.add('high-contrast');
+var r=JSON.parse(localStorage.getItem('ai-reading')||'{}');for(var k in r)if(/^(text|code|size|spacing|width|justify)$/.test(k))e.dataset[k]=r[k]}catch(e){}</script>
+<link rel="stylesheet" href="../promptuary.css">
+<link rel="stylesheet" href="../kit/kit.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../kit/calm.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Cause and effect","description":"“People who take vitamins live longer.” Because of the vitamins? Or because people who care about their health do both? A model that predicts well can’t tell you. For decisions, you need causes.","url":"https://ai.promptuary.in/causality/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Lesson","educationalLevel":"Advanced","timeRequired":"PT7M","dateModified":"2026-12-23","isPartOf":{"@type":"Course","@id":"https://ai.promptuary.in/#course","name":"Promptuary AI","url":"https://ai.promptuary.in/","description":"A free course on AI and data science, from the first line of Python to agents. Lessons with drawings, charts you can move, code that was really run, and quizzes.","provider":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}},"publisher":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}}</script>
+</head>
+<body>
+<a class="skip" href="#page">Skip to content</a>
+<header class="top">
+  <div class="top-start">
+    <button id="menu-button" class="pr-icon-btn" aria-label="Lessons" data-tooltip="Lessons" aria-expanded="false" aria-controls="menu"></button>
+    <a class="lockup" href="../"><img src="../favicon.svg" alt="" width="28" height="28"><b>Promptuary</b><span>AI</span></a>
+  </div>
+  <div class="top-middle"><button id="search-button" class="search-button" aria-haspopup="dialog"></button></div>
+  <div class="top-end">
+    <button id="search-icon" class="pr-icon-btn" aria-label="Search" data-tooltip="Search" aria-haspopup="dialog"></button>
+    <button id="theme-button" class="pr-icon-btn"></button>
+    <button id="settings-button" class="pr-icon-btn" aria-label="Settings" data-tooltip="Settings" aria-haspopup="dialog"></button>
+    <button id="help-button" class="pr-icon-btn" aria-label="Help" data-tooltip="Help" aria-haspopup="dialog"></button>
+  </div>
+</header>
+<div class="frame">
+  <nav id="menu" aria-label="Lessons"></nav>
+  <main id="page" tabindex="-1" class="guide" data-at="causality">
+<p class="facts" data-still><span>Statistics</span><span>Advanced</span><span>7 min</span></p>
+<h1>Cause and effect</h1>
+<p class="lead">“People who take vitamins live longer.” Because of the vitamins? Or because people who care about their health do both? A model that predicts well can’t tell you. For decisions, you need causes.</p>
+<h2 id="seeing-and-doing">Seeing and doing</h2>
+<p><span class="m"><math><mrow><mi>P</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>Y</mi><mo lspace="0.22em" rspace="0.22em" stretchy="false">|</mo><mi>X</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math></span> is what you expect when you <em>see</em> <span class="m"><math><mi>X</mi></math></span>. <span class="m"><math><mrow><mi>P</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>Y</mi><mo lspace="0.22em" rspace="0.22em" stretchy="false">|</mo><mi>d</mi><mi>o</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>X</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math></span> is what you expect when you <em>make</em> <span class="m"><math><mi>X</mi></math></span> happen. Umbrellas predict rain perfectly. Handing out umbrellas doesn’t make it rain.</p>
+<h2 id="draw-your-assumptions">Draw your assumptions</h2>
+<p>A <strong>causal graph</strong> has an arrow from each cause to its effect. Three shapes explain most puzzles:</p>
+<step-diagram name="causal-shapes" heading="Fork, chain and collider"><noscript><p><b>Fork, chain and collider</b></p><ol><li><b>Fork:</b> hot days sell more ice cream …</li><li>… and bring more people to the water. The two are linked, but neither causes the other. Hold heat constant, and the link is gone.</li><li><b>Chain:</b> exercise lowers weight …</li><li>… and that lowers blood pressure. Holding weight constant would hide a real effect.</li><li><b>Collider:</b> talent can lead to fame …</li><li>… and so can looks. The two have nothing to do with each other. Look only at famous people, and a false link appears.</li></ol></noscript></step-diagram>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Shape</th>
+<th>Example</th>
+<th>Hold the middle constant?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Fork</strong> <span class="m"><math><mrow><mi>X</mi><mo stretchy="false">←</mo><mi>Z</mi><mo stretchy="false">→</mo><mi>Y</mi></mrow></math></span></td>
+<td>Heat causes ice cream sales and drownings</td>
+<td><strong>Yes.</strong> <span class="m"><math><mi>Z</mi></math></span> is a confounder</td>
+</tr>
+<tr>
+<td><strong>Chain</strong> <span class="m"><math><mrow><mi>X</mi><mo stretchy="false">→</mo><mi>Z</mi><mo stretchy="false">→</mo><mi>Y</mi></mrow></math></span></td>
+<td>Training → fitness → health</td>
+<td><strong>No</strong>, or you remove the effect you want to measure</td>
+</tr>
+<tr>
+<td><strong>Collider</strong> <span class="m"><math><mrow><mi>X</mi><mo stretchy="false">→</mo><mi>Z</mi><mo stretchy="false">←</mo><mi>Y</mi></mrow></math></span></td>
+<td>Talent → fame ← looks</td>
+<td><strong>No.</strong> It creates a relation that isn’t there</td>
+</tr>
+</tbody>
+</table></div>
+<p>“Control for everything you have” is therefore wrong advice.</p>
+<figure class="example"><figcaption><b>Controlling can help or harm</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: Controlling can help or harm"><span class="k">import</span> numpy <span class="k">as</span> np
+<span class="k">import</span> statsmodels.api <span class="k">as</span> sm
+rng = np.random.default_rng(<span class="n">0</span>)
+n = 20_000
+fit = <span class="k">lambda</span> y, *x: sm.OLS(y, sm.add_constant(np.column_stack(x))).fit().params[<span class="n">1</span>].round(<span class="n">2</span>)
+
+health = rng.normal(size=n)                                   <span class="m"># a fork</span>
+vitamins = health + rng.normal(size=n)
+life = <span class="n">2</span> * health + <span class="n">0</span> * vitamins + rng.normal(size=n)         <span class="m"># vitamins do nothing</span>
+print(<span class="s">&#34;Effect of vitamins, plain:             &#34;</span>, fit(life, vitamins))
+print(<span class="s">&#34;Effect of vitamins, health constant:   &#34;</span>, fit(life, vitamins, health))
+
+talent, looks = rng.normal(size=(<span class="n">2</span>, n))                       <span class="m"># a collider</span>
+fame = talent + looks + rng.normal(size=n)
+print(<span class="s">&#34;Talent and looks, plain:               &#34;</span>, fit(looks, talent))
+print(<span class="s">&#34;Talent and looks, fame constant:       &#34;</span>, fit(looks, talent, fame))</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: Controlling can help or harm">Effect of vitamins, plain:              0.99
+Effect of vitamins, health constant:    0.01
+Talent and looks, plain:                0.01
+Talent and looks, fame constant:        -0.5</pre></figure>
+<h2 id="when-you-can-t-run-an-experiment">When you can’t run an experiment</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Idea</th>
+<th>You must believe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Adjusting, matching</strong></td>
+<td>Compare people who are alike in <span class="m"><math><mi>Z</mi></math></span></td>
+<td>You measured all confounders</td>
+</tr>
+<tr>
+<td><strong>Propensity scores</strong></td>
+<td>Compare people who were equally likely to be treated</td>
+<td>The same</td>
+</tr>
+<tr>
+<td><strong>Difference in differences</strong></td>
+<td>Compare the <em>change</em> in two regions</td>
+<td>Both would have moved in parallel</td>
+</tr>
+<tr>
+<td><strong>Regression discontinuity</strong></td>
+<td>Compare those just above and just below a limit</td>
+<td>Nobody can steer exactly around the limit</td>
+</tr>
+<tr>
+<td><strong>Instrumental variables</strong></td>
+<td>Use something that moves <span class="m"><math><mi>X</mi></math></span> but not <span class="m"><math><mi>Y</mi></math></span> directly</td>
+<td>That “not directly”</td>
+</tr>
+</tbody>
+</table></div>
+<p>Each rests on an assumption that the data can’t prove. Say it openly, and test how much would have to be wrong to change your result.</p>
+<h2 id="causes-and-machine-learning">Causes and machine learning</h2>
+<p>Often you want to know <em>for whom</em> something works: a coupon is wasted on people who would have bought anyway. <strong>Uplift models</strong> estimate the effect for each person. Libraries such as DoWhy and EconML help. More in <a href="../uplift/">the lesson on uplift</a>.</p>
+<quick-check><p>You study whether a course raises salaries. People with the course also have more ambition. What is ambition?</p><ul><li right>A confounder</li><li>A collider</li><li>An effect of the course</li></ul><div>Ambition leads to both taking the course and earning more. If you ignore it, the course gets credit for it.</div></quick-check>
+<h2 id="sources-and-further-reading">Sources and further reading</h2>
+<ul class="links"><li><a href="https://matheusfacure.github.io/python-causality-handbook/landing-page.html">Causal Inference for the Brave and True, free online</a></li><li><a href="https://www.hsph.harvard.edu/miguel-hernan/causal-inference-book/">Hernán and Robins: Causal Inference: What If, free online</a></li><li><a href="https://theeffectbook.net/">The Effect, free online</a></li></ul>
+<nav class="next" aria-label="Previous and next lesson" data-still><a class="next-link back" href="../bayesian/"><small>Back</small>Bayesian statistics</a><a class="next-link on" href="../data-sources/"><small>Next</small>Where data comes from</a></nav>
+</main>
+</div>
+<dialog id="search-dialog" class="palette" aria-label="Search"></dialog>
+<dialog id="settings-dialog" class="settings" aria-labelledby="settings-title"></dialog>
+<dialog id="help-dialog" aria-labelledby="help-title"></dialog>
+<div id="toast" class="toast-area" role="status"></div>
+<noscript><style>.top-middle,.top-end,#menu{display:none}step-diagram,live-chart,try-code{display:block;padding:4px 20px}.frame{display:block}</style></noscript>
+<script type="module" src="../app.js"></script>
+</body>
+</html>

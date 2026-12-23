@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en" data-facet="amber">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RAG: answer from your own documents · AI</title>
+<meta name="description" content="An exam with open books is easier than one from memory. RAG lets the model look things up before it answers.">
+<meta name="application-name" content="AI">
+<meta name="apple-mobile-web-app-title" content="AI">
+<meta property="og:site_name" content="Promptuary AI">
+<meta property="og:title" content="RAG: answer from your own documents · Promptuary AI">
+<meta property="og:description" content="An exam with open books is easier than one from memory. RAG lets the model look things up before it answers.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ai.promptuary.in/rag/">
+<meta property="og:image" content="https://ai.promptuary.in/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Promptuary AI: logo and address">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ai.promptuary.in/rag/">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<script>try{var t=localStorage.getItem('ai-theme')||'system',c=localStorage.getItem('ai-contrast'),e=document.documentElement,d=e.classList;d.add('js');
+if(t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches))d.add('dark');
+if(t==='sepia')d.add('theme-sepia');
+if(localStorage.getItem('ai-look')==='bold')e.dataset.look='bold';
+if(c?c==='high':matchMedia('(prefers-contrast: more)').matches)d.add('high-contrast');
+var r=JSON.parse(localStorage.getItem('ai-reading')||'{}');for(var k in r)if(/^(text|code|size|spacing|width|justify)$/.test(k))e.dataset[k]=r[k]}catch(e){}</script>
+<link rel="stylesheet" href="../promptuary.css">
+<link rel="stylesheet" href="../kit/kit.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../kit/calm.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"RAG: answer from your own documents","description":"An exam with open books is easier than one from memory. RAG lets the model look things up before it answers.","url":"https://ai.promptuary.in/rag/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Lesson","educationalLevel":"Beginner","timeRequired":"PT7M","dateModified":"2026-12-23","isPartOf":{"@type":"Course","@id":"https://ai.promptuary.in/#course","name":"Promptuary AI","url":"https://ai.promptuary.in/","description":"A free course on AI and data science, from the first line of Python to agents. Lessons with drawings, charts you can move, code that was really run, and quizzes.","provider":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}},"publisher":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}}</script>
+</head>
+<body>
+<a class="skip" href="#page">Skip to content</a>
+<header class="top">
+  <div class="top-start">
+    <button id="menu-button" class="pr-icon-btn" aria-label="Lessons" data-tooltip="Lessons" aria-expanded="false" aria-controls="menu"></button>
+    <a class="lockup" href="../"><img src="../favicon.svg" alt="" width="28" height="28"><b>Promptuary</b><span>AI</span></a>
+  </div>
+  <div class="top-middle"><button id="search-button" class="search-button" aria-haspopup="dialog"></button></div>
+  <div class="top-end">
+    <button id="search-icon" class="pr-icon-btn" aria-label="Search" data-tooltip="Search" aria-haspopup="dialog"></button>
+    <button id="theme-button" class="pr-icon-btn"></button>
+    <button id="settings-button" class="pr-icon-btn" aria-label="Settings" data-tooltip="Settings" aria-haspopup="dialog"></button>
+    <button id="help-button" class="pr-icon-btn" aria-label="Help" data-tooltip="Help" aria-haspopup="dialog"></button>
+  </div>
+</header>
+<div class="frame">
+  <nav id="menu" aria-label="Lessons"></nav>
+  <main id="page" tabindex="-1" class="guide" data-at="rag">
+<p class="facts" data-still><span>Building with language models</span><span>Beginner</span><span>7 min</span></p>
+<h1>RAG: answer from your own documents</h1>
+<p class="lead">An exam with open books is easier than one from memory. RAG lets the model look things up before it answers.</p>
+<h2 id="the-idea">The idea</h2>
+<p><strong>Retrieval-augmented generation:</strong> first search, then write.</p>
+<step-diagram name="rag" heading="From the question to a sourced answer"><noscript><p><b>From the question to a sourced answer</b></p><ol><li><b>Beforehand:</b> the documents were cut into passages and made searchable.</li><li>A question comes in. First, <b>search</b>.</li><li>The best passages are put into the prompt …</li><li>… together with the question and the rule “only from the sources”.</li><li>The model reads them like a pupil with an open book.</li><li>The answer names its sources, so it can be checked.</li></ol></noscript></step-diagram>
+<p><strong>Prepare:</strong> collect documents → cut into passages → vectors → store.</p>
+<p><strong>Answer:</strong> question → search → put the best passages into the prompt → answer with sources.</p>
+<p>Its advantages over <a href="../sft/">fine-tuning</a>: current at once, sources can be shown, permissions can be enforced, and one deleted document is really gone.</p>
+<figure class="example"><figcaption><b>RAG without any library</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: RAG without any library"><span class="k">from</span> sklearn.feature_extraction.text <span class="k">import</span> TfidfVectorizer
+passages = {<span class="s">&#34;returns.md&#34;</span>: <span class="s">&#34;You can return goods within 30 days. Worn helmets are excluded for safety reasons.&#34;</span>,
+            <span class="s">&#34;delivery.md&#34;</span>: <span class="s">&#34;Delivery takes 2 to 4 working days. Bicycles come by freight and take 5 to 8 working days.&#34;</span>,
+            <span class="s">&#34;repair.md&#34;</span>: <span class="s">&#34;We repair all brands. An inspection costs 69 euros without parts.&#34;</span>,
+            <span class="s">&#34;hours.md&#34;</span>: <span class="s">&#34;The workshop is open from Monday to Friday, 9 am to 6 pm.&#34;</span>}
+search = TfidfVectorizer(stop_words=<span class="s">&#34;english&#34;</span>); M = search.fit_transform(passages.values())
+<span class="k">def</span> prompt_for(question, k=<span class="n">2</span>):
+    score = (M @ search.transform([question]).T).toarray()[:, <span class="n">0</span>]
+    best = [list(passages)[i] <span class="k">for</span> i <span class="k">in</span> score.argsort()[::-<span class="n">1</span>][:k] <span class="k">if</span> score[i] &#62; <span class="n">0</span>]
+    sources = <span class="s">&#34;\n&#34;</span>.join(<span class="s">f&#39;&#60;source name=&#34;{n}&#34;&#62;{passages[n]}&#60;/source&#62;&#39;</span> <span class="k">for</span> n <span class="k">in</span> best)
+    <span class="k">return</span> <span class="s">f&#34;{sources}\n\nAnswer only from the sources, and name the source after each statement.\nIf they don’t contain the answer, say so.\n\nQuestion: {question}&#34;</span>
+print(prompt_for(<span class="s">&#34;How long does delivery of bicycles take?&#34;</span>))</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: RAG without any library">&lt;source name=&quot;delivery.md&quot;&gt;Delivery takes 2 to 4 working days. Bicycles come by freight and take 5 to 8 working days.&lt;/source&gt;
+
+Answer only from the sources, and name the source after each statement.
+If they don’t contain the answer, say so.
+
+Question: How long does delivery of bicycles take?</pre></figure>
+<h2 id="cutting-into-passages">Cutting into passages</h2>
+<ul>
+<li><strong>Too small:</strong> the context is missing. “It costs 69 euros.” What does?</li>
+<li><strong>Too large:</strong> the vector becomes a mush of many topics.</li>
+</ul>
+<p>A good start: 200 to 500 tokens, cut at <strong>headings and paragraphs</strong>, with the title of the document and the chapter in front of each passage. Keep tables in one piece.</p>
+<h2 id="the-three-sentences-in-the-prompt">The three sentences in the prompt</h2>
+<ol>
+<li>Answer <strong>only from the sources</strong>.</li>
+<li>Name the source for <strong>each</strong> statement.</li>
+<li>If it isn’t there, <strong>say so</strong>.</li>
+</ol>
+<h2 id="where-rag-fails">Where RAG fails</h2>
+<p>Nearly always in <strong>finding</strong>, not in writing. If the right passage isn’t among the results, the best model can’t help. So look at the found passages first whenever an answer is wrong. How to find better: <a href="../rag-retrieval/">the next lesson</a>.</p>
+<h2 id="do-you-need-it">Do you need it?</h2>
+<p>If everything fits into the context (say, under 100,000 tokens), just put it in, with <a href="../inference/">caching</a>. It’s simpler, and nothing gets lost in the search.</p>
+<quick-check><p>The assistant gives a wrong answer about delivery. What do you check first?</p><ul><li>The temperature</li><li right>Whether the right passage was among those found</li><li>Whether a larger model would help</li></ul><div>Separate the two parts: did it find the right thing? Only then: did it write the right thing?</div></quick-check>
+<h2 id="sources-and-further-reading">Sources and further reading</h2>
+<ul class="links"><li><a href="https://arxiv.org/abs/2005.11401">Lewis and others: Retrieval-augmented generation</a></li><li><a href="https://arxiv.org/abs/2312.10997">Gao and others: RAG for large language models, a survey</a></li><li><a href="https://github.com/DataTalksClub/llm-zoomcamp">DataTalks.Club: LLM Zoomcamp</a></li></ul>
+<nav class="next" aria-label="Previous and next lesson" data-still><a class="next-link back" href="../vector-search/"><small>Back</small>Search millions of vectors</a><a class="next-link on" href="../rag-retrieval/"><small>Next</small>Find the right passage</a></nav>
+</main>
+</div>
+<dialog id="search-dialog" class="palette" aria-label="Search"></dialog>
+<dialog id="settings-dialog" class="settings" aria-labelledby="settings-title"></dialog>
+<dialog id="help-dialog" aria-labelledby="help-title"></dialog>
+<div id="toast" class="toast-area" role="status"></div>
+<noscript><style>.top-middle,.top-end,#menu{display:none}step-diagram,live-chart,try-code{display:block;padding:4px 20px}.frame{display:block}</style></noscript>
+<script type="module" src="../app.js"></script>
+</body>
+</html>

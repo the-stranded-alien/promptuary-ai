@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en" data-facet="amber">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Write good prompts · AI</title>
+<meta name="description" content="Imagine a clever new colleague on their first day. They can do a great deal, but they know nothing about your company. Write for them. That is nearly all of…">
+<meta name="application-name" content="AI">
+<meta name="apple-mobile-web-app-title" content="AI">
+<meta property="og:site_name" content="Promptuary AI">
+<meta property="og:title" content="Write good prompts · Promptuary AI">
+<meta property="og:description" content="Imagine a clever new colleague on their first day. They can do a great deal, but they know nothing about your company. Write for them. That is nearly all of…">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ai.promptuary.in/prompting/">
+<meta property="og:image" content="https://ai.promptuary.in/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Promptuary AI: logo and address">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ai.promptuary.in/prompting/">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<script>try{var t=localStorage.getItem('ai-theme')||'system',c=localStorage.getItem('ai-contrast'),e=document.documentElement,d=e.classList;d.add('js');
+if(t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches))d.add('dark');
+if(t==='sepia')d.add('theme-sepia');
+if(localStorage.getItem('ai-look')==='bold')e.dataset.look='bold';
+if(c?c==='high':matchMedia('(prefers-contrast: more)').matches)d.add('high-contrast');
+var r=JSON.parse(localStorage.getItem('ai-reading')||'{}');for(var k in r)if(/^(text|code|size|spacing|width|justify)$/.test(k))e.dataset[k]=r[k]}catch(e){}</script>
+<link rel="stylesheet" href="../promptuary.css">
+<link rel="stylesheet" href="../kit/kit.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../kit/calm.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Write good prompts","description":"Imagine a clever new colleague on their first day. They can do a great deal, but they know nothing about your company. Write for them. That is nearly all of prompting.","url":"https://ai.promptuary.in/prompting/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Lesson","educationalLevel":"Beginner","timeRequired":"PT7M","dateModified":"2026-12-23","isPartOf":{"@type":"Course","@id":"https://ai.promptuary.in/#course","name":"Promptuary AI","url":"https://ai.promptuary.in/","description":"A free course on AI and data science, from the first line of Python to agents. Lessons with drawings, charts you can move, code that was really run, and quizzes.","provider":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}},"publisher":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}}</script>
+</head>
+<body>
+<a class="skip" href="#page">Skip to content</a>
+<header class="top">
+  <div class="top-start">
+    <button id="menu-button" class="pr-icon-btn" aria-label="Lessons" data-tooltip="Lessons" aria-expanded="false" aria-controls="menu"></button>
+    <a class="lockup" href="../"><img src="../favicon.svg" alt="" width="28" height="28"><b>Promptuary</b><span>AI</span></a>
+  </div>
+  <div class="top-middle"><button id="search-button" class="search-button" aria-haspopup="dialog"></button></div>
+  <div class="top-end">
+    <button id="search-icon" class="pr-icon-btn" aria-label="Search" data-tooltip="Search" aria-haspopup="dialog"></button>
+    <button id="theme-button" class="pr-icon-btn"></button>
+    <button id="settings-button" class="pr-icon-btn" aria-label="Settings" data-tooltip="Settings" aria-haspopup="dialog"></button>
+    <button id="help-button" class="pr-icon-btn" aria-label="Help" data-tooltip="Help" aria-haspopup="dialog"></button>
+  </div>
+</header>
+<div class="frame">
+  <nav id="menu" aria-label="Lessons"></nav>
+  <main id="page" tabindex="-1" class="guide" data-at="prompting">
+<p class="facts" data-still><span>Building with language models</span><span>Beginner</span><span>7 min</span></p>
+<h1>Write good prompts</h1>
+<p class="lead">Imagine a clever new colleague on their first day. They can do a great deal, but they know nothing about your company. Write for them. That is nearly all of prompting.</p>
+<h2 id="six-things-that-work">Six things that work</h2>
+<ol>
+<li><strong>Say what you want, exactly.</strong> Not “make it short” but “at most three sentences”.</li>
+<li><strong>Say why.</strong> “It will be read aloud, so no abbreviations” helps more than “never use abbreviations”.</li>
+<li><strong>Show examples.</strong> Two to five, as different as reality. Examples beat descriptions, also when you don’t want it: the model copies <em>everything</em>, length and tone included.</li>
+<li><strong>Separate instructions from data.</strong> With headings or tags such as <code>&lt;document&gt;…&lt;/document&gt;</code>.</li>
+<li><strong>Describe the way out.</strong> What should it do when information is missing?</li>
+<li><strong>Say what to do</strong> rather than what not to do.</li>
+</ol>
+<figure class="example"><figcaption><b>A solid pattern</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: A solid pattern">You sort mails for the support team of a bicycle shop.
+
+Why: the category decides who answers. A wrong one costs the customer a day.
+
+Categories:
+- repair: something is broken or makes noises
+- order: delivery, return, invoice
+- advice: they want to buy or choose something
+- other: nothing fits, or two fit equally well
+
+Examples:
+&#60;mail&#62;My chain keeps jumping off.&#60;/mail&#62; → repair
+&#60;mail&#62;Which size do I need at 1.80 m?&#60;/mail&#62; → advice
+
+Decide by what the person needs, not by single words.
+Answer with the category only.
+
+&#60;mail&#62;
+{mail}
+&#60;/mail&#62;</pre></figure>
+<h2 id="long-documents">Long documents</h2>
+<p>Put the document at the top and the question <strong>at the end</strong>. Have the relevant passages quoted first, and then answered from them.</p>
+<h2 id="let-it-think">Let it think</h2>
+<p>For tasks with several steps, room for thinking helps: “First check each condition, then decide.” <a href="../reasoning-models/">Reasoning models</a> do this by themselves. For them, describe the goal and the criteria, rather than every step.</p>
+<h2 id="split-it-up">Split it up</h2>
+<p>One prompt that is supposed to extract, judge, translate and format does nothing really well. Several small steps are easier to test. See <a href="../workflow-patterns/">workflow patterns</a>.</p>
+<h2 id="work-like-an-engineer">Work like an engineer</h2>
+<step-diagram name="prompt-loop" heading="Change, measure, keep"><noscript><p><b>Change, measure, keep</b></p><ol><li>First collect cases, including nasty ones.</li><li>Run <b>all</b> of them, not just the one that annoys you.</li><li>Read what went wrong. Often it’s the same thing several times.</li><li>Change one thing only, so you know what helped.</li><li>Better? Keep it. Worse? Go back. Then the next round.</li></ol></noscript></step-diagram>
+<p>A prompt is code. Put it under version control. Collect 20 to 50 cases, change <strong>one</strong> thing, and run all of them. Without this, you repair one case and break three others without noticing.</p>
+<p>Tools such as <strong>DSPy</strong> search for good examples and wordings on their own, once you have a measure.</p>
+<h2 id="myths">Myths</h2>
+<p>“You are a world-class expert”, threats, and promises of a tip: at most small, unreliable effects with today’s models. WRITING IN CAPITALS tends to make models overdo a rule.</p>
+<quick-check><p>The model keeps writing long answers, although your prompt says “be brief”. Your three examples are each half a page long. What do you do?</p><ul><li>Write BE BRIEF in capitals</li><li right>Shorten the examples</li><li>Lower the temperature</li></ul><div>Examples speak louder than instructions.</div></quick-check>
+<h2 id="sources-and-further-reading">Sources and further reading</h2>
+<ul class="links"><li><a href="https://www.promptingguide.ai/">Prompt Engineering Guide</a></li><li><a href="https://arxiv.org/abs/2406.06608">Schulhoff and others: The prompt report</a></li><li><a href="https://dspy.ai/">DSPy</a></li></ul>
+<nav class="next" aria-label="Previous and next lesson" data-still><a class="next-link back" href="../sampling-text/"><small>Back</small>Temperature and sampling</a><a class="next-link on" href="../structured-output/"><small>Next</small>Answers that code can read</a></nav>
+</main>
+</div>
+<dialog id="search-dialog" class="palette" aria-label="Search"></dialog>
+<dialog id="settings-dialog" class="settings" aria-labelledby="settings-title"></dialog>
+<dialog id="help-dialog" aria-labelledby="help-title"></dialog>
+<div id="toast" class="toast-area" role="status"></div>
+<noscript><style>.top-middle,.top-end,#menu{display:none}step-diagram,live-chart,try-code{display:block;padding:4px 20px}.frame{display:block}</style></noscript>
+<script type="module" src="../app.js"></script>
+</body>
+</html>

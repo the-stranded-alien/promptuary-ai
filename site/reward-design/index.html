@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en" data-facet="amber">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rewards and exploration · AI</title>
+<meta name="description" content="The agent does exactly what you reward, not what you meant. A boat in a video game drove in circles forever and collected bonus points instead of finishing…">
+<meta name="application-name" content="AI">
+<meta name="apple-mobile-web-app-title" content="AI">
+<meta property="og:site_name" content="Promptuary AI">
+<meta property="og:title" content="Rewards and exploration · Promptuary AI">
+<meta property="og:description" content="The agent does exactly what you reward, not what you meant. A boat in a video game drove in circles forever and collected bonus points instead of finishing…">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ai.promptuary.in/reward-design/">
+<meta property="og:image" content="https://ai.promptuary.in/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Promptuary AI: logo and address">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ai.promptuary.in/reward-design/">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<script>try{var t=localStorage.getItem('ai-theme')||'system',c=localStorage.getItem('ai-contrast'),e=document.documentElement,d=e.classList;d.add('js');
+if(t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches))d.add('dark');
+if(t==='sepia')d.add('theme-sepia');
+if(localStorage.getItem('ai-look')==='bold')e.dataset.look='bold';
+if(c?c==='high':matchMedia('(prefers-contrast: more)').matches)d.add('high-contrast');
+var r=JSON.parse(localStorage.getItem('ai-reading')||'{}');for(var k in r)if(/^(text|code|size|spacing|width|justify)$/.test(k))e.dataset[k]=r[k]}catch(e){}</script>
+<link rel="stylesheet" href="../promptuary.css">
+<link rel="stylesheet" href="../kit/kit.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../kit/calm.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Rewards and exploration","description":"The agent does exactly what you reward, not what you meant. A boat in a video game drove in circles forever and collected bonus points instead of finishing the race.","url":"https://ai.promptuary.in/reward-design/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Lesson","educationalLevel":"Intermediate","timeRequired":"PT7M","dateModified":"2026-12-23","isPartOf":{"@type":"Course","@id":"https://ai.promptuary.in/#course","name":"Promptuary AI","url":"https://ai.promptuary.in/","description":"A free course on AI and data science, from the first line of Python to agents. Lessons with drawings, charts you can move, code that was really run, and quizzes.","provider":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}},"publisher":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}}</script>
+</head>
+<body>
+<a class="skip" href="#page">Skip to content</a>
+<header class="top">
+  <div class="top-start">
+    <button id="menu-button" class="pr-icon-btn" aria-label="Lessons" data-tooltip="Lessons" aria-expanded="false" aria-controls="menu"></button>
+    <a class="lockup" href="../"><img src="../favicon.svg" alt="" width="28" height="28"><b>Promptuary</b><span>AI</span></a>
+  </div>
+  <div class="top-middle"><button id="search-button" class="search-button" aria-haspopup="dialog"></button></div>
+  <div class="top-end">
+    <button id="search-icon" class="pr-icon-btn" aria-label="Search" data-tooltip="Search" aria-haspopup="dialog"></button>
+    <button id="theme-button" class="pr-icon-btn"></button>
+    <button id="settings-button" class="pr-icon-btn" aria-label="Settings" data-tooltip="Settings" aria-haspopup="dialog"></button>
+    <button id="help-button" class="pr-icon-btn" aria-label="Help" data-tooltip="Help" aria-haspopup="dialog"></button>
+  </div>
+</header>
+<div class="frame">
+  <nav id="menu" aria-label="Lessons"></nav>
+  <main id="page" tabindex="-1" class="guide" data-at="reward-design">
+<p class="facts" data-still><span>Reinforcement learning</span><span>Intermediate</span><span>7 min</span></p>
+<h1>Rewards and exploration</h1>
+<p class="lead">The agent does exactly what you reward, not what you meant. A boat in a video game drove in circles forever and collected bonus points instead of finishing the race.</p>
+<h2 id="when-the-measure-becomes-the-goal">When the measure becomes the goal</h2>
+<p>This is called <strong>reward hacking</strong>. More examples: a robot hand held itself between the camera and the ball, so that it <em>looked</em> as if it was gripping it. A cleaning agent that is punished for visible dirt can close its eyes.</p>
+<p>It’s <strong>Goodhart’s law</strong>: when a measure becomes a target, it stops being a good measure. <a href="../rlhf/">Language models</a> do it too: if people prefer confident answers, they learn confidence instead of truth.</p>
+<live-chart name="goodhart" heading="More of the measure, less of the goal"><noscript><p>More of the measure, less of the goal: this chart needs JavaScript.</p></noscript></live-chart>
+<h2 id="good-rewards">Good rewards</h2>
+<ul>
+<li>Reward the <strong>result</strong>, not the way you imagine it.</li>
+<li>Ask: <em>how would a lazy genius get the maximum?</em> Then watch the recordings.</li>
+<li>Several simple parts, each drawn separately.</li>
+<li>Rule out harmful things as fixed limits, not through a small penalty.</li>
+</ul>
+<h2 id="rare-rewards">Rare rewards</h2>
+<p>If the only reward waits behind 200 correct steps, the agent never finds it by chance.</p>
+<p><strong>Shaping</strong> gives small hints on the way. Done carelessly, it creates loopholes: a reward for “towards the ball” leads to walking back and forth. It’s safe as the difference of a potential, <span class="m"><math><mrow><mi>F</mi><mo>=</mo><mi>γ</mi><mrow><mi mathvariant="normal">Φ</mi><mspace></mspace></mrow><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msup><mi>s</mi><mo lspace="0em" rspace="0em" class="tml-prime tml-sml-pad">′</mo></msup><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>−</mo><mrow><mi mathvariant="normal">Φ</mi><mspace></mspace></mrow><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>s</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math></span>. Then the best behaviour provably stays the same.</p>
+<figure class="example"><figcaption><b>Shaping that is safe, and shaping that isn’t</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: Shaping that is safe, and shaping that isn’t">goal, gamma = <span class="n">10</span>, <span class="n">0.98</span>
+nearness = <span class="k">lambda</span> s: s / goal
+<span class="k">def</span> total(path, kind):
+    value = <span class="n">0</span>
+    <span class="k">for</span> t, (s, n) <span class="k">in</span> enumerate(zip(path, path[<span class="n">1</span>:])):
+        r = <span class="n">1.0</span> <span class="k">if</span> n == goal <span class="k">else</span> <span class="n">0.0</span>
+        r += (<span class="n">0.2</span> <span class="k">if</span> n &#62; s <span class="k">else</span> <span class="n">0.0</span>) <span class="k">if</span> kind == <span class="s">&#34;careless&#34;</span> <span class="k">else</span> gamma * nearness(n) - nearness(s)
+        value += gamma ** t * r
+    <span class="k">return</span> value
+direct, dance = list(range(<span class="n">11</span>)), [<span class="n">0</span>, <span class="n">1</span>] * <span class="n">60</span>
+<span class="k">for</span> kind <span class="k">in</span> (<span class="s">&#34;careless&#34;</span>, <span class="s">&#34;potential&#34;</span>):
+    print(<span class="s">f&#34;{kind:&#60;10} straight to the goal {total(direct, kind):.2f} | back and forth forever {total(dance, kind):.2f}&#34;</span>)</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: Shaping that is safe, and shaping that isn’t">careless   straight to the goal 2.66 | back and forth forever 4.60
+potential  straight to the goal 1.65 | back and forth forever 0.01</pre></figure>
+<p>Other ways: a <strong>curriculum</strong> from easy to hard, a few demonstrations, or starting near the goal and moving away bit by bit. <strong>Hindsight replay</strong> turns failures into lessons: “You didn’t hit A, but now you know how to hit B.”</p>
+<h2 id="curiosity">Curiosity</h2>
+<p>Give a bonus for what is new:</p>
+<ul>
+<li><strong>Counting:</strong> the less often a place was visited, the larger the bonus.</li>
+<li><strong>Prediction error:</strong> interesting is whatever I can’t predict yet. The trap is a television with random noise: it stays unpredictable forever, and the agent never stops watching.</li>
+<li><strong>RND:</strong> guess the output of a fixed random network. It’s easy for familiar things and hard for new ones.</li>
+</ul>
+<p><strong>Go-Explore</strong> remembers interesting places, returns to them, and explores from there.</p>
+<quick-check><p>You reward a cleaning robot for each piece of dirt it picks up. What could happen?</p><ul><li>Nothing bad</li><li right>It drops dirt again to pick it up once more</li><li>It cleans too slowly</li></ul><div>Reward the clean room, not the picking up. And always ask how the reward could be earned without the result.</div></quick-check>
+<h2 id="sources-and-further-reading">Sources and further reading</h2>
+<ul class="links"><li><a href="https://arxiv.org/abs/1606.06565">Amodei and others: Concrete problems in AI safety</a></li><li><a href="https://deepmind.google/blog/specification-gaming-the-flip-side-of-ai-ingenuity/">DeepMind: Specification gaming</a></li><li><a href="https://lilianweng.github.io/posts/2020-06-07-exploration-drl/">Lilian Weng: Exploration strategies in deep RL</a></li><li><a href="https://people.eecs.berkeley.edu/~russell/papers/icml99-shaping.pdf">Ng and others: Policy invariance under reward transformations</a></li></ul>
+<nav class="next" aria-label="Previous and next lesson" data-still><a class="next-link back" href="../multi-agent-rl/"><small>Back</small>Several learners</a><a class="next-link on" href="../what-is-an-llm/"><small>Next</small>What a language model is</a></nav>
+</main>
+</div>
+<dialog id="search-dialog" class="palette" aria-label="Search"></dialog>
+<dialog id="settings-dialog" class="settings" aria-labelledby="settings-title"></dialog>
+<dialog id="help-dialog" aria-labelledby="help-title"></dialog>
+<div id="toast" class="toast-area" role="status"></div>
+<noscript><style>.top-middle,.top-end,#menu{display:none}step-diagram,live-chart,try-code{display:block;padding:4px 20px}.frame{display:block}</style></noscript>
+<script type="module" src="../app.js"></script>
+</body>
+</html>

@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en" data-facet="amber">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Charts with Python · AI</title>
+<meta name="description" content="A chart shows in a second what a table hides. This lesson is about making them. Telling a story with them comes later.">
+<meta name="application-name" content="AI">
+<meta name="apple-mobile-web-app-title" content="AI">
+<meta property="og:site_name" content="Promptuary AI">
+<meta property="og:title" content="Charts with Python · Promptuary AI">
+<meta property="og:description" content="A chart shows in a second what a table hides. This lesson is about making them. Telling a story with them comes later.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ai.promptuary.in/plotting/">
+<meta property="og:image" content="https://ai.promptuary.in/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Promptuary AI: logo and address">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ai.promptuary.in/plotting/">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<script>try{var t=localStorage.getItem('ai-theme')||'system',c=localStorage.getItem('ai-contrast'),e=document.documentElement,d=e.classList;d.add('js');
+if(t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches))d.add('dark');
+if(t==='sepia')d.add('theme-sepia');
+if(localStorage.getItem('ai-look')==='bold')e.dataset.look='bold';
+if(c?c==='high':matchMedia('(prefers-contrast: more)').matches)d.add('high-contrast');
+var r=JSON.parse(localStorage.getItem('ai-reading')||'{}');for(var k in r)if(/^(text|code|size|spacing|width|justify)$/.test(k))e.dataset[k]=r[k]}catch(e){}</script>
+<link rel="stylesheet" href="../promptuary.css">
+<link rel="stylesheet" href="../kit/kit.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../kit/calm.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Charts with Python","description":"A chart shows in a second what a table hides. This lesson is about making them. Telling a story with them comes later.","url":"https://ai.promptuary.in/plotting/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Lesson","educationalLevel":"Beginner","timeRequired":"PT9M","dateModified":"2026-12-23","isPartOf":{"@type":"Course","@id":"https://ai.promptuary.in/#course","name":"Promptuary AI","url":"https://ai.promptuary.in/","description":"A free course on AI and data science, from the first line of Python to agents. Lessons with drawings, charts you can move, code that was really run, and quizzes.","provider":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}},"publisher":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}}</script>
+</head>
+<body>
+<a class="skip" href="#page">Skip to content</a>
+<header class="top">
+  <div class="top-start">
+    <button id="menu-button" class="pr-icon-btn" aria-label="Lessons" data-tooltip="Lessons" aria-expanded="false" aria-controls="menu"></button>
+    <a class="lockup" href="../"><img src="../favicon.svg" alt="" width="28" height="28"><b>Promptuary</b><span>AI</span></a>
+  </div>
+  <div class="top-middle"><button id="search-button" class="search-button" aria-haspopup="dialog"></button></div>
+  <div class="top-end">
+    <button id="search-icon" class="pr-icon-btn" aria-label="Search" data-tooltip="Search" aria-haspopup="dialog"></button>
+    <button id="theme-button" class="pr-icon-btn"></button>
+    <button id="settings-button" class="pr-icon-btn" aria-label="Settings" data-tooltip="Settings" aria-haspopup="dialog"></button>
+    <button id="help-button" class="pr-icon-btn" aria-label="Help" data-tooltip="Help" aria-haspopup="dialog"></button>
+  </div>
+</header>
+<div class="frame">
+  <nav id="menu" aria-label="Lessons"></nav>
+  <main id="page" tabindex="-1" class="guide" data-at="plotting">
+<p class="facts" data-still><span>Python for data</span><span>Beginner</span><span>9 min</span></p>
+<h1>Charts with Python</h1>
+<p class="lead">A chart shows in a second what a table hides. This lesson is about making them. <a href="../storytelling/">Telling a story with them</a> comes later.</p>
+<h2 id="the-same-numbers-four-pictures">The same numbers, four pictures</h2>
+<p>In 1973, Francis Anscombe made four small data sets with almost the same average, spread and correlation. Drawn, they look completely different.</p>
+<figure class="example"><figcaption><b>Four data sets that look the same in numbers</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: Four data sets that look the same in numbers"><span class="k">import</span> numpy <span class="k">as</span> np
+
+x = np.array([<span class="n">10</span>, <span class="n">8</span>, <span class="n">13</span>, <span class="n">9</span>, <span class="n">11</span>, <span class="n">14</span>, <span class="n">6</span>, <span class="n">4</span>, <span class="n">12</span>, <span class="n">7</span>, <span class="n">5</span>])
+x4 = np.array([<span class="n">8</span>, <span class="n">8</span>, <span class="n">8</span>, <span class="n">8</span>, <span class="n">8</span>, <span class="n">8</span>, <span class="n">8</span>, <span class="n">19</span>, <span class="n">8</span>, <span class="n">8</span>, <span class="n">8</span>])
+y = {
+    <span class="s">&#34;I&#34;</span>: (x, [<span class="n">8.04</span>, <span class="n">6.95</span>, <span class="n">7.58</span>, <span class="n">8.81</span>, <span class="n">8.33</span>, <span class="n">9.96</span>, <span class="n">7.24</span>, <span class="n">4.26</span>, <span class="n">10.84</span>, <span class="n">4.82</span>, <span class="n">5.68</span>]),
+    <span class="s">&#34;II&#34;</span>: (x, [<span class="n">9.14</span>, <span class="n">8.14</span>, <span class="n">8.74</span>, <span class="n">8.77</span>, <span class="n">9.26</span>, <span class="n">8.10</span>, <span class="n">6.13</span>, <span class="n">3.10</span>, <span class="n">9.13</span>, <span class="n">7.26</span>, <span class="n">4.74</span>]),
+    <span class="s">&#34;III&#34;</span>: (x, [<span class="n">7.46</span>, <span class="n">6.77</span>, <span class="n">12.74</span>, <span class="n">7.11</span>, <span class="n">7.81</span>, <span class="n">8.84</span>, <span class="n">6.08</span>, <span class="n">5.39</span>, <span class="n">8.15</span>, <span class="n">6.42</span>, <span class="n">5.73</span>]),
+    <span class="s">&#34;IV&#34;</span>: (x4, [<span class="n">6.58</span>, <span class="n">5.76</span>, <span class="n">7.71</span>, <span class="n">8.84</span>, <span class="n">8.47</span>, <span class="n">7.04</span>, <span class="n">5.25</span>, <span class="n">12.50</span>, <span class="n">5.56</span>, <span class="n">7.91</span>, <span class="n">6.89</span>]),
+}
+<span class="k">for</span> name, (a, b) <span class="k">in</span> y.items():
+    print(<span class="s">f&#34;{name:&#62;3}  mean {np.mean(b):.2f}  spread {np.std(b, ddof=1):.2f}  correlation {np.corrcoef(a, b)[0, 1]:.2f}&#34;</span>)</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: Four data sets that look the same in numbers">  I  mean 7.50  spread 2.03  correlation 0.82
+ II  mean 7.50  spread 2.03  correlation 0.82
+III  mean 7.50  spread 2.03  correlation 0.82
+ IV  mean 7.50  spread 2.03  correlation 0.82</pre></figure>
+<live-chart name="anscombe" heading="Anscombe’s four data sets"><noscript><p>Anscombe’s four data sets: this chart needs JavaScript.</p></noscript></live-chart>
+<h2 id="which-chart">Which chart?</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Chart</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>How are values spread out?</td>
+<td>Histogram, or box plot to compare groups</td>
+</tr>
+<tr>
+<td>How do two numbers relate?</td>
+<td>Scatter plot</td>
+</tr>
+<tr>
+<td>How does it change over time?</td>
+<td>Line</td>
+</tr>
+<tr>
+<td>Which category is largest?</td>
+<td>Bars, sorted</td>
+</tr>
+<tr>
+<td>How do many pairs of columns relate?</td>
+<td>Heatmap of correlations</td>
+</tr>
+<tr>
+<td>What share of the whole?</td>
+<td>Bars again. Pie charts are hard to compare</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="matplotlib-in-ten-lines">Matplotlib in ten lines</h2>
+<figure class="example"><figcaption><b>A chart ready for a report</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: A chart ready for a report"><span class="k">import</span> matplotlib.pyplot <span class="k">as</span> plt
+
+days, sales = [<span class="n">1</span>, <span class="n">2</span>, <span class="n">3</span>, <span class="n">4</span>, <span class="n">5</span>], [<span class="n">12</span>, <span class="n">15</span>, <span class="n">11</span>, <span class="n">18</span>, <span class="n">21</span>]
+
+fig, ax = plt.subplots(figsize=(<span class="n">6</span>, <span class="n">3.5</span>))
+ax.plot(days, sales, marker=<span class="s">&#34;o&#34;</span>)
+ax.set(title=<span class="s">&#34;Sales rose after the new price&#34;</span>, xlabel=<span class="s">&#34;Day&#34;</span>, ylabel=<span class="s">&#34;Books sold&#34;</span>, ylim=(<span class="n">0</span>, <span class="k">None</span>))
+ax.spines[[<span class="s">&#34;top&#34;</span>, <span class="s">&#34;right&#34;</span>]].set_visible(<span class="k">False</span>)
+fig.savefig(<span class="s">&#34;sales.png&#34;</span>, dpi=<span class="n">200</span>, bbox_inches=<span class="s">&#34;tight&#34;</span>)</pre></figure>
+<p>A <code>fig</code> is the page, an <code>ax</code> is one chart on it. Use this form rather than the shorter <code>plt.plot(...)</code>: it keeps working when you add a second chart.</p>
+<p><strong>Seaborn</strong> sits on top of Matplotlib and draws statistical charts straight from a DataFrame: <code>sns.scatterplot(data=df, x=&quot;age&quot;, y=&quot;price&quot;, hue=&quot;city&quot;)</code>. <strong>Plotly</strong> and <strong>Altair</strong> make charts you can hover over.</p>
+<h2 id="rules-that-always-help">Rules that always help</h2>
+<ul>
+<li>Give every axis a name and a unit.</li>
+<li>Start <strong>bars</strong> at zero. The length is the message. Lines may start elsewhere, if you say so.</li>
+<li>Use colour for one thing only, and don’t rely on red against green. About one man in twelve has trouble telling them apart.</li>
+<li>With many points, make them see-through (<code>alpha=0.2</code>) or use a two-dimensional histogram.</li>
+</ul>
+<quick-check><p>You want to compare the sales of eight shops. Which chart?</p><ul><li>A pie chart</li><li right>Sorted bars, starting at zero</li><li>A line</li></ul><div>People compare lengths well and angles badly. A line would suggest an order between shops that doesn’t exist.</div></quick-check>
+<h2 id="sources-and-further-reading">Sources and further reading</h2>
+<ul class="links"><li><a href="https://matplotlib.org/stable/users/explain/quick_start.html">Matplotlib: Quick start guide</a></li><li><a href="https://seaborn.pydata.org/tutorial/introduction.html">Seaborn: An introduction</a></li><li><a href="https://clauswilke.com/dataviz/">Claus Wilke: Fundamentals of Data Visualization</a></li></ul>
+<nav class="next" aria-label="Previous and next lesson" data-still><a class="next-link back" href="../pandas-groups/"><small>Back</small>Group, join and reshape</a><a class="next-link on" href="../good-code/"><small>Next</small>Notebooks, Git and code that lasts</a></nav>
+</main>
+</div>
+<dialog id="search-dialog" class="palette" aria-label="Search"></dialog>
+<dialog id="settings-dialog" class="settings" aria-labelledby="settings-title"></dialog>
+<dialog id="help-dialog" aria-labelledby="help-title"></dialog>
+<div id="toast" class="toast-area" role="status"></div>
+<noscript><style>.top-middle,.top-end,#menu{display:none}step-diagram,live-chart,try-code{display:block;padding:4px 20px}.frame{display:block}</style></noscript>
+<script type="module" src="../app.js"></script>
+</body>
+</html>

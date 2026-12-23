@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en" data-facet="amber">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loss functions · AI</title>
+<meta name="description" content="The loss is the only thing a network cares about. It doesn’t know what you want, only what you measure. Choosing it is choosing the goal.">
+<meta name="application-name" content="AI">
+<meta name="apple-mobile-web-app-title" content="AI">
+<meta property="og:site_name" content="Promptuary AI">
+<meta property="og:title" content="Loss functions · Promptuary AI">
+<meta property="og:description" content="The loss is the only thing a network cares about. It doesn’t know what you want, only what you measure. Choosing it is choosing the goal.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ai.promptuary.in/loss-functions/">
+<meta property="og:image" content="https://ai.promptuary.in/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Promptuary AI: logo and address">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ai.promptuary.in/loss-functions/">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<script>try{var t=localStorage.getItem('ai-theme')||'system',c=localStorage.getItem('ai-contrast'),e=document.documentElement,d=e.classList;d.add('js');
+if(t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches))d.add('dark');
+if(t==='sepia')d.add('theme-sepia');
+if(localStorage.getItem('ai-look')==='bold')e.dataset.look='bold';
+if(c?c==='high':matchMedia('(prefers-contrast: more)').matches)d.add('high-contrast');
+var r=JSON.parse(localStorage.getItem('ai-reading')||'{}');for(var k in r)if(/^(text|code|size|spacing|width|justify)$/.test(k))e.dataset[k]=r[k]}catch(e){}</script>
+<link rel="stylesheet" href="../promptuary.css">
+<link rel="stylesheet" href="../kit/kit.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../kit/calm.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Loss functions","description":"The loss is the only thing a network cares about. It doesn’t know what you want, only what you measure. Choosing it is choosing the goal.","url":"https://ai.promptuary.in/loss-functions/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Lesson","educationalLevel":"Intermediate","timeRequired":"PT7M","dateModified":"2026-12-23","isPartOf":{"@type":"Course","@id":"https://ai.promptuary.in/#course","name":"Promptuary AI","url":"https://ai.promptuary.in/","description":"A free course on AI and data science, from the first line of Python to agents. Lessons with drawings, charts you can move, code that was really run, and quizzes.","provider":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}},"publisher":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}}</script>
+</head>
+<body>
+<a class="skip" href="#page">Skip to content</a>
+<header class="top">
+  <div class="top-start">
+    <button id="menu-button" class="pr-icon-btn" aria-label="Lessons" data-tooltip="Lessons" aria-expanded="false" aria-controls="menu"></button>
+    <a class="lockup" href="../"><img src="../favicon.svg" alt="" width="28" height="28"><b>Promptuary</b><span>AI</span></a>
+  </div>
+  <div class="top-middle"><button id="search-button" class="search-button" aria-haspopup="dialog"></button></div>
+  <div class="top-end">
+    <button id="search-icon" class="pr-icon-btn" aria-label="Search" data-tooltip="Search" aria-haspopup="dialog"></button>
+    <button id="theme-button" class="pr-icon-btn"></button>
+    <button id="settings-button" class="pr-icon-btn" aria-label="Settings" data-tooltip="Settings" aria-haspopup="dialog"></button>
+    <button id="help-button" class="pr-icon-btn" aria-label="Help" data-tooltip="Help" aria-haspopup="dialog"></button>
+  </div>
+</header>
+<div class="frame">
+  <nav id="menu" aria-label="Lessons"></nav>
+  <main id="page" tabindex="-1" class="guide" data-at="loss-functions">
+<p class="facts" data-still><span>Deep learning foundations</span><span>Intermediate</span><span>7 min</span></p>
+<h1>Loss functions</h1>
+<p class="lead">The loss is the only thing a network cares about. It doesn’t know what you want, only what you measure. Choosing it is choosing the goal.</p>
+<h2 id="for-numbers">For numbers</h2>
+<ul>
+<li><strong>Squared error (MSE):</strong> the default. Sensitive to extremes.</li>
+<li><strong>Absolute error (MAE):</strong> steady, but its slope doesn’t shrink near the goal.</li>
+<li><strong>Huber:</strong> squared near zero, absolute further out. The best of both.</li>
+</ul>
+<live-chart name="losses" heading="How each loss counts a mistake"><noscript><p>How each loss counts a mistake: this chart needs JavaScript.</p></noscript></live-chart>
+<h2 id="for-classes">For classes</h2>
+<p><strong>Cross-entropy:</strong> <span class="m"><math><mrow><mi>L</mi><mo>=</mo><mo form="prefix" stretchy="false">−</mo><mrow><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><msub><mi>p</mi><mtext>right</mtext></msub></mrow></math></span>. With <strong>label smoothing</strong>, the target is 90% for the right class rather than 100%, which stops the network from becoming too sure.</p>
+<p><strong>Focal loss</strong> adds a factor <span class="m"><math><msup><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mi>γ</mi></msup></math></span> that makes easy examples count less. It was invented for object detection, where the background gives thousands of easy examples.</p>
+<figure class="example"><figcaption><b>Give the loss raw scores, not probabilities</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: Give the loss raw scores, not probabilities"><span class="k">import</span> torch
+<span class="k">import</span> torch.nn.functional <span class="k">as</span> F
+scores = torch.tensor([[<span class="n">4.0</span>, <span class="n">1.0</span>, -<span class="n">2.0</span>]]); right = torch.tensor([<span class="n">0</span>])
+print(<span class="s">&#34;correct:         &#34;</span>, F.cross_entropy(scores, right).item())
+print(<span class="s">&#34;softmax twice:   &#34;</span>, F.cross_entropy(scores.softmax(-<span class="n">1</span>), right).item())
+print(<span class="s">&#34;smoothed targets:&#34;</span>, F.cross_entropy(scores, right, label_smoothing=<span class="n">0.1</span>).item())</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: Give the loss raw scores, not probabilities">correct:          0.0509457103908062
+softmax twice:    0.5838178396224976
+smoothed targets: 0.35094574093818665</pre></figure>
+<p>With softmax twice, the loss can never get near zero, and training is slow and dull. No error message will tell you.</p>
+<h2 id="for-similarity">For similarity</h2>
+<p>Sometimes there is no class, only “these two belong together”.</p>
+<ul>
+<li><strong>Contrastive loss:</strong> pull pairs together and push others apart.</li>
+<li><strong>Triplet loss:</strong> the anchor must be closer to the positive than to the negative, by a margin.</li>
+<li><strong>InfoNCE:</strong> find the right partner among many. It’s cross-entropy, where the classes are the other examples in the batch. <a href="../clip/">CLIP</a> and text embeddings are trained with it.</li>
+</ul>
+<h2 id="for-structures">For structures</h2>
+<ul>
+<li><strong>Dice, IoU:</strong> overlap of areas, for <a href="../segmentation/">segmentation</a>.</li>
+<li><strong>CTC:</strong> when you know the text but not when each letter was spoken.</li>
+<li><strong>KL divergence:</strong> match one distribution with another, for <a href="../distillation/">distillation</a>.</li>
+</ul>
+<h2 id="several-goals-at-once">Several goals at once</h2>
+<p><span class="m"><math><mrow><mi>L</mi><mo>=</mo><msub><mi>L</mi><mn>1</mn></msub><mo>+</mo><mi>λ</mi><msub><mi>L</mi><mn>2</mn></msub></mrow></math></span>. If one is a thousand times larger, it wins alone. Bring them to a similar size, then adjust <span class="m"><math><mi>λ</mi></math></span>, and draw each part separately.</p>
+<h2 id="the-loss-is-not-the-goal">The loss is not the goal</h2>
+<p>You care about accuracy, profit, or happy users. Those have no useful slope: accuracy jumps or stays. The loss is a smooth stand-in. So watch both. The validation loss can rise while the accuracy still improves, because the network is getting surer of its few mistakes.</p>
+<div class="remember"><p>Watch the real goal during training, and keep the version that is best at it, not the last one.</p></div>
+<quick-check><p>Your classifier trains very slowly. The last layer is softmax, and you use PyTorch’s <code>CrossEntropyLoss</code>. What is wrong?</p><ul><li>The learning rate</li><li right>Softmax is applied twice</li><li>The number of classes</li></ul><div><code>CrossEntropyLoss</code> expects raw scores and applies log-softmax itself.</div></quick-check>
+<h2 id="sources-and-further-reading">Sources and further reading</h2>
+<ul class="links"><li><a href="https://docs.pytorch.org/docs/stable/generated/torch.nn.CrossEntropyLoss.html">PyTorch: CrossEntropyLoss</a></li><li><a href="https://arxiv.org/abs/1708.02002">Lin and others: Focal loss</a></li><li><a href="https://lilianweng.github.io/posts/2021-05-31-contrastive/">Lilian Weng: Contrastive representation learning</a></li></ul>
+<nav class="next" aria-label="Previous and next lesson" data-still><a class="next-link back" href="../activations/"><small>Back</small>Activation functions</a><a class="next-link on" href="../backprop/"><small>Next</small>Backpropagation</a></nav>
+</main>
+</div>
+<dialog id="search-dialog" class="palette" aria-label="Search"></dialog>
+<dialog id="settings-dialog" class="settings" aria-labelledby="settings-title"></dialog>
+<dialog id="help-dialog" aria-labelledby="help-title"></dialog>
+<div id="toast" class="toast-area" role="status"></div>
+<noscript><style>.top-middle,.top-end,#menu{display:none}step-diagram,live-chart,try-code{display:block;padding:4px 20px}.frame{display:block}</style></noscript>
+<script type="module" src="../app.js"></script>
+</body>
+</html>

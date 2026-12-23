@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en" data-facet="amber">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How an AI project goes · AI</title>
+<meta name="description" content="In courses, projects start with a clean table and end with a score. In real life, both the beginning and the end are where most of the work is.">
+<meta name="application-name" content="AI">
+<meta name="apple-mobile-web-app-title" content="AI">
+<meta property="og:site_name" content="Promptuary AI">
+<meta property="og:title" content="How an AI project goes · Promptuary AI">
+<meta property="og:description" content="In courses, projects start with a clean table and end with a score. In real life, both the beginning and the end are where most of the work is.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ai.promptuary.in/ml-lifecycle/">
+<meta property="og:image" content="https://ai.promptuary.in/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Promptuary AI: logo and address">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ai.promptuary.in/ml-lifecycle/">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<script>try{var t=localStorage.getItem('ai-theme')||'system',c=localStorage.getItem('ai-contrast'),e=document.documentElement,d=e.classList;d.add('js');
+if(t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches))d.add('dark');
+if(t==='sepia')d.add('theme-sepia');
+if(localStorage.getItem('ai-look')==='bold')e.dataset.look='bold';
+if(c?c==='high':matchMedia('(prefers-contrast: more)').matches)d.add('high-contrast');
+var r=JSON.parse(localStorage.getItem('ai-reading')||'{}');for(var k in r)if(/^(text|code|size|spacing|width|justify)$/.test(k))e.dataset[k]=r[k]}catch(e){}</script>
+<link rel="stylesheet" href="../promptuary.css">
+<link rel="stylesheet" href="../kit/kit.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../kit/calm.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"How an AI project goes","description":"In courses, projects start with a clean table and end with a score. In real life, both the beginning and the end are where most of the work is.","url":"https://ai.promptuary.in/ml-lifecycle/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Lesson","educationalLevel":"Beginner","timeRequired":"PT7M","dateModified":"2026-12-23","isPartOf":{"@type":"Course","@id":"https://ai.promptuary.in/#course","name":"Promptuary AI","url":"https://ai.promptuary.in/","description":"A free course on AI and data science, from the first line of Python to agents. Lessons with drawings, charts you can move, code that was really run, and quizzes.","provider":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}},"publisher":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}}</script>
+</head>
+<body>
+<a class="skip" href="#page">Skip to content</a>
+<header class="top">
+  <div class="top-start">
+    <button id="menu-button" class="pr-icon-btn" aria-label="Lessons" data-tooltip="Lessons" aria-expanded="false" aria-controls="menu"></button>
+    <a class="lockup" href="../"><img src="../favicon.svg" alt="" width="28" height="28"><b>Promptuary</b><span>AI</span></a>
+  </div>
+  <div class="top-middle"><button id="search-button" class="search-button" aria-haspopup="dialog"></button></div>
+  <div class="top-end">
+    <button id="search-icon" class="pr-icon-btn" aria-label="Search" data-tooltip="Search" aria-haspopup="dialog"></button>
+    <button id="theme-button" class="pr-icon-btn"></button>
+    <button id="settings-button" class="pr-icon-btn" aria-label="Settings" data-tooltip="Settings" aria-haspopup="dialog"></button>
+    <button id="help-button" class="pr-icon-btn" aria-label="Help" data-tooltip="Help" aria-haspopup="dialog"></button>
+  </div>
+</header>
+<div class="frame">
+  <nav id="menu" aria-label="Lessons"></nav>
+  <main id="page" tabindex="-1" class="guide" data-at="ml-lifecycle">
+<p class="facts" data-still><span>The big picture</span><span>Beginner</span><span>7 min</span></p>
+<h1>How an AI project goes</h1>
+<p class="lead">In courses, projects start with a clean table and end with a score. In real life, both the beginning and the end are where most of the work is.</p>
+<h2 id="the-six-steps">The six steps</h2>
+<step-diagram name="project-loop" heading="A project is a circle, not a line"><noscript><p><b>A project is a circle, not a line</b></p><ol><li>Start with the <b>decision</b>, not with the model.</li><li>Get the data you would really have at that moment.</li><li>Look at it. Most surprises are found here.</li><li>Try the simplest thing first, so you have something to beat.</li><li>Test on data that the model has never seen.</li><li>Usually you go back. A mistake points to missing data or a better feature.</li><li>Then real people use it, and you watch how it does.</li><li>What you see leads to the next question. The circle starts again.</li></ol></noscript></step-diagram>
+<ol>
+<li><strong>Understand the problem.</strong> What decision will change because of this model? Who uses the answer? What does each kind of mistake cost?</li>
+<li><strong>Get the data.</strong> Where is it? May you use it? Is it the same data you will have when the model is running?</li>
+<li><strong>Explore and prepare.</strong> Look at it. Fix, join, clean. This often takes more time than everything else together.</li>
+<li><strong>Build models.</strong> Start with the simplest thing that could work.</li>
+<li><strong>Evaluate.</strong> Compare with a baseline, on data the model has never seen. Look at the mistakes one by one.</li>
+<li><strong>Put it to work and watch it.</strong> The world changes, and the model doesn’t notice. Then the circle starts again.</li>
+</ol>
+<p>An older, still popular description of the same circle is called <strong>CRISP-DM</strong>.</p>
+<h2 id="start-with-a-baseline">Start with a baseline</h2>
+<p>A <strong>baseline</strong> is the simplest possible answer: always predict the average, or last week’s value, or the most common class. If 95% of customers stay, a “model” that always says “stays” is right 95% of the time and completely useless. Without the baseline you might have been proud of 94%.</p>
+<figure class="example"><figcaption><b>A baseline that looks good and is useless</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: A baseline that looks good and is useless"><span class="k">import</span> numpy <span class="k">as</span> np
+
+rng = np.random.default_rng(<span class="n">0</span>)
+cancelled = rng.random(<span class="n">1000</span>) &#60; <span class="n">0.05</span>          <span class="m"># 5% of customers cancel</span>
+
+always_stays = np.zeros(<span class="n">1000</span>, dtype=bool)    <span class="m"># the laziest model of all</span>
+accuracy = (always_stays == cancelled).mean()
+found = (always_stays &#38; cancelled).sum()
+
+print(<span class="s">f&#34;Right for {accuracy:.0%} of customers&#34;</span>)
+print(<span class="s">f&#34;Found {found} of {cancelled.sum()} customers who cancel&#34;</span>)</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: A baseline that looks good and is useless">Right for 96% of customers
+Found 0 of 45 customers who cancel</pre></figure>
+<h2 id="do-you-need-machine-learning-at-all">Do you need machine learning at all?</h2>
+<p>Ask these questions before you start:</p>
+<ul>
+<li>Would a simple rule do? “Flag orders over 5,000 euros” costs nothing to run and everybody understands it.</li>
+<li>Is there enough data, with answers?</li>
+<li>Can you live with some wrong answers?</li>
+<li>Will somebody act on the result? A perfect forecast that nobody uses is worth nothing.</li>
+</ul>
+<h2 id="why-projects-fail">Why projects fail</h2>
+<p>It is rarely the algorithm. More often:</p>
+<ul>
+<li>Nobody agreed what success means.</li>
+<li>The data used in training is not available later, when the prediction is needed. This is a kind of <strong>leakage</strong>, and it has <a href="../validation/">its own lesson</a>.</li>
+<li>The model works, but doesn’t fit into the way people work.</li>
+<li>Nobody watches it after launch, and it slowly gets worse.</li>
+</ul>
+<div class="remember"><p>Decide how you will measure success, and build the baseline, before you train the first model.</p></div>
+<quick-check><p>You have a new project. What do you build first?</p><ul><li>The largest neural network you can afford</li><li right>A simple baseline, and a way to measure success</li><li>A dashboard</li></ul><div>The baseline tells you whether anything you build later is worth its cost. The measure tells you when you are done.</div></quick-check>
+<h2 id="sources-and-further-reading">Sources and further reading</h2>
+<ul class="links"><li><a href="https://developers.google.com/machine-learning/guides/rules-of-ml">Google: Rules of Machine Learning</a></li><li><a href="https://fullstackdeeplearning.com/course/2022/lecture-1-course-vision-and-when-to-use-ml/">Full Stack Deep Learning 2022: when to use ML</a></li><li><a href="https://developers.google.com/machine-learning/problem-framing">Google: Problem framing</a></li></ul>
+<nav class="next" aria-label="Previous and next lesson" data-still><a class="next-link back" href="../kinds-of-learning/"><small>Back</small>The kinds of machine learning</a><a class="next-link on" href="../jobs-in-ai/"><small>Next</small>Who does what in AI</a></nav>
+</main>
+</div>
+<dialog id="search-dialog" class="palette" aria-label="Search"></dialog>
+<dialog id="settings-dialog" class="settings" aria-labelledby="settings-title"></dialog>
+<dialog id="help-dialog" aria-labelledby="help-title"></dialog>
+<div id="toast" class="toast-area" role="status"></div>
+<noscript><style>.top-middle,.top-end,#menu{display:none}step-diagram,live-chart,try-code{display:block;padding:4px 20px}.frame{display:block}</style></noscript>
+<script type="module" src="../app.js"></script>
+</body>
+</html>

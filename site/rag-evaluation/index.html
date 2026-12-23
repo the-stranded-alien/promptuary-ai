@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en" data-facet="amber">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Test a RAG system · AI</title>
+<meta name="description" content="“The answers seem good.” Until a customer finds the one that isn’t. Measure searching and writing separately, or you won’t know where to repair.">
+<meta name="application-name" content="AI">
+<meta name="apple-mobile-web-app-title" content="AI">
+<meta property="og:site_name" content="Promptuary AI">
+<meta property="og:title" content="Test a RAG system · Promptuary AI">
+<meta property="og:description" content="“The answers seem good.” Until a customer finds the one that isn’t. Measure searching and writing separately, or you won’t know where to repair.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ai.promptuary.in/rag-evaluation/">
+<meta property="og:image" content="https://ai.promptuary.in/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Promptuary AI: logo and address">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ai.promptuary.in/rag-evaluation/">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<script>try{var t=localStorage.getItem('ai-theme')||'system',c=localStorage.getItem('ai-contrast'),e=document.documentElement,d=e.classList;d.add('js');
+if(t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches))d.add('dark');
+if(t==='sepia')d.add('theme-sepia');
+if(localStorage.getItem('ai-look')==='bold')e.dataset.look='bold';
+if(c?c==='high':matchMedia('(prefers-contrast: more)').matches)d.add('high-contrast');
+var r=JSON.parse(localStorage.getItem('ai-reading')||'{}');for(var k in r)if(/^(text|code|size|spacing|width|justify)$/.test(k))e.dataset[k]=r[k]}catch(e){}</script>
+<link rel="stylesheet" href="../promptuary.css">
+<link rel="stylesheet" href="../kit/kit.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../kit/calm.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Test a RAG system","description":"“The answers seem good.” Until a customer finds the one that isn’t. Measure searching and writing separately, or you won’t know where to repair.","url":"https://ai.promptuary.in/rag-evaluation/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Lesson","educationalLevel":"Intermediate","timeRequired":"PT7M","dateModified":"2026-12-23","isPartOf":{"@type":"Course","@id":"https://ai.promptuary.in/#course","name":"Promptuary AI","url":"https://ai.promptuary.in/","description":"A free course on AI and data science, from the first line of Python to agents. Lessons with drawings, charts you can move, code that was really run, and quizzes.","provider":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}},"publisher":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}}</script>
+</head>
+<body>
+<a class="skip" href="#page">Skip to content</a>
+<header class="top">
+  <div class="top-start">
+    <button id="menu-button" class="pr-icon-btn" aria-label="Lessons" data-tooltip="Lessons" aria-expanded="false" aria-controls="menu"></button>
+    <a class="lockup" href="../"><img src="../favicon.svg" alt="" width="28" height="28"><b>Promptuary</b><span>AI</span></a>
+  </div>
+  <div class="top-middle"><button id="search-button" class="search-button" aria-haspopup="dialog"></button></div>
+  <div class="top-end">
+    <button id="search-icon" class="pr-icon-btn" aria-label="Search" data-tooltip="Search" aria-haspopup="dialog"></button>
+    <button id="theme-button" class="pr-icon-btn"></button>
+    <button id="settings-button" class="pr-icon-btn" aria-label="Settings" data-tooltip="Settings" aria-haspopup="dialog"></button>
+    <button id="help-button" class="pr-icon-btn" aria-label="Help" data-tooltip="Help" aria-haspopup="dialog"></button>
+  </div>
+</header>
+<div class="frame">
+  <nav id="menu" aria-label="Lessons"></nav>
+  <main id="page" tabindex="-1" class="guide" data-at="rag-evaluation">
+<p class="facts" data-still><span>Building with language models</span><span>Intermediate</span><span>7 min</span></p>
+<h1>Test a RAG system</h1>
+<p class="lead">“The answers seem good.” Until a customer finds the one that isn’t. Measure searching and writing <strong>separately</strong>, or you won’t know where to repair.</p>
+<h2 id="four-questions">Four questions</h2>
+<step-diagram name="rag-checks" heading="Where did it go wrong?"><noscript><p><b>Where did it go wrong?</b></p><ol><li>An answer was wrong. Where did it happen?</li><li><b>Check 1:</b> is the right passage there at all? If not, repair the search.</li><li><b>Check 2:</b> how much rubbish came with it?</li><li><b>Check 3:</b> does every statement follow from the passages? If not, repair the writing.</li><li><b>Check 4:</b> does it answer the question that was asked?</li><li><b>Check 5:</b> is it right? If 1 to 4 are fine and this isn’t, the document is wrong.</li></ol></noscript></step-diagram>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Measure</th>
+<th>About</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Was the right passage found?</td>
+<td><strong>recall@k</strong></td>
+<td>search</td>
+</tr>
+<tr>
+<td>How much rubbish came with it?</td>
+<td><strong>precision</strong></td>
+<td>search</td>
+</tr>
+<tr>
+<td>Does every statement follow from the passages?</td>
+<td><strong>faithfulness</strong></td>
+<td>writing</td>
+</tr>
+<tr>
+<td>Does it answer the question?</td>
+<td><strong>relevance</strong></td>
+<td>writing</td>
+</tr>
+</tbody>
+</table></div>
+<p>And for the whole: is it <strong>correct</strong>?</p>
+<h2 id="build-the-test-set">Build the test set</h2>
+<ol>
+<li>50 to 100 real questions. If there are none yet, have a model write questions from random passages, then sort out the unnatural ones.</li>
+<li>For each, the right passage and a model answer.</li>
+<li><strong>At least 20% that can’t be answered.</strong> Does it admit that?</li>
+<li>The nasty ones: ambiguous, outdated, two documents that contradict each other.</li>
+</ol>
+<figure class="example"><figcaption><b>Sort the mistakes</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: Sort the mistakes">cases = [dict(q=<span class="s">&#34;Return period?&#34;</span>, want=<span class="s">&#34;returns&#34;</span>, found=[<span class="s">&#34;returns&#34;</span>, <span class="s">&#34;faq&#34;</span>], says=<span class="s">&#34;30 days&#34;</span>, truth=<span class="s">&#34;30 days&#34;</span>),
+         dict(q=<span class="s">&#34;Freight time?&#34;</span>, want=<span class="s">&#34;delivery&#34;</span>, found=[<span class="s">&#34;hours&#34;</span>, <span class="s">&#34;faq&#34;</span>], says=<span class="s">&#34;2 to 4 days&#34;</span>, truth=<span class="s">&#34;5 to 8 days&#34;</span>),
+         dict(q=<span class="s">&#34;Inspection price?&#34;</span>, want=<span class="s">&#34;repair&#34;</span>, found=[<span class="s">&#34;repair&#34;</span>], says=<span class="s">&#34;79 euros&#34;</span>, truth=<span class="s">&#34;69 euros&#34;</span>),
+         dict(q=<span class="s">&#34;Do you sell cars?&#34;</span>, want=<span class="k">None</span>, found=[<span class="s">&#34;faq&#34;</span>], says=<span class="s">&#34;don’t know&#34;</span>, truth=<span class="s">&#34;don’t know&#34;</span>)]
+<span class="k">def</span> verdict(c):
+    right = c[<span class="s">&#34;says&#34;</span>] == c[<span class="s">&#34;truth&#34;</span>]; found = c[<span class="s">&#34;want&#34;</span>] <span class="k">is</span> <span class="k">None</span> <span class="k">or</span> c[<span class="s">&#34;want&#34;</span>] <span class="k">in</span> c[<span class="s">&#34;found&#34;</span>]
+    <span class="k">return</span> <span class="s">&#34;fine&#34;</span> <span class="k">if</span> right <span class="k">and</span> found <span class="k">else</span> <span class="s">&#34;lucky&#34;</span> <span class="k">if</span> right <span class="k">else</span> <span class="s">&#34;SEARCH failed&#34;</span> <span class="k">if</span> <span class="k">not</span> found <span class="k">else</span> <span class="s">&#34;WRITING failed&#34;</span>
+<span class="k">for</span> c <span class="k">in</span> cases: print(<span class="s">f&#34;{c[&#39;q&#39;]:&#60;18} {verdict(c)}&#34;</span>)</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: Sort the mistakes">Return period?     fine
+Freight time?      SEARCH failed
+Inspection price?  WRITING failed
+Do you sell cars?  fine</pre></figure>
+<p>“Lucky” matters: right without the passage means that the model answered from memory. Next time, it may be wrong.</p>
+<h2 id="faithfulness-by-machine">Faithfulness by machine</h2>
+<p>Split the answer into single statements. Ask for each: <em>does it follow from the passages, yes or no?</em> The share of yes is the measure. Check the <a href="../llm-evaluation/">judge</a> against your own verdicts first. <strong>Ragas</strong> and similar libraries have this ready.</p>
+<h2 id="in-operation">In operation</h2>
+<ul>
+<li>Store the question, the found passages, the answer, and the versions of everything.</li>
+<li>Thumbs up and down, and more honestly: does the person ask the same again? Do they write to support?</li>
+<li>Each real mistake becomes a new test case.</li>
+<li>A list of questions <strong>without good hits</strong> shows which documents are missing.</li>
+</ul>
+<quick-check><p>The faithfulness is 98%, but only 70% of the answers are right. Where is the problem?</p><ul><li>In the writing</li><li right>In the search, or in the documents themselves</li><li>In the test</li></ul><div>The model faithfully repeats what it was given. It was given the wrong thing.</div></quick-check>
+<h2 id="sources-and-further-reading">Sources and further reading</h2>
+<ul class="links"><li><a href="https://arxiv.org/abs/2309.15217">Es and others: Ragas</a></li><li><a href="https://docs.ragas.io/">Ragas documentation</a></li><li><a href="https://hamel.dev/blog/posts/evals/">Hamel Husain: Your AI product needs evals</a></li></ul>
+<nav class="next" aria-label="Previous and next lesson" data-still><a class="next-link back" href="../advanced-rag/"><small>Back</small>When one search isn’t enough</a><a class="next-link on" href="../context-engineering/"><small>Next</small>What belongs in the context</a></nav>
+</main>
+</div>
+<dialog id="search-dialog" class="palette" aria-label="Search"></dialog>
+<dialog id="settings-dialog" class="settings" aria-labelledby="settings-title"></dialog>
+<dialog id="help-dialog" aria-labelledby="help-title"></dialog>
+<div id="toast" class="toast-area" role="status"></div>
+<noscript><style>.top-middle,.top-end,#menu{display:none}step-diagram,live-chart,try-code{display:block;padding:4px 20px}.frame{display:block}</style></noscript>
+<script type="module" src="../app.js"></script>
+</body>
+</html>

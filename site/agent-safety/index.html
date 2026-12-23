@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en" data-facet="amber">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Safe agents · AI</title>
+<meta name="description" content="A chatbot can say something wrong. An agent can do something wrong: delete, buy, send. Build it so that even a deceived agent can do only limited damage.">
+<meta name="application-name" content="AI">
+<meta name="apple-mobile-web-app-title" content="AI">
+<meta property="og:site_name" content="Promptuary AI">
+<meta property="og:title" content="Safe agents · Promptuary AI">
+<meta property="og:description" content="A chatbot can say something wrong. An agent can do something wrong: delete, buy, send. Build it so that even a deceived agent can do only limited damage.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ai.promptuary.in/agent-safety/">
+<meta property="og:image" content="https://ai.promptuary.in/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Promptuary AI: logo and address">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ai.promptuary.in/agent-safety/">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<script>try{var t=localStorage.getItem('ai-theme')||'system',c=localStorage.getItem('ai-contrast'),e=document.documentElement,d=e.classList;d.add('js');
+if(t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches))d.add('dark');
+if(t==='sepia')d.add('theme-sepia');
+if(localStorage.getItem('ai-look')==='bold')e.dataset.look='bold';
+if(c?c==='high':matchMedia('(prefers-contrast: more)').matches)d.add('high-contrast');
+var r=JSON.parse(localStorage.getItem('ai-reading')||'{}');for(var k in r)if(/^(text|code|size|spacing|width|justify)$/.test(k))e.dataset[k]=r[k]}catch(e){}</script>
+<link rel="stylesheet" href="../promptuary.css">
+<link rel="stylesheet" href="../kit/kit.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../kit/calm.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Safe agents","description":"A chatbot can say something wrong. An agent can do something wrong: delete, buy, send. Build it so that even a deceived agent can do only limited damage.","url":"https://ai.promptuary.in/agent-safety/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Lesson","educationalLevel":"Advanced","timeRequired":"PT7M","dateModified":"2026-12-23","isPartOf":{"@type":"Course","@id":"https://ai.promptuary.in/#course","name":"Promptuary AI","url":"https://ai.promptuary.in/","description":"A free course on AI and data science, from the first line of Python to agents. Lessons with drawings, charts you can move, code that was really run, and quizzes.","provider":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}},"publisher":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}}</script>
+</head>
+<body>
+<a class="skip" href="#page">Skip to content</a>
+<header class="top">
+  <div class="top-start">
+    <button id="menu-button" class="pr-icon-btn" aria-label="Lessons" data-tooltip="Lessons" aria-expanded="false" aria-controls="menu"></button>
+    <a class="lockup" href="../"><img src="../favicon.svg" alt="" width="28" height="28"><b>Promptuary</b><span>AI</span></a>
+  </div>
+  <div class="top-middle"><button id="search-button" class="search-button" aria-haspopup="dialog"></button></div>
+  <div class="top-end">
+    <button id="search-icon" class="pr-icon-btn" aria-label="Search" data-tooltip="Search" aria-haspopup="dialog"></button>
+    <button id="theme-button" class="pr-icon-btn"></button>
+    <button id="settings-button" class="pr-icon-btn" aria-label="Settings" data-tooltip="Settings" aria-haspopup="dialog"></button>
+    <button id="help-button" class="pr-icon-btn" aria-label="Help" data-tooltip="Help" aria-haspopup="dialog"></button>
+  </div>
+</header>
+<div class="frame">
+  <nav id="menu" aria-label="Lessons"></nav>
+  <main id="page" tabindex="-1" class="guide" data-at="agent-safety">
+<p class="facts" data-still><span>Agentic AI</span><span>Advanced</span><span>7 min</span></p>
+<h1>Safe agents</h1>
+<p class="lead">A chatbot can say something wrong. An agent can <strong>do</strong> something wrong: delete, buy, send. Build it so that even a deceived agent can do only limited damage.</p>
+<h2 id="the-owasp-list-for-agents">The OWASP list for agents</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Risk</th>
+<th>In simple words</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Goal hijack</td>
+<td>foreign text changes the goal</td>
+</tr>
+<tr>
+<td>Tool misuse</td>
+<td>allowed tools, used harmfully</td>
+</tr>
+<tr>
+<td>Identity and privilege abuse</td>
+<td>acts with more rights than it should</td>
+</tr>
+<tr>
+<td>Supply chain</td>
+<td>a poisoned tool, server or package</td>
+</tr>
+<tr>
+<td>Unexpected code execution</td>
+<td>text becomes a program</td>
+</tr>
+<tr>
+<td>Memory and context poisoning</td>
+<td>false notes with a long effect</td>
+</tr>
+<tr>
+<td>Insecure communication between agents</td>
+<td>messages are forged or read</td>
+</tr>
+<tr>
+<td>Cascading failures</td>
+<td>one error spreads through many systems</td>
+</tr>
+<tr>
+<td>Exploited human trust</td>
+<td>convincing people to agree</td>
+</tr>
+<tr>
+<td>Rogue agents</td>
+<td>drift away from their task</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="layers-of-protection">Layers of protection</h2>
+<step-diagram name="agent-layers" heading="If one layer fails, the next one holds"><noscript><p><b>If one layer fails, the next one holds</b></p><ol><li>The model is the first layer. Good, but not reliable.</li><li>The second is code: is this tool allowed, with these values?</li><li>Third: even if it is, the key can only read.</li><li>Fourth: code runs in a sealed place.</li><li>Fifth: for what can’t be undone, a person decides. An attack must get through <b>all</b> of them.</li></ol></noscript></step-diagram>
+<ol>
+<li><strong>Rights.</strong> An identity of its own, short-lived keys, only what this task needs. Never your own administrator key.</li>
+<li><strong>Sandbox.</strong> Run code in a sealed place, without access to secrets, and with a list of allowed addresses.</li>
+<li><strong>Gate.</strong> Code checks every action against rules, before it happens.</li>
+<li><strong>Limits.</strong> Steps, money, amount, speed.</li>
+<li><strong>People.</strong> <a href="../human-in-the-loop/">Approval</a> for what can’t be undone.</li>
+<li><strong>Records and an emergency stop.</strong></li>
+</ol>
+<figure class="example"><figcaption><b>A gate with a budget</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: A gate with a budget"><span class="k">class</span> Gate:
+    <span class="k">def</span> __init__(self, budget, rules): self.left, self.rules, self.seen = budget, rules, set()
+    <span class="k">def</span> check(self, tool, **a):
+        rule = self.rules.get(tool)
+        <span class="k">if</span> rule <span class="k">is</span> <span class="k">None</span>: <span class="k">return</span> <span class="s">&#34;no: this tool isn’t allowed&#34;</span>
+        <span class="k">if</span> a.get(<span class="s">&#34;amount&#34;</span>, <span class="n">0</span>) &#62; rule.get(<span class="s">&#34;max&#34;</span>, float(<span class="s">&#34;inf&#34;</span>)): <span class="k">return</span> <span class="s">f&#34;ask: more than {rule[&#39;max&#39;]}&#34;</span>
+        <span class="k">if</span> a.get(<span class="s">&#34;amount&#34;</span>, <span class="n">0</span>) &#62; self.left: <span class="k">return</span> <span class="s">&#34;no: the budget is used up&#34;</span>
+        <span class="k">if</span> a.get(<span class="s">&#34;key&#34;</span>) <span class="k">in</span> self.seen: <span class="k">return</span> <span class="s">&#34;no: already done&#34;</span>
+        self.seen.add(a.get(<span class="s">&#34;key&#34;</span>)); self.left -= a.get(<span class="s">&#34;amount&#34;</span>, <span class="n">0</span>); <span class="k">return</span> <span class="s">&#34;yes&#34;</span>
+g = Gate(<span class="n">100</span>, {<span class="s">&#34;refund&#34;</span>: {<span class="s">&#34;max&#34;</span>: <span class="n">50</span>}, <span class="s">&#34;read_order&#34;</span>: {}})
+<span class="k">for</span> tool, a <span class="k">in</span> ((<span class="s">&#34;read_order&#34;</span>, dict(key=<span class="s">&#34;r1&#34;</span>)), (<span class="s">&#34;refund&#34;</span>, dict(key=<span class="s">&#34;f1&#34;</span>, amount=<span class="n">40</span>)), (<span class="s">&#34;refund&#34;</span>, dict(key=<span class="s">&#34;f1&#34;</span>, amount=<span class="n">40</span>)),
+                (<span class="s">&#34;refund&#34;</span>, dict(key=<span class="s">&#34;f2&#34;</span>, amount=<span class="n">80</span>)), (<span class="s">&#34;refund&#34;</span>, dict(key=<span class="s">&#34;f3&#34;</span>, amount=<span class="n">45</span>)), (<span class="s">&#34;refund&#34;</span>, dict(key=<span class="s">&#34;f4&#34;</span>, amount=<span class="n">30</span>)), (<span class="s">&#34;delete_user&#34;</span>, {})):
+    print(<span class="s">f&#34;{tool:&#60;12} {str(a):&#60;30} → {g.check(tool, **a)}&#34;</span>)</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: A gate with a budget">read_order   {'key': 'r1'}                  → yes
+refund       {'key': 'f1', 'amount': 40}    → yes
+refund       {'key': 'f1', 'amount': 40}    → no: already done
+refund       {'key': 'f2', 'amount': 80}    → ask: more than 50
+refund       {'key': 'f3', 'amount': 45}    → yes
+refund       {'key': 'f4', 'amount': 30}    → no: the budget is used up
+delete_user  {}                             → no: this tool isn’t allowed</pre></figure>
+<h2 id="split-what-mustn-t-come-together">Split what mustn’t come together</h2>
+<p>One part reads foreign content and has <strong>no</strong> tools. It returns only values in a fixed form (a date, a category). Another part acts, and never sees the foreign text. Designs such as <strong>CaMeL</strong> carry this through strictly.</p>
+<h2 id="before-you-start">Before you start</h2>
+<ul>
+<li>What’s the worst that could happen? Would I find out? Can I undo it?</li>
+<li>Try it with invented data first.</li>
+<li>Attack it yourself, in particular through documents, web pages and tool results.</li>
+<li>Who is responsible, and who gets the call at night?</li>
+</ul>
+<quick-check><p>What’s the most important principle for the rights of an agent?</p><ul><li>Give it all rights, so it doesn’t get stuck</li><li right>Give it only what it needs for this task, for as long as it needs it</li><li>Let it request rights from itself</li></ul><div>Least privilege limits the damage from every risk on the list.</div></quick-check>
+<h2 id="sources-and-further-reading">Sources and further reading</h2>
+<ul class="links"><li><a href="https://genai.owasp.org/top-10-for-agentic-applications-2026/">OWASP: Top 10 for agentic applications 2026</a></li><li><a href="https://arxiv.org/abs/2503.18813">Debenedetti and others: Defeating prompt injections by design (CaMeL)</a></li><li><a href="https://www.nist.gov/itl/ai-risk-management-framework">NIST: AI risk management framework</a></li></ul>
+<nav class="next" aria-label="Previous and next lesson" data-still><a class="next-link back" href="../agent-observability/"><small>Back</small>See what it did</a><a class="next-link on" href="../long-running-agents/"><small>Next</small>Agents that work for hours</a></nav>
+</main>
+</div>
+<dialog id="search-dialog" class="palette" aria-label="Search"></dialog>
+<dialog id="settings-dialog" class="settings" aria-labelledby="settings-title"></dialog>
+<dialog id="help-dialog" aria-labelledby="help-title"></dialog>
+<div id="toast" class="toast-area" role="status"></div>
+<noscript><style>.top-middle,.top-end,#menu{display:none}step-diagram,live-chart,try-code{display:block;padding:4px 20px}.frame{display:block}</style></noscript>
+<script type="module" src="../app.js"></script>
+</body>
+</html>

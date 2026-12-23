@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en" data-facet="amber">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data with connections · AI</title>
+<meta name="description" content="Friends, roads, molecules, web pages, payments. In all of these, the connections matter as much as the things. A table can’t show that. A graph can.">
+<meta name="application-name" content="AI">
+<meta name="apple-mobile-web-app-title" content="AI">
+<meta property="og:site_name" content="Promptuary AI">
+<meta property="og:title" content="Data with connections · Promptuary AI">
+<meta property="og:description" content="Friends, roads, molecules, web pages, payments. In all of these, the connections matter as much as the things. A table can’t show that. A graph can.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ai.promptuary.in/graphs/">
+<meta property="og:image" content="https://ai.promptuary.in/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Promptuary AI: logo and address">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ai.promptuary.in/graphs/">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<script>try{var t=localStorage.getItem('ai-theme')||'system',c=localStorage.getItem('ai-contrast'),e=document.documentElement,d=e.classList;d.add('js');
+if(t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches))d.add('dark');
+if(t==='sepia')d.add('theme-sepia');
+if(localStorage.getItem('ai-look')==='bold')e.dataset.look='bold';
+if(c?c==='high':matchMedia('(prefers-contrast: more)').matches)d.add('high-contrast');
+var r=JSON.parse(localStorage.getItem('ai-reading')||'{}');for(var k in r)if(/^(text|code|size|spacing|width|justify)$/.test(k))e.dataset[k]=r[k]}catch(e){}</script>
+<link rel="stylesheet" href="../promptuary.css">
+<link rel="stylesheet" href="../kit/kit.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../kit/calm.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Data with connections","description":"Friends, roads, molecules, web pages, payments. In all of these, the connections matter as much as the things. A table can’t show that. A graph can.","url":"https://ai.promptuary.in/graphs/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Lesson","educationalLevel":"Beginner","timeRequired":"PT6M","dateModified":"2026-12-23","isPartOf":{"@type":"Course","@id":"https://ai.promptuary.in/#course","name":"Promptuary AI","url":"https://ai.promptuary.in/","description":"A free course on AI and data science, from the first line of Python to agents. Lessons with drawings, charts you can move, code that was really run, and quizzes.","provider":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}},"publisher":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}}</script>
+</head>
+<body>
+<a class="skip" href="#page">Skip to content</a>
+<header class="top">
+  <div class="top-start">
+    <button id="menu-button" class="pr-icon-btn" aria-label="Lessons" data-tooltip="Lessons" aria-expanded="false" aria-controls="menu"></button>
+    <a class="lockup" href="../"><img src="../favicon.svg" alt="" width="28" height="28"><b>Promptuary</b><span>AI</span></a>
+  </div>
+  <div class="top-middle"><button id="search-button" class="search-button" aria-haspopup="dialog"></button></div>
+  <div class="top-end">
+    <button id="search-icon" class="pr-icon-btn" aria-label="Search" data-tooltip="Search" aria-haspopup="dialog"></button>
+    <button id="theme-button" class="pr-icon-btn"></button>
+    <button id="settings-button" class="pr-icon-btn" aria-label="Settings" data-tooltip="Settings" aria-haspopup="dialog"></button>
+    <button id="help-button" class="pr-icon-btn" aria-label="Help" data-tooltip="Help" aria-haspopup="dialog"></button>
+  </div>
+</header>
+<div class="frame">
+  <nav id="menu" aria-label="Lessons"></nav>
+  <main id="page" tabindex="-1" class="guide" data-at="graphs">
+<p class="facts" data-still><span>Graph learning</span><span>Beginner</span><span>6 min</span></p>
+<h1>Data with connections</h1>
+<p class="lead">Friends, roads, molecules, web pages, payments. In all of these, the connections matter as much as the things. A table can’t show that. A graph can.</p>
+<h2 id="words">Words</h2>
+<ul>
+<li><strong>Node:</strong> a thing. <strong>Edge:</strong> a connection.</li>
+<li>Edges can have a direction (follows), a weight (distance), and a kind (is the mother of).</li>
+<li>The <strong>degree</strong> is the number of edges at a node.</li>
+<li>The <strong>adjacency matrix</strong> <span class="m"><math><mi>A</mi></math></span> has a 1 wherever two nodes are connected.</li>
+</ul>
+<figure class="example"><figcaption><b>Who is important?</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: Who is important?"><span class="k">import</span> networkx <span class="k">as</span> nx
+G = nx.karate_club_graph()                                        <span class="m"># 34 members of a club that split in two</span>
+print(<span class="s">&#34;nodes&#34;</span>, G.number_of_nodes(), <span class="s">&#34;| edges&#34;</span>, G.number_of_edges())
+top = <span class="k">lambda</span> d: sorted(d, key=d.get, reverse=<span class="k">True</span>)[:<span class="n">3</span>]
+print(<span class="s">&#34;most connections:      &#34;</span>, top(nx.degree_centrality(G)))
+print(<span class="s">&#34;bridges between others:&#34;</span>, top(nx.betweenness_centrality(G)))
+print(<span class="s">&#34;PageRank:              &#34;</span>, top(nx.pagerank(G)))
+groups = nx.community.greedy_modularity_communities(G)
+print(<span class="s">&#34;groups found:&#34;</span>, [len(g) <span class="k">for</span> g <span class="k">in</span> groups])</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: Who is important?">nodes 34 | edges 78
+most connections:       [33, 0, 32]
+bridges between others: [0, 33, 32]
+PageRank:               [33, 0, 32]
+groups found: [17, 9, 8]</pre></figure>
+<h2 id="classic-questions">Classic questions</h2>
+<ul>
+<li><strong>Who is important?</strong> Degree, betweenness (how many shortest paths go through you), <strong>PageRank</strong> (important is whoever is linked by important ones).</li>
+<li><strong>Who belongs together?</strong> Communities: many edges inside, few to the outside. Louvain and Leiden are the usual methods.</li>
+<li><strong>What’s the shortest way?</strong> Dijkstra.</li>
+<li><strong>Who will connect next?</strong> Common friends are a strong sign.</li>
+</ul>
+<p>Before you train a network, compute such numbers and give them to a <a href="../boosting/">boosted tree</a>. This is a strong baseline.</p>
+<h2 id="questions-for-learning">Questions for learning</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Node</td>
+<td>Is this account fake?</td>
+</tr>
+<tr>
+<td>Edge</td>
+<td>Will they buy this? Does this drug act on this protein?</td>
+</tr>
+<tr>
+<td>Whole graph</td>
+<td>Is this molecule poisonous?</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="node-vectors-from-walks">Node vectors from walks</h2>
+<p><strong>DeepWalk</strong> and <strong>node2vec</strong> take random walks through the graph, treat each as a sentence, and train <a href="../word-embeddings/">word2vec</a> on them. Nodes that appear on the same walks get similar vectors.</p>
+<step-diagram name="random-walk" heading="A walk becomes a sentence"><noscript><p><b>A walk becomes a sentence</b></p><ol><li>Begin with any person.</li><li>Walk to a random friend …</li><li>… and on to a friend of theirs.</li><li>Another walk on the other side.</li><li>Treat walks as sentences and train word vectors. Who appears together gets similar vectors.</li></ol></noscript></step-diagram>
+<p>The weakness: a new node has no vector, and properties of the nodes play no part. <a href="../gnn/">Graph networks</a> can do both.</p>
+<quick-check><p>A graph has 4 nodes, and each is connected to every other. How many edges does it have, without directions?</p><ul><li>4</li><li right>6</li><li>12</li></ul><div>4 × 3 / 2 = 6. Each edge would be counted twice otherwise.</div></quick-check>
+<h2 id="sources-and-further-reading">Sources and further reading</h2>
+<ul class="links"><li><a href="https://web.stanford.edu/class/cs224w/">Stanford CS224W: Machine learning with graphs</a></li><li><a href="https://networksciencebook.com/">Barabási: Network Science, free online</a></li><li><a href="https://arxiv.org/abs/1607.00653">Grover and Leskovec: node2vec</a></li></ul>
+<nav class="next" aria-label="Previous and next lesson" data-still><a class="next-link back" href="../generative-eval/"><small>Back</small>Judge what was generated</a><a class="next-link on" href="../gnn/"><small>Next</small>Graph neural networks</a></nav>
+</main>
+</div>
+<dialog id="search-dialog" class="palette" aria-label="Search"></dialog>
+<dialog id="settings-dialog" class="settings" aria-labelledby="settings-title"></dialog>
+<dialog id="help-dialog" aria-labelledby="help-title"></dialog>
+<div id="toast" class="toast-area" role="status"></div>
+<noscript><style>.top-middle,.top-end,#menu{display:none}step-diagram,live-chart,try-code{display:block;padding:4px 20px}.frame{display:block}</style></noscript>
+<script type="module" src="../app.js"></script>
+</body>
+</html>

@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en" data-facet="amber">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Watch for change: drift · AI</title>
+<meta name="description" content="A model learns the world of yesterday. Then prices rise, a competitor opens, a sensor gets dusty. Nothing crashes. The answers just get worse.">
+<meta name="application-name" content="AI">
+<meta name="apple-mobile-web-app-title" content="AI">
+<meta property="og:site_name" content="Promptuary AI">
+<meta property="og:title" content="Watch for change: drift · Promptuary AI">
+<meta property="og:description" content="A model learns the world of yesterday. Then prices rise, a competitor opens, a sensor gets dusty. Nothing crashes. The answers just get worse.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ai.promptuary.in/monitoring/">
+<meta property="og:image" content="https://ai.promptuary.in/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Promptuary AI: logo and address">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ai.promptuary.in/monitoring/">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<script>try{var t=localStorage.getItem('ai-theme')||'system',c=localStorage.getItem('ai-contrast'),e=document.documentElement,d=e.classList;d.add('js');
+if(t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches))d.add('dark');
+if(t==='sepia')d.add('theme-sepia');
+if(localStorage.getItem('ai-look')==='bold')e.dataset.look='bold';
+if(c?c==='high':matchMedia('(prefers-contrast: more)').matches)d.add('high-contrast');
+var r=JSON.parse(localStorage.getItem('ai-reading')||'{}');for(var k in r)if(/^(text|code|size|spacing|width|justify)$/.test(k))e.dataset[k]=r[k]}catch(e){}</script>
+<link rel="stylesheet" href="../promptuary.css">
+<link rel="stylesheet" href="../kit/kit.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../kit/calm.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Watch for change: drift","description":"A model learns the world of yesterday. Then prices rise, a competitor opens, a sensor gets dusty. Nothing crashes. The answers just get worse.","url":"https://ai.promptuary.in/monitoring/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Lesson","educationalLevel":"Intermediate","timeRequired":"PT7M","dateModified":"2026-12-23","isPartOf":{"@type":"Course","@id":"https://ai.promptuary.in/#course","name":"Promptuary AI","url":"https://ai.promptuary.in/","description":"A free course on AI and data science, from the first line of Python to agents. Lessons with drawings, charts you can move, code that was really run, and quizzes.","provider":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}},"publisher":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}}</script>
+</head>
+<body>
+<a class="skip" href="#page">Skip to content</a>
+<header class="top">
+  <div class="top-start">
+    <button id="menu-button" class="pr-icon-btn" aria-label="Lessons" data-tooltip="Lessons" aria-expanded="false" aria-controls="menu"></button>
+    <a class="lockup" href="../"><img src="../favicon.svg" alt="" width="28" height="28"><b>Promptuary</b><span>AI</span></a>
+  </div>
+  <div class="top-middle"><button id="search-button" class="search-button" aria-haspopup="dialog"></button></div>
+  <div class="top-end">
+    <button id="search-icon" class="pr-icon-btn" aria-label="Search" data-tooltip="Search" aria-haspopup="dialog"></button>
+    <button id="theme-button" class="pr-icon-btn"></button>
+    <button id="settings-button" class="pr-icon-btn" aria-label="Settings" data-tooltip="Settings" aria-haspopup="dialog"></button>
+    <button id="help-button" class="pr-icon-btn" aria-label="Help" data-tooltip="Help" aria-haspopup="dialog"></button>
+  </div>
+</header>
+<div class="frame">
+  <nav id="menu" aria-label="Lessons"></nav>
+  <main id="page" tabindex="-1" class="guide" data-at="monitoring">
+<p class="facts" data-still><span>Running models in the real world</span><span>Intermediate</span><span>7 min</span></p>
+<h1>Watch for change: drift</h1>
+<p class="lead">A model learns the world of yesterday. Then prices rise, a competitor opens, a sensor gets dusty. Nothing crashes. The answers just get worse.</p>
+<h2 id="three-kinds-of-change">Three kinds of change</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Name</th>
+<th>What changes?</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Data drift</strong></td>
+<td>the inputs <span class="m"><math><mrow><mi>P</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math></span></td>
+<td>suddenly many young customers</td>
+</tr>
+<tr>
+<td><strong>Concept drift</strong></td>
+<td>the relation <span class="m"><math><mrow><mi>P</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>y</mi><mo lspace="0.22em" rspace="0.22em" stretchy="false">|</mo><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math></span></td>
+<td>what used to be harmless is fraud now</td>
+</tr>
+<tr>
+<td><strong>Label drift</strong></td>
+<td>the frequency <span class="m"><math><mrow><mi>P</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>y</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math></span></td>
+<td>illness in winter</td>
+</tr>
+</tbody>
+</table></div>
+<p>And the most common “drift” of all: <strong>a bug in the pipeline.</strong> Someone changed metres into feet.</p>
+<live-chart name="drift" heading="Two distributions move apart"><noscript><p>Two distributions move apart: this chart needs JavaScript.</p></noscript></live-chart>
+<h2 id="measure-it">Measure it</h2>
+<figure class="example"><figcaption><b>Notice that something has changed</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: Notice that something has changed"><span class="k">import</span> numpy <span class="k">as</span> np
+<span class="k">from</span> scipy.stats <span class="k">import</span> ks_2samp
+rng = np.random.default_rng(<span class="n">0</span>)
+before = rng.normal(<span class="n">50</span>, <span class="n">10</span>, <span class="n">5000</span>)
+<span class="k">def</span> psi(a, b, bins=<span class="n">10</span>):
+    edges = np.quantile(a, np.linspace(<span class="n">0</span>, <span class="n">1</span>, bins + <span class="n">1</span>)); edges[<span class="n">0</span>], edges[-<span class="n">1</span>] = -np.inf, np.inf
+    p, q = (np.clip(np.histogram(x, edges)[<span class="n">0</span>] / len(x), 1e-<span class="n">4</span>, <span class="k">None</span>) <span class="k">for</span> x <span class="k">in</span> (a, b))
+    <span class="k">return</span> ((q - p) * np.log(q / p)).sum()
+<span class="k">for</span> name, now <span class="k">in</span> ((<span class="s">&#34;same&#34;</span>, rng.normal(<span class="n">50</span>, <span class="n">10</span>, <span class="n">5000</span>)), (<span class="s">&#34;0.8 higher&#34;</span>, rng.normal(<span class="n">50.8</span>, <span class="n">10</span>, <span class="n">5000</span>)), (<span class="s">&#34;8 higher&#34;</span>, rng.normal(<span class="n">58</span>, <span class="n">10</span>, <span class="n">5000</span>))):
+    print(<span class="s">f&#34;{name:&#60;11} PSI {psi(before, now):.3f}   p-value {ks_2samp(before, now).pvalue:.4f}&#34;</span>)</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: Notice that something has changed">same        PSI 0.005   p-value 0.0755
+0.8 higher  PSI 0.011   p-value 0.0001
+8 higher    PSI 0.610   p-value 0.0000</pre></figure>
+<p>With a lot of data, a <a href="../hypothesis-tests/">test</a> finds even harmless changes significant. So look at the <strong>size</strong>: a PSI below 0.1 is calm, and above 0.25 is worth a look. These are habits, not laws.</p>
+<h2 id="what-really-counts">What really counts</h2>
+<p>Drift alone isn’t damage. What counts is: <strong>are the predictions still right?</strong> Often you learn it only weeks later (does the customer pay back the loan?). Until then, watch stand-ins:</p>
+<ul>
+<li>the distribution of the <strong>predictions</strong>: suddenly twice as many “fraud”?</li>
+<li>the share of missing values and unknown categories</li>
+<li>complaints, corrections by hand</li>
+<li>a small sample that people check</li>
+</ul>
+<h2 id="when-it-happens">When it happens</h2>
+<ol>
+<li>Bug or real change? First look at the pipeline.</li>
+<li>Harmful? For whom?</li>
+<li>Retrain with new data, adjust the threshold, or go back to a simple rule.</li>
+</ol>
+<h2 id="when-to-retrain">When to retrain?</h2>
+<ul>
+<li><strong>On a schedule:</strong> simple and predictable. Usually enough.</li>
+<li><strong>When a measure falls:</strong> needs quick labels.</li>
+<li><strong>How much history?</strong> Try it: train on data from the last 3, 6 and 12 months, and test on the newest.</li>
+</ul>
+<p>Beware of <strong>feedback loops</strong>: a model that decides who gets a loan sees repayments only from those it accepted. Allow a small random sample, or it will only ever confirm itself.</p>
+<h2 id="good-alarms">Good alarms</h2>
+<p>Every alarm needs someone who can do something. Ten false ones a day, and nobody will read the eleventh.</p>
+<quick-check><p>The distribution of a feature has changed clearly, but the accuracy is stable. What do you do?</p><ul><li>Retrain at once</li><li right>Find the cause and keep watching. There’s no damage yet</li><li>Switch off the model</li></ul><div>Drift is a hint, not proof of harm. But the cause could be a bug, so look.</div></quick-check>
+<h2 id="sources-and-further-reading">Sources and further reading</h2>
+<ul class="links"><li><a href="https://www.evidentlyai.com/ml-in-production/data-drift">Evidently AI: Data drift guide</a></li><li><a href="https://huyenchip.com/2022/02/07/data-distribution-shifts-and-monitoring.html">Chip Huyen: Data distribution shifts and monitoring</a></li><li><a href="https://arxiv.org/abs/2007.06299">Klaise and others: Monitoring and explainability of models in production</a></li></ul>
+<nav class="next" aria-label="Previous and next lesson" data-still><a class="next-link back" href="../release-models/"><small>Back</small>Test and release safely</a><a class="next-link on" href="../orchestration/"><small>Next</small>Pipelines that run by themselves</a></nav>
+</main>
+</div>
+<dialog id="search-dialog" class="palette" aria-label="Search"></dialog>
+<dialog id="settings-dialog" class="settings" aria-labelledby="settings-title"></dialog>
+<dialog id="help-dialog" aria-labelledby="help-title"></dialog>
+<div id="toast" class="toast-area" role="status"></div>
+<noscript><style>.top-middle,.top-end,#menu{display:none}step-diagram,live-chart,try-code{display:block;padding:4px 20px}.frame{display:block}</style></noscript>
+<script type="module" src="../app.js"></script>
+</body>
+</html>

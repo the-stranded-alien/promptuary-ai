@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en" data-facet="amber">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pretraining and its data · AI</title>
+<meta name="description" content="Over 90% of the computing goes into one phase: guessing the next token, trillions of times. The code for it is short. The data decides.">
+<meta name="application-name" content="AI">
+<meta name="apple-mobile-web-app-title" content="AI">
+<meta property="og:site_name" content="Promptuary AI">
+<meta property="og:title" content="Pretraining and its data · Promptuary AI">
+<meta property="og:description" content="Over 90% of the computing goes into one phase: guessing the next token, trillions of times. The code for it is short. The data decides.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ai.promptuary.in/pretraining/">
+<meta property="og:image" content="https://ai.promptuary.in/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Promptuary AI: logo and address">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ai.promptuary.in/pretraining/">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<script>try{var t=localStorage.getItem('ai-theme')||'system',c=localStorage.getItem('ai-contrast'),e=document.documentElement,d=e.classList;d.add('js');
+if(t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches))d.add('dark');
+if(t==='sepia')d.add('theme-sepia');
+if(localStorage.getItem('ai-look')==='bold')e.dataset.look='bold';
+if(c?c==='high':matchMedia('(prefers-contrast: more)').matches)d.add('high-contrast');
+var r=JSON.parse(localStorage.getItem('ai-reading')||'{}');for(var k in r)if(/^(text|code|size|spacing|width|justify)$/.test(k))e.dataset[k]=r[k]}catch(e){}</script>
+<link rel="stylesheet" href="../promptuary.css">
+<link rel="stylesheet" href="../kit/kit.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../kit/calm.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Pretraining and its data","description":"Over 90% of the computing goes into one phase: guessing the next token, trillions of times. The code for it is short. The data decides.","url":"https://ai.promptuary.in/pretraining/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Lesson","educationalLevel":"Intermediate","timeRequired":"PT7M","dateModified":"2026-12-23","isPartOf":{"@type":"Course","@id":"https://ai.promptuary.in/#course","name":"Promptuary AI","url":"https://ai.promptuary.in/","description":"A free course on AI and data science, from the first line of Python to agents. Lessons with drawings, charts you can move, code that was really run, and quizzes.","provider":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}},"publisher":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}}</script>
+</head>
+<body>
+<a class="skip" href="#page">Skip to content</a>
+<header class="top">
+  <div class="top-start">
+    <button id="menu-button" class="pr-icon-btn" aria-label="Lessons" data-tooltip="Lessons" aria-expanded="false" aria-controls="menu"></button>
+    <a class="lockup" href="../"><img src="../favicon.svg" alt="" width="28" height="28"><b>Promptuary</b><span>AI</span></a>
+  </div>
+  <div class="top-middle"><button id="search-button" class="search-button" aria-haspopup="dialog"></button></div>
+  <div class="top-end">
+    <button id="search-icon" class="pr-icon-btn" aria-label="Search" data-tooltip="Search" aria-haspopup="dialog"></button>
+    <button id="theme-button" class="pr-icon-btn"></button>
+    <button id="settings-button" class="pr-icon-btn" aria-label="Settings" data-tooltip="Settings" aria-haspopup="dialog"></button>
+    <button id="help-button" class="pr-icon-btn" aria-label="Help" data-tooltip="Help" aria-haspopup="dialog"></button>
+  </div>
+</header>
+<div class="frame">
+  <nav id="menu" aria-label="Lessons"></nav>
+  <main id="page" tabindex="-1" class="guide" data-at="pretraining">
+<p class="facts" data-still><span>How language models are made</span><span>Intermediate</span><span>7 min</span></p>
+<h1>Pretraining and its data</h1>
+<p class="lead">Over 90% of the computing goes into one phase: guessing the next token, trillions of times. The code for it is short. The data decides.</p>
+<h2 id="where-the-text-comes-from">Where the text comes from</h2>
+<ul>
+<li><strong>The web:</strong> Common Crawl has collected billions of pages. Most of it is junk.</li>
+<li><strong>Code:</strong> public repositories.</li>
+<li><strong>Books, papers, encyclopaedias, forums.</strong></li>
+<li><strong>Written by models:</strong> more and more, made for a purpose. See below.</li>
+</ul>
+<h2 id="from-crawl-to-training-set">From crawl to training set</h2>
+<step-diagram name="data-funnel" heading="Most of the web is thrown away"><noscript><p><b>Most of the web is thrown away</b></p><ol><li>Billions of pages, mostly menus, adverts and rubbish.</li><li>Too short, too many symbols, the wrong language? Out.</li><li>The same press release on 300 sites is kept once.</li><li>A small model asks: could someone learn from this?</li><li>What remains is mixed with code, mathematics and books. The rest is thrown away.</li></ol></noscript></step-diagram>
+<ol>
+<li><strong>Extract:</strong> take the text out of the page and leave menus and ads behind.</li>
+<li><strong>Language:</strong> what is it written in?</li>
+<li><strong>Rules:</strong> too short, too many symbols, repeated lines? Out.</li>
+<li><strong>Remove duplicates:</strong> the same article on 300 pages. <strong>MinHash</strong> finds near-copies.</li>
+<li><strong>Quality:</strong> a small classifier judges, for example, “is this educational?”.</li>
+<li><strong>Safety and privacy:</strong> remove personal data and abuse.</li>
+<li><strong>Take out the tests:</strong> if benchmark questions are in the training data, results are worthless.</li>
+<li><strong>Mix:</strong> how much code, mathematics, and which languages?</li>
+</ol>
+<p>Such a pipeline is a large part of the difference between a good and a mediocre model. <strong>FineWeb</strong> is a public example with every step documented.</p>
+<figure class="example"><figcaption><b>Find near-copies without comparing everything</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: Find near-copies without comparing everything"><span class="k">import</span> hashlib
+<span class="k">def</span> shingles(text, n=<span class="n">3</span>): w = text.lower().split(); <span class="k">return</span> {<span class="s">&#34; &#34;</span>.join(w[i:i + n]) <span class="k">for</span> i <span class="k">in</span> range(len(w) - n + <span class="n">1</span>)}
+<span class="k">def</span> signature(text, k=<span class="n">128</span>):                                    <span class="m"># the smallest hash value, for 128 different hash functions</span>
+    <span class="k">return</span> [min(int(hashlib.md5(<span class="s">f&#34;{i}{s}&#34;</span>.encode()).hexdigest()[:<span class="n">8</span>], <span class="n">16</span>) <span class="k">for</span> s <span class="k">in</span> shingles(text)) <span class="k">for</span> i <span class="k">in</span> range(k)]
+a = <span class="s">&#34;the quick brown fox jumps over the lazy dog near the old river bank on a sunny day&#34;</span>
+b = <span class="s">&#34;the quick brown fox jumps over the lazy dog near the old river bank on a rainy day&#34;</span>
+c = <span class="s">&#34;transformers read text in small pieces and predict the piece that will come next&#34;</span>
+real = <span class="k">lambda</span> x, y: len(shingles(x) &#38; shingles(y)) / len(shingles(x) | shingles(y))
+same = <span class="k">lambda</span> x, y: sum(p == q <span class="k">for</span> p, q <span class="k">in</span> zip(signature(x), signature(y))) / <span class="n">128</span>
+print(<span class="s">f&#34;a–b: true overlap {real(a, b):.2f}, estimated {same(a, b):.2f} | a–c: {real(a, c):.2f}, {same(a, c):.2f}&#34;</span>)</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: Find near-copies without comparing everything">a–b: true overlap 0.78, estimated 0.76 | a–c: 0.00, 0.00</pre></figure>
+<h2 id="text-written-by-models">Text written by models</h2>
+<p>It can be more orderly than the web: textbooks, step-by-step solutions, conversations. But if models learn only from models, rare things fade from generation to generation (<strong>model collapse</strong>). It works well as an addition, with real data in the mix, and with strict checking.</p>
+<h2 id="the-measure-perplexity">The measure: perplexity</h2>
+<p><span class="m"><math><mrow><mtext>perplexity</mtext><mo>=</mo><msup><mi>e</mi><mtext class="tml-sml-pad">loss</mtext></msup></mrow></math></span>. A perplexity of 10 means that the model hesitates, on average, as if between 10 equally likely tokens. It’s good for comparing models with the same tokeniser and the same text, and for nothing else.</p>
+<h2 id="practical-matters">Practical matters</h2>
+<ul>
+<li>Documents are glued together to fill the context, with an end sign between them.</li>
+<li>Towards the end, one trains on longer texts so that the window grows.</li>
+<li><strong>Continued pretraining</strong> on your own texts (law, medicine) helps when you have very much of it. Usually, <a href="../rag/">searching in your documents</a> is the better way.</li>
+</ul>
+<quick-check><p>Why are near-copies removed from the training data?</p><ul><li>To save disk space</li><li right>The model would learn those texts by heart, and computing time would be wasted on them</li><li>Copies are always wrong</li></ul><div>Repeated texts are what models recite word for word most often, which is also a privacy problem.</div></quick-check>
+<h2 id="sources-and-further-reading">Sources and further reading</h2>
+<ul class="links"><li><a href="https://arxiv.org/abs/2406.17557">Penedo and others: The FineWeb datasets</a></li><li><a href="https://arxiv.org/abs/2107.06499">Lee and others: Deduplicating training data makes language models better</a></li><li><a href="https://cs336.stanford.edu/">Stanford CS336: Language modeling from scratch</a></li><li><a href="https://www.nature.com/articles/s41586-024-07566-y">Shumailov and others: AI models collapse when trained on recursively generated data</a></li></ul>
+<nav class="next" aria-label="Previous and next lesson" data-still><a class="next-link back" href="../what-is-an-llm/"><small>Back</small>What a language model is</a><a class="next-link on" href="../scaling-laws/"><small>Next</small>Scaling laws</a></nav>
+</main>
+</div>
+<dialog id="search-dialog" class="palette" aria-label="Search"></dialog>
+<dialog id="settings-dialog" class="settings" aria-labelledby="settings-title"></dialog>
+<dialog id="help-dialog" aria-labelledby="help-title"></dialog>
+<div id="toast" class="toast-area" role="status"></div>
+<noscript><style>.top-middle,.top-end,#menu{display:none}step-diagram,live-chart,try-code{display:block;padding:4px 20px}.frame{display:block}</style></noscript>
+<script type="module" src="../app.js"></script>
+</body>
+</html>

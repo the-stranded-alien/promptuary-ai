@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en" data-facet="amber">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Video and 3D · AI</title>
+<meta name="description" content="A video adds time. A 3D scene adds depth. Both add a great deal of data, and both need new ideas.">
+<meta name="application-name" content="AI">
+<meta name="apple-mobile-web-app-title" content="AI">
+<meta property="og:site_name" content="Promptuary AI">
+<meta property="og:title" content="Video and 3D · Promptuary AI">
+<meta property="og:description" content="A video adds time. A 3D scene adds depth. Both add a great deal of data, and both need new ideas.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ai.promptuary.in/video-3d/">
+<meta property="og:image" content="https://ai.promptuary.in/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Promptuary AI: logo and address">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ai.promptuary.in/video-3d/">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<script>try{var t=localStorage.getItem('ai-theme')||'system',c=localStorage.getItem('ai-contrast'),e=document.documentElement,d=e.classList;d.add('js');
+if(t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches))d.add('dark');
+if(t==='sepia')d.add('theme-sepia');
+if(localStorage.getItem('ai-look')==='bold')e.dataset.look='bold';
+if(c?c==='high':matchMedia('(prefers-contrast: more)').matches)d.add('high-contrast');
+var r=JSON.parse(localStorage.getItem('ai-reading')||'{}');for(var k in r)if(/^(text|code|size|spacing|width|justify)$/.test(k))e.dataset[k]=r[k]}catch(e){}</script>
+<link rel="stylesheet" href="../promptuary.css">
+<link rel="stylesheet" href="../kit/kit.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../kit/calm.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Video and 3D","description":"A video adds time. A 3D scene adds depth. Both add a great deal of data, and both need new ideas.","url":"https://ai.promptuary.in/video-3d/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Lesson","educationalLevel":"Advanced","timeRequired":"PT4M","dateModified":"2026-12-23","isPartOf":{"@type":"Course","@id":"https://ai.promptuary.in/#course","name":"Promptuary AI","url":"https://ai.promptuary.in/","description":"A free course on AI and data science, from the first line of Python to agents. Lessons with drawings, charts you can move, code that was really run, and quizzes.","provider":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}},"publisher":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}}</script>
+</head>
+<body>
+<a class="skip" href="#page">Skip to content</a>
+<header class="top">
+  <div class="top-start">
+    <button id="menu-button" class="pr-icon-btn" aria-label="Lessons" data-tooltip="Lessons" aria-expanded="false" aria-controls="menu"></button>
+    <a class="lockup" href="../"><img src="../favicon.svg" alt="" width="28" height="28"><b>Promptuary</b><span>AI</span></a>
+  </div>
+  <div class="top-middle"><button id="search-button" class="search-button" aria-haspopup="dialog"></button></div>
+  <div class="top-end">
+    <button id="search-icon" class="pr-icon-btn" aria-label="Search" data-tooltip="Search" aria-haspopup="dialog"></button>
+    <button id="theme-button" class="pr-icon-btn"></button>
+    <button id="settings-button" class="pr-icon-btn" aria-label="Settings" data-tooltip="Settings" aria-haspopup="dialog"></button>
+    <button id="help-button" class="pr-icon-btn" aria-label="Help" data-tooltip="Help" aria-haspopup="dialog"></button>
+  </div>
+</header>
+<div class="frame">
+  <nav id="menu" aria-label="Lessons"></nav>
+  <main id="page" tabindex="-1" class="guide" data-at="video-3d">
+<p class="facts" data-still><span>Computer vision</span><span>Advanced</span><span>4 min</span></p>
+<h1>Video and 3D</h1>
+<p class="lead">A video adds time. A 3D scene adds depth. Both add a great deal of data, and both need new ideas.</p>
+<h2 id="video">Video</h2>
+<p>One minute has 1,800 frames. Neighbouring frames are nearly the same, and the meaning often lies in the motion.</p>
+<ul>
+<li><strong>Frame by frame:</strong> use an image network, then average. A surprisingly strong baseline for “what’s going on here?”.</li>
+<li><strong>Two streams:</strong> one for the pictures, one for <strong>optical flow</strong>, the movement of each pixel.</li>
+<li><strong>3D convolution:</strong> the kernel also covers time.</li>
+<li><strong>Video transformers:</strong> cut the video into small blocks of space and time. To save work, attend first in space, then in time.</li>
+</ul>
+<p>Order matters more than you’d think: “opening a door” and “closing a door” have the same frames, reversed.</p>
+<p><strong>Tracking</strong> follows objects through time: detect in each frame, then match by position and looks.</p>
+<h2 id="depth-from-flat-pictures">Depth from flat pictures</h2>
+<ul>
+<li><strong>Two cameras (stereo):</strong> near things shift more between the two pictures.</li>
+<li><strong>Many photos (structure from motion):</strong> find the same points in many photos, and compute the camera positions and the points together. COLMAP is the classic tool.</li>
+<li><strong>One photo:</strong> a network can guess the depth from experience, as you do with one eye closed.</li>
+</ul>
+<h2 id="ways-to-store-a-scene">Ways to store a scene</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Form</th>
+<th>Idea</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Point cloud</strong></td>
+<td>a list of points, as from a laser scanner</td>
+</tr>
+<tr>
+<td><strong>Mesh</strong></td>
+<td>triangles, as in games</td>
+</tr>
+<tr>
+<td><strong>Voxels</strong></td>
+<td>3D pixels. Simple and hungry for memory</td>
+</tr>
+<tr>
+<td><strong>Neural field (NeRF)</strong></td>
+<td>a small network answers: which colour and density at this place, seen from this direction?</td>
+</tr>
+<tr>
+<td><strong>Gaussian splatting</strong></td>
+<td>millions of small, soft, coloured blobs. Fast enough for real time</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>NeRF</strong> (2020) learned a scene from a few dozen photos and showed it from new positions with stunning realism, but slowly. <strong>Gaussian splatting</strong> (2023) reaches similar quality and draws over 100 pictures a second.</p>
+<h2 id="worlds">Worlds</h2>
+<p>Predict how a scene goes on, and you have learned something about how the world works. <strong>World models</strong> are trained on video, and can be used to train robots in imagination. This is a young and fast-moving field, with ties to <a href="../model-based-rl/">model-based reinforcement learning</a>.</p>
+<quick-check><p>Why isn’t frame-by-frame classification enough to tell “sitting down” from “standing up”?</p><ul><li>The frames are too small</li><li right>The same frames appear in both, only in another order</li><li>It would be too slow</li></ul><div>The difference is in the direction of time, which an average over frames throws away.</div></quick-check>
+<h2 id="sources-and-further-reading">Sources and further reading</h2>
+<ul class="links"><li><a href="https://arxiv.org/abs/2003.08934">Mildenhall and others: NeRF</a></li><li><a href="https://arxiv.org/abs/2308.04079">Kerbl and others: 3D Gaussian splatting</a></li><li><a href="https://arxiv.org/abs/2102.05095">Bertasius and others: Is space-time attention all you need for video understanding?</a></li></ul>
+<nav class="next" aria-label="Previous and next lesson" data-still><a class="next-link back" href="../clip/"><small>Back</small>CLIP: images and words together</a><a class="next-link on" href="../text-as-numbers/"><small>Next</small>Turn text into numbers</a></nav>
+</main>
+</div>
+<dialog id="search-dialog" class="palette" aria-label="Search"></dialog>
+<dialog id="settings-dialog" class="settings" aria-labelledby="settings-title"></dialog>
+<dialog id="help-dialog" aria-labelledby="help-title"></dialog>
+<div id="toast" class="toast-area" role="status"></div>
+<noscript><style>.top-middle,.top-end,#menu{display:none}step-diagram,live-chart,try-code{display:block;padding:4px 20px}.frame{display:block}</style></noscript>
+<script type="module" src="../app.js"></script>
+</body>
+</html>

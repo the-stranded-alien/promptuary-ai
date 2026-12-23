@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en" data-facet="amber">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agents that write code and use computers · AI</title>
+<meta name="description" content="Programming was the first field in which agents became really useful. That is no accident: code can be checked. Whoever understands why can choose good tasks…">
+<meta name="application-name" content="AI">
+<meta name="apple-mobile-web-app-title" content="AI">
+<meta property="og:site_name" content="Promptuary AI">
+<meta property="og:title" content="Agents that write code and use computers · Promptuary AI">
+<meta property="og:description" content="Programming was the first field in which agents became really useful. That is no accident: code can be checked. Whoever understands why can choose good tasks…">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ai.promptuary.in/coding-agents/">
+<meta property="og:image" content="https://ai.promptuary.in/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Promptuary AI: logo and address">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ai.promptuary.in/coding-agents/">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<script>try{var t=localStorage.getItem('ai-theme')||'system',c=localStorage.getItem('ai-contrast'),e=document.documentElement,d=e.classList;d.add('js');
+if(t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches))d.add('dark');
+if(t==='sepia')d.add('theme-sepia');
+if(localStorage.getItem('ai-look')==='bold')e.dataset.look='bold';
+if(c?c==='high':matchMedia('(prefers-contrast: more)').matches)d.add('high-contrast');
+var r=JSON.parse(localStorage.getItem('ai-reading')||'{}');for(var k in r)if(/^(text|code|size|spacing|width|justify)$/.test(k))e.dataset[k]=r[k]}catch(e){}</script>
+<link rel="stylesheet" href="../promptuary.css">
+<link rel="stylesheet" href="../kit/kit.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../kit/calm.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Agents that write code and use computers","description":"Programming was the first field in which agents became really useful. That is no accident: code can be checked. Whoever understands why can choose good tasks in other fields too.","url":"https://ai.promptuary.in/coding-agents/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Lesson","educationalLevel":"Intermediate","timeRequired":"PT7M","dateModified":"2026-12-23","isPartOf":{"@type":"Course","@id":"https://ai.promptuary.in/#course","name":"Promptuary AI","url":"https://ai.promptuary.in/","description":"A free course on AI and data science, from the first line of Python to agents. Lessons with drawings, charts you can move, code that was really run, and quizzes.","provider":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}},"publisher":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}}</script>
+</head>
+<body>
+<a class="skip" href="#page">Skip to content</a>
+<header class="top">
+  <div class="top-start">
+    <button id="menu-button" class="pr-icon-btn" aria-label="Lessons" data-tooltip="Lessons" aria-expanded="false" aria-controls="menu"></button>
+    <a class="lockup" href="../"><img src="../favicon.svg" alt="" width="28" height="28"><b>Promptuary</b><span>AI</span></a>
+  </div>
+  <div class="top-middle"><button id="search-button" class="search-button" aria-haspopup="dialog"></button></div>
+  <div class="top-end">
+    <button id="search-icon" class="pr-icon-btn" aria-label="Search" data-tooltip="Search" aria-haspopup="dialog"></button>
+    <button id="theme-button" class="pr-icon-btn"></button>
+    <button id="settings-button" class="pr-icon-btn" aria-label="Settings" data-tooltip="Settings" aria-haspopup="dialog"></button>
+    <button id="help-button" class="pr-icon-btn" aria-label="Help" data-tooltip="Help" aria-haspopup="dialog"></button>
+  </div>
+</header>
+<div class="frame">
+  <nav id="menu" aria-label="Lessons"></nav>
+  <main id="page" tabindex="-1" class="guide" data-at="coding-agents">
+<p class="facts" data-still><span>Agentic AI</span><span>Intermediate</span><span>7 min</span></p>
+<h1>Agents that write code and use computers</h1>
+<p class="lead">Programming was the first field in which agents became really useful. That is no accident: code can be checked. Whoever understands why can choose good tasks in other fields too.</p>
+<h2 id="why-code">Why code?</h2>
+<ul>
+<li><strong>Everything is text.</strong></li>
+<li><strong>Tests say at once</strong> whether it works.</li>
+<li><strong>Mistakes can be undone,</strong> thanks to version control.</li>
+<li>There’s a great deal to learn from.</li>
+</ul>
+<p>Ask of each new field: how does the agent find out that it’s wrong?</p>
+<h2 id="how-a-coding-agent-works">How a coding agent works</h2>
+<step-diagram name="coding-agent" heading="Search, change, test, repeat"><noscript><p><b>Search, change, test, repeat</b></p><ol><li>It doesn’t know the project. So it searches.</li><li>Then it reads the places that matter.</li><li>It makes a small change.</li><li>The tests answer honestly: one fails.</li><li>It reads the error, and corrects itself.</li><li>All pass. Now it’s your turn: read the changes.</li></ol></noscript></step-diagram>
+<p>Look at the project → search → read → plan → change → run tests → read the errors → repeat → report. The tools are simple: search text, read a file, change a passage, run a command.</p>
+<h2 id="how-to-work-with-one">How to work with one</h2>
+<ol>
+<li><strong>Make clear what “done” means.</strong> Best of all: a test that fails now and must pass.</li>
+<li><strong>Write project rules down</strong> in a file such as <code>AGENTS.md</code>: how to build, how to test, what not to touch.</li>
+<li><strong>Small steps</strong>, with a commit after each.</li>
+<li><strong>Have the plan shown first</strong> for large changes.</li>
+<li><strong>Read the changes.</strong> You’re responsible for them, not the agent.</li>
+<li><strong>Start fresh</strong> when a conversation has gone astray. Correcting further makes it worse.</li>
+</ol>
+<h2 id="typical-mistakes">Typical mistakes</h2>
+<ul>
+<li>Changes the test instead of the code.</li>
+<li>Builds something that exists three folders away.</li>
+<li>Catches an error and hides it.</li>
+<li>Uses a library that doesn’t exist. Attackers register such names on purpose (<strong>slopsquatting</strong>).</li>
+</ul>
+<figure class="example"><figcaption><b>Did the agent touch the tests?</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: Did the agent touch the tests?">changed = [<span class="s">&#34;src/cart.py&#34;</span>, <span class="s">&#34;tests/test_cart.py&#34;</span>, <span class="s">&#34;src/util/format.py&#34;</span>, <span class="s">&#34;.github/workflows/deploy.yml&#34;</span>]
+RULES = {<span class="s">&#34;tests/&#34;</span>: <span class="s">&#34;were tests weakened?&#34;</span>, <span class="s">&#34;.github/&#34;</span>: <span class="s">&#34;never without a person&#34;</span>, <span class="s">&#34;package-lock.json&#34;</span>: <span class="s">&#34;new dependencies?&#34;</span>}
+<span class="k">for</span> path <span class="k">in</span> changed:
+    print(<span class="s">f&#34;{path:&#60;30}&#34;</span>, next((<span class="s">f&#34;LOOK: {why}&#34;</span> <span class="k">for</span> start, why <span class="k">in</span> RULES.items() <span class="k">if</span> path.startswith(start)), <span class="s">&#34;ok&#34;</span>))</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: Did the agent touch the tests?">src/cart.py                    ok
+tests/test_cart.py             LOOK: were tests weakened?
+src/util/format.py             ok
+.github/workflows/deploy.yml   LOOK: never without a person</pre></figure>
+<h2 id="agents-that-click">Agents that click</h2>
+<p><strong>Computer-use agents</strong> see screenshots and give mouse clicks and keystrokes. So they can use programs without an interface for machines. They are slower and make more mistakes than tools that call an interface directly. In order of preference: <strong>interface → page structure → screenshot</strong>.</p>
+<p>Every page they read can contain <a href="../prompt-injection/">hidden instructions</a>. So use a separate browser profile without your logged-in accounts, and confirm before buying or sending.</p>
+<h2 id="does-it-make-you-faster">Does it make you faster?</h2>
+<p>Studies disagree. It depends on the task, the project and experience. In one careful study from 2025, experienced developers were <strong>slower</strong> with AI in projects they knew well, but <em>felt</em> faster. Tools have improved since. Measure it in your own team, not by feeling.</p>
+<quick-check><p>What makes a task suitable for an agent?</p><ul><li>That it’s short</li><li right>That the result can be checked automatically and mistakes can be undone</li><li>That nobody else wants to do it</li></ul><div>Without a check, it can’t notice its own mistakes, and neither can you.</div></quick-check>
+<h2 id="sources-and-further-reading">Sources and further reading</h2>
+<ul class="links"><li><a href="https://arxiv.org/abs/2405.15793">Yang and others: SWE-agent</a></li><li><a href="https://agents.md/">AGENTS.md</a></li><li><a href="https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/">METR: Measuring the impact of early-2025 AI on experienced developers</a></li><li><a href="https://arxiv.org/abs/2404.07972">Xie and others: OSWorld</a></li></ul>
+<nav class="next" aria-label="Previous and next lesson" data-still><a class="next-link back" href="../agent-frameworks/"><small>Back</small>Frameworks</a><a class="next-link on" href="../human-in-the-loop/"><small>Next</small>People keep the say</a></nav>
+</main>
+</div>
+<dialog id="search-dialog" class="palette" aria-label="Search"></dialog>
+<dialog id="settings-dialog" class="settings" aria-labelledby="settings-title"></dialog>
+<dialog id="help-dialog" aria-labelledby="help-title"></dialog>
+<div id="toast" class="toast-area" role="status"></div>
+<noscript><style>.top-middle,.top-end,#menu{display:none}step-diagram,live-chart,try-code{display:block;padding:4px 20px}.frame{display:block}</style></noscript>
+<script type="module" src="../app.js"></script>
+</body>
+</html>

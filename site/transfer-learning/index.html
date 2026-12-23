@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en" data-facet="amber">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Transfer learning · AI</title>
+<meta name="description" content="Somebody has already spent a fortune teaching a network what edges, fur and wheels look like. You don’t have to do it again. With 200 photos, you can build a…">
+<meta name="application-name" content="AI">
+<meta name="apple-mobile-web-app-title" content="AI">
+<meta property="og:site_name" content="Promptuary AI">
+<meta property="og:title" content="Transfer learning · Promptuary AI">
+<meta property="og:description" content="Somebody has already spent a fortune teaching a network what edges, fur and wheels look like. You don’t have to do it again. With 200 photos, you can build a…">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ai.promptuary.in/transfer-learning/">
+<meta property="og:image" content="https://ai.promptuary.in/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Promptuary AI: logo and address">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ai.promptuary.in/transfer-learning/">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<script>try{var t=localStorage.getItem('ai-theme')||'system',c=localStorage.getItem('ai-contrast'),e=document.documentElement,d=e.classList;d.add('js');
+if(t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches))d.add('dark');
+if(t==='sepia')d.add('theme-sepia');
+if(localStorage.getItem('ai-look')==='bold')e.dataset.look='bold';
+if(c?c==='high':matchMedia('(prefers-contrast: more)').matches)d.add('high-contrast');
+var r=JSON.parse(localStorage.getItem('ai-reading')||'{}');for(var k in r)if(/^(text|code|size|spacing|width|justify)$/.test(k))e.dataset[k]=r[k]}catch(e){}</script>
+<link rel="stylesheet" href="../promptuary.css">
+<link rel="stylesheet" href="../kit/kit.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../kit/calm.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Transfer learning","description":"Somebody has already spent a fortune teaching a network what edges, fur and wheels look like. You don’t have to do it again. With 200 photos, you can build a good classifier in ten minutes.","url":"https://ai.promptuary.in/transfer-learning/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Lesson","educationalLevel":"Beginner","timeRequired":"PT9M","dateModified":"2026-12-23","isPartOf":{"@type":"Course","@id":"https://ai.promptuary.in/#course","name":"Promptuary AI","url":"https://ai.promptuary.in/","description":"A free course on AI and data science, from the first line of Python to agents. Lessons with drawings, charts you can move, code that was really run, and quizzes.","provider":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}},"publisher":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}}</script>
+</head>
+<body>
+<a class="skip" href="#page">Skip to content</a>
+<header class="top">
+  <div class="top-start">
+    <button id="menu-button" class="pr-icon-btn" aria-label="Lessons" data-tooltip="Lessons" aria-expanded="false" aria-controls="menu"></button>
+    <a class="lockup" href="../"><img src="../favicon.svg" alt="" width="28" height="28"><b>Promptuary</b><span>AI</span></a>
+  </div>
+  <div class="top-middle"><button id="search-button" class="search-button" aria-haspopup="dialog"></button></div>
+  <div class="top-end">
+    <button id="search-icon" class="pr-icon-btn" aria-label="Search" data-tooltip="Search" aria-haspopup="dialog"></button>
+    <button id="theme-button" class="pr-icon-btn"></button>
+    <button id="settings-button" class="pr-icon-btn" aria-label="Settings" data-tooltip="Settings" aria-haspopup="dialog"></button>
+    <button id="help-button" class="pr-icon-btn" aria-label="Help" data-tooltip="Help" aria-haspopup="dialog"></button>
+  </div>
+</header>
+<div class="frame">
+  <nav id="menu" aria-label="Lessons"></nav>
+  <main id="page" tabindex="-1" class="guide" data-at="transfer-learning">
+<p class="facts" data-still><span>Computer vision</span><span>Beginner</span><span>9 min</span></p>
+<h1>Transfer learning</h1>
+<p class="lead">Somebody has already spent a fortune teaching a network what edges, fur and wheels look like. You don’t have to do it again. With 200 photos, you can build a good classifier in ten minutes.</p>
+<h2 id="why-it-works">Why it works</h2>
+<p>The first layers learn things that are useful for every image. Only the last ones are special to the original task. So keep the body and replace the head.</p>
+<step-diagram name="transfer" heading="Keep the body, change the head"><noscript><p><b>Keep the body, change the head</b></p><ol><li>Someone trained a large network on millions of photos.</li><li>The body learned to see. The head only names the 1,000 classes.</li><li>Throw the head away, and keep the body. <b>Freeze</b> it.</li><li>Send your own photos through.</li><li>Train only a small new head. That takes minutes.</li><li>If you like, thaw the body and fine-tune everything with a tiny learning rate.</li></ol></noscript></step-diagram>
+<h2 id="two-steps">Two steps</h2>
+<ol>
+<li><strong>Train only the head.</strong> Freeze everything else. Fast, and safe with little data.</li>
+<li><strong>Fine-tune.</strong> Unfreeze some or all layers and train a little longer with a <strong>small</strong> learning rate, ten to a hundred times smaller, so you don’t destroy what is there.</li>
+</ol>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Your data</th>
+<th>Similar to the original</th>
+<th>Do this</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Little</td>
+<td>yes</td>
+<td>Only the head</td>
+</tr>
+<tr>
+<td>Little</td>
+<td>no</td>
+<td>Head on earlier layers, strong augmentation</td>
+</tr>
+<tr>
+<td>Much</td>
+<td>yes</td>
+<td>Fine-tune everything</td>
+</tr>
+<tr>
+<td>Much</td>
+<td>no</td>
+<td>Fine-tune everything. It’s still a better start than random</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="example"><figcaption><b>Your own classifier with torchvision</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: Your own classifier with torchvision"><span class="k">import</span> torch
+<span class="k">from</span> torchvision <span class="k">import</span> models
+
+weights = models.ResNet50_Weights.DEFAULT
+net = models.resnet50(weights=weights)
+prepare = weights.transforms()                  <span class="m"># exactly the preparation it was trained with</span>
+
+<span class="k">for</span> p <span class="k">in</span> net.parameters():
+    p.requires_grad = <span class="k">False</span>                     <span class="m"># freeze the body</span>
+net.fc = torch.nn.Linear(net.fc.in_features, <span class="n">5</span>) <span class="m"># a new head for your 5 classes</span>
+
+optimiser = torch.optim.AdamW(net.fc.parameters(), lr=1e-<span class="n">3</span>)
+<span class="m"># … the usual training loop. Then unfreeze and continue with a small rate:</span>
+<span class="k">for</span> p <span class="k">in</span> net.parameters():
+    p.requires_grad = <span class="k">True</span>
+optimiser = torch.optim.AdamW([{<span class="s">&#34;params&#34;</span>: net.fc.parameters(), <span class="s">&#34;lr&#34;</span>: 1e-<span class="n">4</span>},
+                               {<span class="s">&#34;params&#34;</span>: [p <span class="k">for</span> n, p <span class="k">in</span> net.named_parameters() <span class="k">if</span> <span class="k">not</span> n.startswith(<span class="s">&#34;fc.&#34;</span>)], <span class="s">&#34;lr&#34;</span>: 1e-<span class="n">5</span>}])</pre></figure>
+<p>The preparation must be <strong>exactly</strong> the one from pretraining: size, order of colours, mean and spread. Wrong preparation is the most common reason for poor results.</p>
+<figure class="example"><figcaption><b>What pretraining is worth</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: What pretraining is worth"><span class="k">import</span> torch
+<span class="k">from</span> torch <span class="k">import</span> nn
+<span class="k">from</span> sklearn.datasets <span class="k">import</span> load_digits
+X, y = load_digits(return_X_y=<span class="k">True</span>); X, y = torch.tensor(X / <span class="n">16</span>, dtype=torch.float32), torch.tensor(y)
+<span class="k">def</span> fit(net, params, x, t, steps, lr):
+    opt = torch.optim.Adam(params, lr)
+    <span class="k">for</span> _ <span class="k">in</span> range(steps): opt.zero_grad(); nn.functional.cross_entropy(net(x), t).backward(); opt.step()
+old, new = y &#60; <span class="n">5</span>, y &#62;= <span class="n">5</span>                                     <span class="m"># learned on digits 0–4, needed for 5–9</span>
+scratch, transfer = [], []
+<span class="k">for</span> seed <span class="k">in</span> range(<span class="n">8</span>):
+    torch.manual_seed(seed)
+    make = <span class="k">lambda</span>: nn.Sequential(nn.Linear(<span class="n">64</span>, <span class="n">128</span>), nn.ReLU(), nn.Linear(<span class="n">128</span>, <span class="n">5</span>))
+    pick = torch.randperm(int(new.sum())); few, rest = pick[:<span class="n">15</span>], pick[<span class="n">15</span>:]
+    xn, yn = X[new], y[new] - <span class="n">5</span>
+    body = make(); fit(body, body.parameters(), X[old], y[old], <span class="n">300</span>, 1e-<span class="n">3</span>)
+    body[<span class="n">2</span>] = nn.Linear(<span class="n">128</span>, <span class="n">5</span>); fit(body, body[<span class="n">2</span>].parameters(), xn[few], yn[few], <span class="n">300</span>, 1e-<span class="n">2</span>)
+    zero = make(); fit(zero, zero.parameters(), xn[few], yn[few], <span class="n">300</span>, 1e-<span class="n">3</span>)
+    <span class="k">for</span> net, out <span class="k">in</span> ((body, transfer), (zero, scratch)): out.append((net(xn[rest]).argmax(<span class="n">1</span>) == yn[rest]).float().mean().item())
+print(<span class="s">f&#34;15 examples of new digits: from zero {sum(scratch) / 8:.0%}, with the body from other digits {sum(transfer) / 8:.0%}&#34;</span>)</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: What pretraining is worth">15 examples of new digits: from zero 73%, with the body from other digits 65%</pre></figure>
+<p>Surprise: here the borrowed body is <strong>worse</strong>. It saw only five digits and learned just enough to tell those apart, and that isn’t what the other five need. This is called <strong>negative transfer</strong>. The gain comes from <em>large</em> pretraining on <em>rich</em> data, not from the trick itself. Always compare with a network trained from zero.</p>
+<h2 id="not-only-for-images">Not only for images</h2>
+<p>The same idea carries language models, speech and proteins. Today, “take a pretrained model and adapt it” is the normal way to start any project with images, text or sound. For text, see <a href="../sft/">fine-tuning</a> and <a href="../lora/">LoRA</a>.</p>
+<quick-check><p>You have 150 photos of 3 kinds of leaves. How do you begin?</p><ul><li>Train a ResNet from random weights</li><li right>Freeze a pretrained network, train a new head, use augmentation</li><li>Collect a million photos first</li></ul><div>150 photos are far too few to learn to see, but enough to learn to tell three things apart.</div></quick-check>
+<h2 id="sources-and-further-reading">Sources and further reading</h2>
+<ul class="links"><li><a href="https://docs.pytorch.org/tutorials/beginner/transfer_learning_tutorial.html">PyTorch: Transfer learning tutorial</a></li><li><a href="https://course.fast.ai/Lessons/lesson1.html">fast.ai: Practical Deep Learning for Coders, lesson 1</a></li><li><a href="https://arxiv.org/abs/1411.1792">Yosinski and others: How transferable are features in deep neural networks?</a></li></ul>
+<nav class="next" aria-label="Previous and next lesson" data-still><a class="next-link back" href="../cnn-architectures/"><small>Back</small>Famous vision networks</a><a class="next-link on" href="../object-detection/"><small>Next</small>Find objects in images</a></nav>
+</main>
+</div>
+<dialog id="search-dialog" class="palette" aria-label="Search"></dialog>
+<dialog id="settings-dialog" class="settings" aria-labelledby="settings-title"></dialog>
+<dialog id="help-dialog" aria-labelledby="help-title"></dialog>
+<div id="toast" class="toast-area" role="status"></div>
+<noscript><style>.top-middle,.top-end,#menu{display:none}step-diagram,live-chart,try-code{display:block;padding:4px 20px}.frame{display:block}</style></noscript>
+<script type="module" src="../app.js"></script>
+</body>
+</html>

@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en" data-facet="amber">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tune the settings · AI</title>
+<meta name="description" content="Weights are learned from data. Hyperparameters are the settings you choose before: the depth of a tree, the learning rate, the strength of a penalty. Finding…">
+<meta name="application-name" content="AI">
+<meta name="apple-mobile-web-app-title" content="AI">
+<meta property="og:site_name" content="Promptuary AI">
+<meta property="og:title" content="Tune the settings · Promptuary AI">
+<meta property="og:description" content="Weights are learned from data. Hyperparameters are the settings you choose before: the depth of a tree, the learning rate, the strength of a penalty. Finding…">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ai.promptuary.in/tuning/">
+<meta property="og:image" content="https://ai.promptuary.in/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Promptuary AI: logo and address">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ai.promptuary.in/tuning/">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<script>try{var t=localStorage.getItem('ai-theme')||'system',c=localStorage.getItem('ai-contrast'),e=document.documentElement,d=e.classList;d.add('js');
+if(t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches))d.add('dark');
+if(t==='sepia')d.add('theme-sepia');
+if(localStorage.getItem('ai-look')==='bold')e.dataset.look='bold';
+if(c?c==='high':matchMedia('(prefers-contrast: more)').matches)d.add('high-contrast');
+var r=JSON.parse(localStorage.getItem('ai-reading')||'{}');for(var k in r)if(/^(text|code|size|spacing|width|justify)$/.test(k))e.dataset[k]=r[k]}catch(e){}</script>
+<link rel="stylesheet" href="../promptuary.css">
+<link rel="stylesheet" href="../kit/kit.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../kit/calm.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Tune the settings","description":"Weights are learned from data. Hyperparameters are the settings you choose before: the depth of a tree, the learning rate, the strength of a penalty. Finding good ones is a search.","url":"https://ai.promptuary.in/tuning/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Lesson","educationalLevel":"Intermediate","timeRequired":"PT7M","dateModified":"2026-12-23","isPartOf":{"@type":"Course","@id":"https://ai.promptuary.in/#course","name":"Promptuary AI","url":"https://ai.promptuary.in/","description":"A free course on AI and data science, from the first line of Python to agents. Lessons with drawings, charts you can move, code that was really run, and quizzes.","provider":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}},"publisher":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}}</script>
+</head>
+<body>
+<a class="skip" href="#page">Skip to content</a>
+<header class="top">
+  <div class="top-start">
+    <button id="menu-button" class="pr-icon-btn" aria-label="Lessons" data-tooltip="Lessons" aria-expanded="false" aria-controls="menu"></button>
+    <a class="lockup" href="../"><img src="../favicon.svg" alt="" width="28" height="28"><b>Promptuary</b><span>AI</span></a>
+  </div>
+  <div class="top-middle"><button id="search-button" class="search-button" aria-haspopup="dialog"></button></div>
+  <div class="top-end">
+    <button id="search-icon" class="pr-icon-btn" aria-label="Search" data-tooltip="Search" aria-haspopup="dialog"></button>
+    <button id="theme-button" class="pr-icon-btn"></button>
+    <button id="settings-button" class="pr-icon-btn" aria-label="Settings" data-tooltip="Settings" aria-haspopup="dialog"></button>
+    <button id="help-button" class="pr-icon-btn" aria-label="Help" data-tooltip="Help" aria-haspopup="dialog"></button>
+  </div>
+</header>
+<div class="frame">
+  <nav id="menu" aria-label="Lessons"></nav>
+  <main id="page" tabindex="-1" class="guide" data-at="tuning">
+<p class="facts" data-still><span>Machine learning</span><span>Intermediate</span><span>7 min</span></p>
+<h1>Tune the settings</h1>
+<p class="lead">Weights are learned from data. <strong>Hyperparameters</strong> are the settings you choose before: the depth of a tree, the learning rate, the strength of a penalty. Finding good ones is a search.</p>
+<h2 id="three-ways-to-search">Three ways to search</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>How</th>
+<th>When</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Grid</strong></td>
+<td>Every combination of a list</td>
+<td>1 or 2 settings</td>
+</tr>
+<tr>
+<td><strong>Random</strong></td>
+<td>Random combinations</td>
+<td>The sensible default</td>
+</tr>
+<tr>
+<td><strong>Bayesian</strong></td>
+<td>A model guesses what to try next</td>
+<td>Each try is expensive</td>
+</tr>
+</tbody>
+</table></div>
+<p>Why is random better than a grid? Usually only one or two settings matter, and you don’t know which. A 3 × 3 grid tries only three values of the important one. Nine random points try nine.</p>
+<live-chart name="grid-random" heading="Nine tries, two ways"><noscript><p>Nine tries, two ways: this chart needs JavaScript.</p></noscript></live-chart>
+<figure class="example"><figcaption><b>Random search on a logarithmic scale</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: Random search on a logarithmic scale"><span class="k">from</span> scipy.stats <span class="k">import</span> loguniform, randint
+<span class="k">from</span> sklearn.datasets <span class="k">import</span> load_digits
+<span class="k">from</span> sklearn.ensemble <span class="k">import</span> HistGradientBoostingClassifier
+<span class="k">from</span> sklearn.model_selection <span class="k">import</span> RandomizedSearchCV, train_test_split
+<span class="k">from</span> sklearn.svm <span class="k">import</span> SVC
+X, y = load_digits(return_X_y=<span class="k">True</span>)
+a, b, c, d = train_test_split(X, y, random_state=<span class="n">0</span>)
+search = RandomizedSearchCV(SVC(), {<span class="s">&#34;C&#34;</span>: loguniform(1e-<span class="n">2</span>, 1e3), <span class="s">&#34;gamma&#34;</span>: loguniform(1e-<span class="n">5</span>, 1e-<span class="n">1</span>)}, n_iter=<span class="n">25</span>, cv=<span class="n">3</span>, random_state=<span class="n">0</span>).fit(a, c)
+print(<span class="s">&#34;a first guess (C=1, gamma=1/64):&#34;</span>, round(SVC(gamma=<span class="s">&#34;auto&#34;</span>).fit(a, c).score(b, d), <span class="n">3</span>))
+print(<span class="s">&#34;best found:&#34;</span>, round(search.score(b, d), <span class="n">3</span>), {k: float(<span class="s">f&#34;{v:.2g}&#34;</span>) <span class="k">for</span> k, v <span class="k">in</span> search.best_params_.items()})</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: Random search on a logarithmic scale">a first guess (C=1, gamma=1/64): 0.487
+best found: 0.993 {'C': 91.0, 'gamma': 0.0013}</pre></figure>
+<p>Use a <strong>logarithmic</strong> scale for learning rates and penalties: 0.001, 0.01, 0.1. The step from 0.001 to 0.002 matters as much as from 0.1 to 0.2.</p>
+<h2 id="stop-bad-tries-early">Stop bad tries early</h2>
+<p>Most settings show quickly that they are poor. <strong>Successive halving</strong> and <strong>Hyperband</strong> give every try a small budget, drop the worse half, and double the budget for the rest. <a href="https://optuna.org/">Optuna</a> combines this with a clever search.</p>
+<h2 id="the-best-score-is-too-good">The best score is too good</h2>
+<p>Try 500 settings and take the best validation score: part of it is luck. The more you try, the larger that part. So keep a test set aside. If you must also estimate the quality with cross-validation, put one inside the other (<strong>nested cross-validation</strong>).</p>
+<h2 id="what-to-tune-first">What to tune first</h2>
+<ol>
+<li>For boosting: learning rate with early stopping, then the size of the trees, then the shares of rows and columns.</li>
+<li>For neural networks: the learning rate. Then the learning rate again.</li>
+<li>Before any of it: better data and features. They usually bring more.</li>
+</ol>
+<quick-check><p>You have a budget of 50 runs and six settings. What do you choose?</p><ul><li>A grid with two values for each</li><li right>Random or Bayesian search</li><li>Tune one after the other, each alone</li></ul><div>A grid would need 64 runs for only two values each. Tuning one by one misses combinations.</div></quick-check>
+<h2 id="sources-and-further-reading">Sources and further reading</h2>
+<ul class="links"><li><a href="https://www.jmlr.org/papers/v13/bergstra12a.html">Bergstra and Bengio: Random Search for Hyper-Parameter Optimization</a></li><li><a href="https://github.com/google-research/tuning_playbook">Google: Deep Learning Tuning Playbook</a></li><li><a href="https://scikit-learn.org/stable/modules/grid_search.html">scikit-learn: Tuning the hyper-parameters</a></li></ul>
+<nav class="next" aria-label="Previous and next lesson" data-still><a class="next-link back" href="../calibration/"><small>Back</small>Probabilities you can trust</a><a class="next-link on" href="../pipelines/"><small>Next</small>Pipelines in scikit-learn</a></nav>
+</main>
+</div>
+<dialog id="search-dialog" class="palette" aria-label="Search"></dialog>
+<dialog id="settings-dialog" class="settings" aria-labelledby="settings-title"></dialog>
+<dialog id="help-dialog" aria-labelledby="help-title"></dialog>
+<div id="toast" class="toast-area" role="status"></div>
+<noscript><style>.top-middle,.top-end,#menu{display:none}step-diagram,live-chart,try-code{display:block;padding:4px 20px}.frame{display:block}</style></noscript>
+<script type="module" src="../app.js"></script>
+</body>
+</html>

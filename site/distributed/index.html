@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en" data-facet="amber">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Training on many GPUs · AI</title>
+<meta name="description" content="The largest models are trained on tens of thousands of cards for months. The ideas behind that are few, and you can use the first of them with two cards.">
+<meta name="application-name" content="AI">
+<meta name="apple-mobile-web-app-title" content="AI">
+<meta property="og:site_name" content="Promptuary AI">
+<meta property="og:title" content="Training on many GPUs · Promptuary AI">
+<meta property="og:description" content="The largest models are trained on tens of thousands of cards for months. The ideas behind that are few, and you can use the first of them with two cards.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ai.promptuary.in/distributed/">
+<meta property="og:image" content="https://ai.promptuary.in/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Promptuary AI: logo and address">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ai.promptuary.in/distributed/">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<script>try{var t=localStorage.getItem('ai-theme')||'system',c=localStorage.getItem('ai-contrast'),e=document.documentElement,d=e.classList;d.add('js');
+if(t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches))d.add('dark');
+if(t==='sepia')d.add('theme-sepia');
+if(localStorage.getItem('ai-look')==='bold')e.dataset.look='bold';
+if(c?c==='high':matchMedia('(prefers-contrast: more)').matches)d.add('high-contrast');
+var r=JSON.parse(localStorage.getItem('ai-reading')||'{}');for(var k in r)if(/^(text|code|size|spacing|width|justify)$/.test(k))e.dataset[k]=r[k]}catch(e){}</script>
+<link rel="stylesheet" href="../promptuary.css">
+<link rel="stylesheet" href="../kit/kit.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../kit/calm.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Training on many GPUs","description":"The largest models are trained on tens of thousands of cards for months. The ideas behind that are few, and you can use the first of them with two cards.","url":"https://ai.promptuary.in/distributed/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Lesson","educationalLevel":"Advanced","timeRequired":"PT5M","dateModified":"2026-12-23","isPartOf":{"@type":"Course","@id":"https://ai.promptuary.in/#course","name":"Promptuary AI","url":"https://ai.promptuary.in/","description":"A free course on AI and data science, from the first line of Python to agents. Lessons with drawings, charts you can move, code that was really run, and quizzes.","provider":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}},"publisher":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}}</script>
+</head>
+<body>
+<a class="skip" href="#page">Skip to content</a>
+<header class="top">
+  <div class="top-start">
+    <button id="menu-button" class="pr-icon-btn" aria-label="Lessons" data-tooltip="Lessons" aria-expanded="false" aria-controls="menu"></button>
+    <a class="lockup" href="../"><img src="../favicon.svg" alt="" width="28" height="28"><b>Promptuary</b><span>AI</span></a>
+  </div>
+  <div class="top-middle"><button id="search-button" class="search-button" aria-haspopup="dialog"></button></div>
+  <div class="top-end">
+    <button id="search-icon" class="pr-icon-btn" aria-label="Search" data-tooltip="Search" aria-haspopup="dialog"></button>
+    <button id="theme-button" class="pr-icon-btn"></button>
+    <button id="settings-button" class="pr-icon-btn" aria-label="Settings" data-tooltip="Settings" aria-haspopup="dialog"></button>
+    <button id="help-button" class="pr-icon-btn" aria-label="Help" data-tooltip="Help" aria-haspopup="dialog"></button>
+  </div>
+</header>
+<div class="frame">
+  <nav id="menu" aria-label="Lessons"></nav>
+  <main id="page" tabindex="-1" class="guide" data-at="distributed">
+<p class="facts" data-still><span>Deep learning foundations</span><span>Advanced</span><span>5 min</span></p>
+<h1>Training on many GPUs</h1>
+<p class="lead">The largest models are trained on tens of thousands of cards for months. The ideas behind that are few, and you can use the first of them with two cards.</p>
+<h2 id="data-parallel">Data parallel</h2>
+<p>Each card holds a full copy of the model and works on its own part of the batch. Then all cards average their gradients (<strong>all-reduce</strong>) and take the same step.</p>
+<step-diagram name="data-parallel" heading="Same model, different data"><noscript><p><b>Same model, different data</b></p><ol><li>Each card has the <b>same</b> model and gets <b>different</b> examples.</li><li>All calculate their own gradient at the same time.</li><li>The gradients are averaged over all cards.</li><li>Everyone gets the average and takes the same step. So the copies stay the same.</li></ol></noscript></step-diagram>
+<p>In PyTorch: <code>DistributedDataParallel</code>, started with <code>torchrun --nproc_per_node=4 train.py</code>. Simple, and nearly 4 times as fast. The condition: the model fits on one card.</p>
+<h2 id="when-the-model-is-too-large">When the model is too large</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>What is split</th>
+<th>Costs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Sharded data parallel (FSDP, ZeRO)</strong></td>
+<td>weights, gradients and optimiser state. Each card holds a piece and fetches the rest when needed</td>
+<td>communication</td>
+</tr>
+<tr>
+<td><strong>Tensor parallel</strong></td>
+<td>each large matrix</td>
+<td>needs very fast links, so inside one machine</td>
+</tr>
+<tr>
+<td><strong>Pipeline parallel</strong></td>
+<td>the layers: card 1 has layers 1 to 10, card 2 has 11 to 20</td>
+<td>cards wait for each other</td>
+</tr>
+<tr>
+<td><strong>Expert parallel</strong></td>
+<td>the experts of a <a href="../moe/">mixture of experts</a></td>
+<td>uneven load</td>
+</tr>
+</tbody>
+</table></div>
+<p>Large runs combine them, for example: tensor parallel inside a machine, pipeline between machines, data parallel over groups of machines.</p>
+<h2 id="the-network-is-the-brake">The network is the brake</h2>
+<p>Inside a machine, cards exchange hundreds of gigabytes a second (NVLink). Between machines it’s much slower. So the art is to compute and send at the same time, and to send less.</p>
+<p>A quick estimate: a 70-billion model has 140 GB of gradients in 16 bits. Over a link with 50 GB/s, that is nearly 3 seconds, for <strong>each</strong> step. This is why splitting and overlapping matter.</p>
+<h2 id="saving-memory-without-more-cards">Saving memory without more cards</h2>
+<ul>
+<li><strong>Gradient checkpointing:</strong> compute some values twice instead of keeping them. About 30% slower, with much less memory.</li>
+<li><strong>Gradient accumulation:</strong> several small batches for one step.</li>
+<li><strong>Offloading:</strong> park the optimiser state in ordinary memory. Slow, but it fits.</li>
+</ul>
+<h2 id="things-break">Things break</h2>
+<p>With 10,000 cards, one fails every few hours. Save the state often, and be able to continue. Look out for cards that quietly compute wrong numbers.</p>
+<h2 id="scaling-honestly">Scaling honestly</h2>
+<p>Double the cards, and you never get double the speed. <strong>Efficiency</strong> is the real speed-up divided by the number of cards. Below about 70%, look at the communication first.</p>
+<quick-check><p>Your model fits on one card, and you have four cards in one computer. What do you use?</p><ul><li>Tensor parallel</li><li right>Data parallel</li><li>Pipeline parallel</li></ul><div>It is the simplest and most efficient as long as the model fits.</div></quick-check>
+<h2 id="sources-and-further-reading">Sources and further reading</h2>
+<ul class="links"><li><a href="https://huggingface.co/spaces/nanotron/ultrascale-playbook">Hugging Face: The Ultra-Scale Playbook</a></li><li><a href="https://docs.pytorch.org/tutorials/beginner/dist_overview.html">PyTorch: Distributed overview</a></li><li><a href="https://arxiv.org/abs/1910.02054">Rajbhandari and others: ZeRO</a></li><li><a href="https://jax-ml.github.io/scaling-book/">How to scale your model</a></li></ul>
+<nav class="next" aria-label="Previous and next lesson" data-still><a class="next-link back" href="../gpus/"><small>Back</small>GPUs and mixed precision</a><a class="next-link on" href="../interpret-networks/"><small>Next</small>Look inside a network</a></nav>
+</main>
+</div>
+<dialog id="search-dialog" class="palette" aria-label="Search"></dialog>
+<dialog id="settings-dialog" class="settings" aria-labelledby="settings-title"></dialog>
+<dialog id="help-dialog" aria-labelledby="help-title"></dialog>
+<div id="toast" class="toast-area" role="status"></div>
+<noscript><style>.top-middle,.top-end,#menu{display:none}step-diagram,live-chart,try-code{display:block;padding:4px 20px}.frame{display:block}</style></noscript>
+<script type="module" src="../app.js"></script>
+</body>
+</html>

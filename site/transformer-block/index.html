@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en" data-facet="amber">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The transformer block · AI</title>
+<meta name="description" content="A transformer is one block, repeated. If you understand the block, you understand the whole thing. A large language model just has more and wider ones.">
+<meta name="application-name" content="AI">
+<meta name="apple-mobile-web-app-title" content="AI">
+<meta property="og:site_name" content="Promptuary AI">
+<meta property="og:title" content="The transformer block · Promptuary AI">
+<meta property="og:description" content="A transformer is one block, repeated. If you understand the block, you understand the whole thing. A large language model just has more and wider ones.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ai.promptuary.in/transformer-block/">
+<meta property="og:image" content="https://ai.promptuary.in/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Promptuary AI: logo and address">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ai.promptuary.in/transformer-block/">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<script>try{var t=localStorage.getItem('ai-theme')||'system',c=localStorage.getItem('ai-contrast'),e=document.documentElement,d=e.classList;d.add('js');
+if(t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches))d.add('dark');
+if(t==='sepia')d.add('theme-sepia');
+if(localStorage.getItem('ai-look')==='bold')e.dataset.look='bold';
+if(c?c==='high':matchMedia('(prefers-contrast: more)').matches)d.add('high-contrast');
+var r=JSON.parse(localStorage.getItem('ai-reading')||'{}');for(var k in r)if(/^(text|code|size|spacing|width|justify)$/.test(k))e.dataset[k]=r[k]}catch(e){}</script>
+<link rel="stylesheet" href="../promptuary.css">
+<link rel="stylesheet" href="../kit/kit.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../kit/calm.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"The transformer block","description":"A transformer is one block, repeated. If you understand the block, you understand the whole thing. A large language model just has more and wider ones.","url":"https://ai.promptuary.in/transformer-block/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Lesson","educationalLevel":"Intermediate","timeRequired":"PT7M","dateModified":"2026-12-23","isPartOf":{"@type":"Course","@id":"https://ai.promptuary.in/#course","name":"Promptuary AI","url":"https://ai.promptuary.in/","description":"A free course on AI and data science, from the first line of Python to agents. Lessons with drawings, charts you can move, code that was really run, and quizzes.","provider":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}},"publisher":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}}</script>
+</head>
+<body>
+<a class="skip" href="#page">Skip to content</a>
+<header class="top">
+  <div class="top-start">
+    <button id="menu-button" class="pr-icon-btn" aria-label="Lessons" data-tooltip="Lessons" aria-expanded="false" aria-controls="menu"></button>
+    <a class="lockup" href="../"><img src="../favicon.svg" alt="" width="28" height="28"><b>Promptuary</b><span>AI</span></a>
+  </div>
+  <div class="top-middle"><button id="search-button" class="search-button" aria-haspopup="dialog"></button></div>
+  <div class="top-end">
+    <button id="search-icon" class="pr-icon-btn" aria-label="Search" data-tooltip="Search" aria-haspopup="dialog"></button>
+    <button id="theme-button" class="pr-icon-btn"></button>
+    <button id="settings-button" class="pr-icon-btn" aria-label="Settings" data-tooltip="Settings" aria-haspopup="dialog"></button>
+    <button id="help-button" class="pr-icon-btn" aria-label="Help" data-tooltip="Help" aria-haspopup="dialog"></button>
+  </div>
+</header>
+<div class="frame">
+  <nav id="menu" aria-label="Lessons"></nav>
+  <main id="page" tabindex="-1" class="guide" data-at="transformer-block">
+<p class="facts" data-still><span>Transformers</span><span>Intermediate</span><span>7 min</span></p>
+<h1>The transformer block</h1>
+<p class="lead">A transformer is one block, repeated. If you understand the block, you understand the whole thing. A large language model just has more and wider ones.</p>
+<h2 id="two-steps">Two steps</h2>
+<ol>
+<li><strong>Attention:</strong> words exchange information.</li>
+<li><strong>Feed-forward:</strong> each word thinks for itself. A small network with one wide hidden layer, usually four times as wide.</li>
+</ol>
+<p>Around each step there’s a normalisation and a <a href="../cnn-architectures/">shortcut</a>.</p>
+<step-diagram name="transformer-block" heading="A word’s way through one block"><noscript><p><b>A word’s way through one block</b></p><ol><li>Take a copy from the conveyor belt, and bring it to a healthy size.</li><li>Attention: each word collects information from the others.</li><li>The result is <b>added</b> to the belt …</li><li>… where the original has travelled along unchanged.</li><li>Again a copy, and again normalised.</li><li>Now each word works on its own with what it has heard.</li><li>That is added as well.</li><li>The same block is repeated, dozens of times.</li></ol></noscript></step-diagram>
+<div class="maths" tabindex="0" role="region" aria-label="Formula 1"><math display="block" class="tml-display" style="display:block math;"><mrow><mi>𝐱</mi><mo stretchy="false">←</mo><mi>𝐱</mi><mo>+</mo><mtext>Attention</mtext><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mtext>Norm</mtext><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>𝐱</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mspace width="2em"></mspace><mi>𝐱</mi><mo stretchy="false">←</mo><mi>𝐱</mi><mo>+</mo><mtext>FFN</mtext><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mtext>Norm</mtext><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>𝐱</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math></div>
+<p>A useful picture: the shortcut path is a <strong>conveyor belt</strong> that runs from the first layer to the last. Each block reads from it and adds something to it.</p>
+<h2 id="before-and-after">Before and after</h2>
+<ol>
+<li><strong>Tokens to vectors:</strong> an embedding table.</li>
+<li><strong>Blocks:</strong> 12 in a small model, 100 or more in a large one.</li>
+<li><strong>Vectors to words:</strong> a last norm and a matrix give one score for each token of the vocabulary. Softmax turns them into probabilities.</li>
+</ol>
+<h2 id="where-are-the-weights">Where are the weights?</h2>
+<figure class="example"><figcaption><b>Count the weights of a GPT-2</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: Count the weights of a GPT-2"><span class="k">def</span> weights(vocabulary, size, layers, places, wide=<span class="n">4</span>):
+    embedding = vocabulary * size + places * size
+    attention = <span class="n">4</span> * size * size + <span class="n">4</span> * size
+    feed_forward = <span class="n">2</span> * wide * size * size + (wide + <span class="n">1</span>) * size
+    norms = <span class="n">2</span> * <span class="n">2</span> * size
+    total = embedding + layers * (attention + feed_forward + norms) + <span class="n">2</span> * size
+    <span class="k">return</span> total, layers * feed_forward / total
+total, share = weights(<span class="n">50257</span>, <span class="n">768</span>, <span class="n">12</span>, <span class="n">1024</span>)
+print(<span class="s">f&#34;{total:,} weights, {share:.0%} of them in the feed-forward parts&#34;</span>)</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: Count the weights of a GPT-2">124,439,808 weights, 46% of them in the feed-forward parts</pre></figure>
+<p>That is exactly the size of the smallest GPT-2. About half the weights sit in the feed-forward parts. Much of what the model <em>knows</em> seems to be stored there.</p>
+<h2 id="what-changed-since-2017">What changed since 2017</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Then</th>
+<th>Today</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Norm</td>
+<td>after each step</td>
+<td><strong>before</strong> it, which is more stable</td>
+</tr>
+<tr>
+<td>Kind of norm</td>
+<td>LayerNorm</td>
+<td>RMSNorm</td>
+</tr>
+<tr>
+<td>Activation</td>
+<td>ReLU</td>
+<td>SwiGLU</td>
+</tr>
+<tr>
+<td>Position</td>
+<td>sine</td>
+<td>RoPE</td>
+</tr>
+<tr>
+<td>Heads</td>
+<td>full</td>
+<td>grouped, or latent</td>
+</tr>
+<tr>
+<td>Bias terms</td>
+<td>yes</td>
+<td>mostly left out</td>
+</tr>
+<tr>
+<td>Feed-forward</td>
+<td>one network</td>
+<td>often a <a href="../moe/">mixture of experts</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>Surprisingly little, for such a fast field. Most of the progress came from data, size and training.</p>
+<quick-check><p>What does the feed-forward part do that attention doesn’t?</p><ul><li>It connects words with each other</li><li right>It processes each position by itself, with a bend</li><li>It adds positions</li></ul><div>Attention moves information between words. The feed-forward part works on what has arrived.</div></quick-check>
+<h2 id="sources-and-further-reading">Sources and further reading</h2>
+<ul class="links"><li><a href="https://arxiv.org/abs/1706.03762">Vaswani and others: Attention is all you need</a></li><li><a href="https://bbycroft.net/llm">LLM Visualization</a></li><li><a href="https://cs336.stanford.edu/">Stanford CS336: Language modeling from scratch</a></li><li><a href="https://magazine.sebastianraschka.com/p/the-big-llm-architecture-comparison">Sebastian Raschka: The big LLM architecture comparison</a></li></ul>
+<nav class="next" aria-label="Previous and next lesson" data-still><a class="next-link back" href="../positions/"><small>Back</small>Where is each word?</a><a class="next-link on" href="../model-families/"><small>Next</small>Encoders, decoders, and both</a></nav>
+</main>
+</div>
+<dialog id="search-dialog" class="palette" aria-label="Search"></dialog>
+<dialog id="settings-dialog" class="settings" aria-labelledby="settings-title"></dialog>
+<dialog id="help-dialog" aria-labelledby="help-title"></dialog>
+<div id="toast" class="toast-area" role="status"></div>
+<noscript><style>.top-middle,.top-end,#menu{display:none}step-diagram,live-chart,try-code{display:block;padding:4px 20px}.frame{display:block}</style></noscript>
+<script type="module" src="../app.js"></script>
+</body>
+</html>

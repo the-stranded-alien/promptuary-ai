@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en" data-facet="amber">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Activation functions · AI</title>
+<meta name="description" content="The small bend after each layer looks like a detail. A bad choice stopped deep networks for twenty years.">
+<meta name="application-name" content="AI">
+<meta name="apple-mobile-web-app-title" content="AI">
+<meta property="og:site_name" content="Promptuary AI">
+<meta property="og:title" content="Activation functions · Promptuary AI">
+<meta property="og:description" content="The small bend after each layer looks like a detail. A bad choice stopped deep networks for twenty years.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ai.promptuary.in/activations/">
+<meta property="og:image" content="https://ai.promptuary.in/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Promptuary AI: logo and address">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ai.promptuary.in/activations/">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<script>try{var t=localStorage.getItem('ai-theme')||'system',c=localStorage.getItem('ai-contrast'),e=document.documentElement,d=e.classList;d.add('js');
+if(t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches))d.add('dark');
+if(t==='sepia')d.add('theme-sepia');
+if(localStorage.getItem('ai-look')==='bold')e.dataset.look='bold';
+if(c?c==='high':matchMedia('(prefers-contrast: more)').matches)d.add('high-contrast');
+var r=JSON.parse(localStorage.getItem('ai-reading')||'{}');for(var k in r)if(/^(text|code|size|spacing|width|justify)$/.test(k))e.dataset[k]=r[k]}catch(e){}</script>
+<link rel="stylesheet" href="../promptuary.css">
+<link rel="stylesheet" href="../kit/kit.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../kit/calm.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Activation functions","description":"The small bend after each layer looks like a detail. A bad choice stopped deep networks for twenty years.","url":"https://ai.promptuary.in/activations/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Lesson","educationalLevel":"Beginner","timeRequired":"PT7M","dateModified":"2026-12-23","isPartOf":{"@type":"Course","@id":"https://ai.promptuary.in/#course","name":"Promptuary AI","url":"https://ai.promptuary.in/","description":"A free course on AI and data science, from the first line of Python to agents. Lessons with drawings, charts you can move, code that was really run, and quizzes.","provider":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}},"publisher":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}}</script>
+</head>
+<body>
+<a class="skip" href="#page">Skip to content</a>
+<header class="top">
+  <div class="top-start">
+    <button id="menu-button" class="pr-icon-btn" aria-label="Lessons" data-tooltip="Lessons" aria-expanded="false" aria-controls="menu"></button>
+    <a class="lockup" href="../"><img src="../favicon.svg" alt="" width="28" height="28"><b>Promptuary</b><span>AI</span></a>
+  </div>
+  <div class="top-middle"><button id="search-button" class="search-button" aria-haspopup="dialog"></button></div>
+  <div class="top-end">
+    <button id="search-icon" class="pr-icon-btn" aria-label="Search" data-tooltip="Search" aria-haspopup="dialog"></button>
+    <button id="theme-button" class="pr-icon-btn"></button>
+    <button id="settings-button" class="pr-icon-btn" aria-label="Settings" data-tooltip="Settings" aria-haspopup="dialog"></button>
+    <button id="help-button" class="pr-icon-btn" aria-label="Help" data-tooltip="Help" aria-haspopup="dialog"></button>
+  </div>
+</header>
+<div class="frame">
+  <nav id="menu" aria-label="Lessons"></nav>
+  <main id="page" tabindex="-1" class="guide" data-at="activations">
+<p class="facts" data-still><span>Deep learning foundations</span><span>Beginner</span><span>7 min</span></p>
+<h1>Activation functions</h1>
+<p class="lead">The small bend after each layer looks like a detail. A bad choice stopped deep networks for twenty years.</p>
+<h2 id="the-common-ones">The common ones</h2>
+<live-chart name="activations" heading="Functions and their slopes"><noscript><p>Functions and their slopes: this chart needs JavaScript.</p></noscript></live-chart>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Formula</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Sigmoid</strong></td>
+<td><span class="m"><math><mrow><mn>1</mn><mi>/</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>1</mn><mo>+</mo><msup><mi>e</mi><mrow class="tml-sml-pad"><mo form="prefix" stretchy="false" lspace="0em" rspace="0em">−</mo><mi>z</mi></mrow></msup><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math></span></td>
+<td>0 to 1. Only for the output of a yes-or-no question, and for gates</td>
+</tr>
+<tr>
+<td><strong>Tanh</strong></td>
+<td><span class="m"><math><mrow><mrow><mi>tanh</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mi>z</mi></mrow></math></span></td>
+<td>−1 to 1. Found in recurrent networks</td>
+</tr>
+<tr>
+<td><strong>ReLU</strong></td>
+<td><span class="m"><math><mrow><mrow><mi>max</mi><mo>⁡</mo></mrow><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>0</mn><mo separator="true">,</mo><mi>z</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math></span></td>
+<td>Simple, fast, the classic for vision</td>
+</tr>
+<tr>
+<td><strong>Leaky ReLU</strong></td>
+<td><span class="m"><math><mrow><mrow><mi>max</mi><mo>⁡</mo></mrow><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>0.01</mn><mi>z</mi><mo separator="true">,</mo><mi>z</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math></span></td>
+<td>Never completely flat</td>
+</tr>
+<tr>
+<td><strong>GELU</strong></td>
+<td><span class="m"><math><mrow><mi>z</mi><mspace width="0.1667em"></mspace><mrow><mi mathvariant="normal">Φ</mi><mspace></mspace></mrow><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>z</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math></span></td>
+<td>A smooth ReLU. BERT, GPT-2, vision transformers</td>
+</tr>
+<tr>
+<td><strong>SiLU (Swish)</strong></td>
+<td><span class="m"><math><mrow><mi>z</mi><mspace width="0.1667em"></mspace><mi>σ</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>z</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math></span></td>
+<td>Much like GELU</td>
+</tr>
+<tr>
+<td><strong>SwiGLU</strong></td>
+<td><span class="m"><math><mrow><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msub><mi>W</mi><mn>1</mn></msub><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>⊙</mo><mtext>SiLU</mtext><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msub><mi>W</mi><mn>2</mn></msub><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math></span></td>
+<td>One half opens and closes the other. Most current language models</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="the-vanishing-gradient">The vanishing gradient</h2>
+<p>During training, the slopes of all layers are multiplied. The steepest slope of the sigmoid is 0.25. After ten layers, at most <span class="m"><math><mrow><msup><mn>0.25</mn><mn>10</mn></msup><mo>≈</mo><mn>0.000001</mn></mrow></math></span> of the signal is left, and the first layers learn nothing.</p>
+<figure class="example"><figcaption><b>What reaches the first layer?</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: What reaches the first layer?"><span class="k">import</span> torch
+torch.manual_seed(<span class="n">0</span>)
+<span class="k">for</span> name, act <span class="k">in</span> ((<span class="s">&#34;sigmoid&#34;</span>, torch.nn.Sigmoid()), (<span class="s">&#34;tanh&#34;</span>, torch.nn.Tanh()), (<span class="s">&#34;ReLU&#34;</span>, torch.nn.ReLU())):
+    layers = [m <span class="k">for</span> _ <span class="k">in</span> range(<span class="n">12</span>) <span class="k">for</span> m <span class="k">in</span> (torch.nn.Linear(<span class="n">100</span>, <span class="n">100</span>), act)]
+    <span class="k">for</span> m <span class="k">in</span> layers[::<span class="n">2</span>]:
+        torch.nn.init.kaiming_normal_(m.weight) <span class="k">if</span> name == <span class="s">&#34;ReLU&#34;</span> <span class="k">else</span> torch.nn.init.xavier_normal_(m.weight)
+    net = torch.nn.Sequential(*layers, torch.nn.Linear(<span class="n">100</span>, <span class="n">1</span>))
+    net(torch.randn(<span class="n">64</span>, <span class="n">100</span>)).pow(<span class="n">2</span>).mean().backward()
+    print(<span class="s">f&#34;{name:&#60;8} gradient in the first layer / in the last: {layers[0].weight.grad.norm() / layers[-2].weight.grad.norm():.1e}&#34;</span>)</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: What reaches the first layer?">sigmoid  gradient in the first layer / in the last: 3.0e-08
+tanh     gradient in the first layer / in the last: 2.2e-01
+ReLU     gradient in the first layer / in the last: 1.7e-01</pre></figure>
+<p>ReLU has slope 1 wherever it is active, so the signal survives. That was one of the reasons why <a href="../cnn-architectures/">AlexNet</a> worked in 2012.</p>
+<h2 id="dead-neurons">Dead neurons</h2>
+<p>If the input of a ReLU is always negative, its output and its slope are always 0. It never learns again. This often happens after a step that was too large. A smaller learning rate, or a leaky version, helps.</p>
+<h2 id="the-last-layer-is-different">The last layer is different</h2>
+<p>It must fit the question:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>You predict</th>
+<th>Last layer</th>
+<th>Loss</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Any number</td>
+<td>nothing</td>
+<td>squared or absolute error</td>
+</tr>
+<tr>
+<td>Yes or no</td>
+<td>sigmoid</td>
+<td>binary cross-entropy</td>
+</tr>
+<tr>
+<td>One of many</td>
+<td>softmax</td>
+<td>cross-entropy</td>
+</tr>
+<tr>
+<td>Several labels at once</td>
+<td>one sigmoid for each</td>
+<td>binary cross-entropy for each</td>
+</tr>
+</tbody>
+</table></div>
+<p>In PyTorch, <code>CrossEntropyLoss</code> contains the softmax. Give it the raw scores (<strong>logits</strong>). Adding your own softmax before it is a common, silent mistake.</p>
+<quick-check><p>Which activation do you choose for the hidden layers of a new network?</p><ul><li right>ReLU or GELU</li><li>Sigmoid</li><li>Softmax</li></ul><div>Sigmoid lets gradients vanish. Softmax is for the last layer, when classes compete.</div></quick-check>
+<h2 id="sources-and-further-reading">Sources and further reading</h2>
+<ul class="links"><li><a href="https://cs231n.github.io/neural-networks-1/">Stanford CS231n: Commonly used activation functions</a></li><li><a href="https://arxiv.org/abs/2002.05202">Shazeer: GLU variants improve transformer</a></li><li><a href="https://docs.pytorch.org/docs/stable/nn.html">PyTorch: Non-linear activations</a></li></ul>
+<nav class="next" aria-label="Previous and next lesson" data-still><a class="next-link back" href="../neurons/"><small>Back</small>From a neuron to a network</a><a class="next-link on" href="../loss-functions/"><small>Next</small>Loss functions</a></nav>
+</main>
+</div>
+<dialog id="search-dialog" class="palette" aria-label="Search"></dialog>
+<dialog id="settings-dialog" class="settings" aria-labelledby="settings-title"></dialog>
+<dialog id="help-dialog" aria-labelledby="help-title"></dialog>
+<div id="toast" class="toast-area" role="status"></div>
+<noscript><style>.top-middle,.top-end,#menu{display:none}step-diagram,live-chart,try-code{display:block;padding:4px 20px}.frame{display:block}</style></noscript>
+<script type="module" src="../app.js"></script>
+</body>
+</html>

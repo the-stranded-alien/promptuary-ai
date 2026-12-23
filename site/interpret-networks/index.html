@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en" data-facet="amber">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Look inside a network · AI</title>
+<meta name="description" content="We can print every weight of a network and still not know how it decides. Interpretability tries to change that: partly to find mistakes, partly to know what…">
+<meta name="application-name" content="AI">
+<meta name="apple-mobile-web-app-title" content="AI">
+<meta property="og:site_name" content="Promptuary AI">
+<meta property="og:title" content="Look inside a network · Promptuary AI">
+<meta property="og:description" content="We can print every weight of a network and still not know how it decides. Interpretability tries to change that: partly to find mistakes, partly to know what…">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ai.promptuary.in/interpret-networks/">
+<meta property="og:image" content="https://ai.promptuary.in/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Promptuary AI: logo and address">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ai.promptuary.in/interpret-networks/">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<script>try{var t=localStorage.getItem('ai-theme')||'system',c=localStorage.getItem('ai-contrast'),e=document.documentElement,d=e.classList;d.add('js');
+if(t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches))d.add('dark');
+if(t==='sepia')d.add('theme-sepia');
+if(localStorage.getItem('ai-look')==='bold')e.dataset.look='bold';
+if(c?c==='high':matchMedia('(prefers-contrast: more)').matches)d.add('high-contrast');
+var r=JSON.parse(localStorage.getItem('ai-reading')||'{}');for(var k in r)if(/^(text|code|size|spacing|width|justify)$/.test(k))e.dataset[k]=r[k]}catch(e){}</script>
+<link rel="stylesheet" href="../promptuary.css">
+<link rel="stylesheet" href="../kit/kit.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../kit/calm.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Look inside a network","description":"We can print every weight of a network and still not know how it decides. Interpretability tries to change that: partly to find mistakes, partly to know what we’re trusting.","url":"https://ai.promptuary.in/interpret-networks/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Lesson","educationalLevel":"Advanced","timeRequired":"PT6M","dateModified":"2026-12-23","isPartOf":{"@type":"Course","@id":"https://ai.promptuary.in/#course","name":"Promptuary AI","url":"https://ai.promptuary.in/","description":"A free course on AI and data science, from the first line of Python to agents. Lessons with drawings, charts you can move, code that was really run, and quizzes.","provider":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}},"publisher":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}}</script>
+</head>
+<body>
+<a class="skip" href="#page">Skip to content</a>
+<header class="top">
+  <div class="top-start">
+    <button id="menu-button" class="pr-icon-btn" aria-label="Lessons" data-tooltip="Lessons" aria-expanded="false" aria-controls="menu"></button>
+    <a class="lockup" href="../"><img src="../favicon.svg" alt="" width="28" height="28"><b>Promptuary</b><span>AI</span></a>
+  </div>
+  <div class="top-middle"><button id="search-button" class="search-button" aria-haspopup="dialog"></button></div>
+  <div class="top-end">
+    <button id="search-icon" class="pr-icon-btn" aria-label="Search" data-tooltip="Search" aria-haspopup="dialog"></button>
+    <button id="theme-button" class="pr-icon-btn"></button>
+    <button id="settings-button" class="pr-icon-btn" aria-label="Settings" data-tooltip="Settings" aria-haspopup="dialog"></button>
+    <button id="help-button" class="pr-icon-btn" aria-label="Help" data-tooltip="Help" aria-haspopup="dialog"></button>
+  </div>
+</header>
+<div class="frame">
+  <nav id="menu" aria-label="Lessons"></nav>
+  <main id="page" tabindex="-1" class="guide" data-at="interpret-networks">
+<p class="facts" data-still><span>Deep learning foundations</span><span>Advanced</span><span>6 min</span></p>
+<h1>Look inside a network</h1>
+<p class="lead">We can print every weight of a network and still not know how it decides. Interpretability tries to change that: partly to find mistakes, partly to know what we’re trusting.</p>
+<h2 id="which-part-of-the-input-mattered">Which part of the input mattered?</h2>
+<ul>
+<li><strong>Saliency:</strong> the gradient of the output with respect to the input. Which pixels would change the answer?</li>
+<li><strong>Integrated gradients:</strong> add up the gradients on the way from an empty image to the real one. The parts sum up to the output.</li>
+<li><strong>Grad-CAM:</strong> a heat map of the regions that a CNN used.</li>
+<li><strong>Occlusion:</strong> cover a part and see what happens. Slow, simple, and honest.</li>
+</ul>
+<p>Such maps can mislead. Some look convincing even when the network has random weights. Test them: change what the map calls important, and check that the answer changes.</p>
+<h2 id="what-is-stored-where-probing">What is stored where? Probing</h2>
+<p>Freeze the network, take the values of one layer, and train a small linear model to predict something, such as the part of speech. If it works, the information is <strong>there</strong>. That doesn’t prove that the network <strong>uses</strong> it.</p>
+<figure class="example"><figcaption><b>What does the hidden layer know?</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: What does the hidden layer know?"><span class="k">import</span> torch
+<span class="k">from</span> torch <span class="k">import</span> nn
+<span class="k">from</span> sklearn.linear_model <span class="k">import</span> LogisticRegression
+torch.manual_seed(<span class="n">0</span>)
+x = torch.rand(<span class="n">3000</span>, <span class="n">2</span>) * <span class="n">2</span> - <span class="n">1</span>
+inside = ((x ** <span class="n">2</span>).sum(<span class="n">1</span>) &#60; <span class="n">0.6</span>).float()                     <span class="m"># the task: inside the circle?</span>
+net = nn.Sequential(nn.Linear(<span class="n">2</span>, <span class="n">32</span>), nn.ReLU(), nn.Linear(<span class="n">32</span>, <span class="n">1</span>))
+opt = torch.optim.Adam(net.parameters(), 1e-<span class="n">2</span>)
+probe = <span class="k">lambda</span> h: LogisticRegression(max_iter=<span class="n">2000</span>).fit(h[:<span class="n">2000</span>], inside[:<span class="n">2000</span>]).score(h[<span class="n">2000</span>:], inside[<span class="n">2000</span>:])
+print(<span class="s">f&#34;from the raw input, a line gets {probe(x.numpy()):.0%}&#34;</span>)
+print(<span class="s">f&#34;before training, from the hidden layer: {probe(torch.relu(net[0](x)).detach().numpy()):.0%}&#34;</span>)
+<span class="k">for</span> _ <span class="k">in</span> range(<span class="n">600</span>):
+    opt.zero_grad(); nn.functional.binary_cross_entropy_with_logits(net(x)[:, <span class="n">0</span>], inside).backward(); opt.step()
+print(<span class="s">f&#34;after training, from the hidden layer:  {probe(torch.relu(net[0](x)).detach().numpy()):.0%}&#34;</span>)</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: What does the hidden layer know?">from the raw input, a line gets 51%
+before training, from the hidden layer: 97%
+after training, from the hidden layer:  99%</pre></figure>
+<p>Look at the middle line. Even a layer with <strong>random</strong> weights makes the task much easier for the probe. So always compare with a random layer before you claim that training put something there.</p>
+<h2 id="how-does-it-work-mechanistic-interpretability">How does it work? Mechanistic interpretability</h2>
+<p>The most ambitious branch wants to read the network like a program.</p>
+<ul>
+<li><strong>Features</strong> are directions in the space of activations: “this is about the Golden Gate Bridge”.</li>
+<li><strong>Superposition:</strong> a network stores far more features than it has neurons, by letting them overlap. So a single neuron often reacts to several unrelated things.</li>
+<li><strong>Sparse autoencoders</strong> pull the features apart again. In large language models, they have found millions of understandable ones.</li>
+<li><strong>Circuits:</strong> small groups of parts that do one job. A well-known one is the <strong>induction head</strong>: “the last time A came, B followed. Now A is here again, so B.”</li>
+<li><strong>Activation patching:</strong> copy a value from one run to another and see whether the answer follows. This tests <em>causes</em>.</li>
+</ul>
+<h2 id="how-far-are-we">How far are we?</h2>
+<p>We can explain some behaviours in detail, and most of what a large model does not at all. Treat every neat story about a network as a hypothesis, and test it.</p>
+<quick-check><p>A probe finds the grammar of a sentence in layer 5. What does this prove?</p><ul><li>The network uses grammar to answer</li><li right>The information is there, but not that it is used</li><li>Layer 5 is the grammar layer</li></ul><div>To show use, change the information and see whether the output changes.</div></quick-check>
+<h2 id="sources-and-further-reading">Sources and further reading</h2>
+<ul class="links"><li><a href="https://distill.pub/2020/circuits/zoom-in/">Distill: Zoom in, an introduction to circuits</a></li><li><a href="https://transformer-circuits.pub/">Transformer Circuits Thread</a></li><li><a href="https://arxiv.org/abs/1810.03292">Adebayo and others: Sanity checks for saliency maps</a></li><li><a href="https://www.arena.education/">ARENA: Alignment Research Engineer Accelerator</a></li></ul>
+<nav class="next" aria-label="Previous and next lesson" data-still><a class="next-link back" href="../distributed/"><small>Back</small>Training on many GPUs</a><a class="next-link on" href="../convolution/"><small>Next</small>Images and convolution</a></nav>
+</main>
+</div>
+<dialog id="search-dialog" class="palette" aria-label="Search"></dialog>
+<dialog id="settings-dialog" class="settings" aria-labelledby="settings-title"></dialog>
+<dialog id="help-dialog" aria-labelledby="help-title"></dialog>
+<div id="toast" class="toast-area" role="status"></div>
+<noscript><style>.top-middle,.top-end,#menu{display:none}step-diagram,live-chart,try-code{display:block;padding:4px 20px}.frame{display:block}</style></noscript>
+<script type="module" src="../app.js"></script>
+</body>
+</html>

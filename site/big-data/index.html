@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en" data-facet="amber">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data that doesn’t fit · AI</title>
+<meta name="description" content="At some point, a table is larger than your memory. Often the answer isn’t a cluster of computers, but a better file format and a better tool.">
+<meta name="application-name" content="AI">
+<meta name="apple-mobile-web-app-title" content="AI">
+<meta property="og:site_name" content="Promptuary AI">
+<meta property="og:title" content="Data that doesn’t fit · Promptuary AI">
+<meta property="og:description" content="At some point, a table is larger than your memory. Often the answer isn’t a cluster of computers, but a better file format and a better tool.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ai.promptuary.in/big-data/">
+<meta property="og:image" content="https://ai.promptuary.in/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Promptuary AI: logo and address">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ai.promptuary.in/big-data/">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<script>try{var t=localStorage.getItem('ai-theme')||'system',c=localStorage.getItem('ai-contrast'),e=document.documentElement,d=e.classList;d.add('js');
+if(t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches))d.add('dark');
+if(t==='sepia')d.add('theme-sepia');
+if(localStorage.getItem('ai-look')==='bold')e.dataset.look='bold';
+if(c?c==='high':matchMedia('(prefers-contrast: more)').matches)d.add('high-contrast');
+var r=JSON.parse(localStorage.getItem('ai-reading')||'{}');for(var k in r)if(/^(text|code|size|spacing|width|justify)$/.test(k))e.dataset[k]=r[k]}catch(e){}</script>
+<link rel="stylesheet" href="../promptuary.css">
+<link rel="stylesheet" href="../kit/kit.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../kit/calm.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Data that doesn’t fit","description":"At some point, a table is larger than your memory. Often the answer isn’t a cluster of computers, but a better file format and a better tool.","url":"https://ai.promptuary.in/big-data/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Lesson","educationalLevel":"Intermediate","timeRequired":"PT7M","dateModified":"2026-12-23","isPartOf":{"@type":"Course","@id":"https://ai.promptuary.in/#course","name":"Promptuary AI","url":"https://ai.promptuary.in/","description":"A free course on AI and data science, from the first line of Python to agents. Lessons with drawings, charts you can move, code that was really run, and quizzes.","provider":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}},"publisher":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}}</script>
+</head>
+<body>
+<a class="skip" href="#page">Skip to content</a>
+<header class="top">
+  <div class="top-start">
+    <button id="menu-button" class="pr-icon-btn" aria-label="Lessons" data-tooltip="Lessons" aria-expanded="false" aria-controls="menu"></button>
+    <a class="lockup" href="../"><img src="../favicon.svg" alt="" width="28" height="28"><b>Promptuary</b><span>AI</span></a>
+  </div>
+  <div class="top-middle"><button id="search-button" class="search-button" aria-haspopup="dialog"></button></div>
+  <div class="top-end">
+    <button id="search-icon" class="pr-icon-btn" aria-label="Search" data-tooltip="Search" aria-haspopup="dialog"></button>
+    <button id="theme-button" class="pr-icon-btn"></button>
+    <button id="settings-button" class="pr-icon-btn" aria-label="Settings" data-tooltip="Settings" aria-haspopup="dialog"></button>
+    <button id="help-button" class="pr-icon-btn" aria-label="Help" data-tooltip="Help" aria-haspopup="dialog"></button>
+  </div>
+</header>
+<div class="frame">
+  <nav id="menu" aria-label="Lessons"></nav>
+  <main id="page" tabindex="-1" class="guide" data-at="big-data">
+<p class="facts" data-still><span>Working with data</span><span>Intermediate</span><span>7 min</span></p>
+<h1>Data that doesn’t fit</h1>
+<p class="lead">At some point, a table is larger than your memory. Often the answer isn’t a cluster of computers, but a better file format and a better tool.</p>
+<h2 id="try-this-first">Try this first</h2>
+<ol>
+<li><strong>Read fewer columns and rows.</strong> You rarely need all of them.</li>
+<li><strong>Use Parquet instead of CSV.</strong> It stores column by column, compressed, and keeps the types. A query that needs 2 of 100 columns reads only those 2.</li>
+<li><strong>Use a tool that streams.</strong> <a href="https://duckdb.org/">DuckDB</a> and <a href="https://pola.rs/">Polars</a> work through files piece by piece, on all cores.</li>
+<li><strong>Take a sample</strong> while you develop.</li>
+</ol>
+<figure class="example"><figcaption><b>The same table, two formats</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: The same table, two formats"><span class="k">import</span> os, duckdb, numpy <span class="k">as</span> np, pandas <span class="k">as</span> pd
+rng = np.random.default_rng(<span class="n">0</span>)
+n = 300_000
+pd.DataFrame({<span class="s">&#34;shop&#34;</span>: rng.choice([<span class="s">&#34;Oslo&#34;</span>, <span class="s">&#34;Pune&#34;</span>, <span class="s">&#34;Lima&#34;</span>], n), <span class="s">&#34;day&#34;</span>: rng.integers(<span class="n">1</span>, <span class="n">366</span>, n),
+              <span class="s">&#34;price&#34;</span>: rng.gamma(<span class="n">2</span>, <span class="n">10</span>, n).round(<span class="n">2</span>)}).to_csv(<span class="s">&#34;s.csv&#34;</span>, index=<span class="k">False</span>)
+duckdb.sql(<span class="s">&#34;COPY (FROM &#39;s.csv&#39;) TO &#39;s.parquet&#39;&#34;</span>)
+print(<span class="s">f&#34;CSV {os.path.getsize(&#39;s.csv&#39;) / 1e6:.1f} MB, Parquet {os.path.getsize(&#39;s.parquet&#39;) / 1e6:.1f} MB&#34;</span>)
+print(duckdb.sql(<span class="s">&#34;SELECT shop, COUNT(*) AS n, ROUND(AVG(price), 1) AS mean FROM &#39;s.parquet&#39; GROUP BY shop ORDER BY shop&#34;</span>))</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: The same table, two formats">CSV 4.3 MB, Parquet 1.0 MB
+┌─────────┬────────┬────────┐
+│  shop   │   n    │  mean  │
+│ varchar │ int64  │ double │
+├─────────┼────────┼────────┤
+│ Lima    │ 100004 │   20.1 │
+│ Oslo    │  99614 │   20.0 │
+│ Pune    │ 100382 │   20.0 │
+└─────────┴────────┴────────┘</pre></figure>
+<p>One computer with a few hundred gigabytes of memory handles more than most companies ever have.</p>
+<h2 id="when-you-do-need-many-computers">When you do need many computers</h2>
+<p>The idea is called <strong>MapReduce</strong>: split the data, let each computer work on its part, then combine the partial results.</p>
+<step-diagram name="map-reduce" heading="Count words on three computers"><noscript><p><b>Count words on three computers</b></p><ol><li><b>Split:</b> each computer gets a part of the text.</li><li>They all work at the same time.</li><li><b>Map:</b> each counts the words in its own part.</li><li><b>Shuffle:</b> all counts for “cat” travel to one place. This is the slow part.</li><li>The counts for “dog” go to another.</li><li><b>Reduce:</b> add them up. cat 7, dog 4.</li></ol></noscript></step-diagram>
+<p><strong>Apache Spark</strong> is the common tool. It looks a lot like pandas or SQL, but nothing happens until you ask for a result (<strong>lazy evaluation</strong>), so it can plan the whole job. The expensive step is the <strong>shuffle</strong>: moving rows between computers, for a join or a group. Most tuning is about avoiding it.</p>
+<h2 id="where-data-lives">Where data lives</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Place</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Database</strong> (PostgreSQL)</td>
+<td>Many small reads and writes: the shop itself</td>
+</tr>
+<tr>
+<td><strong>Data warehouse</strong> (BigQuery, Snowflake)</td>
+<td>Large questions over cleaned tables</td>
+</tr>
+<tr>
+<td><strong>Data lake</strong></td>
+<td>Files of all kinds in cheap storage</td>
+</tr>
+<tr>
+<td><strong>Lakehouse</strong> (Iceberg, Delta Lake)</td>
+<td>Files in a lake, with the guarantees of tables</td>
+</tr>
+</tbody>
+</table></div>
+<p>Data usually arrives by <strong>ELT</strong>: extract, load as it is, then transform with SQL inside the warehouse. Tools like dbt keep those steps in Git, with tests.</p>
+<h2 id="batch-and-stream">Batch and stream</h2>
+<p><strong>Batch:</strong> process yesterday’s data tonight. Simple, cheap, and enough for most things. <strong>Stream:</strong> process each event within seconds, with Kafka and Flink, for example. Needed for fraud, prices, and alarms. Ask what a delay of a day would really cost before you choose the harder way.</p>
+<h2 id="counting-without-storing">Counting without storing</h2>
+<p>Clever algorithms answer roughly with very little memory. <strong>HyperLogLog</strong> counts different visitors within about 2% using a few kilobytes. A <strong>Bloom filter</strong> says “definitely not seen” or “probably seen”. <strong>Reservoir sampling</strong> keeps a fair sample of a stream whose length you don’t know.</p>
+<quick-check><p>A 40 GB CSV is too large for pandas. You need the average price for each country. What do you try first?</p><ul><li>A Spark cluster</li><li right>DuckDB or Polars on your laptop, with only the two columns</li><li>A computer with 128 GB of memory</li></ul><div>The result is tiny and only two columns are needed. A streaming tool handles that in seconds to minutes.</div></quick-check>
+<h2 id="sources-and-further-reading">Sources and further reading</h2>
+<ul class="links"><li><a href="http://www.mmds.org/">Mining of Massive Datasets, free online</a></li><li><a href="https://spark.apache.org/docs/latest/quick-start.html">Apache Spark: Quick start</a></li><li><a href="https://duckdb.org/why_duckdb">DuckDB: Why DuckDB</a></li><li><a href="https://github.com/DataTalksClub/data-engineering-zoomcamp">Data Engineering Zoomcamp</a></li></ul>
+<nav class="next" aria-label="Previous and next lesson" data-still><a class="next-link back" href="../storytelling/"><small>Back</small>Tell a story with data</a><a class="next-link on" href="../linear-regression/"><small>Next</small>Linear regression</a></nav>
+</main>
+</div>
+<dialog id="search-dialog" class="palette" aria-label="Search"></dialog>
+<dialog id="settings-dialog" class="settings" aria-labelledby="settings-title"></dialog>
+<dialog id="help-dialog" aria-labelledby="help-title"></dialog>
+<div id="toast" class="toast-area" role="status"></div>
+<noscript><style>.top-middle,.top-end,#menu{display:none}step-diagram,live-chart,try-code{display:block;padding:4px 20px}.frame{display:block}</style></noscript>
+<script type="module" src="../app.js"></script>
+</body>
+</html>

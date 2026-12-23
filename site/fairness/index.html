@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en" data-facet="amber">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fairness · AI</title>
+<meta name="description" content="A company let a program judge applications. It had learned from ten years of decisions in which mostly men were hired. So it marked down CVs that contained…">
+<meta name="application-name" content="AI">
+<meta name="apple-mobile-web-app-title" content="AI">
+<meta property="og:site_name" content="Promptuary AI">
+<meta property="og:title" content="Fairness · Promptuary AI">
+<meta property="og:description" content="A company let a program judge applications. It had learned from ten years of decisions in which mostly men were hired. So it marked down CVs that contained…">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ai.promptuary.in/fairness/">
+<meta property="og:image" content="https://ai.promptuary.in/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Promptuary AI: logo and address">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ai.promptuary.in/fairness/">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<script>try{var t=localStorage.getItem('ai-theme')||'system',c=localStorage.getItem('ai-contrast'),e=document.documentElement,d=e.classList;d.add('js');
+if(t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches))d.add('dark');
+if(t==='sepia')d.add('theme-sepia');
+if(localStorage.getItem('ai-look')==='bold')e.dataset.look='bold';
+if(c?c==='high':matchMedia('(prefers-contrast: more)').matches)d.add('high-contrast');
+var r=JSON.parse(localStorage.getItem('ai-reading')||'{}');for(var k in r)if(/^(text|code|size|spacing|width|justify)$/.test(k))e.dataset[k]=r[k]}catch(e){}</script>
+<link rel="stylesheet" href="../promptuary.css">
+<link rel="stylesheet" href="../kit/kit.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../kit/calm.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Fairness","description":"A company let a program judge applications. It had learned from ten years of decisions in which mostly men were hired. So it marked down CVs that contained the word “women’s”. Nobody had programmed that.","url":"https://ai.promptuary.in/fairness/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Lesson","educationalLevel":"Beginner","timeRequired":"PT7M","dateModified":"2026-12-23","isPartOf":{"@type":"Course","@id":"https://ai.promptuary.in/#course","name":"Promptuary AI","url":"https://ai.promptuary.in/","description":"A free course on AI and data science, from the first line of Python to agents. Lessons with drawings, charts you can move, code that was really run, and quizzes.","provider":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}},"publisher":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}}</script>
+</head>
+<body>
+<a class="skip" href="#page">Skip to content</a>
+<header class="top">
+  <div class="top-start">
+    <button id="menu-button" class="pr-icon-btn" aria-label="Lessons" data-tooltip="Lessons" aria-expanded="false" aria-controls="menu"></button>
+    <a class="lockup" href="../"><img src="../favicon.svg" alt="" width="28" height="28"><b>Promptuary</b><span>AI</span></a>
+  </div>
+  <div class="top-middle"><button id="search-button" class="search-button" aria-haspopup="dialog"></button></div>
+  <div class="top-end">
+    <button id="search-icon" class="pr-icon-btn" aria-label="Search" data-tooltip="Search" aria-haspopup="dialog"></button>
+    <button id="theme-button" class="pr-icon-btn"></button>
+    <button id="settings-button" class="pr-icon-btn" aria-label="Settings" data-tooltip="Settings" aria-haspopup="dialog"></button>
+    <button id="help-button" class="pr-icon-btn" aria-label="Help" data-tooltip="Help" aria-haspopup="dialog"></button>
+  </div>
+</header>
+<div class="frame">
+  <nav id="menu" aria-label="Lessons"></nav>
+  <main id="page" tabindex="-1" class="guide" data-at="fairness">
+<p class="facts" data-still><span>Responsible AI</span><span>Beginner</span><span>7 min</span></p>
+<h1>Fairness</h1>
+<p class="lead">A company let a program judge applications. It had learned from ten years of decisions in which mostly men were hired. So it marked down CVs that contained the word “women’s”. Nobody had programmed that.</p>
+<h2 id="where-unfairness-comes-from">Where unfairness comes from</h2>
+<ul>
+<li><strong>History:</strong> the data shows how it was, not how it should be.</li>
+<li><strong>Who is missing:</strong> few dark-skinned faces in the data → many errors for them.</li>
+<li><strong>The wrong measure:</strong> “costs in the health system” as a stand-in for “illness”. Whoever had less access cost less, and was taken for healthy.</li>
+<li><strong>Stand-ins:</strong> postcode, first name and school give away origin. Leaving out the column doesn’t help.</li>
+<li><strong>Feedback:</strong> more patrols → more recorded crime → more patrols.</li>
+</ul>
+<h2 id="measure">Measure</h2>
+<p>Compare the groups with each other:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Idea</th>
+<th>Equal should be</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Demographic parity</strong></td>
+<td>the share of “yes”</td>
+</tr>
+<tr>
+<td><strong>Equal opportunity</strong></td>
+<td>the share of suitable people who are accepted</td>
+</tr>
+<tr>
+<td><strong>Equalised odds</strong></td>
+<td>that, and the false alarms too</td>
+</tr>
+<tr>
+<td><strong>Calibration</strong></td>
+<td>what a score of 70% means</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="example"><figcaption><b>Fair by which measure?</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: Fair by which measure?"><span class="k">import</span> numpy <span class="k">as</span> np
+rng = np.random.default_rng(<span class="n">0</span>)
+n = 20_000; group = rng.integers(<span class="n">0</span>, <span class="n">2</span>, n)
+suitable = rng.random(n) &#60; np.where(group == <span class="n">0</span>, .<span class="n">5</span>, .<span class="n">3</span>)                       <span class="m"># different shares in the data</span>
+score = <span class="n">1</span> / (<span class="n">1</span> + np.exp(-(rng.normal(<span class="n">0</span>, <span class="n">1</span>, n) + np.where(suitable, <span class="n">1.2</span>, -<span class="n">1.2</span>))))
+<span class="k">def</span> report(name, yes):
+    <span class="k">for</span> g <span class="k">in</span> (<span class="n">0</span>, <span class="n">1</span>):
+        m = group == g
+        print(<span class="s">f&#34;{name:&#60;15} group {&#39;AB&#39;[g]}: yes {yes[m].mean():.0%} | of the suitable {yes[m &#38; suitable].mean():.0%} | false yes {yes[m &#38; ~suitable].mean():.0%}&#34;</span>)
+report(<span class="s">&#34;same threshold&#34;</span>, score &#62; .<span class="n">5</span>)
+limit_b = np.quantile(score[group == <span class="n">1</span>], <span class="n">1</span> - (score[group == <span class="n">0</span>] &#62; .<span class="n">5</span>).mean())
+report(<span class="s">&#34;same share&#34;</span>, score &#62; np.where(group == <span class="n">0</span>, .<span class="n">5</span>, limit_b))</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: Fair by which measure?">same threshold  group A: yes 48% | of the suitable 88% | false yes 11%
+same threshold  group B: yes 35% | of the suitable 88% | false yes 12%
+same share      group A: yes 48% | of the suitable 88% | false yes 11%
+same share      group B: yes 48% | of the suitable 96% | false yes 28%</pre></figure>
+<live-chart name="fairness" heading="Move the thresholds"><noscript><p>Move the thresholds: this chart needs JavaScript.</p></noscript></live-chart>
+<p>In the first case, suitable people have the same chance in both groups, but group B gets fewer places. In the second, the share is equal, but more unsuitable people are accepted in B.</p>
+<h2 id="not-everything-at-once">Not everything at once</h2>
+<p>It’s mathematically proven: if the groups differ in their base rate, these ideas can’t all be met together (apart from perfect prediction). So fairness isn’t a button. It’s a <strong>decision</strong> that people must make, give reasons for, and answer for.</p>
+<h2 id="what-to-do">What to do</h2>
+<ol>
+<li><strong>Ask first:</strong> should a machine decide this at all? Who bears the consequences of mistakes?</li>
+<li><strong>Measure for each group</strong>, and for combinations such as older women too.</li>
+<li><strong>Repair:</strong> better data (usually the best), weights, or adjusted thresholds.</li>
+<li><strong>Way out:</strong> people must learn of the decision, object, and reach a human.</li>
+<li><strong>Write it down:</strong> a <strong>model card</strong> says what it was made for, how it was tested, and where it fails.</li>
+</ol>
+<quick-check><p>You delete the column “gender” from the data. Is the model fair now?</p><ul><li>Yes, it can’t know it any more</li><li right>No. Other columns may give it away, and now you can’t check it either</li><li>Only if there’s enough data</li></ul><div>To measure unfairness, you need the attribute at least in the test.</div></quick-check>
+<h2 id="sources-and-further-reading">Sources and further reading</h2>
+<ul class="links"><li><a href="https://fairmlbook.org/">Barocas, Hardt and Narayanan: Fairness and Machine Learning, free online</a></li><li><a href="https://proceedings.mlr.press/v81/buolamwini18a.html">Buolamwini and Gebru: Gender Shades</a></li><li><a href="https://doi.org/10.1126/science.aax2342">Obermeyer and others: Dissecting racial bias in an algorithm used to manage health</a></li><li><a href="https://arxiv.org/abs/1810.03993">Mitchell and others: Model cards</a></li></ul>
+<nav class="next" aria-label="Previous and next lesson" data-still><a class="next-link back" href="../edge/"><small>Back</small>On phones, in browsers, on tiny chips</a><a class="next-link on" href="../privacy/"><small>Next</small>Privacy</a></nav>
+</main>
+</div>
+<dialog id="search-dialog" class="palette" aria-label="Search"></dialog>
+<dialog id="settings-dialog" class="settings" aria-labelledby="settings-title"></dialog>
+<dialog id="help-dialog" aria-labelledby="help-title"></dialog>
+<div id="toast" class="toast-area" role="status"></div>
+<noscript><style>.top-middle,.top-end,#menu{display:none}step-diagram,live-chart,try-code{display:block;padding:4px 20px}.frame{display:block}</style></noscript>
+<script type="module" src="../app.js"></script>
+</body>
+</html>

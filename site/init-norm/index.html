@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en" data-facet="amber">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Starting values and normalisation · AI</title>
+<meta name="description" content="In a deep network, small effects multiply. If each layer makes the numbers 10% larger, a hundred layers make them 13,781 times larger. Two tools keep the…">
+<meta name="application-name" content="AI">
+<meta name="apple-mobile-web-app-title" content="AI">
+<meta property="og:site_name" content="Promptuary AI">
+<meta property="og:title" content="Starting values and normalisation · Promptuary AI">
+<meta property="og:description" content="In a deep network, small effects multiply. If each layer makes the numbers 10% larger, a hundred layers make them 13,781 times larger. Two tools keep the…">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ai.promptuary.in/init-norm/">
+<meta property="og:image" content="https://ai.promptuary.in/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Promptuary AI: logo and address">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ai.promptuary.in/init-norm/">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<script>try{var t=localStorage.getItem('ai-theme')||'system',c=localStorage.getItem('ai-contrast'),e=document.documentElement,d=e.classList;d.add('js');
+if(t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches))d.add('dark');
+if(t==='sepia')d.add('theme-sepia');
+if(localStorage.getItem('ai-look')==='bold')e.dataset.look='bold';
+if(c?c==='high':matchMedia('(prefers-contrast: more)').matches)d.add('high-contrast');
+var r=JSON.parse(localStorage.getItem('ai-reading')||'{}');for(var k in r)if(/^(text|code|size|spacing|width|justify)$/.test(k))e.dataset[k]=r[k]}catch(e){}</script>
+<link rel="stylesheet" href="../promptuary.css">
+<link rel="stylesheet" href="../kit/kit.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../kit/calm.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Starting values and normalisation","description":"In a deep network, small effects multiply. If each layer makes the numbers 10% larger, a hundred layers make them 13,781 times larger. Two tools keep the signal at a healthy size.","url":"https://ai.promptuary.in/init-norm/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Lesson","educationalLevel":"Intermediate","timeRequired":"PT7M","dateModified":"2026-12-23","isPartOf":{"@type":"Course","@id":"https://ai.promptuary.in/#course","name":"Promptuary AI","url":"https://ai.promptuary.in/","description":"A free course on AI and data science, from the first line of Python to agents. Lessons with drawings, charts you can move, code that was really run, and quizzes.","provider":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}},"publisher":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}}</script>
+</head>
+<body>
+<a class="skip" href="#page">Skip to content</a>
+<header class="top">
+  <div class="top-start">
+    <button id="menu-button" class="pr-icon-btn" aria-label="Lessons" data-tooltip="Lessons" aria-expanded="false" aria-controls="menu"></button>
+    <a class="lockup" href="../"><img src="../favicon.svg" alt="" width="28" height="28"><b>Promptuary</b><span>AI</span></a>
+  </div>
+  <div class="top-middle"><button id="search-button" class="search-button" aria-haspopup="dialog"></button></div>
+  <div class="top-end">
+    <button id="search-icon" class="pr-icon-btn" aria-label="Search" data-tooltip="Search" aria-haspopup="dialog"></button>
+    <button id="theme-button" class="pr-icon-btn"></button>
+    <button id="settings-button" class="pr-icon-btn" aria-label="Settings" data-tooltip="Settings" aria-haspopup="dialog"></button>
+    <button id="help-button" class="pr-icon-btn" aria-label="Help" data-tooltip="Help" aria-haspopup="dialog"></button>
+  </div>
+</header>
+<div class="frame">
+  <nav id="menu" aria-label="Lessons"></nav>
+  <main id="page" tabindex="-1" class="guide" data-at="init-norm">
+<p class="facts" data-still><span>Deep learning foundations</span><span>Intermediate</span><span>7 min</span></p>
+<h1>Starting values and normalisation</h1>
+<p class="lead">In a deep network, small effects multiply. If each layer makes the numbers 10% larger, a hundred layers make them 13,781 times larger. Two tools keep the signal at a healthy size.</p>
+<h2 id="good-starting-weights">Good starting weights</h2>
+<ul>
+<li><strong>All zero</strong> fails: every neuron in a layer computes the same thing and gets the same gradient. They stay twins forever.</li>
+<li><strong>Too large</strong> explodes, <strong>too small</strong> vanishes.</li>
+</ul>
+<p>The right size depends on the number of inputs <span class="m"><math><mi>n</mi></math></span>. With random weights of variance <span class="m"><math><msup><mi>σ</mi><mn>2</mn></msup></math></span>, a sum of <span class="m"><math><mi>n</mi></math></span> terms has a variance <span class="m"><math><mrow><mi>n</mi><msup><mi>σ</mi><mn>2</mn></msup></mrow></math></span> times as large. So choose</p>
+<ul>
+<li><strong>Xavier (Glorot):</strong> <span class="m"><math><mrow><msup><mi>σ</mi><mn>2</mn></msup><mo>=</mo><mfrac><mn>2</mn><mrow><msub><mi>n</mi><mrow><mi>i</mi><mi>n</mi></mrow></msub><mo>+</mo><msub><mi>n</mi><mrow><mi>o</mi><mi>u</mi><mi>t</mi></mrow></msub></mrow></mfrac></mrow></math></span>, for tanh</li>
+<li><strong>He (Kaiming):</strong> <span class="m"><math><mrow><msup><mi>σ</mi><mn>2</mn></msup><mo>=</mo><mfrac><mn>2</mn><msub><mi>n</mi><mrow><mi>i</mi><mi>n</mi></mrow></msub></mfrac></mrow></math></span>, for ReLU, which throws away half</li>
+</ul>
+<figure class="example"><figcaption><b>Fifty layers deep</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: Fifty layers deep"><span class="k">import</span> torch
+torch.manual_seed(<span class="n">0</span>)
+<span class="k">for</span> name, scale <span class="k">in</span> ((<span class="s">&#34;too small&#34;</span>, <span class="n">0.05</span>), (<span class="s">&#34;He&#34;</span>, (<span class="n">2</span> / <span class="n">512</span>) ** <span class="n">0.5</span>), (<span class="s">&#34;too large&#34;</span>, <span class="n">0.1</span>)):
+    x = torch.randn(<span class="n">64</span>, <span class="n">512</span>)
+    <span class="k">for</span> _ <span class="k">in</span> range(<span class="n">50</span>):
+        x = torch.relu(x @ (torch.randn(<span class="n">512</span>, <span class="n">512</span>) * scale))
+    print(<span class="s">f&#34;{name:&#60;10} size of the signal after 50 layers: {x.std():.1e}&#34;</span>)</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: Fifty layers deep">too small  size of the signal after 50 layers: 4.7e-06
+He         size of the signal after 50 layers: 4.5e-01
+too large  size of the signal after 50 layers: 1.0e+10</pre></figure>
+<h2 id="normalise-inside-the-network">Normalise inside the network</h2>
+<p>Why rely on a good start only? Bring the numbers back to mean 0 and spread 1 after each layer, and let the network learn a scale and a shift.</p>
+<step-diagram name="norms" heading="Batch norm and layer norm average in different directions"><noscript><p><b>Batch norm and layer norm average in different directions</b></p><ol><li>A batch of three examples, each with three channels.</li><li><b>Batch norm</b> takes one channel across <b>all examples</b>. So the others in the batch have an influence.</li><li>Then the next channel. With tiny batches, these averages are shaky.</li><li><b>Layer norm</b> takes one example across <b>all channels</b>. The others don’t matter.</li><li>That is why it works for texts of any length and any batch size.</li></ol></noscript></step-diagram>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Averages over</th>
+<th>Used in</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Batch norm</strong></td>
+<td>the examples of the batch, for each channel</td>
+<td>CNNs</td>
+</tr>
+<tr>
+<td><strong>Layer norm</strong></td>
+<td>all numbers of one example</td>
+<td>transformers, RNNs</td>
+</tr>
+<tr>
+<td><strong>RMSNorm</strong></td>
+<td>the same, without subtracting the mean</td>
+<td>most current language models</td>
+</tr>
+<tr>
+<td><strong>Group norm</strong></td>
+<td>groups of channels</td>
+<td>vision with small batches</td>
+</tr>
+</tbody>
+</table></div>
+<p>It allows higher learning rates and deeper networks. Nobody fully agrees why. The first explanation, that it stops the inputs of the layers from shifting, turned out to be doubtful. It seems to make the landscape smoother.</p>
+<p><strong>Batch norm has traps.</strong> It behaves differently in training and testing, so call <code>eval()</code>. It becomes noisy with small batches. And examples in one batch influence each other.</p>
+<h2 id="shortcuts">Shortcuts</h2>
+<p>A <strong>residual connection</strong> adds the input of a block to its output: <span class="m"><math><mrow><mi>𝐱</mi><mo>+</mo><mi>f</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>𝐱</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math></span>. The gradient always has a free path back. With it, networks with hundreds of layers can be trained. It is part of <a href="../cnn-architectures/">ResNet</a> and of every transformer.</p>
+<quick-check><p>Why may you not start with all weights at zero?</p><ul><li>The loss would be zero</li><li right>All neurons of a layer would get the same gradient and stay identical</li><li>PyTorch forbids it</li></ul><div>Random values break the symmetry, so each neuron can learn something of its own.</div></quick-check>
+<h2 id="sources-and-further-reading">Sources and further reading</h2>
+<ul class="links"><li><a href="https://arxiv.org/abs/1502.01852">He and others: Delving deep into rectifiers</a></li><li><a href="https://arxiv.org/abs/1502.03167">Ioffe and Szegedy: Batch normalization</a></li><li><a href="https://arxiv.org/abs/1805.11604">Santurkar and others: How does batch normalization help optimization?</a></li><li><a href="https://www.deeplearning.ai/ai-notes/initialization/">deeplearning.ai: Initializing neural networks</a></li></ul>
+<nav class="next" aria-label="Previous and next lesson" data-still><a class="next-link back" href="../lr-schedules/"><small>Back</small>Learning rate schedules</a><a class="next-link on" href="../dl-regularisation/"><small>Next</small>Stop a network from learning by heart</a></nav>
+</main>
+</div>
+<dialog id="search-dialog" class="palette" aria-label="Search"></dialog>
+<dialog id="settings-dialog" class="settings" aria-labelledby="settings-title"></dialog>
+<dialog id="help-dialog" aria-labelledby="help-title"></dialog>
+<div id="toast" class="toast-area" role="status"></div>
+<noscript><style>.top-middle,.top-end,#menu{display:none}step-diagram,live-chart,try-code{display:block;padding:4px 20px}.frame{display:block}</style></noscript>
+<script type="module" src="../app.js"></script>
+</body>
+</html>

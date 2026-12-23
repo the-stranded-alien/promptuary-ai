@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en" data-facet="amber">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nearest neighbours · AI</title>
+<meta name="description" content="To guess the price of a flat, look at the five most similar flats that were sold. That is the whole algorithm.">
+<meta name="application-name" content="AI">
+<meta name="apple-mobile-web-app-title" content="AI">
+<meta property="og:site_name" content="Promptuary AI">
+<meta property="og:title" content="Nearest neighbours · Promptuary AI">
+<meta property="og:description" content="To guess the price of a flat, look at the five most similar flats that were sold. That is the whole algorithm.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ai.promptuary.in/knn/">
+<meta property="og:image" content="https://ai.promptuary.in/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Promptuary AI: logo and address">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ai.promptuary.in/knn/">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<script>try{var t=localStorage.getItem('ai-theme')||'system',c=localStorage.getItem('ai-contrast'),e=document.documentElement,d=e.classList;d.add('js');
+if(t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches))d.add('dark');
+if(t==='sepia')d.add('theme-sepia');
+if(localStorage.getItem('ai-look')==='bold')e.dataset.look='bold';
+if(c?c==='high':matchMedia('(prefers-contrast: more)').matches)d.add('high-contrast');
+var r=JSON.parse(localStorage.getItem('ai-reading')||'{}');for(var k in r)if(/^(text|code|size|spacing|width|justify)$/.test(k))e.dataset[k]=r[k]}catch(e){}</script>
+<link rel="stylesheet" href="../promptuary.css">
+<link rel="stylesheet" href="../kit/kit.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../kit/calm.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Nearest neighbours","description":"To guess the price of a flat, look at the five most similar flats that were sold. That is the whole algorithm.","url":"https://ai.promptuary.in/knn/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Lesson","educationalLevel":"Beginner","timeRequired":"PT6M","dateModified":"2026-12-23","isPartOf":{"@type":"Course","@id":"https://ai.promptuary.in/#course","name":"Promptuary AI","url":"https://ai.promptuary.in/","description":"A free course on AI and data science, from the first line of Python to agents. Lessons with drawings, charts you can move, code that was really run, and quizzes.","provider":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}},"publisher":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}}</script>
+</head>
+<body>
+<a class="skip" href="#page">Skip to content</a>
+<header class="top">
+  <div class="top-start">
+    <button id="menu-button" class="pr-icon-btn" aria-label="Lessons" data-tooltip="Lessons" aria-expanded="false" aria-controls="menu"></button>
+    <a class="lockup" href="../"><img src="../favicon.svg" alt="" width="28" height="28"><b>Promptuary</b><span>AI</span></a>
+  </div>
+  <div class="top-middle"><button id="search-button" class="search-button" aria-haspopup="dialog"></button></div>
+  <div class="top-end">
+    <button id="search-icon" class="pr-icon-btn" aria-label="Search" data-tooltip="Search" aria-haspopup="dialog"></button>
+    <button id="theme-button" class="pr-icon-btn"></button>
+    <button id="settings-button" class="pr-icon-btn" aria-label="Settings" data-tooltip="Settings" aria-haspopup="dialog"></button>
+    <button id="help-button" class="pr-icon-btn" aria-label="Help" data-tooltip="Help" aria-haspopup="dialog"></button>
+  </div>
+</header>
+<div class="frame">
+  <nav id="menu" aria-label="Lessons"></nav>
+  <main id="page" tabindex="-1" class="guide" data-at="knn">
+<p class="facts" data-still><span>Machine learning</span><span>Beginner</span><span>6 min</span></p>
+<h1>Nearest neighbours</h1>
+<p class="lead">To guess the price of a flat, look at the five most similar flats that were sold. That is the whole algorithm.</p>
+<h2 id="how-it-works">How it works</h2>
+<ol>
+<li>Keep all training examples.</li>
+<li>For a new one, find the <span class="m"><math><mi>k</mi></math></span> closest.</li>
+<li>Classification: they vote. Regression: take their average.</li>
+</ol>
+<p>There is no training. All the work happens when you ask. That makes it easy to start and slow to use with many examples.</p>
+<live-chart name="knn" heading="Change k and watch the border"><noscript><p>Change k and watch the border: this chart needs JavaScript.</p></noscript></live-chart>
+<h2 id="choosing-k">Choosing k</h2>
+<ul>
+<li><span class="m"><math><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow></math></span>: every point gets its own island. Overfitting.</li>
+<li>Very large <span class="m"><math><mi>k</mi></math></span>: everybody gets the most common answer. Underfitting.</li>
+</ul>
+<figure class="example"><figcaption><b>Find k with cross-validation</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: Find k with cross-validation"><span class="k">from</span> sklearn.datasets <span class="k">import</span> load_wine
+<span class="k">from</span> sklearn.model_selection <span class="k">import</span> cross_val_score
+<span class="k">from</span> sklearn.neighbors <span class="k">import</span> KNeighborsClassifier
+<span class="k">from</span> sklearn.pipeline <span class="k">import</span> make_pipeline
+<span class="k">from</span> sklearn.preprocessing <span class="k">import</span> StandardScaler
+X, y = load_wine(return_X_y=<span class="k">True</span>)
+<span class="k">for</span> k <span class="k">in</span> (<span class="n">1</span>, <span class="n">5</span>, <span class="n">15</span>, <span class="n">75</span>, <span class="n">125</span>):
+    raw = cross_val_score(KNeighborsClassifier(k), X, y, cv=<span class="n">5</span>).mean()
+    scaled = cross_val_score(make_pipeline(StandardScaler(), KNeighborsClassifier(k)), X, y, cv=<span class="n">5</span>).mean()
+    print(<span class="s">f&#34;k={k:&#62;3}  without scaling {raw:.2f}   scaled {scaled:.2f}&#34;</span>)</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: Find k with cross-validation">k=  1  without scaling 0.73   scaled 0.95
+k=  5  without scaling 0.69   scaled 0.95
+k= 15  without scaling 0.71   scaled 0.96
+k= 75  without scaling 0.70   scaled 0.94
+k=125  without scaling 0.65   scaled 0.40</pre></figure>
+<p><strong>Scaling matters a lot.</strong> Without it, the feature with the largest numbers decides alone.</p>
+<h2 id="weak-spots">Weak spots</h2>
+<ul>
+<li><strong>Many dimensions.</strong> Everything becomes <a href="../vectors/">equally far away</a>. Reduce the dimensions first.</li>
+<li><strong>Useless features</strong> disturb the distance.</li>
+<li><strong>Speed.</strong> A simple search looks at every example. Trees help in few dimensions. For millions of vectors, one uses approximate search such as <strong>HNSW</strong>.</li>
+</ul>
+<h2 id="old-idea-new-life">Old idea, new life</h2>
+<p>Search in documents for a chat assistant is nearest neighbours: turn the question into a vector, find the closest pieces of text. The <a href="../vector-search/">lesson on vector search</a> builds on this one.</p>
+<quick-check><p>What does a k-nearest-neighbours model learn during training?</p><ul><li>A weight for each feature</li><li>The centre of each class</li><li right>Nothing. It stores the examples</li></ul><div>That is why it is called a lazy learner. The cost comes when you ask.</div></quick-check>
+<h2 id="sources-and-further-reading">Sources and further reading</h2>
+<ul class="links"><li><a href="https://scikit-learn.org/stable/modules/neighbors.html">scikit-learn: Nearest neighbours</a></li><li><a href="https://cs231n.github.io/classification/">Stanford CS231n: Image classification and kNN</a></li></ul>
+<nav class="next" aria-label="Previous and next lesson" data-still><a class="next-link back" href="../regularisation/"><small>Back</small>Regularisation: ridge and lasso</a><a class="next-link on" href="../naive-bayes/"><small>Next</small>Naive Bayes and LDA</a></nav>
+</main>
+</div>
+<dialog id="search-dialog" class="palette" aria-label="Search"></dialog>
+<dialog id="settings-dialog" class="settings" aria-labelledby="settings-title"></dialog>
+<dialog id="help-dialog" aria-labelledby="help-title"></dialog>
+<div id="toast" class="toast-area" role="status"></div>
+<noscript><style>.top-middle,.top-end,#menu{display:none}step-diagram,live-chart,try-code{display:block;padding:4px 20px}.frame{display:block}</style></noscript>
+<script type="module" src="../app.js"></script>
+</body>
+</html>

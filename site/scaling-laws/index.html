@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en" data-facet="amber">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scaling laws · AI</title>
+<meta name="description" content="Before you spend ten million on training, you’d like to know what comes out. Surprisingly, you can: the error falls along a straight line, if you draw it on…">
+<meta name="application-name" content="AI">
+<meta name="apple-mobile-web-app-title" content="AI">
+<meta property="og:site_name" content="Promptuary AI">
+<meta property="og:title" content="Scaling laws · Promptuary AI">
+<meta property="og:description" content="Before you spend ten million on training, you’d like to know what comes out. Surprisingly, you can: the error falls along a straight line, if you draw it on…">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ai.promptuary.in/scaling-laws/">
+<meta property="og:image" content="https://ai.promptuary.in/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Promptuary AI: logo and address">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ai.promptuary.in/scaling-laws/">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<script>try{var t=localStorage.getItem('ai-theme')||'system',c=localStorage.getItem('ai-contrast'),e=document.documentElement,d=e.classList;d.add('js');
+if(t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches))d.add('dark');
+if(t==='sepia')d.add('theme-sepia');
+if(localStorage.getItem('ai-look')==='bold')e.dataset.look='bold';
+if(c?c==='high':matchMedia('(prefers-contrast: more)').matches)d.add('high-contrast');
+var r=JSON.parse(localStorage.getItem('ai-reading')||'{}');for(var k in r)if(/^(text|code|size|spacing|width|justify)$/.test(k))e.dataset[k]=r[k]}catch(e){}</script>
+<link rel="stylesheet" href="../promptuary.css">
+<link rel="stylesheet" href="../kit/kit.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../kit/calm.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Scaling laws","description":"Before you spend ten million on training, you’d like to know what comes out. Surprisingly, you can: the error falls along a straight line, if you draw it on the right paper.","url":"https://ai.promptuary.in/scaling-laws/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Lesson","educationalLevel":"Advanced","timeRequired":"PT9M","dateModified":"2026-12-23","isPartOf":{"@type":"Course","@id":"https://ai.promptuary.in/#course","name":"Promptuary AI","url":"https://ai.promptuary.in/","description":"A free course on AI and data science, from the first line of Python to agents. Lessons with drawings, charts you can move, code that was really run, and quizzes.","provider":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}},"publisher":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}}</script>
+</head>
+<body>
+<a class="skip" href="#page">Skip to content</a>
+<header class="top">
+  <div class="top-start">
+    <button id="menu-button" class="pr-icon-btn" aria-label="Lessons" data-tooltip="Lessons" aria-expanded="false" aria-controls="menu"></button>
+    <a class="lockup" href="../"><img src="../favicon.svg" alt="" width="28" height="28"><b>Promptuary</b><span>AI</span></a>
+  </div>
+  <div class="top-middle"><button id="search-button" class="search-button" aria-haspopup="dialog"></button></div>
+  <div class="top-end">
+    <button id="search-icon" class="pr-icon-btn" aria-label="Search" data-tooltip="Search" aria-haspopup="dialog"></button>
+    <button id="theme-button" class="pr-icon-btn"></button>
+    <button id="settings-button" class="pr-icon-btn" aria-label="Settings" data-tooltip="Settings" aria-haspopup="dialog"></button>
+    <button id="help-button" class="pr-icon-btn" aria-label="Help" data-tooltip="Help" aria-haspopup="dialog"></button>
+  </div>
+</header>
+<div class="frame">
+  <nav id="menu" aria-label="Lessons"></nav>
+  <main id="page" tabindex="-1" class="guide" data-at="scaling-laws">
+<p class="facts" data-still><span>How language models are made</span><span>Advanced</span><span>9 min</span></p>
+<h1>Scaling laws</h1>
+<p class="lead">Before you spend ten million on training, you’d like to know what comes out. Surprisingly, you can: the error falls along a straight line, if you draw it on the right paper.</p>
+<h2 id="the-law">The law</h2>
+<p>The loss follows a <strong>power law</strong> in the number of weights <span class="m"><math><mi>N</mi></math></span>, tokens <span class="m"><math><mi>D</mi></math></span> and computing <span class="m"><math><mi>C</mi></math></span>:</p>
+<div class="maths" tabindex="0" role="region" aria-label="Formula 1"><math display="block" class="tml-display" style="display:block math;"><mrow><mi>L</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>C</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>≈</mo><msub><mi>L</mi><mi>∞</mi></msub><mo>+</mo><mi>a</mi><mspace width="0.1667em"></mspace><msup><mi>C</mi><mrow class="tml-med-pad"><mo form="prefix" stretchy="false" lspace="0em" rspace="0em">−</mo><mi>b</mi></mrow></msup></mrow></math></div>
+<p>On a scale where each step is ten times more, this is almost a straight line over many orders of magnitude. <span class="m"><math><mi>b</mi></math></span> is small. So each further improvement by the same amount costs <em>several times</em> more.</p>
+<live-chart name="scaling" heading="Ten times the computing, one step better"><noscript><p>Ten times the computing, one step better: this chart needs JavaScript.</p></noscript></live-chart>
+<h2 id="how-large-for-how-much">How large for how much?</h2>
+<p>For a transformer, training takes about <span class="m"><math><mrow><mi>C</mi><mo>≈</mo><mn>6</mn><mi>N</mi><mi>D</mi></mrow></math></span> operations. With a fixed budget: a large model with little text, or a small one with much?</p>
+<p><strong>Chinchilla</strong> (2022) found: both should grow together, with about <strong>20 tokens for each weight</strong>. GPT-3 was far too large for its data by this measure.</p>
+<figure class="example"><figcaption><b>Plan a training run</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: Plan a training run"><span class="k">def</span> plan(cards, days, flops_per_card=1e15, busy=<span class="n">0.4</span>, tokens_per_weight=<span class="n">20</span>):
+    compute = cards * days * 86_400 * flops_per_card * busy
+    weights = (compute / (<span class="n">6</span> * tokens_per_weight)) ** <span class="n">0.5</span>           <span class="m"># C = 6·N·D with D = 20·N</span>
+    <span class="k">return</span> compute, weights, tokens_per_weight * weights
+<span class="k">for</span> cards, days <span class="k">in</span> ((<span class="n">8</span>, <span class="n">7</span>), (<span class="n">1000</span>, <span class="n">30</span>), (20_000, <span class="n">90</span>)):
+    c, n, d = plan(cards, days)
+    print(<span class="s">f&#34;{cards:&#62;6} cards, {days:&#62;2} days: {c:.0e} operations → {n / 1e9:5.0f} billion weights, {d / 1e12:5.1f} trillion tokens&#34;</span>)</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: Plan a training run">     8 cards,  7 days: 2e+21 operations →     4 billion weights,   0.1 trillion tokens
+  1000 cards, 30 days: 1e+24 operations →    93 billion weights,   1.9 trillion tokens
+ 20000 cards, 90 days: 6e+25 operations →   720 billion weights,  14.4 trillion tokens</pre></figure>
+<p>Rough numbers, but the right size.</p>
+<h2 id="why-models-get-far-more-text-than-that">Why models get far more text than that</h2>
+<p>Chinchilla minimises the cost of <strong>training</strong>. If a model is then used by millions, a smaller one that was trained for longer is cheaper overall. Many open models get several hundred, even over a thousand, tokens for each weight.</p>
+<h2 id="surprises-on-the-way">Surprises on the way</h2>
+<p>The loss falls smoothly. Abilities can seem to <strong>jump</strong>: long nothing, then suddenly correct arithmetic. Part of this is due to the measure. If ten steps must all be right, and each succeeds with chance <span class="m"><math><mi>p</mi></math></span>, then <span class="m"><math><msup><mi>p</mi><mn class="tml-med-pad">10</mn></msup></math></span> stays near zero for a long time and then shoots up.</p>
+<live-chart name="emergence" heading="A smooth ability looks like a jump"><noscript><p>A smooth ability looks like a jump: this chart needs JavaScript.</p></noscript></live-chart>
+<h2 id="three-ways-to-scale">Three ways to scale</h2>
+<ol>
+<li><strong>More pretraining:</strong> larger models and more data. Good text is getting scarce.</li>
+<li><strong>More <a href="../reasoning-models/">reinforcement</a></strong> afterwards.</li>
+<li><strong>More thinking time</strong> when answering.</li>
+</ol>
+<p>Since about 2024, much of the progress has come from the second and third.</p>
+<quick-check><p>You want the loss to fall by the same amount as with the last tenfold increase in computing. What do you need, roughly?</p><ul><li>The same amount again</li><li right>Again at least ten times as much</li><li>Twice as much</li></ul><div>In a power law, equal steps of improvement cost equal <em>factors</em>, not equal amounts, and with a floor even more.</div></quick-check>
+<h2 id="sources-and-further-reading">Sources and further reading</h2>
+<ul class="links"><li><a href="https://arxiv.org/abs/2001.08361">Kaplan and others: Scaling laws for neural language models</a></li><li><a href="https://arxiv.org/abs/2203.15556">Hoffmann and others: Training compute-optimal large language models (Chinchilla)</a></li><li><a href="https://arxiv.org/abs/2304.15004">Schaeffer and others: Are emergent abilities a mirage?</a></li><li><a href="https://epoch.ai/trends">Epoch AI: Trends in artificial intelligence</a></li></ul>
+<nav class="next" aria-label="Previous and next lesson" data-still><a class="next-link back" href="../pretraining/"><small>Back</small>Pretraining and its data</a><a class="next-link on" href="../sft/"><small>Next</small>Teach it to follow instructions</a></nav>
+</main>
+</div>
+<dialog id="search-dialog" class="palette" aria-label="Search"></dialog>
+<dialog id="settings-dialog" class="settings" aria-labelledby="settings-title"></dialog>
+<dialog id="help-dialog" aria-labelledby="help-title"></dialog>
+<div id="toast" class="toast-area" role="status"></div>
+<noscript><style>.top-middle,.top-end,#menu{display:none}step-diagram,live-chart,try-code{display:block;padding:4px 20px}.frame{display:block}</style></noscript>
+<script type="module" src="../app.js"></script>
+</body>
+</html>

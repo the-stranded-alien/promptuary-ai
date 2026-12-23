@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en" data-facet="amber">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agents that work for hours · AI</title>
+<meta name="description" content="A quick question takes ten seconds. Moving a program to a new version takes a day. For that, a good model isn’t enough. The surroundings decide: people call…">
+<meta name="application-name" content="AI">
+<meta name="apple-mobile-web-app-title" content="AI">
+<meta property="og:site_name" content="Promptuary AI">
+<meta property="og:title" content="Agents that work for hours · Promptuary AI">
+<meta property="og:description" content="A quick question takes ten seconds. Moving a program to a new version takes a day. For that, a good model isn’t enough. The surroundings decide: people call…">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ai.promptuary.in/long-running-agents/">
+<meta property="og:image" content="https://ai.promptuary.in/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Promptuary AI: logo and address">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ai.promptuary.in/long-running-agents/">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<script>try{var t=localStorage.getItem('ai-theme')||'system',c=localStorage.getItem('ai-contrast'),e=document.documentElement,d=e.classList;d.add('js');
+if(t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches))d.add('dark');
+if(t==='sepia')d.add('theme-sepia');
+if(localStorage.getItem('ai-look')==='bold')e.dataset.look='bold';
+if(c?c==='high':matchMedia('(prefers-contrast: more)').matches)d.add('high-contrast');
+var r=JSON.parse(localStorage.getItem('ai-reading')||'{}');for(var k in r)if(/^(text|code|size|spacing|width|justify)$/.test(k))e.dataset[k]=r[k]}catch(e){}</script>
+<link rel="stylesheet" href="../promptuary.css">
+<link rel="stylesheet" href="../kit/kit.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../kit/calm.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Agents that work for hours","description":"A quick question takes ten seconds. Moving a program to a new version takes a day. For that, a good model isn’t enough. The surroundings decide: people call them the harness.","url":"https://ai.promptuary.in/long-running-agents/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Lesson","educationalLevel":"Advanced","timeRequired":"PT9M","dateModified":"2026-12-23","isPartOf":{"@type":"Course","@id":"https://ai.promptuary.in/#course","name":"Promptuary AI","url":"https://ai.promptuary.in/","description":"A free course on AI and data science, from the first line of Python to agents. Lessons with drawings, charts you can move, code that was really run, and quizzes.","provider":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}},"publisher":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}}</script>
+</head>
+<body>
+<a class="skip" href="#page">Skip to content</a>
+<header class="top">
+  <div class="top-start">
+    <button id="menu-button" class="pr-icon-btn" aria-label="Lessons" data-tooltip="Lessons" aria-expanded="false" aria-controls="menu"></button>
+    <a class="lockup" href="../"><img src="../favicon.svg" alt="" width="28" height="28"><b>Promptuary</b><span>AI</span></a>
+  </div>
+  <div class="top-middle"><button id="search-button" class="search-button" aria-haspopup="dialog"></button></div>
+  <div class="top-end">
+    <button id="search-icon" class="pr-icon-btn" aria-label="Search" data-tooltip="Search" aria-haspopup="dialog"></button>
+    <button id="theme-button" class="pr-icon-btn"></button>
+    <button id="settings-button" class="pr-icon-btn" aria-label="Settings" data-tooltip="Settings" aria-haspopup="dialog"></button>
+    <button id="help-button" class="pr-icon-btn" aria-label="Help" data-tooltip="Help" aria-haspopup="dialog"></button>
+  </div>
+</header>
+<div class="frame">
+  <nav id="menu" aria-label="Lessons"></nav>
+  <main id="page" tabindex="-1" class="guide" data-at="long-running-agents">
+<p class="facts" data-still><span>Agentic AI</span><span>Advanced</span><span>9 min</span></p>
+<h1>Agents that work for hours</h1>
+<p class="lead">A quick question takes ten seconds. Moving a program to a new version takes a day. For that, a good model isn’t enough. The <em>surroundings</em> decide: people call them the <strong>harness</strong>.</p>
+<h2 id="what-goes-wrong">What goes wrong</h2>
+<ul>
+<li>The context fills up, and the agent forgets what it was doing.</li>
+<li>It wants everything at once and leaves half-finished work.</li>
+<li>It thinks it’s done when it isn’t.</li>
+<li>The server restarts after six hours.</li>
+</ul>
+<h2 id="shifts-not-marathons">Shifts, not marathons</h2>
+<step-diagram name="shifts" heading="A handover note between shifts"><noscript><p><b>A handover note between shifts</b></p><ol><li>The first shift writes down what it did and what comes next.</li><li>And it leaves the project in a state that works.</li><li>The next one knows nothing. It reads the notes first …</li><li>… and checks whether everything still runs.</li><li>It does <b>one</b> task, tests it, and writes the next note.</li><li>So the work can last for days, although no one remembers more than a shift.</li></ol></noscript></step-diagram>
+<p>Think of workers in shifts. Each new one begins with an <strong>empty head</strong> and finds everything needed on the table:</p>
+<ol>
+<li><strong>A list of tasks</strong> in a file, each with a test and a status.</li>
+<li><strong>Progress notes:</strong> what was done, what comes next, what didn’t work.</li>
+<li><strong>Version control:</strong> a clean state after every finished piece.</li>
+</ol>
+<p>Each shift: read the notes → check that everything still works → do <strong>one</strong> task → test → save → write the note → end.</p>
+<figure class="example"><figcaption><b>Survive a crash</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: Survive a crash"><span class="k">import</span> json, pathlib, tempfile
+folder = pathlib.Path(tempfile.mkdtemp()); book = folder / <span class="s">&#34;progress.json&#34;</span>
+<span class="k">def</span> shift(crash_at=<span class="k">None</span>):
+    state = json.loads(book.read_text()) <span class="k">if</span> book.exists() <span class="k">else</span> {<span class="s">&#34;done&#34;</span>: [], <span class="s">&#34;todo&#34;</span>: [<span class="s">&#34;login&#34;</span>, <span class="s">&#34;cart&#34;</span>, <span class="s">&#34;payment&#34;</span>, <span class="s">&#34;search&#34;</span>]}
+    <span class="k">for</span> task <span class="k">in</span> list(state[<span class="s">&#34;todo&#34;</span>]):
+        <span class="k">if</span> task == crash_at: <span class="k">raise</span> RuntimeError(<span class="s">&#34;server restarted&#34;</span>)
+        state[<span class="s">&#34;todo&#34;</span>].remove(task); state[<span class="s">&#34;done&#34;</span>].append(task)
+        tmp = book.with_suffix(<span class="s">&#34;.tmp&#34;</span>); tmp.write_text(json.dumps(state)); tmp.replace(book)      <span class="m"># all or nothing</span>
+    <span class="k">return</span> state
+<span class="k">try</span>: shift(crash_at=<span class="s">&#34;payment&#34;</span>)
+<span class="k">except</span> RuntimeError <span class="k">as</span> e: print(<span class="s">&#34;crash:&#34;</span>, e, <span class="s">&#34;| saved:&#34;</span>, json.loads(book.read_text())[<span class="s">&#34;done&#34;</span>])
+print(<span class="s">&#34;new shift:&#34;</span>, shift())</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: Survive a crash">crash: server restarted | saved: ['login', 'cart']
+new shift: {'done': ['login', 'cart', 'payment', 'search'], 'todo': []}</pre></figure>
+<h2 id="nothing-twice">Nothing twice</h2>
+<p>After a crash, the last step runs again. If it was a payment, that’s bad. Give each action a <strong>unique key</strong>, so that the other side recognises a repeat (<strong>idempotency</strong>). Tools for <strong>durable execution</strong> (Temporal, DBOS, Restate) record every step and replay it.</p>
+<h2 id="a-check-from-outside">A check from outside</h2>
+<p>The one who did the work shouldn’t be the one who accepts it. Tests, or a second agent with a fresh view and the original task.</p>
+<h2 id="cost-and-time">Cost and time</h2>
+<figure class="example"><figcaption><b>What does it cost until it’s right?</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: What does it cost until it’s right?"><span class="k">def</span> per_success(cost, rate): <span class="k">return</span> cost / rate
+<span class="k">for</span> name, cost, rate <span class="k">in</span> ((<span class="s">&#34;small model&#34;</span>, <span class="n">0.40</span>, <span class="n">0.35</span>), (<span class="s">&#34;medium&#34;</span>, <span class="n">1.20</span>, <span class="n">0.75</span>), (<span class="s">&#34;large&#34;</span>, <span class="n">4.00</span>, <span class="n">0.92</span>)):
+    print(<span class="s">f&#34;{name:&#60;12} ${cost:.2f} a run, {rate:.0%} succeed → ${per_success(cost, rate):.2f} for each success, plus {1 - rate:.0%} failures that someone must notice&#34;</span>)</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: What does it cost until it’s right?">small model  $0.40 a run, 35% succeed → $1.14 for each success, plus 65% failures that someone must notice
+medium       $1.20 a run, 75% succeed → $1.60 for each success, plus 25% failures that someone must notice
+large        $4.00 a run, 92% succeed → $4.35 for each success, plus 8% failures that someone must notice</pre></figure>
+<p>By this sum alone, the small model wins. But it leaves the most failures behind, and the time people spend finding them often costs more than the model.</p>
+<ul>
+<li><a href="../inference/">Caching</a> is worth most here, since the same beginning is read hundreds of times.</li>
+<li>A large model for the plan, small ones for simple steps.</li>
+<li>Limits for steps and money, for each task.</li>
+</ul>
+<h2 id="a-harness-ages">A harness ages</h2>
+<p>Every aid was built because a model couldn’t do something. With each new model, test what you can <strong>take away</strong>.</p>
+<quick-check><p>An agent is to work through 200 tasks overnight. What’s the most important precaution?</p><ul><li>The largest context window</li><li right>Save the state after each task, so a fresh start can carry on</li><li>A longer system prompt</li></ul><div>Something will go wrong during the night. Then only what’s been saved counts.</div></quick-check>
+<h2 id="sources-and-further-reading">Sources and further reading</h2>
+<ul class="links"><li><a href="https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents">Anthropic: Effective harnesses for long-running agents</a></li><li><a href="https://docs.temporal.io/evaluate/understanding-temporal">Temporal: Durable execution</a></li><li><a href="https://metr.org/blog/2025-03-19-measuring-ai-ability-to-complete-long-tasks/">METR: Measuring AI ability to complete long tasks</a></li></ul>
+<nav class="next" aria-label="Previous and next lesson" data-still><a class="next-link back" href="../agent-safety/"><small>Back</small>Safe agents</a><a class="next-link on" href="../mlops-intro/"><small>Next</small>From notebook to product</a></nav>
+</main>
+</div>
+<dialog id="search-dialog" class="palette" aria-label="Search"></dialog>
+<dialog id="settings-dialog" class="settings" aria-labelledby="settings-title"></dialog>
+<dialog id="help-dialog" aria-labelledby="help-title"></dialog>
+<div id="toast" class="toast-area" role="status"></div>
+<noscript><style>.top-middle,.top-end,#menu{display:none}step-diagram,live-chart,try-code{display:block;padding:4px 20px}.frame{display:block}</style></noscript>
+<script type="module" src="../app.js"></script>
+</body>
+</html>

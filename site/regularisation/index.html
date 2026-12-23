@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en" data-facet="amber">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Regularisation: ridge and lasso · AI</title>
+<meta name="description" content="A model that may use any weights will use large ones to chase the noise. Regularisation puts a price on large weights, so the model only uses them when they…">
+<meta name="application-name" content="AI">
+<meta name="apple-mobile-web-app-title" content="AI">
+<meta property="og:site_name" content="Promptuary AI">
+<meta property="og:title" content="Regularisation: ridge and lasso · Promptuary AI">
+<meta property="og:description" content="A model that may use any weights will use large ones to chase the noise. Regularisation puts a price on large weights, so the model only uses them when they…">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ai.promptuary.in/regularisation/">
+<meta property="og:image" content="https://ai.promptuary.in/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Promptuary AI: logo and address">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ai.promptuary.in/regularisation/">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<script>try{var t=localStorage.getItem('ai-theme')||'system',c=localStorage.getItem('ai-contrast'),e=document.documentElement,d=e.classList;d.add('js');
+if(t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches))d.add('dark');
+if(t==='sepia')d.add('theme-sepia');
+if(localStorage.getItem('ai-look')==='bold')e.dataset.look='bold';
+if(c?c==='high':matchMedia('(prefers-contrast: more)').matches)d.add('high-contrast');
+var r=JSON.parse(localStorage.getItem('ai-reading')||'{}');for(var k in r)if(/^(text|code|size|spacing|width|justify)$/.test(k))e.dataset[k]=r[k]}catch(e){}</script>
+<link rel="stylesheet" href="../promptuary.css">
+<link rel="stylesheet" href="../kit/kit.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../kit/calm.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Regularisation: ridge and lasso","description":"A model that may use any weights will use large ones to chase the noise. Regularisation puts a price on large weights, so the model only uses them when they pay off.","url":"https://ai.promptuary.in/regularisation/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Lesson","educationalLevel":"Intermediate","timeRequired":"PT7M","dateModified":"2026-12-23","isPartOf":{"@type":"Course","@id":"https://ai.promptuary.in/#course","name":"Promptuary AI","url":"https://ai.promptuary.in/","description":"A free course on AI and data science, from the first line of Python to agents. Lessons with drawings, charts you can move, code that was really run, and quizzes.","provider":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}},"publisher":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}}</script>
+</head>
+<body>
+<a class="skip" href="#page">Skip to content</a>
+<header class="top">
+  <div class="top-start">
+    <button id="menu-button" class="pr-icon-btn" aria-label="Lessons" data-tooltip="Lessons" aria-expanded="false" aria-controls="menu"></button>
+    <a class="lockup" href="../"><img src="../favicon.svg" alt="" width="28" height="28"><b>Promptuary</b><span>AI</span></a>
+  </div>
+  <div class="top-middle"><button id="search-button" class="search-button" aria-haspopup="dialog"></button></div>
+  <div class="top-end">
+    <button id="search-icon" class="pr-icon-btn" aria-label="Search" data-tooltip="Search" aria-haspopup="dialog"></button>
+    <button id="theme-button" class="pr-icon-btn"></button>
+    <button id="settings-button" class="pr-icon-btn" aria-label="Settings" data-tooltip="Settings" aria-haspopup="dialog"></button>
+    <button id="help-button" class="pr-icon-btn" aria-label="Help" data-tooltip="Help" aria-haspopup="dialog"></button>
+  </div>
+</header>
+<div class="frame">
+  <nav id="menu" aria-label="Lessons"></nav>
+  <main id="page" tabindex="-1" class="guide" data-at="regularisation">
+<p class="facts" data-still><span>Machine learning</span><span>Intermediate</span><span>7 min</span></p>
+<h1>Regularisation: ridge and lasso</h1>
+<p class="lead">A model that may use any weights will use large ones to chase the noise. Regularisation puts a price on large weights, so the model only uses them when they pay off.</p>
+<h2 id="add-a-penalty">Add a penalty</h2>
+<div class="maths" tabindex="0" role="region" aria-label="Formula 1"><math display="block" class="tml-display" style="display:block math;"><mrow><mi>L</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>𝐰</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><mrow><munder><munder><mrow><mfrac><mn>1</mn><mi>n</mi></mfrac><mrow><munder><mo movablelimits="false">∑</mo><mi>i</mi></munder></mrow><msup><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msub><mi>y</mi><mi>i</mi></msub><mo>−</mo><msup><mi>𝐰</mi><mi>⊤</mi></msup><msub><mi>𝐱</mi><mi>i</mi></msub><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mn>2</mn></msup></mrow><mo stretchy="true" style="math-depth:0;">⏟</mo></munder><mtext>fit the data</mtext></munder></mrow><mo>+</mo><mrow><munder><munder><mrow><mi>λ</mi><mspace width="0.1667em"></mspace><mrow><mi mathvariant="normal">Ω</mi><mspace></mspace></mrow><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>𝐰</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow><mo stretchy="true" style="math-depth:0;">⏟</mo></munder><mtext>keep it simple</mtext></munder></mrow></mrow></math></div>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Penalty <span class="m"><math><mrow><mi mathvariant="normal">Ω</mi><mspace></mspace></mrow></math></span></th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Ridge</strong> (L2)</td>
+<td><span class="m"><math><mrow><mo movablelimits="false">∑</mo><msubsup><mi>w</mi><mi>j</mi><mn class="tml-med-pad">2</mn></msubsup></mrow></math></span></td>
+<td>Makes all weights smaller. Shares between similar features</td>
+</tr>
+<tr>
+<td><strong>Lasso</strong> (L1)</td>
+<td><span class="m"><math><mrow><mo movablelimits="false">∑</mo><mrow><mo fence="true" form="prefix" stretchy="false">|</mo><msub><mi>w</mi><mi>j</mi></msub><mo fence="true" form="postfix" stretchy="false">|</mo></mrow></mrow></math></span></td>
+<td>Sets many weights to exactly <strong>zero</strong>: it chooses features</td>
+</tr>
+<tr>
+<td><strong>Elastic net</strong></td>
+<td>a mix of both</td>
+<td>Chooses, but keeps groups of similar features together</td>
+</tr>
+</tbody>
+</table></div>
+<p><span class="m"><math><mi>λ</mi></math></span> is the strength (<code>alpha</code> in scikit-learn). At 0, nothing changes. If it is very large, only the mean is left. Find it with <a href="../validation/">cross-validation</a>.</p>
+<live-chart name="ridge-lasso" heading="Weights as the penalty grows"><noscript><p>Weights as the penalty grows: this chart needs JavaScript.</p></noscript></live-chart>
+<h2 id="why-does-the-lasso-reach-zero">Why does the lasso reach zero?</h2>
+<p>Think of a budget for the weights. For ridge, the allowed region is a circle. For the lasso, it is a diamond with corners on the axes. The best solution on the edge often sits at a corner, where some weights are zero. Another way to see it: near zero, the L2 penalty has almost no slope, so it stops pushing. The L1 penalty pushes with the same strength all the way.</p>
+<figure class="example"><figcaption><b>100 features, 5 of them matter</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: 100 features, 5 of them matter"><span class="k">import</span> numpy <span class="k">as</span> np
+<span class="k">from</span> sklearn.linear_model <span class="k">import</span> LassoCV, LinearRegression, RidgeCV
+<span class="k">from</span> sklearn.model_selection <span class="k">import</span> train_test_split
+rng = np.random.default_rng(<span class="n">0</span>)
+X = rng.normal(size=(<span class="n">150</span>, <span class="n">100</span>))
+y = X[:, :<span class="n">5</span>] @ [<span class="n">4</span>, -<span class="n">3</span>, <span class="n">2</span>, <span class="n">2</span>, -<span class="n">1</span>] + rng.normal(<span class="n">0</span>, <span class="n">1</span>, <span class="n">150</span>)
+a, b, c, d = train_test_split(X, y, random_state=<span class="n">0</span>)
+<span class="k">for</span> model <span class="k">in</span> (LinearRegression(), RidgeCV(np.logspace(-<span class="n">2</span>, <span class="n">3</span>, <span class="n">30</span>)), LassoCV(random_state=<span class="n">0</span>)):
+    model.fit(a, c)
+    print(<span class="s">f&#34;{type(model).__name__:&#60;17} test R² {model.score(b, d):.2f}, weights that are not zero: {(np.abs(model.coef_) &#62; 1e-6).sum()}&#34;</span>)</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: 100 features, 5 of them matter">LinearRegression  test R² 0.38, weights that are not zero: 100
+RidgeCV           test R² 0.88, weights that are not zero: 100
+LassoCV           test R² 0.97, weights that are not zero: 19</pre></figure>
+<h2 id="scale-first">Scale first</h2>
+<p>The penalty compares sizes of weights. If one feature is in metres and another in kilometres, the comparison is unfair. Always scale before you regularise, and don’t penalise the intercept. (scikit-learn leaves it out by itself.)</p>
+<h2 id="it-s-everywhere">It’s everywhere</h2>
+<p>Regularisation is anything that stops a model from learning the noise:</p>
+<ul>
+<li>Limiting the depth of a <a href="../decision-trees/">tree</a></li>
+<li><strong>Stopping early,</strong> when the validation error starts to rise</li>
+<li><a href="../dl-regularisation/">Dropout, augmentation and weight decay</a> in neural networks</li>
+<li>A prior in <a href="../estimation/">Bayesian estimation</a>: ridge is a normal prior, the lasso a Laplace prior</li>
+</ul>
+<quick-check><p>You have 500 features and believe that only a few matter. You want a model you can explain. What do you use?</p><ul><li>Ridge</li><li right>Lasso</li><li>No regularisation</li></ul><div>The lasso sets the weights of useless features to zero, so a short list remains.</div></quick-check>
+<h2 id="sources-and-further-reading">Sources and further reading</h2>
+<ul class="links"><li><a href="https://www.statlearning.com/">An Introduction to Statistical Learning, chapter 6</a></li><li><a href="https://hastie.su.domains/ElemStatLearn/">The Elements of Statistical Learning, chapter 3, free online</a></li><li><a href="https://scikit-learn.org/stable/modules/linear_model.html">scikit-learn: Ridge and lasso</a></li></ul>
+<nav class="next" aria-label="Previous and next lesson" data-still><a class="next-link back" href="../regression-metrics/"><small>Back</small>Measure a regression</a><a class="next-link on" href="../knn/"><small>Next</small>Nearest neighbours</a></nav>
+</main>
+</div>
+<dialog id="search-dialog" class="palette" aria-label="Search"></dialog>
+<dialog id="settings-dialog" class="settings" aria-labelledby="settings-title"></dialog>
+<dialog id="help-dialog" aria-labelledby="help-title"></dialog>
+<div id="toast" class="toast-area" role="status"></div>
+<noscript><style>.top-middle,.top-end,#menu{display:none}step-diagram,live-chart,try-code{display:block;padding:4px 20px}.frame{display:block}</style></noscript>
+<script type="module" src="../app.js"></script>
+</body>
+</html>

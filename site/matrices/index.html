@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en" data-facet="amber">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matrices · AI</title>
+<meta name="description" content="A matrix is a table of numbers. It is also a machine: put a vector in, get another vector out. A neural network is mostly a row of such machines.">
+<meta name="application-name" content="AI">
+<meta name="apple-mobile-web-app-title" content="AI">
+<meta property="og:site_name" content="Promptuary AI">
+<meta property="og:title" content="Matrices · Promptuary AI">
+<meta property="og:description" content="A matrix is a table of numbers. It is also a machine: put a vector in, get another vector out. A neural network is mostly a row of such machines.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ai.promptuary.in/matrices/">
+<meta property="og:image" content="https://ai.promptuary.in/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Promptuary AI: logo and address">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ai.promptuary.in/matrices/">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<script>try{var t=localStorage.getItem('ai-theme')||'system',c=localStorage.getItem('ai-contrast'),e=document.documentElement,d=e.classList;d.add('js');
+if(t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches))d.add('dark');
+if(t==='sepia')d.add('theme-sepia');
+if(localStorage.getItem('ai-look')==='bold')e.dataset.look='bold';
+if(c?c==='high':matchMedia('(prefers-contrast: more)').matches)d.add('high-contrast');
+var r=JSON.parse(localStorage.getItem('ai-reading')||'{}');for(var k in r)if(/^(text|code|size|spacing|width|justify)$/.test(k))e.dataset[k]=r[k]}catch(e){}</script>
+<link rel="stylesheet" href="../promptuary.css">
+<link rel="stylesheet" href="../kit/kit.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../kit/calm.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Matrices","description":"A matrix is a table of numbers. It is also a machine: put a vector in, get another vector out. A neural network is mostly a row of such machines.","url":"https://ai.promptuary.in/matrices/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Lesson","educationalLevel":"Beginner","timeRequired":"PT10M","dateModified":"2026-12-23","isPartOf":{"@type":"Course","@id":"https://ai.promptuary.in/#course","name":"Promptuary AI","url":"https://ai.promptuary.in/","description":"A free course on AI and data science, from the first line of Python to agents. Lessons with drawings, charts you can move, code that was really run, and quizzes.","provider":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}},"publisher":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}}</script>
+</head>
+<body>
+<a class="skip" href="#page">Skip to content</a>
+<header class="top">
+  <div class="top-start">
+    <button id="menu-button" class="pr-icon-btn" aria-label="Lessons" data-tooltip="Lessons" aria-expanded="false" aria-controls="menu"></button>
+    <a class="lockup" href="../"><img src="../favicon.svg" alt="" width="28" height="28"><b>Promptuary</b><span>AI</span></a>
+  </div>
+  <div class="top-middle"><button id="search-button" class="search-button" aria-haspopup="dialog"></button></div>
+  <div class="top-end">
+    <button id="search-icon" class="pr-icon-btn" aria-label="Search" data-tooltip="Search" aria-haspopup="dialog"></button>
+    <button id="theme-button" class="pr-icon-btn"></button>
+    <button id="settings-button" class="pr-icon-btn" aria-label="Settings" data-tooltip="Settings" aria-haspopup="dialog"></button>
+    <button id="help-button" class="pr-icon-btn" aria-label="Help" data-tooltip="Help" aria-haspopup="dialog"></button>
+  </div>
+</header>
+<div class="frame">
+  <nav id="menu" aria-label="Lessons"></nav>
+  <main id="page" tabindex="-1" class="guide" data-at="matrices">
+<p class="facts" data-still><span>Maths you will use</span><span>Beginner</span><span>10 min</span></p>
+<h1>Matrices</h1>
+<p class="lead">A matrix is a table of numbers. It is also a machine: put a vector in, get another vector out. A neural network is mostly a row of such machines.</p>
+<h2 id="multiplication">Multiplication</h2>
+<p>To multiply matrix <span class="m"><math><mi>A</mi></math></span> by vector <span class="m"><math><mi>𝐱</mi></math></span>, take the dot product of each <strong>row</strong> of <span class="m"><math><mi>A</mi></math></span> with <span class="m"><math><mi>𝐱</mi></math></span>. For two matrices, do that with every column of the second one.</p>
+<div class="maths" tabindex="0" role="region" aria-label="Formula 1"><math display="block" class="tml-display" style="display:block math;"><mrow><msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>A</mi><mi>B</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>=</mo><mrow><munder><mo movablelimits="false">∑</mo><mi>k</mi></munder></mrow><msub><mi>A</mi><mrow><mi>i</mi><mi>k</mi></mrow></msub><msub><mi>B</mi><mrow><mi>k</mi><mi>j</mi></mrow></msub></mrow></math></div>
+<p>The inner sizes must match and disappear: <span class="m"><math><mrow><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>m</mi><mo>×</mo><mi>n</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>n</mi><mo>×</mo><mi>p</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>m</mi><mo>×</mo><mi>p</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math></span>. The order matters: <span class="m"><math><mrow><mi>A</mi><mi>B</mi></mrow></math></span> is usually not <span class="m"><math><mrow><mi>B</mi><mi>A</mi></mrow></math></span>.</p>
+<step-diagram name="matrix-multiply" heading="One number of the result at a time"><noscript><p><b>One number of the result at a time</b></p><ol><li>Row 1 with column 1: multiply in pairs, then add.</li><li>The same row with column 2.</li><li>Now row 2 with column 1.</li><li>And row 2 with column 2. Each number is one dot product.</li></ol></noscript></step-diagram>
+<figure class="example"><figcaption><b>A whole table of predictions in one step</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: A whole table of predictions in one step"><span class="k">import</span> numpy <span class="k">as</span> np
+
+flats = np.array([[<span class="n">70</span>, <span class="n">3</span>], [<span class="n">45</span>, <span class="n">1</span>], [<span class="n">120</span>, <span class="n">5</span>]])      <span class="m"># 3 flats: square metres, rooms</span>
+weights = np.array([[<span class="n">2.0</span>], [<span class="n">10.0</span>]])                 <span class="m"># euros a month for each</span>
+base = <span class="n">150</span>
+print((flats @ weights + base).ravel())             <span class="m"># (3, 2) @ (2, 1) = (3, 1)</span></pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: A whole table of predictions in one step">[320. 250. 440.]</pre></figure>
+<h2 id="what-a-matrix-does-to-space">What a matrix does to space</h2>
+<p>A matrix moves every point, and keeps straight lines straight. It can stretch, turn, mirror or squash. The columns tell you where the two basic arrows <span class="m"><math><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>1</mn><mo separator="true">,</mo><mn>0</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></math></span> and <span class="m"><math><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>0</mn><mo separator="true">,</mo><mn>1</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></math></span> land. Everything else follows from that.</p>
+<live-chart name="matrix-moves" heading="What a 2 × 2 matrix does to a square"><noscript><p>What a 2 × 2 matrix does to a square: this chart needs JavaScript.</p></noscript></live-chart>
+<p>The <strong>determinant</strong> says how much areas grow. If it is 0, the matrix squashes space flat. That can’t be undone, so there is no <strong>inverse</strong>.</p>
+<h2 id="words-you-will-meet">Words you will meet</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Word</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Transpose</strong> <span class="m"><math><msup><mi>A</mi><mi class="tml-lrg-pad">⊤</mi></msup></math></span></td>
+<td>Rows and columns swapped</td>
+</tr>
+<tr>
+<td><strong>Identity</strong> <span class="m"><math><mi>I</mi></math></span></td>
+<td>Changes nothing, like multiplying by 1</td>
+</tr>
+<tr>
+<td><strong>Inverse</strong> <span class="m"><math><msup><mi>A</mi><mrow class="tml-lrg-pad"><mo form="prefix" stretchy="false" lspace="0em" rspace="0em">−</mo><mn>1</mn></mrow></msup></math></span></td>
+<td>Undoes <span class="m"><math><mi>A</mi></math></span>: <span class="m"><math><mrow><msup><mi>A</mi><mrow class="tml-lrg-pad"><mo form="prefix" stretchy="false" lspace="0em" rspace="0em">−</mo><mn>1</mn></mrow></msup><mi>A</mi><mo>=</mo><mi>I</mi></mrow></math></span></td>
+</tr>
+<tr>
+<td><strong>Rank</strong></td>
+<td>How many directions are left after the machine has worked. A matrix with low rank can be stored in much less space. <a href="../lora/">LoRA</a> uses that</td>
+</tr>
+<tr>
+<td><strong>Symmetric</strong></td>
+<td><span class="m"><math><mrow><mi>A</mi><mo>=</mo><msup><mi>A</mi><mi class="tml-lrg-pad">⊤</mi></msup></mrow></math></span>, like a table of distances</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="solving-equations">Solving equations</h2>
+<p>In linear regression, we look for the weights <span class="m"><math><mi>𝐰</mi></math></span> that make <span class="m"><math><mrow><mi>X</mi><mi>𝐰</mi></mrow></math></span> as close as possible to <span class="m"><math><mi>𝐲</mi></math></span>. The answer has a formula, the <strong>normal equation</strong>:</p>
+<div class="maths" tabindex="0" role="region" aria-label="Formula 2"><math display="block" class="tml-display" style="display:block math;"><mrow><mi>𝐰</mi><mo>=</mo><msup><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msup><mi>X</mi><mi class="tml-med-pad">⊤</mi></msup><mi>X</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mrow><mo form="prefix" stretchy="false" lspace="0em" rspace="0em">−</mo><mn>1</mn></mrow></msup><msup><mi>X</mi><mi class="tml-med-pad">⊤</mi></msup><mi>𝐲</mi></mrow></math></div>
+<figure class="example"><figcaption><b>The formula, and the better way</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: The formula, and the better way"><span class="k">import</span> numpy <span class="k">as</span> np
+rng = np.random.default_rng(<span class="n">1</span>)
+X = np.c_[np.ones(<span class="n">50</span>), rng.uniform(<span class="n">20</span>, <span class="n">120</span>, <span class="n">50</span>)]      <span class="m"># a column of ones for the base price</span>
+y = X @ np.array([<span class="n">150</span>, <span class="n">9</span>]) + rng.normal(<span class="n">0</span>, <span class="n">20</span>, <span class="n">50</span>)
+print(np.linalg.inv(X.T @ X) @ X.T @ y)               <span class="m"># the formula</span>
+print(np.linalg.lstsq(X, y, rcond=<span class="k">None</span>)[<span class="n">0</span>])           <span class="m"># safer with rounding errors</span></pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: The formula, and the better way">[146.72044242   9.0177845 ]
+[146.72044242   9.0177845 ]</pre></figure>
+<p>In code, avoid <code>inv</code>. <code>np.linalg.solve</code> and <code>lstsq</code> are faster and more exact.</p>
+<quick-check><p>A has the shape (32, 10) and B the shape (10, 4). What is the shape of <code>A @ B</code>?</p><ul><li right>(32, 4)</li><li>(10, 10)</li><li>(4, 32)</li></ul><div>The two inner tens must match, and they disappear.</div></quick-check>
+<h2 id="sources-and-further-reading">Sources and further reading</h2>
+<ul class="links"><li><a href="https://www.3blue1brown.com/lessons/linear-transformations">3Blue1Brown: Linear transformations and matrices</a></li><li><a href="https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/">MIT 18.06: Linear Algebra, Gilbert Strang</a></li><li><a href="https://immersivemath.com/ila/">Immersive Linear Algebra</a></li></ul>
+<nav class="next" aria-label="Previous and next lesson" data-still><a class="next-link back" href="../vectors/"><small>Back</small>Vectors</a><a class="next-link on" href="../eigen-svd/"><small>Next</small>Eigenvectors and the SVD</a></nav>
+</main>
+</div>
+<dialog id="search-dialog" class="palette" aria-label="Search"></dialog>
+<dialog id="settings-dialog" class="settings" aria-labelledby="settings-title"></dialog>
+<dialog id="help-dialog" aria-labelledby="help-title"></dialog>
+<div id="toast" class="toast-area" role="status"></div>
+<noscript><style>.top-middle,.top-end,#menu{display:none}step-diagram,live-chart,try-code{display:block;padding:4px 20px}.frame{display:block}</style></noscript>
+<script type="module" src="../app.js"></script>
+</body>
+</html>

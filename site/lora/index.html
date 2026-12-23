@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en" data-facet="amber">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LoRA: fine-tune on one graphics card · AI</title>
+<meta name="description" content="Training all weights of a 7-billion model needs over 100 GB. LoRA changes less than 1% of the numbers, fits on a home computer, and is nearly as good.">
+<meta name="application-name" content="AI">
+<meta name="apple-mobile-web-app-title" content="AI">
+<meta property="og:site_name" content="Promptuary AI">
+<meta property="og:title" content="LoRA: fine-tune on one graphics card · Promptuary AI">
+<meta property="og:description" content="Training all weights of a 7-billion model needs over 100 GB. LoRA changes less than 1% of the numbers, fits on a home computer, and is nearly as good.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ai.promptuary.in/lora/">
+<meta property="og:image" content="https://ai.promptuary.in/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Promptuary AI: logo and address">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ai.promptuary.in/lora/">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<script>try{var t=localStorage.getItem('ai-theme')||'system',c=localStorage.getItem('ai-contrast'),e=document.documentElement,d=e.classList;d.add('js');
+if(t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches))d.add('dark');
+if(t==='sepia')d.add('theme-sepia');
+if(localStorage.getItem('ai-look')==='bold')e.dataset.look='bold';
+if(c?c==='high':matchMedia('(prefers-contrast: more)').matches)d.add('high-contrast');
+var r=JSON.parse(localStorage.getItem('ai-reading')||'{}');for(var k in r)if(/^(text|code|size|spacing|width|justify)$/.test(k))e.dataset[k]=r[k]}catch(e){}</script>
+<link rel="stylesheet" href="../promptuary.css">
+<link rel="stylesheet" href="../kit/kit.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../kit/calm.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"LoRA: fine-tune on one graphics card","description":"Training all weights of a 7-billion model needs over 100 GB. LoRA changes less than 1% of the numbers, fits on a home computer, and is nearly as good.","url":"https://ai.promptuary.in/lora/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Lesson","educationalLevel":"Intermediate","timeRequired":"PT7M","dateModified":"2026-12-23","isPartOf":{"@type":"Course","@id":"https://ai.promptuary.in/#course","name":"Promptuary AI","url":"https://ai.promptuary.in/","description":"A free course on AI and data science, from the first line of Python to agents. Lessons with drawings, charts you can move, code that was really run, and quizzes.","provider":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}},"publisher":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}}</script>
+</head>
+<body>
+<a class="skip" href="#page">Skip to content</a>
+<header class="top">
+  <div class="top-start">
+    <button id="menu-button" class="pr-icon-btn" aria-label="Lessons" data-tooltip="Lessons" aria-expanded="false" aria-controls="menu"></button>
+    <a class="lockup" href="../"><img src="../favicon.svg" alt="" width="28" height="28"><b>Promptuary</b><span>AI</span></a>
+  </div>
+  <div class="top-middle"><button id="search-button" class="search-button" aria-haspopup="dialog"></button></div>
+  <div class="top-end">
+    <button id="search-icon" class="pr-icon-btn" aria-label="Search" data-tooltip="Search" aria-haspopup="dialog"></button>
+    <button id="theme-button" class="pr-icon-btn"></button>
+    <button id="settings-button" class="pr-icon-btn" aria-label="Settings" data-tooltip="Settings" aria-haspopup="dialog"></button>
+    <button id="help-button" class="pr-icon-btn" aria-label="Help" data-tooltip="Help" aria-haspopup="dialog"></button>
+  </div>
+</header>
+<div class="frame">
+  <nav id="menu" aria-label="Lessons"></nav>
+  <main id="page" tabindex="-1" class="guide" data-at="lora">
+<p class="facts" data-still><span>How language models are made</span><span>Intermediate</span><span>7 min</span></p>
+<h1>LoRA: fine-tune on one graphics card</h1>
+<p class="lead">Training all weights of a 7-billion model needs over 100 GB. LoRA changes less than 1% of the numbers, fits on a home computer, and is nearly as good.</p>
+<h2 id="the-idea">The idea</h2>
+<p>Leave the large matrix <span class="m"><math><mi>W</mi></math></span> frozen. Learn only a small <strong>change</strong>, and force it to have a low <a href="../eigen-svd/">rank</a>:</p>
+<div class="maths" tabindex="0" role="region" aria-label="Formula 1"><math display="block" class="tml-display" style="display:block math;"><mrow><msup><mi>W</mi><mo lspace="0em" rspace="0em" class="tml-prime">′</mo></msup><mo>=</mo><mi>W</mi><mo>+</mo><mfrac><mi>α</mi><mi>r</mi></mfrac><mi>B</mi><mi>A</mi><mspace width="2em"></mspace><mi>A</mi><mo lspace="0.2222em" rspace="0.2222em">:</mo><mi>r</mi><mo>×</mo><mi>n</mi><mo separator="true">,</mo><mspace width="1em"></mspace><mi>B</mi><mo lspace="0.2222em" rspace="0.2222em">:</mo><mi>m</mi><mo>×</mo><mi>r</mi></mrow></math></div>
+<p>With <span class="m"><math><mrow><mi>m</mi><mo>=</mo><mi>n</mi><mo>=</mo><mn>4,096</mn></mrow></math></span> and <span class="m"><math><mrow><mi>r</mi><mo>=</mo><mn>16</mn></mrow></math></span>, that is 131,072 numbers instead of 16.8 million.</p>
+<step-diagram name="lora" heading="A narrow detour beside the frozen matrix"><noscript><p><b>A narrow detour beside the frozen matrix</b></p><ol><li>The large matrix stays as it is. <b>Frozen</b>.</li><li>Its result goes on as before.</li><li>Beside it runs a small detour. A squeezes 4,096 numbers down to 16.</li><li>B makes 4,096 of them again.</li><li>Both are added. Only A and B are trained: 131,072 numbers instead of 16.8 million.</li></ol></noscript></step-diagram>
+<p><span class="m"><math><mi>B</mi></math></span> starts at zero, so at first nothing changes.</p>
+<figure class="example"><figcaption><b>LoRA in ten lines</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: LoRA in ten lines"><span class="k">import</span> torch
+<span class="k">from</span> torch <span class="k">import</span> nn
+<span class="k">class</span> LoRA(nn.Module):
+    <span class="k">def</span> __init__(self, layer, r=<span class="n">16</span>, alpha=<span class="n">32</span>):
+        super().__init__()
+        self.layer, self.scale = layer.requires_grad_(<span class="k">False</span>), alpha / r
+        self.A = nn.Parameter(torch.randn(r, layer.in_features) / r)
+        self.B = nn.Parameter(torch.zeros(layer.out_features, r))
+    <span class="k">def</span> forward(self, x): <span class="k">return</span> self.layer(x) + (x @ self.A.T @ self.B.T) * self.scale
+    <span class="k">def</span> merge(self): self.layer.weight.data += self.B @ self.A * self.scale; <span class="k">return</span> self.layer
+torch.manual_seed(<span class="n">0</span>)
+layer = LoRA(nn.Linear(<span class="n">4096</span>, <span class="n">4096</span>, bias=<span class="k">False</span>)); x = torch.randn(<span class="n">2</span>, <span class="n">4096</span>)
+print(<span class="s">&#34;unchanged at the start:&#34;</span>, torch.equal(layer(x), layer.layer(x)))
+trained = sum(p.numel() <span class="k">for</span> p <span class="k">in</span> layer.parameters() <span class="k">if</span> p.requires_grad)
+print(<span class="s">f&#34;trainable: {trained:,} of {4096 ** 2 + trained:,} = {trained / (4096 ** 2 + trained):.2%}&#34;</span>)
+layer.B.data.normal_(<span class="n">0</span>, .<span class="n">01</span>); before = layer(x); print(<span class="s">&#34;merged gives the same:&#34;</span>, torch.allclose(before, layer.merge()(x), atol=1e-<span class="n">3</span>))</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: LoRA in ten lines">unchanged at the start: True
+trainable: 131,072 of 16,908,288 = 0.78%
+merged gives the same: True</pre></figure>
+<h2 id="why-is-that-enough">Why is that enough?</h2>
+<p>The changes that a model needs for a new task lie in few directions. It already has the abilities, and you’re turning a few knobs.</p>
+<h2 id="practical">Practical</h2>
+<ul>
+<li><strong>Rank:</strong> 8 to 32 for style and format, 64 and more for larger tasks.</li>
+<li><strong>Where:</strong> all linear layers, including the feed-forward ones. That is better than attention alone.</li>
+<li><strong>Learning rate:</strong> higher than for full training, about 1e-4 to 2e-4.</li>
+<li><strong>Use:</strong> merge it into the weights for full speed, or keep it apart. One base model can then serve hundreds of adapters, one for each customer.</li>
+</ul>
+<h2 id="qlora">QLoRA</h2>
+<p>Store the frozen part in <a href="../quantisation/">4 bits</a> and train the adapters in 16. Then a 7-billion model needs less than 10 GB, and even 70 billion fit on one large card.</p>
+<h2 id="limits">Limits</h2>
+<p>LoRA changes habits well. For very much new knowledge or a new language, full training is better. And note: even harmless fine-tuning can weaken the model’s trained caution. Test safety afterwards.</p>
+<quick-check><p>Why does B start with zeros?</p><ul><li>To save memory</li><li right>So that the model behaves exactly as before at the start of training</li><li>Because A is random</li></ul><div>B · A = 0, so the change is zero. Training starts from the good model, not from a disturbed one.</div></quick-check>
+<h2 id="sources-and-further-reading">Sources and further reading</h2>
+<ul class="links"><li><a href="https://arxiv.org/abs/2106.09685">Hu and others: LoRA</a></li><li><a href="https://arxiv.org/abs/2305.14314">Dettmers and others: QLoRA</a></li><li><a href="https://huggingface.co/docs/peft/index">Hugging Face: PEFT documentation</a></li><li><a href="https://thinkingmachines.ai/blog/lora/">Thinking Machines: LoRA without regret</a></li></ul>
+<nav class="next" aria-label="Previous and next lesson" data-still><a class="next-link back" href="../sft/"><small>Back</small>Teach it to follow instructions</a><a class="next-link on" href="../rlhf/"><small>Next</small>Learn from preferences: RLHF and DPO</a></nav>
+</main>
+</div>
+<dialog id="search-dialog" class="palette" aria-label="Search"></dialog>
+<dialog id="settings-dialog" class="settings" aria-labelledby="settings-title"></dialog>
+<dialog id="help-dialog" aria-labelledby="help-title"></dialog>
+<div id="toast" class="toast-area" role="status"></div>
+<noscript><style>.top-middle,.top-end,#menu{display:none}step-diagram,live-chart,try-code{display:block;padding:4px 20px}.frame{display:block}</style></noscript>
+<script type="module" src="../app.js"></script>
+</body>
+</html>

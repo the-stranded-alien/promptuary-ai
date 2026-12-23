@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en" data-facet="amber">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tell a story with data · AI</title>
+<meta name="description" content="Your analysis changes something only if somebody understands it and acts. That is a skill of its own, and it can be learned.">
+<meta name="application-name" content="AI">
+<meta name="apple-mobile-web-app-title" content="AI">
+<meta property="og:site_name" content="Promptuary AI">
+<meta property="og:title" content="Tell a story with data · Promptuary AI">
+<meta property="og:description" content="Your analysis changes something only if somebody understands it and acts. That is a skill of its own, and it can be learned.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ai.promptuary.in/storytelling/">
+<meta property="og:image" content="https://ai.promptuary.in/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Promptuary AI: logo and address">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ai.promptuary.in/storytelling/">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<script>try{var t=localStorage.getItem('ai-theme')||'system',c=localStorage.getItem('ai-contrast'),e=document.documentElement,d=e.classList;d.add('js');
+if(t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches))d.add('dark');
+if(t==='sepia')d.add('theme-sepia');
+if(localStorage.getItem('ai-look')==='bold')e.dataset.look='bold';
+if(c?c==='high':matchMedia('(prefers-contrast: more)').matches)d.add('high-contrast');
+var r=JSON.parse(localStorage.getItem('ai-reading')||'{}');for(var k in r)if(/^(text|code|size|spacing|width|justify)$/.test(k))e.dataset[k]=r[k]}catch(e){}</script>
+<link rel="stylesheet" href="../promptuary.css">
+<link rel="stylesheet" href="../kit/kit.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../kit/calm.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Tell a story with data","description":"Your analysis changes something only if somebody understands it and acts. That is a skill of its own, and it can be learned.","url":"https://ai.promptuary.in/storytelling/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Lesson","educationalLevel":"Beginner","timeRequired":"PT5M","dateModified":"2026-12-23","isPartOf":{"@type":"Course","@id":"https://ai.promptuary.in/#course","name":"Promptuary AI","url":"https://ai.promptuary.in/","description":"A free course on AI and data science, from the first line of Python to agents. Lessons with drawings, charts you can move, code that was really run, and quizzes.","provider":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}},"publisher":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}}</script>
+</head>
+<body>
+<a class="skip" href="#page">Skip to content</a>
+<header class="top">
+  <div class="top-start">
+    <button id="menu-button" class="pr-icon-btn" aria-label="Lessons" data-tooltip="Lessons" aria-expanded="false" aria-controls="menu"></button>
+    <a class="lockup" href="../"><img src="../favicon.svg" alt="" width="28" height="28"><b>Promptuary</b><span>AI</span></a>
+  </div>
+  <div class="top-middle"><button id="search-button" class="search-button" aria-haspopup="dialog"></button></div>
+  <div class="top-end">
+    <button id="search-icon" class="pr-icon-btn" aria-label="Search" data-tooltip="Search" aria-haspopup="dialog"></button>
+    <button id="theme-button" class="pr-icon-btn"></button>
+    <button id="settings-button" class="pr-icon-btn" aria-label="Settings" data-tooltip="Settings" aria-haspopup="dialog"></button>
+    <button id="help-button" class="pr-icon-btn" aria-label="Help" data-tooltip="Help" aria-haspopup="dialog"></button>
+  </div>
+</header>
+<div class="frame">
+  <nav id="menu" aria-label="Lessons"></nav>
+  <main id="page" tabindex="-1" class="guide" data-at="storytelling">
+<p class="facts" data-still><span>Working with data</span><span>Beginner</span><span>5 min</span></p>
+<h1>Tell a story with data</h1>
+<p class="lead">Your analysis changes something only if somebody understands it and acts. That is a skill of its own, and it can be learned.</p>
+<h2 id="begin-with-the-end">Begin with the end</h2>
+<p>Before you open a chart tool, finish this sentence: <em>“After this, I want … to do … because …”</em> If you can’t, you are still exploring.</p>
+<p>Then put the answer <strong>first</strong>. “We should drop free delivery below 20 euros: it costs 40,000 a month and doesn’t bring new customers.” People who agree can stop there. People who doubt will read on.</p>
+<h2 id="one-chart-one-message">One chart, one message</h2>
+<ul>
+<li><strong>The title says the message.</strong> Not “Sales by month” but “Sales fell after the price change in May”.</li>
+<li><strong>Grey out the rest.</strong> Use one strong colour for what matters.</li>
+<li><strong>Label directly</strong> on the line, instead of a legend that sends the eyes back and forth.</li>
+<li><strong>Remove</strong> 3D effects, heavy grids, and decimals that nobody needs.</li>
+<li><strong>Give a comparison.</strong> “5,400 orders” means nothing. “5,400, up from 4,100 last year” does.</li>
+</ul>
+<live-chart name="story-chart" heading="The same numbers, twice"><noscript><p>The same numbers, twice: this chart needs JavaScript.</p></noscript></live-chart>
+<h2 id="don-t-mislead">Don’t mislead</h2>
+<ul>
+<li>Cutting the axis of a bar chart makes small differences look huge.</li>
+<li>Two different y axes on one chart can show any relation you like.</li>
+<li>Choosing the start date chooses the trend.</li>
+<li>An average without its spread hides the uncertainty.</li>
+</ul>
+<p>Ask yourself: would I be embarrassed if the reader saw the raw data?</p>
+<h2 id="numbers-people-can-feel">Numbers people can feel</h2>
+<p>“0.3% error rate” says little. “3 of 1,000 patients get the wrong result, about one a day” says a lot. Natural frequencies (3 of 1,000) are easier to understand than percentages of percentages.</p>
+<h2 id="talking-to-people-who-decide">Talking to people who decide</h2>
+<ol>
+<li>The recommendation, in one sentence.</li>
+<li>The two or three facts behind it.</li>
+<li>How sure you are, and what could prove you wrong.</li>
+<li>What it costs, and what happens if you do nothing.</li>
+<li>The method: in the appendix, unless they ask.</li>
+</ol>
+<quick-check><p>Which title is best for a chart?</p><ul><li>Monthly churn rate, 2024 to 2026</li><li>Churn analysis</li><li right>Customers who call support twice are three times as likely to leave</li></ul><div>It tells the reader what to see. The other two only say what is drawn.</div></quick-check>
+<h2 id="sources-and-further-reading">Sources and further reading</h2>
+<ul class="links"><li><a href="https://www.storytellingwithdata.com/">Storytelling with Data</a></li><li><a href="https://clauswilke.com/dataviz/">Claus Wilke: Fundamentals of Data Visualization</a></li><li><a href="https://developers.google.com/tech-writing">Google: Technical writing courses</a></li></ul>
+<nav class="next" aria-label="Previous and next lesson" data-still><a class="next-link back" href="../features/"><small>Back</small>Make good features</a><a class="next-link on" href="../big-data/"><small>Next</small>Data that doesn’t fit</a></nav>
+</main>
+</div>
+<dialog id="search-dialog" class="palette" aria-label="Search"></dialog>
+<dialog id="settings-dialog" class="settings" aria-labelledby="settings-title"></dialog>
+<dialog id="help-dialog" aria-labelledby="help-title"></dialog>
+<div id="toast" class="toast-area" role="status"></div>
+<noscript><style>.top-middle,.top-end,#menu{display:none}step-diagram,live-chart,try-code{display:block;padding:4px 20px}.frame{display:block}</style></noscript>
+<script type="module" src="../app.js"></script>
+</body>
+</html>

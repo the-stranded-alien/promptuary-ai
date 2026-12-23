@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en" data-facet="amber">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Speech and sound · AI</title>
+<meta name="description" content="Sound is air pressure, measured 16,000 times a second or more. For a computer, that is a very long row of numbers. The trick is to turn it into a picture.">
+<meta name="application-name" content="AI">
+<meta name="apple-mobile-web-app-title" content="AI">
+<meta property="og:site_name" content="Promptuary AI">
+<meta property="og:title" content="Speech and sound · Promptuary AI">
+<meta property="og:description" content="Sound is air pressure, measured 16,000 times a second or more. For a computer, that is a very long row of numbers. The trick is to turn it into a picture.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ai.promptuary.in/speech/">
+<meta property="og:image" content="https://ai.promptuary.in/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Promptuary AI: logo and address">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ai.promptuary.in/speech/">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<script>try{var t=localStorage.getItem('ai-theme')||'system',c=localStorage.getItem('ai-contrast'),e=document.documentElement,d=e.classList;d.add('js');
+if(t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches))d.add('dark');
+if(t==='sepia')d.add('theme-sepia');
+if(localStorage.getItem('ai-look')==='bold')e.dataset.look='bold';
+if(c?c==='high':matchMedia('(prefers-contrast: more)').matches)d.add('high-contrast');
+var r=JSON.parse(localStorage.getItem('ai-reading')||'{}');for(var k in r)if(/^(text|code|size|spacing|width|justify)$/.test(k))e.dataset[k]=r[k]}catch(e){}</script>
+<link rel="stylesheet" href="../promptuary.css">
+<link rel="stylesheet" href="../kit/kit.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../kit/calm.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Speech and sound","description":"Sound is air pressure, measured 16,000 times a second or more. For a computer, that is a very long row of numbers. The trick is to turn it into a picture.","url":"https://ai.promptuary.in/speech/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Lesson","educationalLevel":"Intermediate","timeRequired":"PT7M","dateModified":"2026-12-23","isPartOf":{"@type":"Course","@id":"https://ai.promptuary.in/#course","name":"Promptuary AI","url":"https://ai.promptuary.in/","description":"A free course on AI and data science, from the first line of Python to agents. Lessons with drawings, charts you can move, code that was really run, and quizzes.","provider":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}},"publisher":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}}</script>
+</head>
+<body>
+<a class="skip" href="#page">Skip to content</a>
+<header class="top">
+  <div class="top-start">
+    <button id="menu-button" class="pr-icon-btn" aria-label="Lessons" data-tooltip="Lessons" aria-expanded="false" aria-controls="menu"></button>
+    <a class="lockup" href="../"><img src="../favicon.svg" alt="" width="28" height="28"><b>Promptuary</b><span>AI</span></a>
+  </div>
+  <div class="top-middle"><button id="search-button" class="search-button" aria-haspopup="dialog"></button></div>
+  <div class="top-end">
+    <button id="search-icon" class="pr-icon-btn" aria-label="Search" data-tooltip="Search" aria-haspopup="dialog"></button>
+    <button id="theme-button" class="pr-icon-btn"></button>
+    <button id="settings-button" class="pr-icon-btn" aria-label="Settings" data-tooltip="Settings" aria-haspopup="dialog"></button>
+    <button id="help-button" class="pr-icon-btn" aria-label="Help" data-tooltip="Help" aria-haspopup="dialog"></button>
+  </div>
+</header>
+<div class="frame">
+  <nav id="menu" aria-label="Lessons"></nav>
+  <main id="page" tabindex="-1" class="guide" data-at="speech">
+<p class="facts" data-still><span>Language and speech</span><span>Intermediate</span><span>7 min</span></p>
+<h1>Speech and sound</h1>
+<p class="lead">Sound is air pressure, measured 16,000 times a second or more. For a computer, that is a very long row of numbers. The trick is to turn it into a picture.</p>
+<h2 id="the-spectrogram">The spectrogram</h2>
+<p>Cut the sound into windows of about 25 milliseconds. In each, measure how strong every frequency is (<strong>Fourier transform</strong>). Put the columns next to each other: time runs to the right, pitch goes up, and brightness shows strength.</p>
+<p>The <strong>mel scale</strong> arranges the pitches as our ears hear them: fine steps low down, coarse ones high up. A mel spectrogram is an image, so <a href="../convolution/">vision networks</a> and transformers can read it.</p>
+<figure class="example"><figcaption><b>Find the note</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: Find the note"><span class="k">import</span> numpy <span class="k">as</span> np
+rate = 16_000
+t = np.arange(rate) / rate
+sound = np.sin(<span class="n">2</span> * np.pi * <span class="n">440</span> * t) + <span class="n">0.5</span> * np.sin(<span class="n">2</span> * np.pi * <span class="n">880</span> * t) + np.random.default_rng(<span class="n">0</span>).normal(<span class="n">0</span>, <span class="n">0.5</span>, rate)
+strength = np.abs(np.fft.rfft(sound)); pitch = np.fft.rfftfreq(rate, <span class="n">1</span> / rate)
+print(<span class="s">&#34;strongest frequencies:&#34;</span>, sorted(pitch[np.argsort(strength)[-<span class="n">2</span>:]].tolist()), <span class="s">&#34;Hz&#34;</span>)</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: Find the note">strongest frequencies: [440.0, 880.0] Hz</pre></figure>
+<p>440 Hz is the note A, found even under strong noise.</p>
+<h2 id="speech-to-text">Speech to text</h2>
+<ul>
+<li><strong>CTC:</strong> the network says a letter, or “nothing”, for each short window. Then repeated letters and blanks are removed: <code>hh-e-ll-lo</code> → <code>hello</code>.</li>
+<li><strong>Encoder–decoder:</strong> one part listens, the other writes. <strong>Whisper</strong> works like this. It was trained on 680,000 hours of sound from the web, in many languages.</li>
+<li><strong>Self-supervised:</strong> <strong>wav2vec 2.0</strong> learns from sound without text, by filling in hidden parts, and then needs only minutes of labelled speech.</li>
+</ul>
+<p>The measure is the <strong>word error rate</strong>: (wrong + missing + extra words) / words spoken. It can be over 100%.</p>
+<figure class="example"><figcaption><b>Text from a recording</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: Text from a recording"><span class="k">from</span> transformers <span class="k">import</span> pipeline
+listen = pipeline(<span class="s">&#34;automatic-speech-recognition&#34;</span>, model=<span class="s">&#34;openai/whisper-small&#34;</span>)
+print(listen(<span class="s">&#34;meeting.mp3&#34;</span>, return_timestamps=<span class="k">True</span>)[<span class="s">&#34;text&#34;</span>])</pre></figure>
+<p><strong>Careful:</strong> in silence or music, such models sometimes invent whole sentences. Cut out silence first, with voice activity detection.</p>
+<h2 id="text-to-speech">Text to speech</h2>
+<p>Text → spectrogram or sound tokens → sound. The last step is done by a <strong>vocoder</strong>. Newer systems treat sound as tokens, like words, and write them with a language model. A few seconds of a voice are enough to copy it. That is helpful for people who lose their voice, and dangerous in the hands of fraudsters. Copy a voice only with the person’s consent.</p>
+<h2 id="talking-in-real-time">Talking in real time</h2>
+<p>People expect an answer within about half a second. A chain of <em>speech to text → language model → text to speech</em> adds up delays, so one streams all parts at once. <strong>Speech-to-speech</strong> models skip the text, and also hear tone and hesitation. The hardest part is often: has the person finished, or are they just thinking?</p>
+<h2 id="other-sounds">Other sounds</h2>
+<p>Machines that are about to fail, birds, coughs, glass breaking. The recipe stays the same: spectrogram, pretrained network, a few hundred examples.</p>
+<quick-check><p>Someone says “the cat sat”. The system writes “a cat sat down”. What is the word error rate?</p><ul><li>33%</li><li right>67%</li><li>50%</li></ul><div>One wrong word (a) and one extra word (down), for three words spoken: 2 / 3.</div></quick-check>
+<h2 id="sources-and-further-reading">Sources and further reading</h2>
+<ul class="links"><li><a href="https://arxiv.org/abs/2212.04356">Radford and others: Whisper</a></li><li><a href="https://huggingface.co/learn/audio-course/chapter0/introduction">Hugging Face: Audio course</a></li><li><a href="https://arxiv.org/abs/2006.11477">Baevski and others: wav2vec 2.0</a></li><li><a href="https://distill.pub/2017/ctc/">Sequence modeling with CTC</a></li></ul>
+<nav class="next" aria-label="Previous and next lesson" data-still><a class="next-link back" href="../nlp-tasks/"><small>Back</small>The classic language tasks</a><a class="next-link on" href="../self-attention/"><small>Next</small>Self-attention</a></nav>
+</main>
+</div>
+<dialog id="search-dialog" class="palette" aria-label="Search"></dialog>
+<dialog id="settings-dialog" class="settings" aria-labelledby="settings-title"></dialog>
+<dialog id="help-dialog" aria-labelledby="help-title"></dialog>
+<div id="toast" class="toast-area" role="status"></div>
+<noscript><style>.top-middle,.top-end,#menu{display:none}step-diagram,live-chart,try-code{display:block;padding:4px 20px}.frame{display:block}</style></noscript>
+<script type="module" src="../app.js"></script>
+</body>
+</html>

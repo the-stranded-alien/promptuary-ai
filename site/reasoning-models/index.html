@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en" data-facet="amber">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reasoning models · AI</title>
+<meta name="description" content="Ask someone for 17 × 24. Shouting a number at once goes wrong. Thinking for a moment works. Models have learned the same: write down the thoughts first, then…">
+<meta name="application-name" content="AI">
+<meta name="apple-mobile-web-app-title" content="AI">
+<meta property="og:site_name" content="Promptuary AI">
+<meta property="og:title" content="Reasoning models · Promptuary AI">
+<meta property="og:description" content="Ask someone for 17 × 24. Shouting a number at once goes wrong. Thinking for a moment works. Models have learned the same: write down the thoughts first, then…">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ai.promptuary.in/reasoning-models/">
+<meta property="og:image" content="https://ai.promptuary.in/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Promptuary AI: logo and address">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ai.promptuary.in/reasoning-models/">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<script>try{var t=localStorage.getItem('ai-theme')||'system',c=localStorage.getItem('ai-contrast'),e=document.documentElement,d=e.classList;d.add('js');
+if(t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches))d.add('dark');
+if(t==='sepia')d.add('theme-sepia');
+if(localStorage.getItem('ai-look')==='bold')e.dataset.look='bold';
+if(c?c==='high':matchMedia('(prefers-contrast: more)').matches)d.add('high-contrast');
+var r=JSON.parse(localStorage.getItem('ai-reading')||'{}');for(var k in r)if(/^(text|code|size|spacing|width|justify)$/.test(k))e.dataset[k]=r[k]}catch(e){}</script>
+<link rel="stylesheet" href="../promptuary.css">
+<link rel="stylesheet" href="../kit/kit.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../kit/calm.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Reasoning models","description":"Ask someone for 17 × 24. Shouting a number at once goes wrong. Thinking for a moment works. Models have learned the same: write down the thoughts first, then answer.","url":"https://ai.promptuary.in/reasoning-models/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Lesson","educationalLevel":"Advanced","timeRequired":"PT9M","dateModified":"2026-12-23","isPartOf":{"@type":"Course","@id":"https://ai.promptuary.in/#course","name":"Promptuary AI","url":"https://ai.promptuary.in/","description":"A free course on AI and data science, from the first line of Python to agents. Lessons with drawings, charts you can move, code that was really run, and quizzes.","provider":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}},"publisher":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}}</script>
+</head>
+<body>
+<a class="skip" href="#page">Skip to content</a>
+<header class="top">
+  <div class="top-start">
+    <button id="menu-button" class="pr-icon-btn" aria-label="Lessons" data-tooltip="Lessons" aria-expanded="false" aria-controls="menu"></button>
+    <a class="lockup" href="../"><img src="../favicon.svg" alt="" width="28" height="28"><b>Promptuary</b><span>AI</span></a>
+  </div>
+  <div class="top-middle"><button id="search-button" class="search-button" aria-haspopup="dialog"></button></div>
+  <div class="top-end">
+    <button id="search-icon" class="pr-icon-btn" aria-label="Search" data-tooltip="Search" aria-haspopup="dialog"></button>
+    <button id="theme-button" class="pr-icon-btn"></button>
+    <button id="settings-button" class="pr-icon-btn" aria-label="Settings" data-tooltip="Settings" aria-haspopup="dialog"></button>
+    <button id="help-button" class="pr-icon-btn" aria-label="Help" data-tooltip="Help" aria-haspopup="dialog"></button>
+  </div>
+</header>
+<div class="frame">
+  <nav id="menu" aria-label="Lessons"></nav>
+  <main id="page" tabindex="-1" class="guide" data-at="reasoning-models">
+<p class="facts" data-still><span>How language models are made</span><span>Advanced</span><span>9 min</span></p>
+<h1>Reasoning models</h1>
+<p class="lead">Ask someone for 17 × 24. Shouting a number at once goes wrong. Thinking for a moment works. Models have learned the same: write down the thoughts first, then answer.</p>
+<h2 id="thinking-out-loud">Thinking out loud</h2>
+<p>A model has a fixed amount of computing for each token. Hard tasks need more. If it writes intermediate steps, it gets more computing time, and can build on what is written. This is a <strong>chain of thought</strong>.</p>
+<p>At first, one simply asked for it: “think step by step”. <strong>Reasoning models</strong> are <em>trained</em> for it. They try, notice mistakes, go back and check, sometimes over many thousands of tokens.</p>
+<h2 id="how-they-learn-it">How they learn it</h2>
+<p>By <a href="../policy-gradients/">reinforcement</a> on tasks whose result can be <strong>checked automatically</strong>: mathematics with a known answer, code with tests.</p>
+<step-diagram name="grpo" heading="Many attempts, one check"><noscript><p><b>Many attempts, one check</b></p><ol><li>One task, several attempts. Because of the randomness, they differ.</li><li>The check is plain code: compare the result.</li><li>This attempt calculated in steps, and was right.</li><li>Guessed, and wrong.</li><li>Right attempts were better than the <b>average of the group</b>: more of those. Nobody told the model to calculate in steps.</li></ol></noscript></step-diagram>
+<ol>
+<li>Give a task and let the model make, say, 16 attempts.</li>
+<li>Check: right or wrong?</li>
+<li>Make the right attempts more likely and the wrong ones less.</li>
+</ol>
+<p>Nobody shows it <em>how</em> to think. DeepSeek-R1-Zero developed rechecking and new attempts by itself, from the result alone.</p>
+<p><strong>GRPO</strong> is the usual method. As a baseline, it takes the <strong>average of the group</strong>, so it needs no value network:</p>
+<div class="maths" tabindex="0" role="region" aria-label="Formula 1"><math display="block" class="tml-display" style="display:block math;"><mrow><msub><mi>A</mi><mi>i</mi></msub><mo>=</mo><mfrac><mrow><msub><mi>r</mi><mi>i</mi></msub><mo>−</mo><mtext>mean</mtext><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>r</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow><mrow><mtext>std</mtext><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>r</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></mfrac></mrow></math></div>
+<figure class="example"><figcaption><b>GRPO in miniature</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: GRPO in miniature"><span class="k">import</span> torch
+torch.manual_seed(<span class="n">0</span>)
+ways = [<span class="s">&#34;guess at once&#34;</span>, <span class="s">&#34;work it out&#34;</span>, <span class="s">&#34;work it out and check&#34;</span>]
+succeeds = torch.tensor([<span class="n">0.20</span>, <span class="n">0.60</span>, <span class="n">0.85</span>])                       <span class="m"># the model doesn’t know these numbers</span>
+score = torch.tensor([<span class="n">2.0</span>, <span class="n">0.0</span>, -<span class="n">1.0</span>], requires_grad=<span class="k">True</span>)        <span class="m"># at first, it mostly guesses</span>
+opt = torch.optim.Adam([score], <span class="n">0.05</span>)
+<span class="k">for</span> step <span class="k">in</span> range(<span class="n">301</span>):
+    p = torch.distributions.Categorical(logits=score)
+    <span class="k">if</span> step % <span class="n">100</span> == <span class="n">0</span>: print(<span class="s">f&#34;step {step:&#62;3}:&#34;</span>, {w: round(q, <span class="n">2</span>) <span class="k">for</span> w, q <span class="k">in</span> zip(ways, p.probs.tolist())})
+    a = p.sample((<span class="n">16</span>,)); r = (torch.rand(<span class="n">16</span>) &#60; succeeds[a]).float()
+    advantage = (r - r.mean()) / (r.std() + 1e-<span class="n">6</span>)
+    loss = -(p.log_prob(a) * advantage).mean(); opt.zero_grad(); loss.backward(); opt.step()</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: GRPO in miniature">step   0: {'guess at once': 0.84, 'work it out': 0.11, 'work it out and check': 0.04}
+step 100: {'guess at once': 0.01, 'work it out': 0.07, 'work it out and check': 0.92}
+step 200: {'guess at once': 0.0, 'work it out': 0.01, 'work it out and check': 0.99}
+step 300: {'guess at once': 0.0, 'work it out': 0.01, 'work it out and check': 0.99}</pre></figure>
+<h2 id="more-time-better-answers">More time, better answers</h2>
+<p>Ability can now be bought at answering time: longer thinking, or several attempts with a vote (<strong>self-consistency</strong>), or a checker that picks the best. Many models let you set the effort.</p>
+<live-chart name="majority" heading="A vote over several attempts"><noscript><p>A vote over several attempts: this chart needs JavaScript.</p></noscript></live-chart>
+<h2 id="when-does-it-help">When does it help?</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Helps</th>
+<th>Hardly helps, or hurts</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mathematics, code, logic, planning</td>
+<td>Simple facts</td>
+</tr>
+<tr>
+<td>Several conditions at once</td>
+<td>Short, clear tasks</td>
+</tr>
+<tr>
+<td>Checking one’s own work</td>
+<td>When answers must come instantly</td>
+</tr>
+</tbody>
+</table></div>
+<p>Thinking costs money and time. Don’t use the highest level for everything.</p>
+<h2 id="can-you-trust-the-written-thoughts">Can you trust the written thoughts?</h2>
+<p>Not entirely. Studies show that the visible reasoning doesn’t always contain what really decided the answer. It’s a useful clue, not proof. And if you <em>punish</em> certain thoughts in training, the model may learn to hide them instead of leaving them. That is why many researchers advise against it.</p>
+<quick-check><p>Why are mathematics and code so popular for training reasoning?</p><ul><li>Because they are short</li><li right>Because a result can be checked automatically, so millions of attempts can be graded</li><li>Because there’s no other data</li></ul><div>A clear, cheap, hard-to-fool check is what reinforcement needs. For essays, that is much harder.</div></quick-check>
+<h2 id="sources-and-further-reading">Sources and further reading</h2>
+<ul class="links"><li><a href="https://arxiv.org/abs/2501.12948">DeepSeek-R1</a></li><li><a href="https://arxiv.org/abs/2402.03300">Shao and others: DeepSeekMath (GRPO)</a></li><li><a href="https://arxiv.org/abs/2201.11903">Wei and others: Chain-of-thought prompting</a></li><li><a href="https://arxiv.org/abs/2505.05410">Chen and others: Reasoning models don’t always say what they think</a></li><li><a href="https://github.com/rasbt/reasoning-from-scratch">Raschka: Reasoning from scratch</a></li></ul>
+<nav class="next" aria-label="Previous and next lesson" data-still><a class="next-link back" href="../rlhf/"><small>Back</small>Learn from preferences: RLHF and DPO</a><a class="next-link on" href="../quantisation/"><small>Next</small>Smaller numbers: quantisation</a></nav>
+</main>
+</div>
+<dialog id="search-dialog" class="palette" aria-label="Search"></dialog>
+<dialog id="settings-dialog" class="settings" aria-labelledby="settings-title"></dialog>
+<dialog id="help-dialog" aria-labelledby="help-title"></dialog>
+<div id="toast" class="toast-area" role="status"></div>
+<noscript><style>.top-middle,.top-end,#menu{display:none}step-diagram,live-chart,try-code{display:block;padding:4px 20px}.frame{display:block}</style></noscript>
+<script type="module" src="../app.js"></script>
+</body>
+</html>

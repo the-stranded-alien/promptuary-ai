@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en" data-facet="amber">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Word embeddings · AI</title>
+<meta name="description" content="“You shall know a word by the company it keeps.” Words that appear in similar places have similar meanings. From this idea come vectors in which “cash” lies…">
+<meta name="application-name" content="AI">
+<meta name="apple-mobile-web-app-title" content="AI">
+<meta property="og:site_name" content="Promptuary AI">
+<meta property="og:title" content="Word embeddings · Promptuary AI">
+<meta property="og:description" content="“You shall know a word by the company it keeps.” Words that appear in similar places have similar meanings. From this idea come vectors in which “cash” lies…">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ai.promptuary.in/word-embeddings/">
+<meta property="og:image" content="https://ai.promptuary.in/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Promptuary AI: logo and address">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ai.promptuary.in/word-embeddings/">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<script>try{var t=localStorage.getItem('ai-theme')||'system',c=localStorage.getItem('ai-contrast'),e=document.documentElement,d=e.classList;d.add('js');
+if(t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches))d.add('dark');
+if(t==='sepia')d.add('theme-sepia');
+if(localStorage.getItem('ai-look')==='bold')e.dataset.look='bold';
+if(c?c==='high':matchMedia('(prefers-contrast: more)').matches)d.add('high-contrast');
+var r=JSON.parse(localStorage.getItem('ai-reading')||'{}');for(var k in r)if(/^(text|code|size|spacing|width|justify)$/.test(k))e.dataset[k]=r[k]}catch(e){}</script>
+<link rel="stylesheet" href="../promptuary.css">
+<link rel="stylesheet" href="../kit/kit.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../kit/calm.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Word embeddings","description":"“You shall know a word by the company it keeps.” Words that appear in similar places have similar meanings. From this idea come vectors in which “cash” lies next to “money”.","url":"https://ai.promptuary.in/word-embeddings/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Lesson","educationalLevel":"Beginner","timeRequired":"PT7M","dateModified":"2026-12-23","isPartOf":{"@type":"Course","@id":"https://ai.promptuary.in/#course","name":"Promptuary AI","url":"https://ai.promptuary.in/","description":"A free course on AI and data science, from the first line of Python to agents. Lessons with drawings, charts you can move, code that was really run, and quizzes.","provider":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}},"publisher":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}}</script>
+</head>
+<body>
+<a class="skip" href="#page">Skip to content</a>
+<header class="top">
+  <div class="top-start">
+    <button id="menu-button" class="pr-icon-btn" aria-label="Lessons" data-tooltip="Lessons" aria-expanded="false" aria-controls="menu"></button>
+    <a class="lockup" href="../"><img src="../favicon.svg" alt="" width="28" height="28"><b>Promptuary</b><span>AI</span></a>
+  </div>
+  <div class="top-middle"><button id="search-button" class="search-button" aria-haspopup="dialog"></button></div>
+  <div class="top-end">
+    <button id="search-icon" class="pr-icon-btn" aria-label="Search" data-tooltip="Search" aria-haspopup="dialog"></button>
+    <button id="theme-button" class="pr-icon-btn"></button>
+    <button id="settings-button" class="pr-icon-btn" aria-label="Settings" data-tooltip="Settings" aria-haspopup="dialog"></button>
+    <button id="help-button" class="pr-icon-btn" aria-label="Help" data-tooltip="Help" aria-haspopup="dialog"></button>
+  </div>
+</header>
+<div class="frame">
+  <nav id="menu" aria-label="Lessons"></nav>
+  <main id="page" tabindex="-1" class="guide" data-at="word-embeddings">
+<p class="facts" data-still><span>Language and speech</span><span>Beginner</span><span>7 min</span></p>
+<h1>Word embeddings</h1>
+<p class="lead">“You shall know a word by the company it keeps.” Words that appear in similar places have similar meanings. From this idea come vectors in which “cash” lies next to “money”.</p>
+<h2 id="from-one-hot-to-dense">From one-hot to dense</h2>
+<p>With one column for each word, all words are equally different. An <strong>embedding</strong> gives each word a few hundred numbers, learned so that similar words get similar vectors.</p>
+<h2 id="word2vec-learn-by-guessing-neighbours">Word2vec: learn by guessing neighbours</h2>
+<p>Take a word and predict the words around it (<strong>skip-gram</strong>). To do this well, words with similar neighbours need similar vectors. Comparing with the whole vocabulary would be too slow, so one compares each true neighbour with a few random words: <strong>negative sampling</strong>.</p>
+<figure class="example"><figcaption><b>Word vectors from counts</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: Word vectors from counts"><span class="k">import</span> numpy <span class="k">as</span> np
+text = <span class="m">&#34;&#34;&#34;the king rules the land . the queen rules the land . the king wears a crown . the queen wears a crown .
+the dog chases the cat . the cat chases the mouse . a dog eats meat . a cat eats fish . the dog sleeps . the cat sleeps&#34;&#34;&#34;</span>.split()
+words = sorted(set(text)); at = {w: i <span class="k">for</span> i, w <span class="k">in</span> enumerate(words)}
+count = np.zeros((len(words),) * <span class="n">2</span>)
+<span class="k">for</span> i, w <span class="k">in</span> enumerate(text):
+    <span class="k">for</span> j <span class="k">in</span> range(max(<span class="n">0</span>, i - <span class="n">2</span>), min(len(text), i + <span class="n">3</span>)):
+        <span class="k">if</span> i != j: count[at[w], at[text[j]]] += <span class="n">1</span>
+expected = count.sum(<span class="n">1</span>, keepdims=<span class="k">True</span>) * count.sum(<span class="n">0</span>) / count.sum()
+pmi = np.log(np.maximum(count, 1e-<span class="n">9</span>) / expected).clip(<span class="n">0</span>)            <span class="m"># more often together than by chance?</span>
+U, s, _ = np.linalg.svd(pmi); vectors = U[:, :<span class="n">5</span>] * s[:<span class="n">5</span>]
+sim = <span class="k">lambda</span> a, b: vectors[at[a]] @ vectors[at[b]] / np.linalg.norm(vectors[at[a]]) / np.linalg.norm(vectors[at[b]])
+print(<span class="s">f&#34;king–queen {sim(&#39;king&#39;, &#39;queen&#39;):.2f} | dog–cat {sim(&#39;dog&#39;, &#39;cat&#39;):.2f} | king–cat {sim(&#39;king&#39;, &#39;cat&#39;):.2f}&#34;</span>)</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: Word vectors from counts">king–queen 1.00 | dog–cat 0.92 | king–cat 0.08</pre></figure>
+<p>Counting and squeezing with an SVD gives nearly the same as word2vec. <strong>GloVe</strong> is built on this insight.</p>
+<h2 id="directions-have-meaning">Directions have meaning</h2>
+<p>In good vectors, <em>king − man + woman</em> lands near <em>queen</em>. The direction from “man” to “woman” is roughly the same for many pairs, and so is the one from country to capital.</p>
+<live-chart name="word-map" heading="Meaning as a direction"><noscript><p>Meaning as a direction: this chart needs JavaScript.</p></noscript></live-chart>
+<p>It’s a nice picture and not magic: such tests usually forbid the input words as answers. And the vectors learn prejudice as well: <em>doctor − man + woman</em> has been <em>nurse</em>.</p>
+<h2 id="one-vector-for-each-word-isn-t-enough">One vector for each word isn’t enough</h2>
+<p>The “bank” of a river and the “bank” with money share one vector. The next step was to let the vector depend on the sentence. First with recurrent networks (<strong>ELMo</strong>), then with <a href="../model-families/">transformers</a> (<strong>BERT</strong>). Today, one uses <strong>sentence embeddings</strong> that turn whole passages into one vector. They are the base of <a href="../embeddings-search/">search by meaning</a>.</p>
+<p>The idea itself is everywhere: products, users, cities, molecules. Whenever you have categories, a network can learn vectors for them.</p>
+<quick-check><p>Why do “cash” and “money” get similar vectors?</p><ul><li>They have similar letters</li><li right>They appear in similar surroundings</li><li>A dictionary says so</li></ul><div>The training sees only neighbours. Similar neighbours lead to similar vectors.</div></quick-check>
+<h2 id="sources-and-further-reading">Sources and further reading</h2>
+<ul class="links"><li><a href="https://arxiv.org/abs/1301.3781">Mikolov and others: Efficient estimation of word representations</a></li><li><a href="https://jalammar.github.io/illustrated-word2vec/">Jay Alammar: The illustrated word2vec</a></li><li><a href="https://arxiv.org/abs/1607.06520">Bolukbasi and others: Man is to computer programmer as woman is to homemaker?</a></li></ul>
+<nav class="next" aria-label="Previous and next lesson" data-still><a class="next-link back" href="../text-as-numbers/"><small>Back</small>Turn text into numbers</a><a class="next-link on" href="../rnn/"><small>Next</small>Recurrent networks</a></nav>
+</main>
+</div>
+<dialog id="search-dialog" class="palette" aria-label="Search"></dialog>
+<dialog id="settings-dialog" class="settings" aria-labelledby="settings-title"></dialog>
+<dialog id="help-dialog" aria-labelledby="help-title"></dialog>
+<div id="toast" class="toast-area" role="status"></div>
+<noscript><style>.top-middle,.top-end,#menu{display:none}step-diagram,live-chart,try-code{display:block;padding:4px 20px}.frame{display:block}</style></noscript>
+<script type="module" src="../app.js"></script>
+</body>
+</html>

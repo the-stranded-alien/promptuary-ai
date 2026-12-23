@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en" data-facet="amber">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What is AI? · AI</title>
+<meta name="description" content="Artificial intelligence is software that does things we would call clever if a person did them: recognising a face, translating a sentence, planning a route…">
+<meta name="application-name" content="AI">
+<meta name="apple-mobile-web-app-title" content="AI">
+<meta property="og:site_name" content="Promptuary AI">
+<meta property="og:title" content="What is AI? · Promptuary AI">
+<meta property="og:description" content="Artificial intelligence is software that does things we would call clever if a person did them: recognising a face, translating a sentence, planning a route…">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ai.promptuary.in/what-is-ai/">
+<meta property="og:image" content="https://ai.promptuary.in/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Promptuary AI: logo and address">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ai.promptuary.in/what-is-ai/">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<script>try{var t=localStorage.getItem('ai-theme')||'system',c=localStorage.getItem('ai-contrast'),e=document.documentElement,d=e.classList;d.add('js');
+if(t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches))d.add('dark');
+if(t==='sepia')d.add('theme-sepia');
+if(localStorage.getItem('ai-look')==='bold')e.dataset.look='bold';
+if(c?c==='high':matchMedia('(prefers-contrast: more)').matches)d.add('high-contrast');
+var r=JSON.parse(localStorage.getItem('ai-reading')||'{}');for(var k in r)if(/^(text|code|size|spacing|width|justify)$/.test(k))e.dataset[k]=r[k]}catch(e){}</script>
+<link rel="stylesheet" href="../promptuary.css">
+<link rel="stylesheet" href="../kit/kit.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../kit/calm.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"What is AI?","description":"Artificial intelligence is software that does things we would call clever if a person did them: recognising a face, translating a sentence, planning a route. Most of it today works by learning from examples.","url":"https://ai.promptuary.in/what-is-ai/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Lesson","educationalLevel":"Beginner","timeRequired":"PT9M","dateModified":"2026-12-23","isPartOf":{"@type":"Course","@id":"https://ai.promptuary.in/#course","name":"Promptuary AI","url":"https://ai.promptuary.in/","description":"A free course on AI and data science, from the first line of Python to agents. Lessons with drawings, charts you can move, code that was really run, and quizzes.","provider":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}},"publisher":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}}</script>
+</head>
+<body>
+<a class="skip" href="#page">Skip to content</a>
+<header class="top">
+  <div class="top-start">
+    <button id="menu-button" class="pr-icon-btn" aria-label="Lessons" data-tooltip="Lessons" aria-expanded="false" aria-controls="menu"></button>
+    <a class="lockup" href="../"><img src="../favicon.svg" alt="" width="28" height="28"><b>Promptuary</b><span>AI</span></a>
+  </div>
+  <div class="top-middle"><button id="search-button" class="search-button" aria-haspopup="dialog"></button></div>
+  <div class="top-end">
+    <button id="search-icon" class="pr-icon-btn" aria-label="Search" data-tooltip="Search" aria-haspopup="dialog"></button>
+    <button id="theme-button" class="pr-icon-btn"></button>
+    <button id="settings-button" class="pr-icon-btn" aria-label="Settings" data-tooltip="Settings" aria-haspopup="dialog"></button>
+    <button id="help-button" class="pr-icon-btn" aria-label="Help" data-tooltip="Help" aria-haspopup="dialog"></button>
+  </div>
+</header>
+<div class="frame">
+  <nav id="menu" aria-label="Lessons"></nav>
+  <main id="page" tabindex="-1" class="guide" data-at="what-is-ai">
+<p class="facts" data-still><span>The big picture</span><span>Beginner</span><span>9 min</span></p>
+<h1>What is AI?</h1>
+<p class="lead">Artificial intelligence is software that does things we would call clever if a person did them: recognising a face, translating a sentence, planning a route. Most of it today works by learning from examples.</p>
+<h2 id="rules-or-examples">Rules or examples</h2>
+<p>There are two ways to make a computer do something clever.</p>
+<p><strong>Write the rules.</strong> A person thinks about the problem and writes them down: <em>if the mail contains “lottery”, it is spam.</em> This works for chess openings and tax forms. It fails for spam, because spammers change their words, and for photos, because nobody can write down what a cat looks like in numbers.</p>
+<p><strong>Show examples.</strong> You collect ten thousand mails that people have marked as spam or not. A program looks for patterns that separate the two groups. Nobody writes the rules. This is <strong>machine learning</strong>.</p>
+<step-diagram name="rules-or-examples" heading="Two ways to build a spam filter"><noscript><p><b>Two ways to build a spam filter</b></p><ol><li><b>Writing rules.</b> You think of a sign of spam and write it down.</li><li>A new trick appears: “w0n” instead of “won”. No rule fits, and you have to write another.</li><li><b>Showing examples.</b> Nobody writes a rule. The program gets mails with the right answer.</li><li>It changes its numbers until its answers match the examples.</li><li>The model has seen many odd spellings. It judges the new mail without a new rule.</li></ol></noscript></step-diagram>
+<p>What the program ends up with is called a <strong>model</strong>: a function with numbers inside. Training means changing those numbers until the answers are good.</p>
+<h2 id="words-that-get-mixed-up">Words that get mixed up</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Word</th>
+<th>What it means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Artificial intelligence (AI)</strong></td>
+<td>The whole field, with or without learning</td>
+</tr>
+<tr>
+<td><strong>Machine learning (ML)</strong></td>
+<td>The part of AI that learns from data</td>
+</tr>
+<tr>
+<td><strong>Deep learning (DL)</strong></td>
+<td>Machine learning with neural networks that have many layers</td>
+</tr>
+<tr>
+<td><strong>Reinforcement learning (RL)</strong></td>
+<td>Learning by trying things and getting rewards</td>
+</tr>
+<tr>
+<td><strong>Generative AI</strong></td>
+<td>Models that make new text, images, sound or code</td>
+</tr>
+<tr>
+<td><strong>Large language model (LLM)</strong></td>
+<td>A very large neural network trained to continue text</td>
+</tr>
+<tr>
+<td><strong>Agent</strong></td>
+<td>A program where a model decides which steps to take, and uses tools</td>
+</tr>
+<tr>
+<td><strong>Data science</strong></td>
+<td>Using data to answer questions, with statistics, programming and knowledge of the subject</td>
+</tr>
+</tbody>
+</table></div>
+<p>Each is roughly inside the one before: an LLM is a generative model, made with deep learning, which is a kind of machine learning. Data science sits beside them. It uses machine learning when that helps, and a simple bar chart when it doesn’t.</p>
+<step-diagram name="ai-map" heading="How the fields fit inside each other"><noscript><p><b>How the fields fit inside each other</b></p><ol><li><b>AI</b> is the widest circle. It includes hand-written rules, search and planning.</li><li><b>Machine learning</b> is the part that learns from data instead of following written rules.</li><li><b>Deep learning</b> is machine learning with large neural networks.</li><li><b>Generative AI</b> is deep learning that makes new things.</li><li><b>Language models</b> are generative models for text.</li><li>An <b>agent</b> is a language model that works with tools, step by step.</li><li><b>Data science</b> stands beside them. It borrows machine learning when a question needs it.</li></ol></noscript></step-diagram>
+<h2 id="what-ai-can-t-do">What AI can’t do</h2>
+<p>It helps to know the limits early.</p>
+<ul>
+<li><strong>A model knows its data, nothing more.</strong> Train it on photos taken by day and it fails at night.</li>
+<li><strong>It finds patterns, not reasons.</strong> Ice cream sales and drownings rise together. A model may use one to predict the other. That doesn’t mean ice cream is dangerous.</li>
+<li><strong>It is never right all the time.</strong> The question is always: how often is it wrong, for whom, and what does a mistake cost?</li>
+<li><strong>All systems today are narrow or uneven.</strong> A model that writes good poetry may fail at counting. People can’t yet agree on how to define, or measure, a general intelligence.</li>
+</ul>
+<h2 id="where-you-already-meet-it">Where you already meet it</h2>
+<p>Your phone’s camera, the order of videos in an app, the arrival time on a map, the bank’s fraud check, the translation of a menu. In most of these, no chat window is involved. The quiet kind of AI is still the most common one.</p>
+<div class="remember"><p>AI is the goal, machine learning is the most successful way to get there, and a model is a function whose numbers were found by looking at examples.</p></div>
+<quick-check><p>A thermostat turns on the heating below 19 degrees. A person set that rule. What is it?</p><ul><li right>A fixed rule. It doesn’t learn</li><li>Machine learning, because it reacts to data</li><li>Deep learning</li></ul><div>It reacts to data, but nothing in it was learned from examples. If it worked out from your habits when to heat, that would be machine learning.</div></quick-check>
+<quick-check><p>What does training change?</p><ul><li>The examples</li><li right>The numbers inside the model</li><li>The computer’s hardware</li></ul><div>The examples stay as they are. Training adjusts the model’s numbers, called parameters, until its answers fit the examples.</div></quick-check>
+<h2 id="sources-and-further-reading">Sources and further reading</h2>
+<ul class="links"><li><a href="https://www.elementsofai.com/">Elements of AI, University of Helsinki</a></li><li><a href="https://developers.google.com/machine-learning/intro-to-ml">Google: Introduction to Machine Learning</a></li><li><a href="https://aima.cs.berkeley.edu/">Russell and Norvig, Artificial Intelligence: A Modern Approach</a></li></ul>
+<nav class="next" aria-label="Previous and next lesson" data-still><a class="next-link back" href="../how-to-learn/"><small>Back</small>How to use this course</a><a class="next-link on" href="../history-of-ai/"><small>Next</small>A short history of AI</a></nav>
+</main>
+</div>
+<dialog id="search-dialog" class="palette" aria-label="Search"></dialog>
+<dialog id="settings-dialog" class="settings" aria-labelledby="settings-title"></dialog>
+<dialog id="help-dialog" aria-labelledby="help-title"></dialog>
+<div id="toast" class="toast-area" role="status"></div>
+<noscript><style>.top-middle,.top-end,#menu{display:none}step-diagram,live-chart,try-code{display:block;padding:4px 20px}.frame{display:block}</style></noscript>
+<script type="module" src="../app.js"></script>
+</body>
+</html>

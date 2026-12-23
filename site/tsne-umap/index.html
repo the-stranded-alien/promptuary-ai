@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en" data-facet="amber">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maps of data: t-SNE and UMAP · AI</title>
+<meta name="description" content="How do you look at 10,000 pictures with 784 dimensions each? You draw a map in which similar things lie close together. These two methods draw the maps you…">
+<meta name="application-name" content="AI">
+<meta name="apple-mobile-web-app-title" content="AI">
+<meta property="og:site_name" content="Promptuary AI">
+<meta property="og:title" content="Maps of data: t-SNE and UMAP · Promptuary AI">
+<meta property="og:description" content="How do you look at 10,000 pictures with 784 dimensions each? You draw a map in which similar things lie close together. These two methods draw the maps you…">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ai.promptuary.in/tsne-umap/">
+<meta property="og:image" content="https://ai.promptuary.in/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Promptuary AI: logo and address">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ai.promptuary.in/tsne-umap/">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<script>try{var t=localStorage.getItem('ai-theme')||'system',c=localStorage.getItem('ai-contrast'),e=document.documentElement,d=e.classList;d.add('js');
+if(t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches))d.add('dark');
+if(t==='sepia')d.add('theme-sepia');
+if(localStorage.getItem('ai-look')==='bold')e.dataset.look='bold';
+if(c?c==='high':matchMedia('(prefers-contrast: more)').matches)d.add('high-contrast');
+var r=JSON.parse(localStorage.getItem('ai-reading')||'{}');for(var k in r)if(/^(text|code|size|spacing|width|justify)$/.test(k))e.dataset[k]=r[k]}catch(e){}</script>
+<link rel="stylesheet" href="../promptuary.css">
+<link rel="stylesheet" href="../kit/kit.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../kit/calm.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Maps of data: t-SNE and UMAP","description":"How do you look at 10,000 pictures with 784 dimensions each? You draw a map in which similar things lie close together. These two methods draw the maps you see in so many articles.","url":"https://ai.promptuary.in/tsne-umap/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Lesson","educationalLevel":"Intermediate","timeRequired":"PT5M","dateModified":"2026-12-23","isPartOf":{"@type":"Course","@id":"https://ai.promptuary.in/#course","name":"Promptuary AI","url":"https://ai.promptuary.in/","description":"A free course on AI and data science, from the first line of Python to agents. Lessons with drawings, charts you can move, code that was really run, and quizzes.","provider":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}},"publisher":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}}</script>
+</head>
+<body>
+<a class="skip" href="#page">Skip to content</a>
+<header class="top">
+  <div class="top-start">
+    <button id="menu-button" class="pr-icon-btn" aria-label="Lessons" data-tooltip="Lessons" aria-expanded="false" aria-controls="menu"></button>
+    <a class="lockup" href="../"><img src="../favicon.svg" alt="" width="28" height="28"><b>Promptuary</b><span>AI</span></a>
+  </div>
+  <div class="top-middle"><button id="search-button" class="search-button" aria-haspopup="dialog"></button></div>
+  <div class="top-end">
+    <button id="search-icon" class="pr-icon-btn" aria-label="Search" data-tooltip="Search" aria-haspopup="dialog"></button>
+    <button id="theme-button" class="pr-icon-btn"></button>
+    <button id="settings-button" class="pr-icon-btn" aria-label="Settings" data-tooltip="Settings" aria-haspopup="dialog"></button>
+    <button id="help-button" class="pr-icon-btn" aria-label="Help" data-tooltip="Help" aria-haspopup="dialog"></button>
+  </div>
+</header>
+<div class="frame">
+  <nav id="menu" aria-label="Lessons"></nav>
+  <main id="page" tabindex="-1" class="guide" data-at="tsne-umap">
+<p class="facts" data-still><span>Finding structure</span><span>Intermediate</span><span>5 min</span></p>
+<h1>Maps of data: t-SNE and UMAP</h1>
+<p class="lead">How do you look at 10,000 pictures with 784 dimensions each? You draw a map in which similar things lie close together. These two methods draw the maps you see in so many articles.</p>
+<h2 id="how-they-work">How they work</h2>
+<p>Both follow the same plan:</p>
+<ol>
+<li>In the original space, work out who is a neighbour of whom.</li>
+<li>Scatter the points over a flat map.</li>
+<li>Pull neighbours together and push the others apart until the map fits.</li>
+</ol>
+<p><strong>t-SNE</strong> is older and gives beautiful, separate islands. <strong>UMAP</strong> is faster, can place new points, and keeps a little more of the large picture.</p>
+<figure class="example"><figcaption><b>Do neighbours stay neighbours?</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: Do neighbours stay neighbours?"><span class="k">from</span> sklearn.datasets <span class="k">import</span> load_digits
+<span class="k">from</span> sklearn.decomposition <span class="k">import</span> PCA
+<span class="k">from</span> sklearn.manifold <span class="k">import</span> TSNE, trustworthiness
+<span class="k">from</span> sklearn.neighbors <span class="k">import</span> KNeighborsClassifier
+<span class="k">from</span> sklearn.model_selection <span class="k">import</span> cross_val_score
+X, y = load_digits(return_X_y=<span class="k">True</span>)
+X, y = X[:<span class="n">900</span>], y[:<span class="n">900</span>]
+<span class="k">for</span> name, flat <span class="k">in</span> ((<span class="s">&#34;PCA&#34;</span>, PCA(<span class="n">2</span>).fit_transform(X)), (<span class="s">&#34;t-SNE&#34;</span>, TSNE(random_state=<span class="n">0</span>, init=<span class="s">&#34;pca&#34;</span>).fit_transform(X))):
+    digit = cross_val_score(KNeighborsClassifier(<span class="n">5</span>), flat, y).mean()
+    print(<span class="s">f&#34;{name:&#60;6} neighbours kept {trustworthiness(X, flat):.3f}, digit guessed from its place on the map {digit:.0%}&#34;</span>)</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: Do neighbours stay neighbours?">PCA    neighbours kept 0.801, digit guessed from its place on the map 57%
+t-SNE  neighbours kept 0.996, digit guessed from its place on the map 95%</pre></figure>
+<h2 id="how-to-read-such-a-map">How to read such a map</h2>
+<p>This is where people go wrong.</p>
+<ul>
+<li><strong>Sizes mean nothing.</strong> Dense groups are stretched and thin ones pressed together.</li>
+<li><strong>Distances between groups mean little.</strong> Two islands far apart aren’t more different than two close ones.</li>
+<li><strong>Groups may not be real.</strong> With a small <code>perplexity</code>, even noise forms clumps.</li>
+<li><strong>Axes mean nothing.</strong> Turn the map as you like.</li>
+</ul>
+<p>Try several values for <code>perplexity</code> (5 to 50) or <code>n_neighbors</code>. Believe only what stays.</p>
+<h2 id="rules">Rules</h2>
+<ul>
+<li>Use the maps for <strong>looking</strong>, not as features for a model, and don’t run clustering on them. Cluster in the original space, or after PCA, and colour the map.</li>
+<li>With many dimensions, reduce to about 50 with PCA first.</li>
+<li>Always say which settings you used.</li>
+</ul>
+<quick-check><p>In a t-SNE map, group A is twice as wide as group B. What follows?</p><ul><li>A is more varied than B</li><li>A has more points</li><li right>Nothing. The method doesn’t keep sizes</li></ul><div>t-SNE evens out densities. The width of a group on the map tells you nothing about its real spread.</div></quick-check>
+<h2 id="sources-and-further-reading">Sources and further reading</h2>
+<ul class="links"><li><a href="https://distill.pub/2016/misread-tsne/">How to use t-SNE effectively</a></li><li><a href="https://pair-code.github.io/understanding-umap/">Understanding UMAP</a></li><li><a href="https://umap-learn.readthedocs.io/">UMAP documentation</a></li></ul>
+<nav class="next" aria-label="Previous and next lesson" data-still><a class="next-link back" href="../pca/"><small>Back</small>Principal component analysis</a><a class="next-link on" href="../anomalies/"><small>Next</small>Find what doesn’t fit</a></nav>
+</main>
+</div>
+<dialog id="search-dialog" class="palette" aria-label="Search"></dialog>
+<dialog id="settings-dialog" class="settings" aria-labelledby="settings-title"></dialog>
+<dialog id="help-dialog" aria-labelledby="help-title"></dialog>
+<div id="toast" class="toast-area" role="status"></div>
+<noscript><style>.top-middle,.top-end,#menu{display:none}step-diagram,live-chart,try-code{display:block;padding:4px 20px}.frame{display:block}</style></noscript>
+<script type="module" src="../app.js"></script>
+</body>
+</html>

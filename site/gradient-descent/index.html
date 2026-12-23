@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en" data-facet="amber">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gradient descent · AI</title>
+<meta name="description" content="Imagine standing on a hill in thick fog. You want to reach the valley. You feel which way the ground falls, and take a step. Then again. That’s how nearly…">
+<meta name="application-name" content="AI">
+<meta name="apple-mobile-web-app-title" content="AI">
+<meta property="og:site_name" content="Promptuary AI">
+<meta property="og:title" content="Gradient descent · Promptuary AI">
+<meta property="og:description" content="Imagine standing on a hill in thick fog. You want to reach the valley. You feel which way the ground falls, and take a step. Then again. That’s how nearly…">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ai.promptuary.in/gradient-descent/">
+<meta property="og:image" content="https://ai.promptuary.in/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Promptuary AI: logo and address">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ai.promptuary.in/gradient-descent/">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<script>try{var t=localStorage.getItem('ai-theme')||'system',c=localStorage.getItem('ai-contrast'),e=document.documentElement,d=e.classList;d.add('js');
+if(t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches))d.add('dark');
+if(t==='sepia')d.add('theme-sepia');
+if(localStorage.getItem('ai-look')==='bold')e.dataset.look='bold';
+if(c?c==='high':matchMedia('(prefers-contrast: more)').matches)d.add('high-contrast');
+var r=JSON.parse(localStorage.getItem('ai-reading')||'{}');for(var k in r)if(/^(text|code|size|spacing|width|justify)$/.test(k))e.dataset[k]=r[k]}catch(e){}</script>
+<link rel="stylesheet" href="../promptuary.css">
+<link rel="stylesheet" href="../kit/kit.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../kit/calm.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Gradient descent","description":"Imagine standing on a hill in thick fog. You want to reach the valley. You feel which way the ground falls, and take a step. Then again. That’s how nearly every model is trained.","url":"https://ai.promptuary.in/gradient-descent/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Lesson","educationalLevel":"Beginner","timeRequired":"PT9M","dateModified":"2026-12-23","isPartOf":{"@type":"Course","@id":"https://ai.promptuary.in/#course","name":"Promptuary AI","url":"https://ai.promptuary.in/","description":"A free course on AI and data science, from the first line of Python to agents. Lessons with drawings, charts you can move, code that was really run, and quizzes.","provider":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}},"publisher":{"@type":"Organization","name":"Promptuary","url":"https://promptuary.in/"}}</script>
+</head>
+<body>
+<a class="skip" href="#page">Skip to content</a>
+<header class="top">
+  <div class="top-start">
+    <button id="menu-button" class="pr-icon-btn" aria-label="Lessons" data-tooltip="Lessons" aria-expanded="false" aria-controls="menu"></button>
+    <a class="lockup" href="../"><img src="../favicon.svg" alt="" width="28" height="28"><b>Promptuary</b><span>AI</span></a>
+  </div>
+  <div class="top-middle"><button id="search-button" class="search-button" aria-haspopup="dialog"></button></div>
+  <div class="top-end">
+    <button id="search-icon" class="pr-icon-btn" aria-label="Search" data-tooltip="Search" aria-haspopup="dialog"></button>
+    <button id="theme-button" class="pr-icon-btn"></button>
+    <button id="settings-button" class="pr-icon-btn" aria-label="Settings" data-tooltip="Settings" aria-haspopup="dialog"></button>
+    <button id="help-button" class="pr-icon-btn" aria-label="Help" data-tooltip="Help" aria-haspopup="dialog"></button>
+  </div>
+</header>
+<div class="frame">
+  <nav id="menu" aria-label="Lessons"></nav>
+  <main id="page" tabindex="-1" class="guide" data-at="gradient-descent">
+<p class="facts" data-still><span>Machine learning</span><span>Beginner</span><span>9 min</span></p>
+<h1>Gradient descent</h1>
+<p class="lead">Imagine standing on a hill in thick fog. You want to reach the valley. You feel which way the ground falls, and take a step. Then again. That’s how nearly every model is trained.</p>
+<h2 id="the-loop">The loop</h2>
+<ol>
+<li>Start with any weights.</li>
+<li>Work out the <strong>gradient</strong>: how does the loss change if I change each weight a little?</li>
+<li>Move every weight a small step the other way.</li>
+<li>Repeat until it stops getting better.</li>
+</ol>
+<div class="maths" tabindex="0" role="region" aria-label="Formula 1"><math display="block" class="tml-display" style="display:block math;"><mrow><mi>𝐰</mi><mo stretchy="false">←</mo><mi>𝐰</mi><mo>−</mo><mi>η</mi><mspace width="0.1667em"></mspace><mo form="prefix" stretchy="false">∇</mo><mi>L</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>𝐰</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math></div>
+<p><span class="m"><math><mi>η</mi></math></span> is the <strong>learning rate</strong>.</p>
+<live-chart name="descent" heading="Walk down, one step at a time"><noscript><p>Walk down, one step at a time: this chart needs JavaScript.</p></noscript></live-chart>
+<figure class="example"><figcaption><b>From scratch</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: From scratch"><span class="k">import</span> numpy <span class="k">as</span> np
+rng = np.random.default_rng(<span class="n">0</span>)
+x = rng.uniform(-<span class="n">1</span>, <span class="n">1</span>, <span class="n">100</span>)
+y = <span class="n">3</span> * x + <span class="n">2</span> + rng.normal(<span class="n">0</span>, <span class="n">0.1</span>, <span class="n">100</span>)
+
+w, b, rate = <span class="n">0.0</span>, <span class="n">0.0</span>, <span class="n">0.5</span>
+<span class="k">for</span> step <span class="k">in</span> range(<span class="n">41</span>):
+    error = w * x + b - y
+    <span class="k">if</span> step % <span class="n">10</span> == <span class="n">0</span>:
+        print(<span class="s">f&#34;step {step:&#62;2}: w={w:.2f} b={b:.2f} loss={np.mean(error ** 2):.4f}&#34;</span>)
+    w -= rate * <span class="n">2</span> * np.mean(error * x)       <span class="m"># slope of the loss with respect to w</span>
+    b -= rate * <span class="n">2</span> * np.mean(error)           <span class="m"># and with respect to b</span></pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: From scratch">step  0: w=0.00 b=0.00 loss=8.5090
+step 10: w=2.96 b=2.00 loss=0.0097
+step 20: w=2.99 b=1.99 loss=0.0094
+step 30: w=2.99 b=1.99 loss=0.0094
+step 40: w=2.99 b=1.99 loss=0.0094</pre></figure>
+<p>It finds 3 and 2, which nobody told it.</p>
+<h2 id="batch-stochastic-mini-batch">Batch, stochastic, mini-batch</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<td></td>
+<th>Uses for one step</th>
+<th>Character</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Batch</td>
+<td>all examples</td>
+<td>exact and slow</td>
+</tr>
+<tr>
+<td>Stochastic (SGD)</td>
+<td>one example</td>
+<td>fast and very shaky</td>
+</tr>
+<tr>
+<td><strong>Mini-batch</strong></td>
+<td>32 to a few thousand</td>
+<td>the standard: a good estimate, and it suits graphics cards</td>
+</tr>
+</tbody>
+</table></div>
+<p>One pass through all the data is an <strong>epoch</strong>. A little shaking is useful: it helps to leave flat places and poor valleys.</p>
+<h2 id="scale-your-features">Scale your features</h2>
+<p>If one feature goes from 0 to 1 and another from 0 to 100,000, the valley is a long, narrow canyon, and the path zigzags from wall to wall. Scaling makes it round.</p>
+<figure class="example"><figcaption><b>The same problem with and without scaling</b></figcaption><pre class="code" tabindex="0" role="region" aria-label="Code: The same problem with and without scaling"><span class="k">import</span> numpy <span class="k">as</span> np
+rng = np.random.default_rng(<span class="n">0</span>)
+X = np.c_[rng.uniform(<span class="n">0</span>, <span class="n">1</span>, <span class="n">500</span>), rng.uniform(<span class="n">0</span>, <span class="n">50</span>, <span class="n">500</span>)]
+y = X @ [<span class="n">2.0</span>, <span class="n">0.1</span>]
+
+<span class="k">def</span> steps_needed(X, y):
+    X, y = X - X.mean(<span class="n">0</span>), y - y.mean()
+    curve = np.linalg.eigvalsh(<span class="n">2</span> * X.T @ X / len(X))
+    w, rate = np.zeros(<span class="n">2</span>), <span class="n">1</span> / curve.max()            <span class="m"># the largest rate that is surely safe</span>
+    <span class="k">for</span> step <span class="k">in</span> range(200_000):
+        g = <span class="n">2</span> * X.T @ (X @ w - y) / len(X)
+        <span class="k">if</span> np.abs(X @ w - y).max() &#60; 1e-<span class="n">3</span>: <span class="k">return</span> step
+        w -= rate * g
+print(<span class="s">&#34;raw:   &#34;</span>, steps_needed(X, y), <span class="s">&#34;steps&#34;</span>)
+print(<span class="s">&#34;scaled:&#34;</span>, steps_needed((X - X.mean(<span class="n">0</span>)) / X.std(<span class="n">0</span>), y), <span class="s">&#34;steps&#34;</span>)</pre><p class="recorded">Output</p><pre class="out" tabindex="0" role="region" aria-label="Output of: The same problem with and without scaling">raw:    16632 steps
+scaled: 4 steps</pre></figure>
+<h2 id="how-do-you-know-it-works">How do you know it works?</h2>
+<p>Draw the loss after every step. It should fall quickly, then slowly.</p>
+<ul>
+<li><strong>Goes up or becomes <code>nan</code>:</strong> the learning rate is too large.</li>
+<li><strong>Falls in a straight, slow line:</strong> too small.</li>
+<li><strong>Falls on the training data and rises on other data:</strong> overfitting.</li>
+</ul>
+<quick-check><p>The loss jumps up and down and then becomes <code>nan</code>. What do you try first?</p><ul><li right>A smaller learning rate</li><li>More epochs</li><li>A larger model</li></ul><div>The steps jump over the valley and land higher on the other side each time.</div></quick-check>
+<h2 id="sources-and-further-reading">Sources and further reading</h2>
+<ul class="links"><li><a href="https://developers.google.com/machine-learning/crash-course/linear-regression/gradient-descent">Google ML Crash Course: Gradient descent</a></li><li><a href="https://www.3blue1brown.com/lessons/gradient-descent">3Blue1Brown: Gradient descent, how neural networks learn</a></li><li><a href="https://arxiv.org/abs/1609.04747">Ruder: An overview of gradient descent algorithms</a></li></ul>
+<nav class="next" aria-label="Previous and next lesson" data-still><a class="next-link back" href="../linear-regression/"><small>Back</small>Linear regression</a><a class="next-link on" href="../logistic-regression/"><small>Next</small>Logistic regression</a></nav>
+</main>
+</div>
+<dialog id="search-dialog" class="palette" aria-label="Search"></dialog>
+<dialog id="settings-dialog" class="settings" aria-labelledby="settings-title"></dialog>
+<dialog id="help-dialog" aria-labelledby="help-title"></dialog>
+<div id="toast" class="toast-area" role="status"></div>
+<noscript><style>.top-middle,.top-end,#menu{display:none}step-diagram,live-chart,try-code{display:block;padding:4px 20px}.frame{display:block}</style></noscript>
+<script type="module" src="../app.js"></script>
+</body>
+</html>
