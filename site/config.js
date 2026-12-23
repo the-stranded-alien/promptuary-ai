@@ -1,13 +1,14 @@
 // What is special about this course. Everything in kit/ is shared and copied from ../learn-kit: never edit it here.
-export const APP_VERSION = "0.2";
+export const APP_VERSION = "0.3";
 export const RELEASES = [
+  { version: "0.3", date: "2026-12-23", notes: ["A calmer look that is easier on the eyes when you read for long", "The look you know is still there: choose Bold in Settings, Appearance", "The course and its logo are now amber, like the other courses"], open: ["appearance", "Choose your look"] },
   { version: "0.2", date: "2026-12-23", notes: ["Progress that can’t be read is kept aside, and you can download it in Settings", "You are told when your browser can’t save your progress", "Charts also work without a connection"] },
   { version: "0.1.1", date: "2026-12-23", notes: ["A link to the course now shows a picture when you share it"] },
   { version: "0.1", date: "2026-12-23", notes: ["A course on AI and data science, from the first line of Python to agents", "Drawings to step through, charts with sliders, and code with the output it really printed", "Paths for different goals, a practice quiz and flashcards", "Lessons you can keep for reading without a connection"] },
 ];
 
 // Names are permanent: they hold people's progress.
-export const KEYS = { read: "ai-read", theme: "ai-theme", contrast: "ai-contrast", backup: "ai-last-backup", reading: "ai-reading" };
+export const KEYS = { look: "ai-look", seen: "ai-seen-version", read: "ai-read", theme: "ai-theme", contrast: "ai-contrast", backup: "ai-last-backup", reading: "ai-reading" };
 
 export const COURSE = {
   app: "promptuary-ai", // in the names of backups, and the repo on GitHub: never change it

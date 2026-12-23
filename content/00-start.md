@@ -1,4 +1,4 @@
-%% Start here | | violet | How the course works, and where to begin.
+%% Start here | | amber | How the course works, and where to begin.
 
 === welcome | Learn AI from the beginning | 0
 

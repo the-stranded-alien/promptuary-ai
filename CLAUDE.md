@@ -1,6 +1,6 @@
 # Promptuary AI
 
-The course on AI and data science at `ai.promptuary.in`. Kind `course`, violet, logo from `../brand/logos/ai.svg`. Every push to `main` checks and deploys `site/`, and only that, to GitHub Pages. The rules in `../CLAUDE.md` and `../brand/BRAND.md` apply. This file adds what is special here.
+The course on AI and data science at `ai.promptuary.in`. Kind `course`, amber, logo from `../brand/logos/ai.svg`. Every push to `main` checks and deploys `site/`, and only that, to GitHub Pages. Two looks, for every theme: **Calm** (the default, `kit/calm.css`: thin lines, no shadows, made for long reading) and **Bold** (`kit/kit.css`: ink lines, flat fills, hard shadows), chosen in Settings, Appearance. Check both after a change. The rules in `../CLAUDE.md` and `../brand/BRAND.md` apply. This file adds what is special here.
 
 ## Commands
 
@@ -35,7 +35,7 @@ After changing a lesson: run, build, check. Commit `content/outputs.json` and `s
 
 ## Look
 
-Neubrutalism in violet, like AI Frameworks: 2 to 3px ink lines, flat fills, hard shadows. Each part of the course has its colour (`colour` in the `%%` line). In `main`, sizes use the `--fs-*` tokens or `calc(… * var(--s, 1))`, or they won't follow Settings, Reading.
+Each part of the course has its colour (`colour` in the `%%` line). In `main`, sizes use the `--fs-*` tokens or `calc(… * var(--s, 1))`, or they won't follow Settings, Reading.
 
 ## Writing
 
