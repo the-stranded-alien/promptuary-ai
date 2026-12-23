@@ -1,5 +1,5 @@
 // Made by tools/build.mjs from tools/sw.template.js. Keeps lessons for reading without a connection.
-const CACHE = "ai-3b84d7c334", SHELL = ["./", "app.js", "shell.js", "saved.js", "util.js", "icons.js", "course.js", "diagram.js", "scenes.js", "charts.js", "practice.js", "style.css", "promptuary.css", "favicon.svg", "manifest.webmanifest", "search.json", "questions.json", "words.json", "fonts/inter.woff2", "fonts/inter-italic.woff2", "fonts/jetbrains-mono.woff2", "fonts/stix-two-math.woff2", "vendor/motion.js", "vendor/charts.js", "chapters/welcome.html"];
+const CACHE = "ai-f84b279165", SHELL = ["./", "app.js", "shell.js", "saved.js", "util.js", "icons.js", "course.js", "diagram.js", "scenes.js", "charts.js", "practice.js", "style.css", "promptuary.css", "favicon.svg", "manifest.webmanifest", "search.json", "questions.json", "words.json", "fonts/inter.woff2", "fonts/inter-italic.woff2", "fonts/jetbrains-mono.woff2", "fonts/stix-two-math.woff2", "vendor/motion.js", "vendor/charts.js", "chapters/welcome.html"];
 addEventListener("install", (e) => e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL.map((u) => new Request(u, { cache: "reload" })))).then(() => skipWaiting())));
 addEventListener("activate", (e) => e.waitUntil((async () => {
   // Lessons kept by the version before this one move over, so an update never empties the offline copy.
